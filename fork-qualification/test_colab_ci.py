@@ -24,11 +24,23 @@ if command == 'usage' and case == 'bad-usage':
     sys.exit(1)
 if command == 'run':
     session = args[args.index('-s') + 1]
+    pathlib.Path(os.environ['RUN_STARTED']).touch()
+    if case in ('no-receipt', 'no-receipt-empty'):
+        print('[colab] Allocation request for TPU V6E1 timed out.')
+        print('PRIVATE-TEST-TOKEN')
+        sys.exit(1)
     history = pathlib.Path.home() / '.config/colab-cli/history'
     history.mkdir(parents=True, exist_ok=True)
     (history / (session + '.jsonl')).write_text(json.dumps({'event_type': 'session_created', 'endpoint': 'test-endpoint'}) + '\\n')
-    if case == 'run-failed':
+    if case == 'ambiguous-receipt':
+        with (history / (session + '.jsonl')).open('a') as f:
+            f.write(json.dumps({'event_type': 'session_created', 'endpoint': 'other-endpoint'}) + '\\n')
         sys.exit(1)
+    if case == 'run-failed':
+        print('[colab] Session READY (private-session). Executing test.py...')
+        print('TPU_PROBE_STAGE=remote_started')
+        print('TPU_PROBE_STAGE=PRIVATE-TEST-TOKEN')
+        sys.exit(7)
     print('TPU_PROBE_OK')
 if command == 'stop':
     if case == 'orphan':
@@ -55,8 +67,12 @@ class ProtectedCommandTests(unittest.TestCase):
             (package / "common.py").write_text(
                 "import os, pathlib, types\n"
                 "def list_assignments():\n"
-                "    if os.environ['CASE'] == 'list-failed': raise RuntimeError('test')\n"
-                "    return [] if pathlib.Path(os.environ['STOPPED']).exists() else [types.SimpleNamespace(endpoint='test-endpoint')]\n"
+                "    case = os.environ['CASE']\n"
+                "    started = pathlib.Path(os.environ['RUN_STARTED']).exists()\n"
+                "    if case == 'baseline-failed' or (case == 'list-failed' and started): raise RuntimeError('PRIVATE-TEST-TOKEN')\n"
+                "    if case == 'active-existing': return [types.SimpleNamespace(endpoint='unrelated-endpoint')]\n"
+                "    if not started or case == 'no-receipt-empty' or pathlib.Path(os.environ['STOPPED']).exists(): return []\n"
+                "    return [types.SimpleNamespace(endpoint='test-endpoint')]\n"
                 "state = types.SimpleNamespace(client=types.SimpleNamespace(list_assignments=list_assignments))\n"
             )
             calls = work / "calls"
@@ -64,6 +80,7 @@ class ProtectedCommandTests(unittest.TestCase):
                 os.environ, PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
                 PYTHONPATH=str(work), RUNNER_TEMP=tmp, HOME=tmp,
                 MODE=mode, CASE=case, CALLS=str(calls), STOPPED=str(work / "stopped"),
+                RUN_STARTED=str(work / "run-started"),
                 COLAB_ADC_JSON=adc, COLAB_ALLOW_TPU=allow,
                 REQUIREMENTS_SHA="test-hash", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1",
             )
@@ -77,7 +94,10 @@ class ProtectedCommandTests(unittest.TestCase):
                 body = workflow.split("name: Authenticate and optionally run a bounded native TPU probe", 1)[1]
                 command = ["bash", "-c", textwrap.dedent(body.split("        run: |\n", 1)[1])]
             result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15)
-            self.assertNotIn("PRIVATE-TEST-TOKEN", result.stdout + result.stderr)
+            self.last_output = result.stdout + result.stderr
+            self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
+            self.assertNotIn("test-endpoint", self.last_output)
+            self.assertNotIn("unrelated-endpoint", self.last_output)
             self.assertNotIn("test-only", result.stdout + result.stderr)
             # Exercise the same always-run fallback as GitHub Actions.
             for private in work.glob("colab.*"):
@@ -87,6 +107,8 @@ class ProtectedCommandTests(unittest.TestCase):
                 env=env, capture_output=True, text=True, timeout=15,
             )
             self.assertNotIn("test-only", cleanup.stdout + cleanup.stderr)
+            self.assertNotIn("PRIVATE-TEST-TOKEN", cleanup.stdout + cleanup.stderr)
+            self.assertNotIn("test-endpoint", cleanup.stdout + cleanup.stderr)
             self.assertFalse(list(work.glob("colab.*")), "private temp directory not removed")
             if result.returncode == 0:
                 self.assertEqual(cleanup.returncode, 0)
@@ -122,6 +144,43 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(calls, ["whoami", "usage"])
 
+    def test_read_only_auth_reports_server_inventory(self):
+        rc, calls = self.run_case("auth", case="active-existing")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage"])
+        self.assertIn("Active Colab runtimes=1", self.last_output)
+
+    def test_inventory_api_failure_blocks_hardware(self):
+        rc, calls = self.run_case("v6e1", case="baseline-failed", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage"])
+
+    def test_existing_remote_runtime_blocks_new_allocation(self):
+        rc, calls = self.run_case("v6e1", case="active-existing", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage"])
+
+    def test_missing_receipt_reports_new_runtime_without_stopping_it(self):
+        rc, calls = self.run_case("v6e1", case="no-receipt", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "run"])
+        self.assertIn("Colab probe exit=1", self.last_output)
+        self.assertIn("Colab diagnostic=allocation_timeout", self.last_output)
+        self.assertIn("New active runtimes observed=1", self.last_output)
+
+    def test_empty_inventory_does_not_turn_unknown_allocation_into_success(self):
+        rc, calls = self.run_case("v6e1", case="no-receipt-empty", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "run"])
+        self.assertIn("New active runtimes observed=0", self.last_output)
+        self.assertIn("Allocation endpoint unknown", self.last_output)
+
+    def test_ambiguous_receipt_never_stops_any_runtime(self):
+        rc, calls = self.run_case("v6e1", case="ambiguous-receipt", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "run"])
+        self.assertIn("New active runtimes observed=1", self.last_output)
+
     def test_native_probe_and_exact_endpoint_cleanup(self):
         rc, calls = self.run_case("v6e1", allow="true")
         self.assertEqual(rc, 0)
@@ -131,6 +190,9 @@ class ProtectedCommandTests(unittest.TestCase):
         rc, calls = self.run_case("v5e1", case="run-failed", allow="true")
         self.assertNotEqual(rc, 0)
         self.assertIn("stop test-endpoint", calls)
+        self.assertIn("Colab probe exit=7", self.last_output)
+        self.assertIn("Colab diagnostic=session_ready", self.last_output)
+        self.assertIn("TPU_PROBE_STAGE=remote_started", self.last_output)
 
     def test_orphan_is_failure_even_if_session_list_looks_empty(self):
         rc, calls = self.run_case("v6e1", case="orphan", allow="true")
