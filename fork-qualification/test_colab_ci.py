@@ -1,0 +1,137 @@
+"""Credential-free behavior tests for the protected Colab command."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).parent
+ADC = json.dumps(dict(type="authorized_user", refresh_token="test-only", client_id="test", client_secret="test"))
+
+# Fake only the external Colab boundary; never use real credentials or allocate hardware.
+FAKE = """#!/usr/bin/env python3
+import json, os, pathlib, sys
+args = sys.argv[1:]
+command = args[args.index('--config') + 2]
+with open(os.environ['CALLS'], 'a') as f:
+    f.write(command + (' ' + args[-1] if command == 'stop' else '') + '\\n')
+case = os.environ['CASE']
+if command == 'whoami' and case == 'bad-auth':
+    print('PRIVATE-TEST-TOKEN')
+    sys.exit(1)
+if command == 'usage' and case == 'bad-usage':
+    sys.exit(1)
+if command == 'run':
+    session = args[args.index('-s') + 1]
+    history = pathlib.Path.home() / '.config/colab-cli/history'
+    history.mkdir(parents=True, exist_ok=True)
+    (history / (session + '.jsonl')).write_text(json.dumps({'event_type': 'session_created', 'endpoint': 'test-endpoint'}) + '\\n')
+    if case == 'run-failed':
+        sys.exit(1)
+    print('TPU_PROBE_OK')
+if command == 'stop':
+    if case == 'orphan':
+        sys.exit(1)
+    pathlib.Path(os.environ['STOPPED']).touch()
+if command == 'sessions':
+    print('[colab] No active sessions found on server.')
+"""
+
+
+class ProtectedCommandTests(unittest.TestCase):
+    def run_case(self, mode, case="ok", adc=ADC, allow="false"):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            bin_dir = work / "bin"
+            bin_dir.mkdir()
+            cli = bin_dir / "colab"
+            cli.write_text(FAKE)
+            cli.chmod(0o755)
+            package = work / "colab_cli"
+            package.mkdir()
+            (package / "__init__.py").touch()
+            (package / "auth.py").write_text("class AuthProvider:\n    ADC = 'adc'\n")
+            (package / "common.py").write_text(
+                "import os, pathlib, types\n"
+                "def list_assignments():\n"
+                "    if os.environ['CASE'] == 'list-failed': raise RuntimeError('test')\n"
+                "    return [] if pathlib.Path(os.environ['STOPPED']).exists() else [types.SimpleNamespace(endpoint='test-endpoint')]\n"
+                "state = types.SimpleNamespace(client=types.SimpleNamespace(list_assignments=list_assignments))\n"
+            )
+            calls = work / "calls"
+            env = dict(
+                os.environ, PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
+                PYTHONPATH=str(work), RUNNER_TEMP=tmp, HOME=tmp,
+                MODE=mode, CASE=case, CALLS=str(calls), STOPPED=str(work / "stopped"),
+                COLAB_ADC_JSON=adc, COLAB_ALLOW_TPU=allow,
+                REQUIREMENTS_SHA="test-hash", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1",
+            )
+            script = ROOT / "colab-ci.sh"
+            if script.exists():
+                command = ["bash", str(script)]
+            else:
+                # Exercise the previous inline implementation for the red test.
+                import textwrap
+                workflow = (ROOT.parent / ".github/workflows/fork-colab-qualification.yml").read_text()
+                body = workflow.split("name: Authenticate and optionally run a bounded native TPU probe", 1)[1]
+                command = ["bash", "-c", textwrap.dedent(body.split("        run: |\n", 1)[1])]
+            result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15)
+            self.assertNotIn("PRIVATE-TEST-TOKEN", result.stdout + result.stderr)
+            self.assertNotIn("test-only", result.stdout + result.stderr)
+            self.assertFalse(list(work.glob("colab.*")), "private temp directory not removed")
+            return result.returncode, calls.read_text().splitlines() if calls.exists() else []
+
+    def test_empty_credentials_fail_before_cli(self):
+        rc, calls = self.run_case("auth", adc="")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, [])
+
+    def test_malformed_credentials_fail_before_cli(self):
+        rc, calls = self.run_case("auth", adc="not-json")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, [])
+
+    def test_no_tpu_without_cost_opt_in(self):
+        rc, calls = self.run_case("v6e1")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, [])
+
+    def test_bad_auth_cannot_be_hidden_by_empty_sessions(self):
+        rc, calls = self.run_case("auth", case="bad-auth")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, ["whoami"])
+
+    def test_usage_api_failure_fails_auth(self):
+        rc, calls = self.run_case("auth", case="bad-usage")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage"])
+
+    def test_auth_does_not_allocate(self):
+        rc, calls = self.run_case("auth")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage"])
+
+    def test_native_probe_and_exact_endpoint_cleanup(self):
+        rc, calls = self.run_case("v6e1", allow="true")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint"])
+
+    def test_failed_run_still_cleans_up(self):
+        rc, calls = self.run_case("v5e1", case="run-failed", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("stop test-endpoint", calls)
+
+    def test_orphan_is_failure_even_if_session_list_looks_empty(self):
+        rc, calls = self.run_case("v6e1", case="orphan", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("stop test-endpoint", calls)
+
+    def test_cleanup_api_failure_fails_closed(self):
+        rc, calls = self.run_case("v6e1", case="list-failed", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("stop test-endpoint", calls)
+
+
+if __name__ == "__main__":
+    unittest.main()

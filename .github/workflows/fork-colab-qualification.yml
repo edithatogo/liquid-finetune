@@ -7,6 +7,8 @@ on:
       - .github/workflows/fork-colab-qualification.yml
       - fork-qualification/colab-request.txt
       - fork-qualification/colab-native-probe.py
+      - fork-qualification/test_colab_ci.py
+      - fork-qualification/colab-ci.sh
 
 permissions:
   contents: read
@@ -43,6 +45,8 @@ jobs:
           sha=$(sha256sum fork-qualification/native-control-requirements.txt | cut -d' ' -f1)
           echo "requirements_sha=$sha" >> "$GITHUB_OUTPUT"
           python -m py_compile fork-qualification/colab-native-probe.py
+      - name: Test protected command without credentials
+        run: python fork-qualification/test_colab_ci.py -v
       - name: Verify public Colab CLI without credentials
         env:
           NO_COLOR: '1'
