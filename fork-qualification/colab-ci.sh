@@ -15,11 +15,78 @@ credentials() {
   cli=(colab --auth=adc --config "$work/sessions.json")
 }
 
+# Use the same pinned CLI client's read-only assignment API, not the CLI's
+# local session cache. Only endpoint IDs are saved privately; never proxy tokens.
+inventory() {
+  if ! timeout 60s python - "$1" > "$work/inventory.log" 2>&1 <<'PY'
+import json
+import pathlib
+import sys
+from colab_cli.auth import AuthProvider
+from colab_cli.common import state
+
+state.auth_provider = AuthProvider.ADC
+endpoints = [a.endpoint for a in state.client.list_assignments()]
+if not all(isinstance(e, str) and e for e in endpoints):
+    raise ValueError("Invalid endpoint inventory")
+pathlib.Path(sys.argv[1]).write_text(json.dumps(sorted(set(endpoints))))
+PY
+  then
+    echo "::error::Colab server inventory check failed; no unverified allocation." >&2
+    return 1
+  fi
+}
+
+report_unknown_allocation() {
+  if inventory "$work/after.json"; then
+    if count=$(python - "$work/before.json" "$work/after.json" 2>"$work/inventory-compare.log" <<'PY'
+import json
+import pathlib
+import sys
+
+before, after = (set(json.loads(pathlib.Path(p).read_text())) for p in sys.argv[1:])
+print(len(after - before))
+PY
+    ); then
+      echo "New active runtimes observed=$count"
+    fi
+  fi
+  # Even zero new endpoints is only a point-in-time observation, not proof
+  # that a timed-out allocation was never created or has been released.
+}
+
+# Emit only fixed diagnostics; raw CLI logs may contain credentials, proxy
+# URLs, endpoints or traceback details. Never print or upload them.
+report_probe() {
+  local rc=$1 stage
+  echo "Colab probe exit=$rc"
+  if [[ "$rc" == 124 || "$rc" == 137 ]]; then
+    echo "Colab diagnostic=wall_timeout_or_kill"
+  elif grep -Fq 'Allocation refused (precondition failed)' "$work/probe.log"; then
+    echo "Colab diagnostic=allocation_precondition"
+  elif grep -Eq 'Allocation request for .* timed out\.' "$work/probe.log"; then
+    echo "Colab diagnostic=allocation_timeout"
+  elif grep -Fq 'Backend rejected accelerator' "$work/probe.log"; then
+    echo "Colab diagnostic=accelerator_rejected"
+  elif grep -Eq 'Backend returned HTTP (502|503|504) while allocating' "$work/probe.log"; then
+    echo "Colab diagnostic=allocation_backend_unavailable"
+  elif grep -Fq '[colab] Session READY (' "$work/probe.log"; then
+    echo "Colab diagnostic=session_ready"
+  else
+    echo "Colab diagnostic=unclassified"
+  fi
+  for stage in remote_started lock_verified venv_created dependencies_installed device_check_started device_check_passed; do
+    if grep -Fxq "TPU_PROBE_STAGE=$stage" "$work/probe.log"; then
+      echo "TPU_PROBE_STAGE=$stage"
+    fi
+  done
+}
+
 # Recover only our allocation endpoint from the pinned CLI's existing receipt.
 # Never stop another session or treat an empty/failed session listing as proof.
 release() {
   local endpoint
-  if ! endpoint=$(python - "$HOME/.config/colab-cli/history/$session.jsonl" "$work/sessions.json" "$session" <<'PY'
+  if ! endpoint=$(python - "$HOME/.config/colab-cli/history/$session.jsonl" "$work/sessions.json" "$session" 2>"$work/receipt.log" <<'PY'
 import json
 import pathlib
 import sys
@@ -40,6 +107,7 @@ if len(endpoints) != 1 or not all(isinstance(e, str) and e for e in endpoints):
 print(endpoints.pop())
 PY
   ); then
+    report_unknown_allocation
     echo "::error::Allocation endpoint unknown; inspect Colab active runtimes."
     return 1
   fi
@@ -119,15 +187,25 @@ if ! timeout 60s "${cli[@]}" usage > "$work/usage.log" 2>&1; then
   exit 1
 fi
 echo "Colab authentication passed (no allocation)."
+inventory "$work/before.json" || exit 1
+active=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$work/before.json")
+echo "Active Colab runtimes=$active"
 if [[ "$MODE" == auth ]]; then
   exit 0
+fi
+if [[ "$active" != 0 ]]; then
+  echo "::error::Existing active Colab runtimes; inspect and resolve before allocating."
+  exit 1
 fi
 
 touch "$work/allocation-attempted"
 echo "Requesting $MODE (15-minute wall limit)."
-if ! timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$MODE" --timeout 600 fork-qualification/colab-native-probe.py "$MODE" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1; then
+probe_rc=0
+timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$MODE" --timeout 600 fork-qualification/colab-native-probe.py "$MODE" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1 || probe_rc=$?
+report_probe "$probe_rc"
+if [[ "$probe_rc" != 0 ]]; then
   echo "::error::Native TPU probe failed; no CPU fallback."
-  exit 1
+  exit "$probe_rc"
 fi
 if ! grep -Fxq 'TPU_PROBE_OK' "$work/probe.log"; then
   echo "::error::Native TPU numerical success receipt missing."
