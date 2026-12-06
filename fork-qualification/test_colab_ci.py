@@ -81,7 +81,7 @@ if command == 'sessions':
 
 
 class ProtectedCommandTests(unittest.TestCase):
-    def run_case(self, mode, case="ok", adc=ADC, allow="false"):
+    def run_case(self, mode, case="ok", adc=ADC, allow="false", attempt="1"):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             bin_dir = work / "bin"
@@ -100,9 +100,24 @@ class ProtectedCommandTests(unittest.TestCase):
                 "    started = pathlib.Path(os.environ['RUN_STARTED']).exists()\n"
                 "    if case == 'baseline-failed' or (case == 'list-failed' and started): raise RuntimeError('PRIVATE-TEST-TOKEN')\n"
                 "    if case == 'active-existing': return [types.SimpleNamespace(endpoint='unrelated-endpoint')]\n"
+                "    if case.startswith('release-'):\n"
+                "        if case == 'release-multiple': return [types.SimpleNamespace(endpoint=e) for e in ('test-endpoint', 'unrelated-endpoint')]\n"
+                "        if case == 'release-empty': return []\n"
+                "        counter = pathlib.Path(os.environ['CALLS'] + '.inventory')\n"
+                "        n = int(counter.read_text()) + 1 if counter.exists() else 1\n"
+                "        counter.write_text(str(n))\n"
+                "        if case == 'release-changed' and n > 1: return [types.SimpleNamespace(endpoint='unrelated-endpoint')]\n"
+                "        if pathlib.Path(os.environ['STOPPED']).exists():\n"
+                "            if case == 'release-list-failed': raise RuntimeError('PRIVATE-TEST-TOKEN')\n"
+                "            return []\n"
+                "        return [types.SimpleNamespace(endpoint='test-endpoint')]\n"
                 "    if not started or case == 'no-receipt-empty' or pathlib.Path(os.environ['STOPPED']).exists(): return []\n"
                 "    return [types.SimpleNamespace(endpoint='test-endpoint')]\n"
-                "state = types.SimpleNamespace(client=types.SimpleNamespace(list_assignments=list_assignments))\n"
+                "def unassign(endpoint):\n"
+                "    with open(os.environ['CALLS'], 'a') as f: f.write('unassign ' + endpoint + '\\n')\n"
+                "    if os.environ['CASE'] == 'release-failed': raise RuntimeError('PRIVATE-TEST-TOKEN')\n"
+                "    pathlib.Path(os.environ['STOPPED']).touch()\n"
+                "state = types.SimpleNamespace(client=types.SimpleNamespace(list_assignments=list_assignments, unassign=unassign))\n"
             )
             calls = work / "calls"
             env = dict(
@@ -112,7 +127,7 @@ class ProtectedCommandTests(unittest.TestCase):
                 RUN_STARTED=str(work / "run-started"),
                 COLAB_ADC_JSON=adc, COLAB_ALLOW_TPU=allow,
                 COLAB_CLI_REQUEST_TIMEOUT="30", COLAB_CLI_ASSIGN_RETRIES="9", COLAB_CLI_RETRY_BACKOFF="99",
-                REQUIREMENTS_SHA="test-hash", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1",
+                REQUIREMENTS_SHA="test-hash", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT=attempt,
             )
             script = ROOT / "colab-ci.sh"
             if script.exists():
@@ -239,6 +254,40 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertIn("stop test-endpoint", calls)
         self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
+
+    def test_release_one_stops_only_verified_endpoint_without_allocating(self):
+        rc, calls = self.run_case("release-one", case="release-ok")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "unassign test-endpoint"])
+        self.assertIn("Single Colab runtime release verified.", self.last_output)
+        self.assertIn("Active Colab runtimes after release=0", self.last_output)
+
+    def test_release_one_never_stops_multiple_or_changed_inventory(self):
+        for case in ("release-multiple", "release-changed"):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("release-one", case=case)
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, ["whoami", "usage"])
+
+    def test_release_one_empty_inventory_does_not_stop_anything(self):
+        rc, calls = self.run_case("release-one", case="release-empty")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage"])
+        self.assertIn("No active runtime; nothing terminated.", self.last_output)
+        self.assertNotIn("Single Colab runtime release verified.", self.last_output)
+
+    def test_release_one_failure_or_missing_verification_never_retries(self):
+        for case in ("release-failed", "release-list-failed"):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("release-one", case=case)
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, ["whoami", "usage", "unassign test-endpoint"])
+                self.assertNotIn("Single Colab runtime release verified.", self.last_output)
+
+    def test_release_one_rerun_cannot_stop_any_runtime(self):
+        rc, calls = self.run_case("release-one", case="release-ok", attempt="2")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, [])
 
     def test_native_probe_and_exact_endpoint_cleanup(self):
         rc, calls = self.run_case("v6e1", allow="true")
