@@ -48,6 +48,29 @@ if command == 'run':
         print('TPU_PROBE_STAGE=PRIVATE-TEST-TOKEN')
         sys.exit(7)
     print('TPU_PROBE_OK')
+    if case in ('training-ok', 'training-bad-receipt', 'training-smoke-only'):
+        i = args.index('--timeout')
+        payload = pathlib.Path(args[i + 2]).read_text()
+        compile(payload, '<colab-payload>', 'exec')
+        if args[args.index('--tpu') + 1] != 'v5e1' or 'tiny-lfm3-control.py' not in payload:
+            sys.exit(6)
+        if case != 'training-smoke-only':
+            print('TPU_PROBE_STAGE=training_started')
+            print('TPU_PROBE_STAGE=training_passed')
+            result = {
+                'model_revision': 'ee037c801258b00ba28d9af237839e33443137f9',
+                'data_sha256': 'db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca',
+                'device': 'tpu', 'dtype': 'float32',
+            }
+            for name in ('lora', 'full'):
+                result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 5,
+                                'steps': 5, 'resume_start': 3, 'resumed_steps': [4, 5],
+                                'finite_gradients': True, 'checkpoint_reload': True,
+                                'weight_updates': True, 'resume_weight_updates': True,
+                                'resume_max_abs_delta': 0.0}
+            if case == 'training-bad-receipt':
+                result['device'] = 'PRIVATE-TEST-TOKEN'
+            print('TINY_LFM3_RECEIPT ' + json.dumps(result))
 if command == 'stop':
     if case == 'orphan':
         sys.exit(1)
@@ -193,6 +216,29 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint"])
         self.assertIn("Colab allocation policy: HTTP timeout=600s, assignment retries=0", self.last_output)
+
+    def test_training_mode_still_requires_spend_opt_in(self):
+        rc, calls = self.run_case("v5e1-train")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(calls, [])
+
+    def test_training_mode_uses_one_v5e1_and_accepts_valid_receipt(self):
+        rc, calls = self.run_case("v5e1-train", case="training-ok", allow="true")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint"])
+        self.assertIn("TINY_LFM3_RECEIPT ", self.last_output)
+        self.assertIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+
+    def test_training_mode_rejects_smoke_only_and_still_releases(self):
+        rc, calls = self.run_case("v5e1-train", case="training-smoke-only", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("stop test-endpoint", calls)
+
+    def test_training_mode_rejects_invalid_receipt_without_printing_it(self):
+        rc, calls = self.run_case("v5e1-train", case="training-bad-receipt", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("stop test-endpoint", calls)
+        self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
 
     def test_native_probe_and_exact_endpoint_cleanup(self):
         rc, calls = self.run_case("v6e1", allow="true")
