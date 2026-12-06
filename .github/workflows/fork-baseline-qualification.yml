@@ -1,0 +1,68 @@
+name: Fork-only baseline qualification
+
+on:
+  push:
+    branches: [fork/tpu-baseline-qualification]
+    paths: [.github/workflows/fork-baseline-qualification.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  existing-regressions:
+    if: github.repository == 'edithatogo/liquid-finetune'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 64db0c24160b417c47f4bdf2e74b4f6ced856c5e
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.10.0
+      - name: Install existing locked environment without optional GPU groups
+        id: sync
+        run: uv sync --locked --no-group cuda --no-group flash-attn
+      - name: Upstream split-shard regression
+        run: uv run --no-sync pytest tests/config/test_local_split_shards.py -q
+      - name: Existing config, numerics and distribution tests
+        if: always() && steps.sync.outcome == 'success'
+        run: uv run --no-sync pytest tests/config tests/numerics tests/distribution -q
+      - name: Existing pre-commit checks
+        if: always() && steps.sync.outcome == 'success'
+        run: |
+          uv run --no-sync pre-commit run --all-files
+          git diff --exit-code
+
+  native-control-resolution:
+    if: github.repository == 'edithatogo/liquid-finetune'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.10.0
+      - name: Resolve public wheels for native TRL control (not Liquid profile)
+        run: |
+          cat > requirements.in <<'EOF'
+          torch==2.11.0+cpu
+          torchvision==0.26.0+cpu
+          torch-tpu==0.2.0
+          libtpu>=0.0.50
+          accelerate==1.16.0
+          transformers==5.21.0
+          peft==0.22.0
+          trl==1.9.0
+          numpy>=2.4.1,<2.5
+          huggingface-hub>=1.31.0,<2
+          EOF
+          uv pip compile requirements.in --python-version 3.12 --torch-backend cpu --only-binary :all: --generate-hashes --output-file requirements.txt
+          cat requirements.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-control-resolution
+          path: requirements.txt
+          retention-days: 7
