@@ -200,8 +200,13 @@ fi
 
 touch "$work/allocation-attempted"
 echo "Requesting $MODE (15-minute wall limit)."
+# Override inherited policy only for this allocation command. The CLI's
+# default retries reconcile by notebook hash but may repeat a timed-out POST.
+# One approved allocation request: no CLI retries; retain the outer wall limit.
+echo "Colab allocation policy: HTTP timeout=600s, assignment retries=0"
 probe_rc=0
-timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$MODE" --timeout 600 fork-qualification/colab-native-probe.py "$MODE" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1 || probe_rc=$?
+COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0 COLAB_CLI_RETRY_BACKOFF=0 \
+  timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$MODE" --timeout 600 fork-qualification/colab-native-probe.py "$MODE" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1 || probe_rc=$?
 report_probe "$probe_rc"
 if [[ "$probe_rc" != 0 ]]; then
   echo "::error::Native TPU probe failed; no CPU fallback."
