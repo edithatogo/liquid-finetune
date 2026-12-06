@@ -29,3 +29,22 @@ Status: planning only. Do not submit upstream or implement feature code until ap
 Use released pins first, merged upstream Git SHAs second. Only create an ignored sibling/local checkout or separate fork when a reproducible blocker persists on current upstream. Use editable path sources for development only; immutable commit or built wheel for reproducibility; no default GPU changes. No blanket submodules, no monkeypatches as permanent fixes. Link each patch to upstream issue/PR and repro, remove override when fixed release lands. Respect upstream AI policies (especially Transformers); no agent submissions.
 
 Before any outward contribution, re-read target repo policies and templates, refresh related issue/PR state, record approved scope and tests, run the patch gate from a clean candidate based on receiving upstream main, and obtain explicit human publication approval. No issue or PR submitted by this plan.
+
+## Upstream convergence review — 2026-12-06 (Australia/Brisbane)
+
+Rechecked fork and Liquid upstream main: both f773cb715c34320d587f6c456ec0c031330c87c4. Fork branch search returned main and fork/contribution-harness; no fork PRs returned. The current search returned eight open upstream PRs. No implementation should start on an outdated snapshot; repeat this review at each track and before each implementation batch. See the mandatory convergence gate in AGENTS.md.
+
+| Upstream work | Observed head and state | Reuse decision |
+| --- | --- | --- |
+| [#62](https://github.com/Liquid4All/liquid-finetune/pull/62) | 7af946c6b12cb30923d21f075094611da6b3010e, open | Reuse execution plan, runtime, context and profiles for TPU-02; qualify pinned branch experimentally, rebase only after receiving-main review. No competing device layer. |
+| [#28](https://github.com/Liquid4All/liquid-finetune/pull/28) | da5c7f5739777a9b36b07bf643364045b000e1db, open | Reuse applicable upstream agent guidance, not its obsolete package paths blindly; keep fork policy separate. |
+| [#63](https://github.com/Liquid4All/liquid-finetune/pull/63) | 325c006e4ec09723d4506abf97595f982d6efb1b, open | For TPU-00/03/05, verify split isolation in actual loader; use explicit disjoint data files until upstream fix qualified; reuse split_shards rather than invent parser. |
+| [#50](https://github.com/Liquid4All/liquid-finetune/pull/50) | a6bb4b0c825ba34b130ca4c78729efc1cb97b003, open | Defer from MVP; reuse preprocessing hooks, provenance and token-weighted objectives for later medical experiments if integrated/qualified. |
+| [#60](https://github.com/Liquid4All/liquid-finetune/pull/60) | cebc98c26453ba0ccc6454e0ee1d52c1c5b4f246, open | Defer from MVP; existing TRL GKD path and top-k/tail objective are candidates for future medical distillation. |
+| [#61](https://github.com/Liquid4All/liquid-finetune/pull/61) | 2558b1e8f5ca4784cc85abcfc7595fb2731f11d8, open | Stacked on #60; reuse existing on-policy distillation only when requested and rollout backend qualified. |
+| [#55](https://github.com/Liquid4All/liquid-finetune/pull/55) | 8d0f3fb44e46929c72f17c20005e593f3dd410ff, open | Defer MTP; do not introduce a separate draft-head implementation. |
+| [#42](https://github.com/Liquid4All/liquid-finetune/pull/42) | open in PR list | DPO Ray shard-aware reference precomputation, outside single-chip SFT. |
+
+Dependency watch: retain the verified PEFT #4099 merge SHA, Accelerate #4547 and Ray #64796 as reuse candidates; recheck release tags and actual source before selecting pins. Public [TorchTPU feature matrix](https://torchtpu.readthedocs.io/en/latest/feature_set/) lists Colab and forward/backward as validated but not specific LFM3 qualification; [PyTorch introduction](https://pytorch.org/blog/introducing-torchtpu/) and [vLLM TorchTPU roadmap](https://docs.vllm.ai/projects/vllm-torchtpu/en/latest/roadmap/) identify ongoing dynamic-shape, kernel and rollout work. Monitor these rather than building equivalent facilities. Search was targeted, not exhaustive, and did not establish a new qualified dependency combination. No training code, lockfiles, experimental branch imports or upstream submissions in this review.
+
+Each subsequent review records only material changes: source/release/PR and exact SHA; affected track; reuse/qualify/defer/remove/minimal residual patch; test evidence and remaining blockers. Preserve completed validation history. Never mark TPU-00 complete based on roadmap claims; require actual Colab LFM training and checkpoint evidence. Keep qualification as the priority over speculative feature development.
