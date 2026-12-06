@@ -1,6 +1,6 @@
 # Native LFM3 control on Colab (fork only)
 
-**Status:** dependency resolution and baseline CPU tests passed; Colab commands below are a staged, unexecuted hardware procedure, not a claim of TPU training support. No new trainer, patch, dependency fork, or upstream submission.
+**Status:** native v5e1 provisioning, device/backward probe and server-side release passed in [run 47707997726](https://github.com/edithatogo/liquid-finetune/actions/runs/47707997726). Tiny LFM3 CPU LoRA/full SFT and reload previously passed; the matched training/resume control below requires a new successful CPU run and explicitly approved TPU run. No claim of Liquid TPU training support.
 
 ## Evidence
 
@@ -91,10 +91,14 @@ COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0 COLAB_CLI_RETRY_BACKOFF
   colab --auth=adc run --tpu v6e1 --timeout 600 fork-qualification/colab-native-probe.py v6e1 "$sha"
 ```
 
-Actual LFM3 LoRA/full SFT and checkpoint validation remain a later explicitly approved qualification step. No upstream publication.
+### Matched tiny LFM3 training control
+
+The same [tiny control](tiny-lfm3-control.py) runs on the CPU and v5e1. It reuses TRL's existing SFT parser, trainer and PEFT config, the pinned Apache-2.0 Optimum Intel random model revision and the exact six invented nonclinical prompt/completion rows. FP32, SDPA, sequence length 64, seed 42, batch 1, five updates per objective, LoRA rank 8/alpha 16 and full SFT. Checkpoint at step 3 of the same planned five-step schedule; resume into a fresh Trainer with explicit resume_from_checkpoint and assert optimizer/scheduler presence, start step 3, completed steps 4 and 5, finite gradients on actual device, updated parameters, reload/inference and resumed-vs-continuous parity (rtol 1e-4, atol 1e-6). This is a mechanical test, not convergence or clinical performance evidence.
+
+CPU: the trusted-push CPU job runs the shared script using the existing pinned environment. Hardware: only after the CPU control passes and owner approves one further allocation, change the protected request to `v5e1-train`. It runs the existing native probe first and then executes the identical control in the installed virtual environment, without a second allocation. Both the training marker and validated numeric receipt are required; no raw logs or model weights are uploaded. The existing 15-minute outer limit may expose TPU compile or execution latency; failure is retained, not automatically retried. BF16 and full-size pretrained LFM3 remain separate future gates. No upstream publication.
 
 ## Two-tier qualification policy
 
-Tier 1 runs on pushes and PRs targeting this fork's qualification branch, using GitHub-hosted CPU runners with no credentials, no hardware allocation and no model download. Reuse the existing config/numerics/distribution suite (including split-shard tests), credential-free Colab regressions, hash-pinned native-control installation, one targeted TorchDynamo eager/fullgraph check and meta shape check of the existing loss kernel, and TRL argument parsing. Do not regenerate requirements on every push. These are CPU checks, not TorchTPU or XLA emulation.
+Tier 1 runs on pushes and PRs targeting this fork's qualification branch, using GitHub-hosted CPU runners with no credentials or hardware allocation; only the trusted-push tiny public random checkpoint control downloads model files. Reuse the existing config/numerics/distribution suite (including split-shard tests), credential-free Colab regressions, hash-pinned native-control installation, one targeted TorchDynamo eager/fullgraph check and meta shape check of the existing loss kernel, and TRL argument parsing. Do not regenerate requirements on every push. These are CPU checks, not TorchTPU or XLA emulation.
 
 Tier 2 uses the existing native Colab request and protected environment, only after explicit quota approval. No torch_xla, JAX, TensorFlow, automatic nightly allocation, new distributed backend or self-hosted runner setup for this single-chip MVP. Add explicit pytest hardware markers when actual hardware tests are introduced; the current standalone probe stays outside the ordinary CPU suite. Real TPU placement, BF16 parity, lowering, LFM3 training, save/reload and resume remain hardware gates. Keep the core branch and upstream contributions free of this harness.

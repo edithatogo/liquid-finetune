@@ -75,7 +75,7 @@ report_probe() {
   else
     echo "Colab diagnostic=unclassified"
   fi
-  for stage in remote_started lock_verified venv_created dependencies_installed device_check_started device_check_passed; do
+  for stage in remote_started lock_verified venv_created dependencies_installed device_check_started device_check_passed training_started training_passed; do
     if grep -Fxq "TPU_PROBE_STAGE=$stage" "$work/probe.log"; then
       echo "TPU_PROBE_STAGE=$stage"
     fi
@@ -145,7 +145,7 @@ fi
 
 case "$MODE" in
   auth) ;;
-  v5e1|v6e1)
+  v5e1|v6e1|v5e1-train)
     if [[ "$COLAB_ALLOW_TPU" != true ]]; then
       echo "::error::TPU allocation disabled; owner approval required."
       exit 1
@@ -198,6 +198,26 @@ if [[ "$active" != 0 ]]; then
   exit 1
 fi
 
+accelerator="$MODE"
+probe_path="fork-qualification/colab-native-probe.py"
+if [[ "$MODE" == v5e1-train ]]; then
+  accelerator=v5e1
+  probe_path="$work/tiny-remote.py"
+  python - "$probe_path" <<'PY'
+import pathlib
+import sys
+
+root = pathlib.Path("fork-qualification")
+source = (root / "tiny-lfm3-control.py").read_text()
+payload = (root / "colab-native-probe.py").read_text()
+payload += "\nprint('TPU_PROBE_STAGE=training_started', flush=True)\n"
+payload += "pathlib.Path('/content/tiny-lfm3-control.py').write_text(" + repr(source) + ")\n"
+payload += "subprocess.run([python, '/content/tiny-lfm3-control.py', 'tpu', '/content/tiny-lfm3-control'], check=True)\n"
+payload += "print('TPU_PROBE_STAGE=training_passed', flush=True)\n"
+compile(payload, "<colab-payload>", "exec")
+pathlib.Path(sys.argv[1]).write_text(payload)
+PY
+fi
 touch "$work/allocation-attempted"
 echo "Requesting $MODE (15-minute wall limit)."
 # Override inherited policy only for this allocation command. The CLI's
@@ -206,7 +226,7 @@ echo "Requesting $MODE (15-minute wall limit)."
 echo "Colab allocation policy: HTTP timeout=600s, assignment retries=0"
 probe_rc=0
 COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0 COLAB_CLI_RETRY_BACKOFF=0 \
-  timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$MODE" --timeout 600 fork-qualification/colab-native-probe.py "$MODE" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1 || probe_rc=$?
+  timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$accelerator" --timeout 600 "$probe_path" "$accelerator" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1 || probe_rc=$?
 report_probe "$probe_rc"
 if [[ "$probe_rc" != 0 ]]; then
   echo "::error::Native TPU probe failed; no CPU fallback."
@@ -217,3 +237,10 @@ if ! grep -Fxq 'TPU_PROBE_OK' "$work/probe.log"; then
   exit 1
 fi
 echo "Native TorchTPU device and backward probe passed."
+if [[ "$MODE" == v5e1-train ]]; then
+  if ! grep -Fxq 'TPU_PROBE_STAGE=training_passed' "$work/probe.log"; then
+    echo "::error::Tiny LFM3 training did not complete."
+    exit 1
+  fi
+  python fork-qualification/tiny-lfm3-control.py receipt "$work/probe.log"
+fi
