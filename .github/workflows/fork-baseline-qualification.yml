@@ -96,3 +96,73 @@ jobs:
           assert train.max_length == 128 and not train.packing
           print("TRL SFT arguments accepted in CPU validation mode; no model loaded.")
           PY
+      - name: Qualify existing TRL on tiny LFM3 (trusted push only)
+        if: github.event_name == 'push'
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+        run: |
+          set -euo pipefail
+          py="$PWD/.native-control/bin/python"
+          work="$RUNNER_TEMP/tiny-lfm3"
+          mkdir -p "$work/data"
+          # Existing public random checkpoint, not the 1.7B production weights.
+          # All three Python files match the reviewed LiquidAI LFM3-1.7B revision.
+          .native-control/bin/hf download optimum-intel-internal-testing/tiny-random-lfm3 \
+            --revision ee037c801258b00ba28d9af237839e33443137f9 \
+            --local-dir "$work/model"
+          cat > "$work/data/train.jsonl" <<'JSONL'
+          {"prompt":"Synthetic key A equals","completion":" blue."}
+          {"prompt":"Synthetic key B equals","completion":" green."}
+          {"prompt":"Synthetic key C equals","completion":" red."}
+          {"prompt":"Synthetic key D equals","completion":" yellow."}
+          {"prompt":"Synthetic key E equals","completion":" purple."}
+          {"prompt":"Synthetic key F equals","completion":" orange."}
+          JSONL
+          sha256sum "$work/data/train.jsonl"
+          common=(
+            --model_name_or_path "$work/model" --trust_remote_code true
+            --dataset_name "$work/data" --dtype float32 --attn_implementation sdpa
+            --use_cpu true --bf16 false --fp16 false
+            --max_length 64 --pad_to_multiple_of 64 --packing false --padding_free false
+            --per_device_train_batch_size 1 --gradient_accumulation_steps 1
+            --dataloader_pin_memory false --gradient_checkpointing false --torch_compile false
+            --optim adamw_torch --max_steps 5 --logging_steps 1
+            --eval_strategy no --save_strategy steps --save_steps 5
+            --report_to none --push_to_hub false --seed 42
+          )
+          "$py" -m trl.scripts.sft "${common[@]}" --use_peft true --lora_r 8 --lora_alpha 16 \
+            --lora_target_modules all-linear --learning_rate 2e-4 --output_dir "$work/lora"
+          "$py" -m trl.scripts.sft "${common[@]}" --use_peft false \
+            --learning_rate 2e-5 --output_dir "$work/full"
+          "$py" - "$work" <<'PY'
+          import json
+          import math
+          import sys
+          from pathlib import Path
+
+          import torch
+          from peft import PeftModel
+          from transformers import AutoModelForCausalLM
+
+          work = Path(sys.argv[1])
+          receipt = {"model_revision": "ee037c801258b00ba28d9af237839e33443137f9", "device": "cpu"}
+          for name in ("lora", "full"):
+              state = json.loads((work / name / "checkpoint-5" / "trainer_state.json").read_text())
+              losses = [event["loss"] for event in state["log_history"] if "loss" in event]
+              assert state["global_step"] == 5 and len(losses) == 5
+              assert all(math.isfinite(loss) for loss in losses)
+              receipt[name] = {"steps": state["global_step"], "losses": losses}
+          base = AutoModelForCausalLM.from_pretrained(work / "model", trust_remote_code=True).eval()
+          full = AutoModelForCausalLM.from_pretrained(work / "full", trust_remote_code=True).eval()
+          assert any(not torch.equal(p, dict(base.named_parameters())[name]) for name, p in full.named_parameters())
+          lora = PeftModel.from_pretrained(base, work / "lora").eval()
+          assert any(torch.count_nonzero(p).item() for n, p in lora.named_parameters() if "lora_B" in n)
+          with torch.no_grad():
+              for model in (lora, full):
+                  logits = model(input_ids=torch.tensor([[1, 2, 3]]), use_cache=False).logits
+                  assert logits.device.type == "cpu" and torch.isfinite(logits).all()
+          receipt["checkpoint_reload"] = True
+          receipt["weight_updates"] = True
+          print("TINY_LFM3_CPU_RECEIPT " + json.dumps(receipt, sort_keys=True))
+          PY
