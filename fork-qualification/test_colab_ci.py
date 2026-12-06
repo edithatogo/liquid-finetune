@@ -79,7 +79,17 @@ class ProtectedCommandTests(unittest.TestCase):
             result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15)
             self.assertNotIn("PRIVATE-TEST-TOKEN", result.stdout + result.stderr)
             self.assertNotIn("test-only", result.stdout + result.stderr)
+            # Exercise the same always-run fallback as GitHub Actions.
+            for private in work.glob("colab.*"):
+                self.assertFalse((private / "adc.json").exists(), "ADC survived primary failure")
+            cleanup = subprocess.run(
+                ["bash", str(ROOT / "colab-ci.sh"), "cleanup"],
+                env=env, capture_output=True, text=True, timeout=15,
+            )
+            self.assertNotIn("test-only", cleanup.stdout + cleanup.stderr)
             self.assertFalse(list(work.glob("colab.*")), "private temp directory not removed")
+            if result.returncode == 0:
+                self.assertEqual(cleanup.returncode, 0)
             return result.returncode, calls.read_text().splitlines() if calls.exists() else []
 
     def test_empty_credentials_fail_before_cli(self):

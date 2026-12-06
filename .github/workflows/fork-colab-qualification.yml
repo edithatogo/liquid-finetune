@@ -86,65 +86,9 @@ jobs:
           NO_COLOR: '1'
           TERM: dumb
         shell: bash
-        run: |
-          set -euo pipefail
-          case "$MODE" in
-            auth) ;;
-            v5e1|v6e1)
-              if [[ "$COLAB_ALLOW_TPU" != true ]]; then
-                echo "::error::TPU allocation disabled. Owner must enable COLAB_ALLOW_TPU after reviewing cost."
-                exit 1
-              fi ;;
-            *) echo "::error::Invalid protected request"; exit 1 ;;
-          esac
-          if [[ -z "$COLAB_ADC_JSON" ]]; then
-            echo "::error::Set COLAB_ADC_JSON in the protected colab-tpu environment."
-            exit 1
-          fi
-
-          umask 077
-          work=$(mktemp -d "$RUNNER_TEMP/colab.XXXXXX")
-          export GOOGLE_APPLICATION_CREDENTIALS="$work/adc.json"
-          cli=(colab --auth=adc --config "$work/sessions.json")
-          session=""
-          cleanup() {
-            rc=$?
-            trap - EXIT INT TERM
-            if [[ -n "$session" ]]; then
-              # Native run normally stops itself. Retry only our unique session.
-              timeout 60s "${cli[@]}" stop -s "$session" > "$work/stop.log" 2>&1 || true
-              if ! timeout 60s "${cli[@]}" sessions > "$work/sessions.log" 2>&1 ||
-                 grep -Fq -- "$session" "$work/sessions.log"; then
-                echo "::error::Could not confirm cleanup. Inspect Colab active sessions immediately."
-                rc=1
-              fi
-            fi
-            rm -rf -- "$work"
-            exit "$rc"
-          }
-          trap cleanup EXIT
-          trap 'exit 130' INT
-          trap 'exit 143' TERM
-          printf '%s' "$COLAB_ADC_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          unset COLAB_ADC_JSON
-          if ! python -c 'import json,os; d=json.load(open(os.environ["GOOGLE_APPLICATION_CREDENTIALS"])); assert d.get("type")=="authorized_user" and all(d.get(k) for k in ("refresh_token","client_id","client_secret"))' > /dev/null 2>&1; then
-            echo "::error::Invalid user ADC JSON. Regenerate with gcloud application-default login."
-            exit 1
-          fi
-          if ! timeout 60s "${cli[@]}" sessions > "$work/auth.log" 2>&1; then
-            echo "::error::Colab ADC authentication failed. Check account and all four documented OAuth scopes locally."
-            exit 1
-          fi
-          echo "Colab authentication passed (no allocation)."
-          if [[ "$MODE" == auth ]]; then
-            exit 0
-          fi
-
-          session="lft-gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          echo "Requesting $MODE in session $session (15 minute wall limit)."
-          if ! timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$MODE" --timeout 600 fork-qualification/colab-native-probe.py "$MODE" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1; then
-            echo "::error::Native TPU probe failed; no CPU fallback. Check Colab allocation, installation and device behavior locally. Private raw logs are not published."
-            exit 1
-          fi
-          grep -Fxq 'TPU_PROBE_OK' "$work/probe.log"
-          echo "Native TorchTPU + Accelerate device and numerical backward probe passed."
+        run: bash fork-qualification/colab-ci.sh
+      - name: Always retry cleanup for interrupted or failed allocations
+        if: always()
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+        run: bash fork-qualification/colab-ci.sh cleanup

@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Protected, fork-only Colab request; never emit raw credential or session output.
+set -euo pipefail
+umask 077
+work="$RUNNER_TEMP/colab.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
+session="lft-gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+credentials() {
+  mkdir -p "$work/home"
+  chmod 700 "$work" "$work/home"
+  export HOME="$work/home"
+  export GOOGLE_APPLICATION_CREDENTIALS="$work/adc.json"
+  printf '%s' "$COLAB_ADC_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+  unset COLAB_ADC_JSON
+  cli=(colab --auth=adc --config "$work/sessions.json")
+}
+
+# Recover only our allocation endpoint from the pinned CLI's existing receipt.
+# Never stop another session or treat an empty/failed session listing as proof.
+release() {
+  local endpoint
+  if ! endpoint=$(python - "$HOME/.config/colab-cli/history/$session.jsonl" "$work/sessions.json" "$session" <<'PY'
+import json
+import pathlib
+import sys
+
+history, store, name = map(str, sys.argv[1:])
+endpoints = set()
+if pathlib.Path(history).exists():
+    for line in pathlib.Path(history).read_text().splitlines():
+        event = json.loads(line)
+        if event.get("event_type") == "session_created":
+            endpoints.add(event["endpoint"])
+if pathlib.Path(store).exists() and pathlib.Path(store).stat().st_size:
+    entry = json.loads(pathlib.Path(store).read_text()).get(name)
+    if entry:
+        endpoints.add(entry["endpoint"])
+if len(endpoints) != 1 or not all(isinstance(e, str) and e for e in endpoints):
+    raise SystemExit(1)
+print(endpoints.pop())
+PY
+  ); then
+    echo "::error::Allocation endpoint unknown; inspect Colab active runtimes."
+    return 1
+  fi
+  # CLI 0.8.1 can report success after unassignment fails; verify via the
+  # client's list_assignments directly, which propagates authentication errors.
+  timeout 60s "${cli[@]}" stop -s "$endpoint" > "$work/stop.log" 2>&1 || true
+  if ! timeout 60s python - "$endpoint" > "$work/release.log" 2>&1 <<'PY'
+import sys
+from colab_cli.auth import AuthProvider
+from colab_cli.common import state
+
+state.auth_provider = AuthProvider.ADC
+if any(a.endpoint == sys.argv[1] for a in state.client.list_assignments()):
+    raise SystemExit(1)
+PY
+  then
+    echo "::error::Could not confirm TPU release; inspect Colab active runtimes."
+    return 1
+  fi
+  rm -f "$work/allocation-attempted"
+  echo "Colab allocation release verified."
+}
+
+if [[ ${1:-} == cleanup ]]; then
+  # Always-run fallback for interruption or unsuccessful primary cleanup.
+  if [[ ! -f "$work/allocation-attempted" ]]; then
+    rm -rf -- "$work"
+    exit 0
+  fi
+  credentials
+  trap 'rm -rf -- "$work"' EXIT
+  release
+  exit 0
+fi
+
+case "$MODE" in
+  auth) ;;
+  v5e1|v6e1)
+    if [[ "$COLAB_ALLOW_TPU" != true ]]; then
+      echo "::error::TPU allocation disabled; owner approval required."
+      exit 1
+    fi ;;
+  *) echo "::error::Invalid protected request"; exit 1 ;;
+esac
+if [[ -z "$COLAB_ADC_JSON" ]]; then
+  echo "::error::Set COLAB_ADC_JSON in the protected colab-tpu environment."
+  exit 1
+fi
+credentials
+finish() {
+  rc=$?
+  trap - EXIT INT TERM
+  if [[ -f "$work/allocation-attempted" ]]; then
+    if ! release; then
+      # Preserve private runtime receipts for the always-run fallback only.
+      rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
+      exit 1
+    fi
+  fi
+  rm -rf -- "$work"
+  exit "$rc"
+}
+trap finish EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+if ! python -c 'import json,os; d=json.load(open(os.environ["GOOGLE_APPLICATION_CREDENTIALS"])); assert d.get("type")=="authorized_user" and all(d.get(k) for k in ("refresh_token","client_id","client_secret"))' > /dev/null 2>&1; then
+  echo "::error::Invalid user ADC JSON."
+  exit 1
+fi
+if ! timeout 60s "${cli[@]}" whoami > "$work/identity.log" 2>&1; then
+  echo "::error::Google ADC identity check failed."
+  exit 1
+fi
+if ! timeout 60s "${cli[@]}" usage > "$work/usage.log" 2>&1; then
+  echo "::error::Colab account usage API check failed."
+  exit 1
+fi
+echo "Colab authentication passed (no allocation)."
+if [[ "$MODE" == auth ]]; then
+  exit 0
+fi
+
+touch "$work/allocation-attempted"
+echo "Requesting $MODE (15-minute wall limit)."
+if ! timeout --kill-after=20s 15m "${cli[@]}" run -s "$session" --tpu "$MODE" --timeout 600 fork-qualification/colab-native-probe.py "$MODE" "$REQUIREMENTS_SHA" > "$work/probe.log" 2>&1; then
+  echo "::error::Native TPU probe failed; no CPU fallback."
+  exit 1
+fi
+if ! grep -Fxq 'TPU_PROBE_OK' "$work/probe.log"; then
+  echo "::error::Native TPU numerical success receipt missing."
+  exit 1
+fi
+echo "Native TorchTPU device and backward probe passed."
