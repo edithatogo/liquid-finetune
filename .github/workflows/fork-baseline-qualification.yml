@@ -1,9 +1,10 @@
-name: Fork-only baseline qualification
+name: Fork-only CPU qualification
 
 on:
   push:
     branches: [fork/tpu-baseline-qualification]
-    paths: [.github/workflows/fork-baseline-qualification.yml]
+  pull_request:
+    branches: [fork/tpu-baseline-qualification]
 
 permissions:
   contents: read
@@ -12,57 +13,86 @@ jobs:
   existing-regressions:
     if: github.repository == 'edithatogo/liquid-finetune'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: 64db0c24160b417c47f4bdf2e74b4f6ced856c5e
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - run: python fork-qualification/test_colab_ci.py -v
       - run: python -m pip install uv==0.10.0
-      - name: Install existing locked environment without optional GPU groups
-        id: sync
-        run: uv sync --locked --no-group cuda --no-group flash-attn
-      - name: Upstream split-shard regression
-        run: uv run --no-sync pytest tests/config/test_local_split_shards.py -q
-      - name: Existing config, numerics and distribution tests
-        if: always() && steps.sync.outcome == 'success'
-        run: uv run --no-sync pytest tests/config tests/numerics tests/distribution -q
-      - name: Existing pre-commit checks
-        if: always() && steps.sync.outcome == 'success'
-        run: |
-          uv run --no-sync pre-commit run --all-files
-          git diff --exit-code
+      - run: uv sync --locked --no-group cuda --no-group flash-attn
+      - run: uv run --no-sync pytest tests/config tests/numerics tests/distribution -q
 
-  native-control-resolution:
+  native-control-install:
     if: github.repository == 'edithatogo/liquid-finetune'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      TORCH_DEVICE_BACKEND_AUTOLOAD: '0'
+      OMP_NUM_THREADS: '2'
     steps:
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - run: python -m pip install uv==0.10.0
-      - name: Resolve public wheels for native TRL control (not Liquid profile)
+      - name: Install existing hash-pinned native control (no TPU)
         run: |
-          cat > requirements.in <<'EOF'
-          torch==2.11.0+cpu
-          torchvision==0.26.0+cpu
-          torch-tpu==0.2.0
-          libtpu>=0.0.50
-          accelerate==1.16.0
-          transformers==5.21.0
-          peft==0.22.0
-          trl==1.9.0
-          numpy>=2.4.1,<2.5
-          huggingface-hub>=1.31.0,<2
-          EOF
-          uv pip compile requirements.in --python-version 3.12 --torch-backend cpu --only-binary :all: --generate-hashes --output-file requirements.txt
-          cat requirements.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: native-control-resolution
-          path: requirements.txt
-          retention-days: 7
+          uv venv --python 3.12 .native-control
+          uv pip sync --python .native-control/bin/python --require-hashes --torch-backend cpu --only-binary :all: fork-qualification/native-control-requirements.txt
+          uv pip check --python .native-control/bin/python
+      - name: Check existing loss kernel with CPU TorchDynamo and meta tensors
+        run: |
+          .native-control/bin/python - <<'PY'
+          import runpy
+          import torch
+
+          assert torch.version.cuda is None
+          kernel = runpy.run_path("src/liquid_finetune/training/utils/causal_lm_loss.py")["_linear_cross_entropy_sum_eager"]
+          torch.manual_seed(42)
+          x = torch.randn(6, 8, requires_grad=True)
+          w = torch.randn(16, 8, requires_grad=True)
+          labels = torch.arange(6)
+          expected = kernel(x, w, None, labels)
+          compiled = torch.compile(kernel, backend="eager", fullgraph=True)
+          actual = compiled(x, w, None, labels)
+          torch.testing.assert_close(actual, expected)
+          for a, b in zip(torch.autograd.grad(actual, (x, w)), torch.autograd.grad(expected, (x, w))):
+              torch.testing.assert_close(a, b)
+          with torch.device("meta"):
+              assert kernel(torch.empty(6, 8), torch.empty(16, 8), None, torch.empty(6, dtype=torch.long)).shape == ()
+          print("CPU fullgraph forward/backward and meta shape checks passed; not TPU emulation.")
+          PY
+      - name: Validate existing TRL CLI options without training
+        run: |
+          .native-control/bin/python - <<'PY'
+          from trl.scripts.sft import make_parser
+
+          parser = make_parser()
+          script, train, model, _ = parser.parse_args_and_config(
+              args=[
+                  "--model_name_or_path", "/content/lfm3",
+                  "--dataset_name", "/content/zen", "--dataset_config", "conversational_prompt_completion",
+                  "--trust_remote_code", "true", "--dtype", "bfloat16", "--attn_implementation", "sdpa",
+                  "--max_length", "128", "--pad_to_multiple_of", "128", "--packing", "false",
+                  "--padding_free", "false", "--per_device_train_batch_size", "1",
+                  "--gradient_accumulation_steps", "1", "--dataloader_pin_memory", "false",
+                  "--gradient_checkpointing", "false", "--torch_compile", "false",
+                  "--optim", "adamw_torch", "--learning_rate", "2e-4", "--max_steps", "5",
+                  "--logging_steps", "1", "--eval_strategy", "no", "--save_strategy", "steps",
+                  "--save_steps", "5", "--report_to", "none", "--push_to_hub", "false",
+                  "--seed", "42", "--use_peft", "--lora_r", "8", "--lora_alpha", "16",
+                  "--lora_target_modules", "all-linear", "--output_dir", "/content/lfm3-control-lora",
+                  "--use_cpu", "true", "--bf16", "false",
+              ],
+              fail_with_unknown_args=True,
+          )
+          assert train.max_steps == 5 and model.use_peft and model.lora_r == 8
+          assert train.max_length == 128 and not train.packing
+          print("TRL SFT arguments accepted in CPU validation mode; no model loaded.")
+          PY

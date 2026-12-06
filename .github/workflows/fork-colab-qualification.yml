@@ -3,12 +3,7 @@ name: Fork-only Colab qualification
 on:
   push:
     branches: [fork/tpu-baseline-qualification]
-    paths:
-      - .github/workflows/fork-colab-qualification.yml
-      - fork-qualification/colab-request.txt
-      - fork-qualification/colab-native-probe.py
-      - fork-qualification/test_colab_ci.py
-      - fork-qualification/colab-ci.sh
+    paths: [fork-qualification/colab-request.txt]
 
 permissions:
   contents: read
