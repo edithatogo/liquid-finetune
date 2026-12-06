@@ -23,6 +23,12 @@ if command == 'whoami' and case == 'bad-auth':
 if command == 'usage' and case == 'bad-usage':
     sys.exit(1)
 if command == 'run':
+    if case == 'bounded-request':
+        expected = {'COLAB_CLI_REQUEST_TIMEOUT': '600', 'COLAB_CLI_ASSIGN_RETRIES': '0', 'COLAB_CLI_RETRY_BACKOFF': '0'}
+        if any(os.getenv(k) != v for k, v in expected.items()):
+            sys.exit(4)
+        if args[args.index('--tpu') + 1] != 'v5e1':
+            sys.exit(5)
     session = args[args.index('-s') + 1]
     pathlib.Path(os.environ['RUN_STARTED']).touch()
     if case in ('no-receipt', 'no-receipt-empty'):
@@ -82,6 +88,7 @@ class ProtectedCommandTests(unittest.TestCase):
                 MODE=mode, CASE=case, CALLS=str(calls), STOPPED=str(work / "stopped"),
                 RUN_STARTED=str(work / "run-started"),
                 COLAB_ADC_JSON=adc, COLAB_ALLOW_TPU=allow,
+                COLAB_CLI_REQUEST_TIMEOUT="30", COLAB_CLI_ASSIGN_RETRIES="9", COLAB_CLI_RETRY_BACKOFF="99",
                 REQUIREMENTS_SHA="test-hash", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1",
             )
             script = ROOT / "colab-ci.sh"
@@ -180,6 +187,12 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertEqual(calls, ["whoami", "usage", "run"])
         self.assertIn("New active runtimes observed=1", self.last_output)
+
+    def test_v5e1_overrides_inherited_retry_policy_and_keeps_single_request(self):
+        rc, calls = self.run_case("v5e1", case="bounded-request", allow="true")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint"])
+        self.assertIn("Colab allocation policy: HTTP timeout=600s, assignment retries=0", self.last_output)
 
     def test_native_probe_and_exact_endpoint_cleanup(self):
         rc, calls = self.run_case("v6e1", allow="true")
