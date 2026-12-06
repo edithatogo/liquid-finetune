@@ -145,6 +145,12 @@ fi
 
 case "$MODE" in
   auth) ;;
+  release-one)
+    if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
+      echo "::error::Single-runtime release cannot be rerun."
+      exit 1
+    fi ;;
+
   v5e1|v6e1|v5e1-train)
     if [[ "$COLAB_ALLOW_TPU" != true ]]; then
       echo "::error::TPU allocation disabled; owner approval required."
@@ -191,6 +197,42 @@ inventory "$work/before.json" || exit 1
 active=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$work/before.json")
 echo "Active Colab runtimes=$active"
 if [[ "$MODE" == auth ]]; then
+  exit 0
+fi
+if [[ "$MODE" == release-one ]]; then
+  # Explicit owner-authorized cleanup; no allocation or stop-all.
+  if [[ "$active" == 0 ]]; then
+    echo "No active runtime; nothing terminated."
+    exit 0
+  fi
+  if [[ "$active" != 1 ]]; then
+    echo "::error::Expected exactly one active runtime; nothing terminated."
+    exit 1
+  fi
+  if ! COLAB_CLI_REQUEST_TIMEOUT=30 timeout 120s python - "$work/before.json" > "$work/single-release.log" 2>&1 <<'PY'
+import json
+import pathlib
+import sys
+from colab_cli.auth import AuthProvider
+from colab_cli.common import state
+
+state.auth_provider = AuthProvider.ADC
+expected = json.loads(pathlib.Path(sys.argv[1]).read_text())
+# Fresh, non-deduplicated inventory must contain exactly the same endpoint.
+current = [a.endpoint for a in state.client.list_assignments()]
+if len(expected) != 1 or current != expected:
+    raise SystemExit(1)
+state.client.unassign(expected[0])
+# No success receipt until the server confirms an empty inventory.
+if state.client.list_assignments():
+    raise SystemExit(1)
+PY
+  then
+    echo "::error::Single runtime release not verified; no retry."
+    exit 1
+  fi
+  echo "Single Colab runtime release verified."
+  echo "Active Colab runtimes after release=0"
   exit 0
 fi
 if [[ "$active" != 0 ]]; then
