@@ -70,3 +70,22 @@ colab --auth=adc stop -s lft-native-control
 ```
 
 Then attempt unchanged Liquid at 64db0c2 in its own isolated environment; the known CUDA-only probe and launcher guard remain a source-level concern. Native TRL success is not Liquid success. Do not change source or mark TPU-00 complete until the actual test evidence and residual defects are reviewed. No upstream submissions without express owner permission.
+
+## GitHub Actions: Colab qualification (fork-only)
+
+The [fork-only workflow](../.github/workflows/fork-colab-qualification.yml) is on this qualification branch, not main. GitHub requires workflow_dispatch to exist on the default branch; use an intentional edit of [colab-request.txt](colab-request.txt) instead. No PR/schedule triggers. The initial request is preflight, which installs the pinned CLI and checks syntax/help without secrets or any Colab allocation.
+
+1. In repository Settings > Environments, create or configure **colab-tpu**. Require a trusted reviewer, restrict deployment to **fork/tpu-baseline-qualification**, and disable admin bypass where available. If you are the sole reviewer, do not enable prevent self-review; otherwise use independent approval. Ensure only trusted collaborators can push to this branch.
+2. Generate ADC using the approved research Google account: `gcloud auth application-default login --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory`. Locally verify `colab --auth=adc sessions`. Store the complete ADC JSON only as **environment secret** COLAB_ADC_JSON (e.g. `gh secret set COLAB_ADC_JSON --repo edithatogo/liquid-finetune --env colab-tpu < ~/.config/gcloud/application_default_credentials.json`). Do not paste it in chat, commit it or log it. Revoke/rotate the dedicated research account's token if exposed.
+3. Edit colab-request.txt on this branch to `auth`, commit, and approve the protected job in Actions. The job only calls the read-only sessions command. Public logs contain no raw session list or credential output.
+4. After successful auth, if you explicitly approve Colab compute-unit expenditure and quota, set environment variable **COLAB_ALLOW_TPU=true** and edit colab-request.txt to `v6e1` (or `v5e1`). Approve the protected job. The native Colab CLI provisions one ephemeral VM and executes the same [native probe](colab-native-probe.py) that can be used from a local CLI; it installs the existing 65-package hash-pinned control stack, checks actual TPU hardware, Accelerate placement and tiny numerical backward pass. It downloads only public dependencies, no patient data or model weights. It does not train LFM3 or validate Liquid's launcher.
+5. Disable COLAB_ALLOW_TPU and return the request to `preflight` when finished. Do not rerun a TPU request unless intentionally authorizing another allocation. A single concurrent workflow is allowed; the probe has a 15-minute wall limit, a 600-second idle limit and a best-effort named-session cleanup/recheck. Cancellation or network loss can still leave a VM, so inspect Colab active sessions if a run is interrupted or cleanup is not confirmed.
+
+Local equivalent for the optional hardware probe (after the same quota and cost approval; use sha256sum or shasum -a 256 on macOS):
+```bash
+uv tool install google-colab-cli==0.8.1
+sha=$(sha256sum fork-qualification/native-control-requirements.txt | cut -d' ' -f1)
+colab --auth=adc run --tpu v6e1 --timeout 600 fork-qualification/colab-native-probe.py v6e1 "$sha"
+```
+
+Actual LFM3 LoRA/full SFT and checkpoint validation remain a later explicitly approved qualification step. No upstream publication.
