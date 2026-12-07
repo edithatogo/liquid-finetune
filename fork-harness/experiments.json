@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 57,
-      "recorded_attempts": 58
+      "visible_workflow_runs": 62,
+      "recorded_attempts": 63
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T02:03:28Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T03:36:19Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All returned qualification runs and their recorded attempts; first attempt of the one rerun retained separately. Historical semantic observations are transcribed from the versioned ledger; not all older jobs were re-fetched. Pending records require later reconciliation. No deleted or expired evidence reconstructed.",
+    "coverage": "All 62 currently visible workflow runs and 63 distinct attempts reconciled against paginated Actions metadata, including the separate first attempt of the one rerun. New attempts have directly observed job evidence and validated numerical receipts. Earlier historical observations remain versioned; unobserved checkout SHAs, resource costs and release details remain null. No deleted or expired evidence reconstructed.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -25,7 +25,22 @@
         "commit_sha": "0d6f1d02dbf035d8b6e6029f8419ceedfd1e52e1",
         "blob_sha": "684a422faf06397f915a919f195f9d87938294bf"
       }
-    }
+    },
+    "inventory_sources": [
+      "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
+      "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
+    ],
+    "reconciled_at_utc": "2026-12-07T03:40:38Z",
+    "inventory_pages": [
+      {
+        "page": 1,
+        "returned_runs": 62
+      },
+      {
+        "page": 2,
+        "returned_runs": 0
+      }
+    ]
   },
   "inputs": {
     "native_control_lock": {
@@ -48,7 +63,8 @@
         "trl": "1.9.0",
         "numpy": "2.4.6",
         "huggingface_hub": "1.33.0"
-      }
+      },
+      "sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3"
     },
     "tiny_lfm3": {
       "model_id": "optimum-intel-internal-testing/tiny-random-lfm3",
@@ -96,9 +112,9 @@
         "alpha": 16,
         "learning_rate": 0.0002
       },
-      "full_learning_rate": 0.00002,
+      "full_learning_rate": 2e-05,
       "rtol": 0.0001,
-      "atol": 0.000001
+      "atol": 1e-06
     },
     "matched_resume_peft_staging_v1": {
       "inherits": "matched_resume_v1",
@@ -119,6 +135,58 @@
     },
     "cpu_regression_unspecified": {
       "description": "CPU qualification workflow; consult exact workflow head for test protocol and prior detailed ledger."
+    },
+    "fork_cpu_evidence_v1": {
+      "inherits": "matched_resume_peft_staging_v1",
+      "cpu_source_gate": {
+        "required_jobs": [
+          "existing-regressions",
+          "native-control-install"
+        ],
+        "successful_event": "push",
+        "source_match": "ancestor and identical full Git tree excluding only fork-qualification/colab-request.txt",
+        "api_pagination": "gh api --paginate --jq JSON lines"
+      },
+      "gate_test_environment": "real temporary Git histories; mocked read-only GitHub metadata; no accelerator emulation",
+      "expected_gate_test_count": 8,
+      "hardware": {
+        "kind": "github_hosted_cpu",
+        "model": null
+      },
+      "native_hardware_tested": false
+    },
+    "fork_cpu_rng_dispatch_v1": {
+      "inherits": "fork_cpu_evidence_v1",
+      "characterization_script": "fork-qualification/trainer-rng-repro.py",
+      "script_commit": "98b800cb81ef4722fc22288f19734e2d1a2d0953",
+      "actual_helpers": [
+        "transformers.Trainer._save_rng_state",
+        "transformers.Trainer._load_rng_state",
+        "accelerate.checkpointing.save_accelerator_state",
+        "accelerate.checkpointing.load_accelerator_state"
+      ],
+      "mock_scope": "generic accelerator discovery and device RNG call sentinel only",
+      "actual_operations": [
+        "CPU random draw and restore",
+        "torch serialization"
+      ],
+      "acceptance": {
+        "trainer_cpu_rng_restored": true,
+        "trainer_generic_rng_get_calls": 0,
+        "trainer_generic_rng_set_calls": 0,
+        "accelerate_generic_rng_get_calls": 1,
+        "accelerate_generic_rng_set_calls": 1
+      },
+      "interpretation": "Passing characterization reproduces dispatch omission; it does not correct it or establish native stochastic divergence.",
+      "no_tpu_emulation": true
+    },
+    "request_cpu_evidence_v1": {
+      "mode": "preflight",
+      "source_gate": "fork_cpu_evidence_v1",
+      "requires_google_credentials": false,
+      "requests_allocation": false,
+      "expected_credential_free_tests": 41,
+      "acceptance": "live API/Git CPU proof; credential-free CLI and regression checks pass; protected job skipped; no CPU workflow at request-only SHA"
     }
   },
   "decision_heuristics": [
@@ -194,14 +262,23 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
+    "qualification_head_sha": "578bcff5bc38631c7140262547a26e0753468f94",
     "request_mode": "auth",
-    "latest_failed_attempt_id": "47731913106:1",
-    "read_only_inventory_attempt_id": "47732752509:1",
+    "latest_failed_attempt_id": "47742266114:1",
+    "read_only_inventory_attempt_id": "47743389506:1",
     "inventory_observed_count": 0,
-    "inventory_observation_status": "verified",
+    "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
-    "additional_hardware_authorized": false
+    "additional_hardware_authorized": false,
+    "inventory_observed_at_utc": "2026-12-07T03:36:17.3585397Z",
+    "latest_cpu_attempt_id": "47743025218:1",
+    "latest_failed_native_attempt_id": "47731913106:1",
+    "qualified_source_sha": "98b800cb81ef4722fc22288f19734e2d1a2d0953",
+    "cpu_source_reuse_preflight_attempt_id": "47743237627:1",
+    "native_rng_restoration": "unqualified",
+    "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
+    "latest_failed_native_attempt_release": "unverified",
+    "next_experiment": "One separately approved v5e1-train allocation of the unchanged PEFT-staged matched FP32 control; native RNG remains a separate unqualified claim."
   },
   "attempts": [
     {
@@ -502,10 +579,10 @@
       "workflow": "Fork-only Colab qualification",
       "kind": "Colab",
       "workflow_head_sha": "fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
-      "checkout_sha": null,
+      "checkout_sha": "fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
       "run_created_at_utc": "2026-12-06T14:05:02Z",
-      "attempt_started_at_utc": null,
-      "attempt_updated_at_utc": null,
+      "attempt_started_at_utc": "2026-12-06T14:05:02Z",
+      "attempt_updated_at_utc": "2026-12-06T14:05:42Z",
       "status": "completed",
       "conclusion": "failure",
       "purpose": "v6e1 request refused by expenditure gate",
@@ -556,7 +633,9 @@
           "Authentication, expenditure gate and tiny LFM3 CPU training receipt — 2026-12-07",
           "Owner-authorized v6e1 retry and contribution pathway — 2026-12-07",
           "v6e1 retry failure receipt — 2026-12-07"
-        ]
+        ],
+        "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f/.github/workflows/fork-colab-qualification.yml",
+        "workflow_blob_sha": "f1c3ea8caa83c03a9e87ab72b03960e5690cd041"
       }
     },
     {
@@ -2203,7 +2282,7 @@
       "workflow": "Fork-only Colab qualification",
       "kind": "Colab",
       "workflow_head_sha": "67637ef0c39a36bcf5f732d1dc763c1220ff8702",
-      "checkout_sha": null,
+      "checkout_sha": "67637ef0c39a36bcf5f732d1dc763c1220ff8702",
       "run_created_at_utc": "2026-12-07T01:18:48Z",
       "attempt_started_at_utc": "2026-12-07T01:18:48Z",
       "attempt_updated_at_utc": "2026-12-07T01:20:53Z",
@@ -2259,10 +2338,12 @@
         "job_urls": [
           "https://github.com/edithatogo/liquid-finetune/actions/runs/47728198851/job/146331459838"
         ],
-        "record_origin": "historical_ledger_and_run_metadata",
+        "record_origin": "current_job_log_and_run_metadata",
         "historical_plan_sections": [
           "Native LoRA checkpoint restoration and temporary PEFT compatibility — 2026-12-07"
-        ]
+        ],
+        "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/67637ef0c39a36bcf5f732d1dc763c1220ff8702/.github/workflows/fork-colab-qualification.yml",
+        "workflow_blob_sha": "e39b473025b104c9c445817b07be867843a180bd"
       }
     },
     {
@@ -2484,7 +2565,7 @@
       "workflow": "Fork-only CPU qualification",
       "kind": "CPU",
       "workflow_head_sha": "93d7bb0df86afd680ac87a0914893451aa46551b",
-      "checkout_sha": null,
+      "checkout_sha": "93d7bb0df86afd680ac87a0914893451aa46551b",
       "run_created_at_utc": "2026-12-07T01:53:22Z",
       "attempt_started_at_utc": "2026-12-07T01:53:22Z",
       "attempt_updated_at_utc": "2026-12-07T01:54:50Z",
@@ -2510,10 +2591,12 @@
           "https://github.com/edithatogo/liquid-finetune/actions/runs/47731912990/job/146343015021",
           "https://github.com/edithatogo/liquid-finetune/actions/runs/47731912990/job/146343015228"
         ],
-        "record_origin": "historical_ledger_and_run_metadata",
+        "record_origin": "current_job_log_and_run_metadata",
         "historical_plan_sections": [
           "Owner-authorized native PEFT staging qualification — 2026-12-07"
-        ]
+        ],
+        "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/93d7bb0df86afd680ac87a0914893451aa46551b/.github/workflows/fork-baseline-qualification.yml",
+        "workflow_blob_sha": "98f8279d77d654e9f6779156584392e2843b5a50"
       }
     },
     {
@@ -2523,7 +2606,7 @@
       "workflow": "Fork-only Colab qualification",
       "kind": "Colab",
       "workflow_head_sha": "93d7bb0df86afd680ac87a0914893451aa46551b",
-      "checkout_sha": null,
+      "checkout_sha": "93d7bb0df86afd680ac87a0914893451aa46551b",
       "run_created_at_utc": "2026-12-07T01:53:22Z",
       "attempt_started_at_utc": "2026-12-07T01:53:22Z",
       "attempt_updated_at_utc": "2026-12-07T01:58:37Z",
@@ -2627,7 +2710,9 @@
         "record_origin": "current_job_log_and_run_metadata",
         "historical_plan_sections": [
           "Owner-authorized native PEFT staging qualification — 2026-12-07"
-        ]
+        ],
+        "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/93d7bb0df86afd680ac87a0914893451aa46551b/.github/workflows/fork-colab-qualification.yml",
+        "workflow_blob_sha": "e39b473025b104c9c445817b07be867843a180bd"
       }
     },
     {
@@ -2637,7 +2722,7 @@
       "workflow": "Fork-only CPU qualification",
       "kind": "CPU",
       "workflow_head_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
-      "checkout_sha": null,
+      "checkout_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
       "run_created_at_utc": "2026-12-07T02:01:15Z",
       "attempt_started_at_utc": "2026-12-07T02:01:15Z",
       "attempt_updated_at_utc": "2026-12-07T02:02:47Z",
@@ -2650,10 +2735,91 @@
       "failure_stage": null,
       "decision_rule_id": "H06",
       "allocation": null,
-      "metrics": {},
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true,
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104135513305664,
+              19.811355590820312,
+              18.541088104248047,
+              20.503019332885742,
+              24.04704475402832
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104135513305664,
+              19.811355590820312,
+              18.541088104248047,
+              20.503019332885742,
+              24.04704475402832
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104135513305664,
+              19.75556755065918,
+              18.36969566345215,
+              20.700902938842773,
+              23.95768928527832
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104135513305664,
+              19.75556755065918,
+              18.36969566345215,
+              20.700902938842773,
+              23.95768928527832
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        }
+      },
       "hypothesis": null,
       "notes": null,
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T02:02:07.9920471Z",
+          "marker": "TINY_LFM3_STAGE=lora_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-07T02:02:13.2629636Z",
+          "marker": "TINY_LFM3_STAGE=full_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-07T02:02:13.2669312Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        }
+      ],
       "evidence": {
         "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752445/attempts/1",
         "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/4123cc68c8bd22276431e2bb64a0f7019a4a013f",
@@ -2661,8 +2827,10 @@
           "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752445/job/146345655967",
           "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752445/job/146345656388"
         ],
-        "record_origin": "historical_ledger_and_run_metadata",
-        "historical_plan_sections": []
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [],
+        "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/4123cc68c8bd22276431e2bb64a0f7019a4a013f/.github/workflows/fork-baseline-qualification.yml",
+        "workflow_blob_sha": "98f8279d77d654e9f6779156584392e2843b5a50"
       }
     },
     {
@@ -2672,7 +2840,7 @@
       "workflow": "Fork-only Colab qualification",
       "kind": "Colab",
       "workflow_head_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
-      "checkout_sha": null,
+      "checkout_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
       "run_created_at_utc": "2026-12-07T02:01:15Z",
       "attempt_started_at_utc": "2026-12-07T02:01:15Z",
       "attempt_updated_at_utc": "2026-12-07T02:03:28Z",
@@ -2723,7 +2891,548 @@
           "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752509/job/146346129177"
         ],
         "record_origin": "current_job_log_and_run_metadata",
-        "historical_plan_sections": []
+        "historical_plan_sections": [],
+        "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/4123cc68c8bd22276431e2bb64a0f7019a4a013f/.github/workflows/fork-colab-qualification.yml",
+        "workflow_blob_sha": "e39b473025b104c9c445817b07be867843a180bd"
+      }
+    },
+    {
+      "attempt_id": "47742266114:1",
+      "run_id": 47742266114,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "57fb6a7547f98487845e676426d982d523c85765",
+      "checkout_sha": "57fb6a7547f98487845e676426d982d523c85765",
+      "run_created_at_utc": "2026-12-07T03:25:18Z",
+      "attempt_started_at_utc": "2026-12-07T03:25:18Z",
+      "attempt_updated_at_utc": "2026-12-07T03:26:08Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: reproduce absent exact-source CPU gate",
+      "request_mode": null,
+      "protocol": "fork_cpu_evidence_v1",
+      "outcome": "expected_red",
+      "failure_stage": "cpu_evidence_gate_tests",
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "cpu_evidence_tests_total": 8,
+        "cpu_evidence_test_failures": 1,
+        "cpu_evidence_test_errors": 7,
+        "liquid_regressions_passed": null,
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104148864746094,
+              19.811365127563477,
+              18.54109764099121,
+              20.503023147583008,
+              24.04705238342285
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104148864746094,
+              19.811365127563477,
+              18.54109764099121,
+              20.503023147583008,
+              24.04705238342285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104148864746094,
+              19.755577087402344,
+              18.36970329284668,
+              20.700912475585938,
+              23.95769500732422
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104148864746094,
+              19.755577087402344,
+              18.36970329284668,
+              20.700912475585938,
+              23.95769500732422
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": "The original request preflight has no source-bound successful CPU proof, so new credential-free gate tests fail before implementation.",
+      "notes": "Expected RED: missing preflight command and not-yet-implemented gate module. Existing 33 orchestration tests passed; Liquid regressions skipped after the test failure. Independent pinned CPU training job succeeded. No request-file change or Colab workflow.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T03:26:04.6876103Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 11,
+          "native-control-install": 47
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47742266114/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/57fb6a7547f98487845e676426d982d523c85765",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47742266114/job/146375933400",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47742266114/job/146375933791"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/57fb6a7547f98487845e676426d982d523c85765/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [],
+        "workflow_blob_sha": "2c00c83a1dac0444e8c3651a6502441d713dc8d8"
+      }
+    },
+    {
+      "attempt_id": "47742680669:1",
+      "run_id": 47742680669,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "3aad6df839568d67854d1d7d33791a58d15a4293",
+      "checkout_sha": "3aad6df839568d67854d1d7d33791a58d15a4293",
+      "run_created_at_utc": "2026-12-07T03:28:58Z",
+      "attempt_started_at_utc": "2026-12-07T03:28:58Z",
+      "attempt_updated_at_utc": "2026-12-07T03:30:24Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: source-qualified request-only CPU reuse",
+      "request_mode": null,
+      "protocol": "fork_cpu_evidence_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": "Native GitHub API pagination plus ancestor/full-tree equality excluding only the request proves both exact-attempt CPU jobs before protected execution.",
+      "notes": "Credential-free gate tests use real tiny Git histories and mocked GitHub metadata. Live API proof is a separate preflight attempt. Core training, dependency pins and protected expenditure/inventory/release controls unchanged.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T03:29:45.7731380Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 84,
+          "native-control-install": 48
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47742680669/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/3aad6df839568d67854d1d7d33791a58d15a4293",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47742680669/job/146377306534",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47742680669/job/146377306844"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/3aad6df839568d67854d1d7d33791a58d15a4293/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [],
+        "workflow_blob_sha": "a2c4ac5b8e8fc86cb892fe6112868e299845c164"
+      }
+    },
+    {
+      "attempt_id": "47743025218:1",
+      "run_id": 47743025218,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "98b800cb81ef4722fc22288f19734e2d1a2d0953",
+      "checkout_sha": "98b800cb81ef4722fc22288f19734e2d1a2d0953",
+      "run_created_at_utc": "2026-12-07T03:31:59Z",
+      "attempt_started_at_utc": "2026-12-07T03:31:59Z",
+      "attempt_updated_at_utc": "2026-12-07T03:33:20Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Characterize installed Trainer generic RNG checkpoint dispatch",
+      "request_mode": null,
+      "protocol": "fork_cpu_rng_dispatch_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "trainer_rng_dispatch_receipt": {
+          "accelerate_generic_rng_get_calls": 1,
+          "accelerate_generic_rng_set_calls": 1,
+          "backend": "mock_privateuseone",
+          "native_hardware_tested": false,
+          "scope": "cpu_checkpoint_dispatch",
+          "status": "characterized",
+          "trainer_cpu_rng_restored": true,
+          "trainer_generic_rng_get_calls": 0,
+          "trainer_generic_rng_set_calls": 0,
+          "training_executed": false,
+          "versions": {
+            "accelerate": "1.16.0",
+            "torch": "2.11.0+cpu",
+            "transformers": "5.21.0"
+          }
+        },
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104148864746094,
+              19.811365127563477,
+              18.54109764099121,
+              20.503023147583008,
+              24.04705238342285
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104148864746094,
+              19.811365127563477,
+              18.54109764099121,
+              20.503023147583008,
+              24.04705238342285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104148864746094,
+              19.755577087402344,
+              18.36970329284668,
+              20.700912475585938,
+              23.95769500732422
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104148864746094,
+              19.755577087402344,
+              18.36970329284668,
+              20.700912475585938,
+              23.95769500732422
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": "Pinned Trainer checkpoint helpers restore real CPU RNG but omit generic accelerator RNG dispatch; pinned Accelerate helpers already serialize and restore that generic state.",
+      "notes": "Characterization passed and reproduced the dispatch omission; no training fix. Only discovery/device RNG call sentinel mocked, with real installed helpers, CPU RNG and serialization. Not native TPU RNG, emulation, stochastic training divergence or explanation of the earlier native resume failure.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T03:32:37.6963872Z",
+          "marker": "TRAINER_RNG_CONTROL={\"accelerate_generic_rng_get_calls\":1,\"accelerate_generic_rng_set_calls\":1,\"backend\":\"mock_privateuseone\",\"native_hardware_tested\":false,\"scope\":\"cpu_checkpoint_dispatch\",\"status\":\"characterized\",\"trainer_cpu_rng_restored\":true,\"trainer_generic_rng_get_calls\":0,\"trainer_generic_rng_set_calls\":0,\"training_executed\":false,\"versions\":{\"accelerate\":\"1.16.0\",\"torch\":\"2.11.0+cpu\",\"transformers\":\"5.21.0\"}}"
+        },
+        {
+          "timestamp_utc": "2026-12-07T03:32:51.6847479Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 52,
+          "existing-regressions": 78
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47743025218/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/98b800cb81ef4722fc22288f19734e2d1a2d0953",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47743025218/job/146378392735",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47743025218/job/146378393061"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/98b800cb81ef4722fc22288f19734e2d1a2d0953/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [],
+        "workflow_blob_sha": "6540fc82595c28027c3a28b77793c6a3bb1c3d3d"
+      }
+    },
+    {
+      "attempt_id": "47743237627:1",
+      "run_id": 47743237627,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "9ccc56d97c78a88a5f1cc5de5cd783d9f28c392f",
+      "checkout_sha": "9ccc56d97c78a88a5f1cc5de5cd783d9f28c392f",
+      "run_created_at_utc": "2026-12-07T03:33:51Z",
+      "attempt_started_at_utc": "2026-12-07T03:33:51Z",
+      "attempt_updated_at_utc": "2026-12-07T03:34:19Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Live request-only source proof without credentials or allocation",
+      "request_mode": "preflight",
+      "protocol": "request_cpu_evidence_v1",
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": null,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "cpu_evidence_tests_passed": 8,
+        "cpu_source_proof": {
+          "run_id": 47743025218,
+          "run_attempt": 1,
+          "source_sha": "98b800cb81ef4722fc22288f19734e2d1a2d0953"
+        },
+        "cpu_workflow_runs_for_request_commit": 0,
+        "protected_job_skipped": true
+      },
+      "hypothesis": "A request-only preflight can reuse a successful identical-source CPU attempt while rerunning credential-free preflight and skipping both heavyweight CPU jobs.",
+      "notes": "Live gh API proof passed and Colab protected job skipped. Only one workflow was listed at the request commit: Colab preflight. No Google credentials used, allocation requested or runtime stopped.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T03:34:05.9371165Z",
+          "marker": "CPU_QUALIFICATION run_id=47743025218 run_attempt=1 source_sha=98b800cb81ef4722fc22288f19734e2d1a2d0953"
+        },
+        {
+          "timestamp_utc": "2026-12-07T03:34:16.5621370Z",
+          "marker": "Credential-free preflight passed."
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 25
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47743237627/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/9ccc56d97c78a88a5f1cc5de5cd783d9f28c392f",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47743237627/job/146379076056",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47743237627/job/146379243367"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/9ccc56d97c78a88a5f1cc5de5cd783d9f28c392f/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
+      }
+    },
+    {
+      "attempt_id": "47743389506:1",
+      "run_id": 47743389506,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "578bcff5bc38631c7140262547a26e0753468f94",
+      "checkout_sha": "578bcff5bc38631c7140262547a26e0753468f94",
+      "run_created_at_utc": "2026-12-07T03:35:10Z",
+      "attempt_started_at_utc": "2026-12-07T03:35:10Z",
+      "attempt_updated_at_utc": "2026-12-07T03:36:19Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Fresh read-only inventory after CPU-gate and checkpoint-dispatch qualification",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "cpu_evidence_tests_passed": 8,
+        "cpu_workflow_runs_for_request_commit": 0
+      },
+      "hypothesis": "The unchanged qualified source can return to read-only auth, verify live inventory and avoid duplicate heavyweight CPU execution without authorizing any allocation.",
+      "notes": "Fresh point-in-time inventory only: not proof of historical release or zero expenditure from the earlier HTTP 502 request. No allocation or termination requested.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T03:35:42.0109623Z",
+          "marker": "Credential-free preflight passed."
+        },
+        {
+          "timestamp_utc": "2026-12-07T03:36:14.1593304Z",
+          "marker": "COLAB_ALLOW_TPU: true"
+        },
+        {
+          "timestamp_utc": "2026-12-07T03:36:16.5922186Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-07T03:36:17.3585397Z",
+          "marker": "Active Colab runtimes=0"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 32,
+          "colab": 31
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47743389506/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/578bcff5bc38631c7140262547a26e0753468f94",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47743389506/job/146379562181",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47743389506/job/146379772277"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/578bcff5bc38631c7140262547a26e0753468f94/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
       }
     }
   ]
