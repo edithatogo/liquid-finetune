@@ -216,42 +216,69 @@ class LifecycleTests(unittest.TestCase):
         cases = (
             (
                 [detail("colaboratory.googleapis.com", "QUOTA_EXCEEDED")],
-                "colab", "recognized", "QUOTA_EXCEEDED", "quota",
+                "colab",
+                "recognized",
+                "QUOTA_EXCEEDED",
+                "quota",
             ),
             (
                 [detail("colaboratory.googleapis.com", "NO_ACCELERATOR_CAPACITY")],
-                "colab", "unrecognized", "unknown", "capacity",
+                "colab",
+                "unrecognized",
+                "unknown",
+                "capacity",
             ),
             (
                 [detail("colaboratory.googleapis.com", "TOO_MANY_ACTIVE_RUNTIMES")],
-                "colab", "unrecognized", "unknown", "runtime_limit",
+                "colab",
+                "unrecognized",
+                "unknown",
+                "runtime_limit",
             ),
             (
                 [detail("colaboratory.googleapis.com", "PRIVATE_TEST_TOKEN")],
-                "colab", "unrecognized", "unknown", "unknown",
+                "colab",
+                "unrecognized",
+                "unknown",
+                "unknown",
             ),
             (
                 [detail("googleapis.com", "SERVICE_DISABLED")],
-                "googleapis", "recognized", "SERVICE_DISABLED", "unknown",
+                "googleapis",
+                "recognized",
+                "SERVICE_DISABLED",
+                "unknown",
             ),
             (
                 [detail("untrusted.example", "QUOTA_EXCEEDED")],
-                "other", "unrecognized", "unknown", "unknown",
+                "other",
+                "unrecognized",
+                "unknown",
+                "unknown",
             ),
             (
                 [detail("colaboratory.googleapis.com", "CAPACITY QUOTA")],
-                "colab", "malformed", "unknown", "unknown",
+                "colab",
+                "malformed",
+                "unknown",
+                "unknown",
             ),
             (
                 [detail("colaboratory.googleapis.com", "CAPACITY_QUOTA")],
-                "colab", "unrecognized", "unknown", "ambiguous",
+                "colab",
+                "unrecognized",
+                "unknown",
+                "ambiguous",
             ),
             (
                 [
                     detail("colaboratory.googleapis.com", "QUOTA_EXCEEDED"),
                     detail("googleapis.com", "SERVICE_DISABLED"),
                 ],
-                "unknown", "ambiguous", "unknown", "unknown",
+                "unknown",
+                "ambiguous",
+                "unknown",
+                "unknown",
             ),
             ([], "unknown", "missing", "unknown", "unknown"),
             (PRIVATE, "unknown", "malformed", "unknown", "unknown"),
@@ -273,6 +300,38 @@ class LifecycleTests(unittest.TestCase):
                 )
                 self.assertNotIn(PRIVATE, out.getvalue())
                 self.assertNotIn("PRIVATE_TEST_TOKEN", out.getvalue())
+
+    def test_public_reason_relay_does_not_drop_safe_markers_or_publish_unknown_codes(self):
+        import subprocess
+
+        shell = Path(__file__).with_name("colab-ci.sh").read_text()
+        relay = next(
+            line
+            for line in shell.splitlines()
+            if line.strip().startswith("grep -Ex 'PUBLIC_LIFECYCLE=")
+        )
+        pattern = relay.split("'")[1]
+        safe = [
+            "PUBLIC_LIFECYCLE_RPC=9",
+            "PUBLIC_LIFECYCLE_ERROR_DOMAIN=colab",
+            "PUBLIC_LIFECYCLE_ERROR_INFO=unrecognized",
+            "PUBLIC_LIFECYCLE_REASON=unknown",
+            "PUBLIC_LIFECYCLE_REASON_HINT=capacity",
+        ]
+        unsafe = [
+            "PUBLIC_LIFECYCLE_REASON=PRIVATE_TEST_TOKEN",
+            "PUBLIC_LIFECYCLE_ERROR_DOMAIN=PRIVATE_TEST_TOKEN",
+            "PUBLIC_LIFECYCLE_REASON_HINT=capacity " + PRIVATE,
+            PRIVATE,
+        ]
+        result = subprocess.run(
+            ["grep", "-Ex", pattern],
+            input="\n".join(safe + unsafe) + "\n",
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(result.stdout.splitlines(), safe)
 
     def test_ambiguous_or_conflicting_identity_never_deletes(self):
         for case in (
