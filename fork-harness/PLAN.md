@@ -1,13 +1,13 @@
 # TPU qualification and contribution map (2026-12-07)
 
-Status: active fork-only qualification under the owner's 2026-12-07 continuation request. Native checkpoint resumption remains unqualified; each new allocation needs separate approval. No upstream publication is authorized. Use Ponytail ultra and Ponytail review; reuse the existing runtime architecture.
+Status: active fork-only qualification under the owner's 2026-12-07 continuation request. Native checkpoint resumption remains unqualified; the owner has granted standing cost authorization for necessary bounded v5e1-train experiments within the existing FP32 protocol, subject to all existing technical and protected-environment gates. No upstream publication is authorized. Use Ponytail ultra and Ponytail review; reuse the existing runtime architecture.
 
 
 ## Current track state
 
 | Track | Observed state | Next qualification boundary |
 | --- | --- | --- |
-| TPU-00 — native control | Device/backward/release and fresh tiny LoRA evidenced; CPU LoRA/full resume exact | Separately approved native PEFT staging, resumed updates, full SFT and reload; native RNG remains distinct and unqualified |
+| TPU-00 — native control | Device/backward/release and fresh tiny LoRA evidenced; CPU LoRA/full resume exact | Owner-authorized native PEFT staging, resumed updates, full SFT and reload; native RNG remains distinct and unqualified |
 | TPU-01 — TPU profile | Existing native-control lock qualified; no complete Liquid TPU profile | Attempt unchanged Liquid on approved TPU before choosing minimum isolated profile changes |
 | TPU-02/03 — Liquid runtime and SFT | Reuse #62/#63 baseline; no new core code | Actual native Liquid execution and a minimal reproduced residual defect |
 | TPU-04 — Colab/Actions | Existing protected integration works; source-qualified request-only CPU reuse implemented | Receiving live preflight/inventory evidence recorded below and in JSON |
@@ -318,3 +318,12 @@ Canonical JSON now reconciles **62 visible workflow runs / 63 attempts**, includ
 **Smallest next step, awaiting a separate owner allocation approval:** one `v5e1-train` request on the unchanged qualified source above, with 600-second HTTP timeout, zero assignment retries, 15-minute execution bound and existing 25-minute protected-job bound. Require successful exact-source CPU proof, protected approval, expenditure variable and fresh empty server inventory before allocation; preserve exact-endpoint release and fail-closed recovery. Test the existing PEFT adapter staging through genuine resumed updates, full SFT, reload and unchanged parity assertions. No retry or unidentified-runtime termination is authorized. The final auth log observed `COLAB_ALLOW_TPU=true`, but the request is disarmed to auth; neither that variable nor historical approval grants another allocation.
 
 The original HTTP 502 attempt's historical release/compute consumption remain unverified despite the new zero-runtime snapshot. Native PEFT staging, full SFT, cross-device comparison and stochastic/native RNG remain open. BF16, full-size pretrained LFM3-1.7B, unchanged Liquid native execution and the later Iatonoesis/HealthAgent experiments remain subsequent gates. No outcome from this batch implies medical-model efficacy or native resume success.
+
+
+## Standing bounded owner authorization and native request — 2026-12-07
+
+Owner standing authorization (7 December 2026): the owner approved necessary bounded single-chip `v5e1-train` allocations whenever needed. For user-directed work, this replaces the fresh conversational cost-approval requirement only within the existing qualified FP32 protocol: one deliberate allocation per experiment, 600-second HTTP timeout, zero assignment retries and 15-minute execution bound. Require exact-source CPU qualification, enabled expenditure variable, existing protected-environment approval, fresh empty server inventory and endpoint-specific release verification. No automatic reruns, scheduled hardware execution, unrelated/unidentified runtime termination, upstream publication, changed hardware/precision/model or increased limits under this standing authorization. An ambiguous allocation or release stops further hardware requests until a read-only inventory and the applicable ownership/recovery checks resolve it. New experimental scope or changed limits require separate approval. The recurring upstream watch remains read-only except for PLAN.md.
+
+- Rechecked fork/upstream main and all eight open Liquid PR heads: unchanged from the immediately preceding convergence review; no new source or dependency edits. Exact approved source `98b800cb81ef4722fc22288f19734e2d1a2d0953`, prior CPU attempt `47743025218:1`, native lock SHA256 `8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3`.
+- [Native request](https://github.com/edithatogo/liquid-finetune/actions/runs/47744512802) at `f6f0fee6558e558290877922f77597ab1e7c6bac`: preflight succeeded with 33 orchestration tests, 8 source-evidence tests and live exact-source proof `47743025218:1`. Protected job started; latest run status `in_progress`, conclusion `null` at `2026-12-07T03:45:40Z`. No hardware success or release claimed from in-progress metadata.
+- Returned qualification branch to `auth` at `f74d9c5c4ae101a3e5354731c399724d2edcf867`; [post-attempt read-only inventory](https://github.com/edithatogo/liquid-finetune/actions/runs/47744625267) status `pending`, conclusion `null` at `2026-12-07T03:46:00Z`. Existing workflow concurrency serializes it behind the native attempt. Do not rerun the hardware workflow. Reconcile both attempts using completed job metadata and sanitized markers before any additional allocation or qualification claim.

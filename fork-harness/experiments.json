@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 62,
-      "recorded_attempts": 63
+      "visible_workflow_runs": 64,
+      "recorded_attempts": 65
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T03:36:19Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T03:46:00Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All 62 currently visible workflow runs and 63 distinct attempts reconciled against paginated Actions metadata, including the separate first attempt of the one rerun. New attempts have directly observed job evidence and validated numerical receipts. Earlier historical observations remain versioned; unobserved checkout SHAs, resource costs and release details remain null. No deleted or expired evidence reconstructed.",
+    "coverage": "Prior complete 62-run/63-attempt reconciliation retained; two newly observed request-only workflows appended as nonterminal snapshots, bringing visible runs to 64 and attempts to 65. New statuses require terminal evidence reconciliation; unknown metrics and release details remain null/unverified. No deleted evidence reconstructed.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,11 +30,11 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T03:40:38Z",
+    "reconciled_at_utc": null,
     "inventory_pages": [
       {
         "page": 1,
-        "returned_runs": 62
+        "returned_runs": 64
       },
       {
         "page": 2,
@@ -112,9 +112,9 @@
         "alpha": 16,
         "learning_rate": 0.0002
       },
-      "full_learning_rate": 2e-05,
+      "full_learning_rate": 0.00002,
       "rtol": 0.0001,
-      "atol": 1e-06
+      "atol": 0.000001
     },
     "matched_resume_peft_staging_v1": {
       "inherits": "matched_resume_v1",
@@ -197,7 +197,8 @@
         "existing_runtime_refused"
       ],
       "decision": "Do not allocate. Resolve the explicit approval or existing-runtime condition; never stop unrelated sessions.",
-      "requires_fresh_owner_approval_for_allocation": true
+      "requires_fresh_owner_approval_for_allocation": true,
+      "standing_authorization_exception": "Only within the exact documented current_state.standing_authorization scope; all technical gates and separate approval for scope expansion remain. Heuristics never authorize execution."
     },
     {
       "id": "H02",
@@ -208,7 +209,8 @@
         "inventory_unverified"
       ],
       "decision": "Preserve training code and pins; reconcile live inventory using auth-only; if nonempty identify ownership, obtain separate termination approval; no automatic retries. Consider provider evidence or a separately approved availability comparison.",
-      "requires_fresh_owner_approval_for_allocation": true
+      "requires_fresh_owner_approval_for_allocation": true,
+      "standing_authorization_exception": "Only within the exact documented current_state.standing_authorization scope; all technical gates and separate approval for scope expansion remain. Heuristics never authorize execution."
     },
     {
       "id": "H03",
@@ -217,7 +219,8 @@
         "training_child_output_missing"
       ],
       "decision": "Improve bounded diagnostic visibility offline with a failing reproducer and passing regression; do not speculate about the training backend.",
-      "requires_fresh_owner_approval_for_allocation": true
+      "requires_fresh_owner_approval_for_allocation": true,
+      "standing_authorization_exception": "Only within the exact documented current_state.standing_authorization scope; all technical gates and separate approval for scope expansion remain. Heuristics never authorize execution."
     },
     {
       "id": "H04",
@@ -225,7 +228,8 @@
         "native_checkpoint_resume_failure"
       ],
       "decision": "Isolate adapter, optimizer/scheduler and RNG restoration; reuse existing dependency fixes or documented API staging; require actual device placement, exact resumed steps and unchanged parity assertions.",
-      "requires_fresh_owner_approval_for_allocation": true
+      "requires_fresh_owner_approval_for_allocation": true,
+      "standing_authorization_exception": "Only within the exact documented current_state.standing_authorization scope; all technical gates and separate approval for scope expansion remain. Heuristics never authorize execution."
     },
     {
       "id": "H05",
@@ -234,7 +238,8 @@
         "workflow_syntax_failure"
       ],
       "decision": "Retain the failure and minimal reproducer, fix only demonstrated behavior, record green result at the exact receiving commit; no paid allocation to test orchestration.",
-      "requires_fresh_owner_approval_for_allocation": true
+      "requires_fresh_owner_approval_for_allocation": true,
+      "standing_authorization_exception": "Only within the exact documented current_state.standing_authorization scope; all technical gates and separate approval for scope expansion remain. Heuristics never authorize execution."
     },
     {
       "id": "H06",
@@ -249,7 +254,8 @@
         "workflow_pass"
       ],
       "decision": "Advance only the demonstrated qualification boundary. A CPU, auth or smoke pass cannot satisfy native training; fresh inventory, reviewed code and separate cost approval still required.",
-      "requires_fresh_owner_approval_for_allocation": true
+      "requires_fresh_owner_approval_for_allocation": true,
+      "standing_authorization_exception": "Only within the exact documented current_state.standing_authorization scope; all technical gates and separate approval for scope expansion remain. Heuristics never authorize execution."
     },
     {
       "id": "H07",
@@ -258,18 +264,19 @@
         "workflow_failure_unclassified"
       ],
       "decision": "Read actual job conclusions and allowlisted evidence before assigning a causal interpretation; do not treat pending or missing evidence as a pass.",
-      "requires_fresh_owner_approval_for_allocation": true
+      "requires_fresh_owner_approval_for_allocation": true,
+      "standing_authorization_exception": "Only within the exact documented current_state.standing_authorization scope; all technical gates and separate approval for scope expansion remain. Heuristics never authorize execution."
     }
   ],
   "current_state": {
-    "qualification_head_sha": "578bcff5bc38631c7140262547a26e0753468f94",
+    "qualification_head_sha": "f74d9c5c4ae101a3e5354731c399724d2edcf867",
     "request_mode": "auth",
     "latest_failed_attempt_id": "47742266114:1",
     "read_only_inventory_attempt_id": "47743389506:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
-    "additional_hardware_authorized": false,
+    "additional_hardware_authorized": true,
     "inventory_observed_at_utc": "2026-12-07T03:36:17.3585397Z",
     "latest_cpu_attempt_id": "47743025218:1",
     "latest_failed_native_attempt_id": "47731913106:1",
@@ -278,7 +285,19 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "One separately approved v5e1-train allocation of the unchanged PEFT-staged matched FP32 control; native RNG remains a separate unqualified claim."
+    "next_experiment": "Reconcile the already initiated native attempt and queued auth-only inventory before any additional allocation. No automatic retry; native RNG remains a separate unqualified claim.",
+    "standing_authorization": {
+      "recorded_date_local": "2026-12-07",
+      "owner_statement": "I approve you doing this whenever you need.",
+      "scope": "Standing owner cost authorization for necessary, deliberately selected bounded single-chip v5e1-train qualification in user-directed work on this fork; unchanged qualified FP32 protocol and safety controls. One allocation per experiment, 600s HTTP timeout, zero assignment retries, 15-minute wall limit; fresh verified empty inventory and protected environment approval remain mandatory.",
+      "automatic_retries": false,
+      "scheduled_hardware_execution": false,
+      "unidentified_runtime_termination": false,
+      "upstream_publication": false,
+      "expanded_scope_requires_fresh_approval": true
+    },
+    "pending_native_attempt_id": "47744512802:1",
+    "pending_inventory_attempt_id": "47744625267:1"
   },
   "attempts": [
     {
@@ -3432,6 +3451,136 @@
         "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/578bcff5bc38631c7140262547a26e0753468f94/.github/workflows/fork-colab-qualification.yml",
         "record_origin": "current_job_log_and_run_metadata",
         "historical_plan_sections": [],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
+      }
+    },
+    {
+      "attempt_id": "47744512802:1",
+      "run_id": 47744512802,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "f6f0fee6558e558290877922f77597ab1e7c6bac",
+      "checkout_sha": "f6f0fee6558e558290877922f77597ab1e7c6bac",
+      "run_created_at_utc": "2026-12-07T03:45:02Z",
+      "attempt_started_at_utc": "2026-12-07T03:45:02Z",
+      "attempt_updated_at_utc": "2026-12-07T03:45:40Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "Owner standing authorization: one v5e1 matched FP32 training and checkpoint resume with PEFT staging",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_peft_staging_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H07",
+      "allocation": {
+        "request_sent": null,
+        "initial_active_count": null,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "unverified",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "cpu_evidence_tests_passed": 8,
+        "cpu_workflow_runs_for_request_commit": 0,
+        "cpu_qualification_attempt_id": "47743025218:1",
+        "cpu_qualification_source_sha": "98b800cb81ef4722fc22288f19734e2d1a2d0953"
+      },
+      "hypothesis": "Explicit CPU adapter deserialization permits genuine native checkpoint resumption; matched full SFT, reload and within-device numerical parity can then complete without training fallback. Native RNG restoration is a separate gate.",
+      "notes": "Nonterminal snapshot; no native outcome, expenditure or release inferred. Read completed job evidence before further allocation.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T03:45:20.5059224Z",
+          "marker": "CPU_QUALIFICATION run_id=47743025218 run_attempt=1 source_sha=98b800cb81ef4722fc22288f19734e2d1a2d0953"
+        },
+        {
+          "timestamp_utc": "2026-12-07T03:45:33.0680792Z",
+          "marker": "Credential-free preflight passed."
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 31
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47744512802/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/f6f0fee6558e558290877922f77597ab1e7c6bac",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47744512802/job/146383130098",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47744512802/job/146383336903"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/f6f0fee6558e558290877922f77597ab1e7c6bac/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_metadata_nonterminal_snapshot",
+        "historical_plan_sections": [
+          "Standing bounded owner authorization and native request — 2026-12-07"
+        ],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
+      }
+    },
+    {
+      "attempt_id": "47744625267:1",
+      "run_id": 47744625267,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "f74d9c5c4ae101a3e5354731c399724d2edcf867",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T03:45:59Z",
+      "attempt_started_at_utc": "2026-12-07T03:45:59Z",
+      "attempt_updated_at_utc": "2026-12-07T03:46:00Z",
+      "status": "pending",
+      "conclusion": null,
+      "purpose": "Disarm request and check post-attempt server inventory read-only",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H07",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": null,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": "After the protected native workflow, the auth-only workflow can observe current inventory without an allocation or termination.",
+      "notes": "Nonterminal snapshot; no native outcome, expenditure or release inferred. Read completed job evidence before further allocation.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47744625267/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/f74d9c5c4ae101a3e5354731c399724d2edcf867",
+        "job_urls": [],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/f74d9c5c4ae101a3e5354731c399724d2edcf867/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_metadata_nonterminal_snapshot",
+        "historical_plan_sections": [
+          "Standing bounded owner authorization and native request — 2026-12-07"
+        ],
         "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
       }
     }
