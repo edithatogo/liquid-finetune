@@ -66,7 +66,7 @@ if phase == "after":
                   before[1:] == usage[1:] == (0, 0))
     debit = format(before[0] - usage[0], ".2f") if comparable else "unknown"
     print(f"Colab account net debit={debit}")
-elif mode in ("v5e1", "v6e1", "v5e1-train"):
+elif mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public"):
     if (balance, rate, assignments) != ("positive", "idle", "empty"):
         print("::error::Colab compute-unit budget gate not met; no allocation.")
         sys.exit(2)
@@ -210,15 +210,38 @@ PY
   echo "Colab allocation release verified."
 }
 
+# The fork-only public lifecycle probe cannot execute training or allocate twice.
+public_lifecycle() {
+  local action=$1 limit=120s rc=0
+  if [[ "$action" == probe ]]; then limit=10m; fi
+  timeout --kill-after=10s "$limit" python fork-qualification/public-v5e1-lifecycle.py \
+    "$action" "$work/public-lifecycle.json" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+    > "$work/public-$action.log" 2>&1 || rc=$?
+  grep -Ex 'PUBLIC_LIFECYCLE=(precondition_refused|public_inventory_empty|v5e1_eligible|create_requested|operation_pending|operation_succeeded|runtime_verified|probe_failed_closed|refusal_no_runtime_observed|delete_requested|public_release_verified|release_unverified)|PUBLIC_LIFECYCLE_(HTTP|DELETE_HTTP)=[1-5][0-9]{2}|PUBLIC_LIFECYCLE_RPC=([1-9]|1[0-6])|PUBLIC_LIFECYCLE_REASON=(SERVICE_DISABLED|USER_PROJECT_DENIED|ACCESS_TOKEN_SCOPE_INSUFFICIENT|BILLING_DISABLED|CONSUMER_INVALID|QUOTA_EXCEEDED|RATE_LIMIT_EXCEEDED|RESOURCE_USAGE_RESTRICTION_VIOLATED|SERVICE_NOT_VISIBLE|unknown)' "$work/public-$action.log" || true
+  if [[ "$action" == cleanup && "$rc" == 0 ]]; then
+    if ! inventory "$work/public-after-legacy.json" ||
+       ! python -c 'import json,sys; assert json.load(open(sys.argv[1])) == []' "$work/public-after-legacy.json" >/dev/null 2>&1; then
+      echo "::error::Public lifecycle cleanup: legacy inventory not verified empty."
+      return 1
+    fi
+    echo "PUBLIC_LIFECYCLE=legacy_inventory_empty_after"
+    rm -f "$work/public-lifecycle.json"
+  fi
+  return "$rc"
+}
+
 if [[ ${1:-} == cleanup ]]; then
   # Always-run fallback for interruption or unsuccessful primary cleanup.
-  if [[ ! -f "$work/allocation-attempted" && ! -f "$work/usage-pending" ]]; then
+  if [[ ! -f "$work/allocation-attempted" && ! -f "$work/usage-pending" && ! -f "$work/public-lifecycle.json" ]]; then
     rm -rf -- "$work"
     exit 0
   fi
   credentials
   trap 'rm -rf -- "$work"' EXIT
   cleanup_rc=0
+  if [[ -f "$work/public-lifecycle.json" ]]; then
+    public_lifecycle cleanup || cleanup_rc=$?
+  fi
   if [[ -f "$work/allocation-attempted" ]]; then
     release || cleanup_rc=$?
   fi
@@ -236,7 +259,11 @@ case "$MODE" in
       exit 1
     fi ;;
 
-  v5e1|v6e1|v5e1-train)
+  v5e1|v6e1|v5e1-train|v5e1-public)
+    if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
+      echo "::error::Hardware allocation requests cannot be rerun."
+      exit 1
+    fi
     if [[ "$COLAB_ALLOW_TPU" != true ]]; then
       echo "::error::TPU allocation disabled; owner approval required."
       exit 1
@@ -251,6 +278,10 @@ credentials
 finish() {
   rc=$?
   trap - EXIT INT TERM
+  if [[ -f "$work/public-lifecycle.json" ]] && ! public_lifecycle cleanup; then
+    rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
+    exit 1
+  fi
   if [[ -f "$work/allocation-attempted" ]]; then
     if ! release; then
       # Preserve private runtime receipts for the always-run fallback only.
@@ -401,6 +432,12 @@ fi
 if [[ "$active" != 0 ]]; then
   echo "::error::Existing active Colab runtimes; inspect and resolve before allocating."
   exit 1
+fi
+
+if [[ "$MODE" == v5e1-public ]]; then
+  touch "$work/usage-pending"
+  public_lifecycle probe
+  exit 0
 fi
 
 accelerator="$MODE"

@@ -37,13 +37,13 @@ jobs:
           set -euo pipefail
           mode=$(cat fork-qualification/colab-request.txt)
           case "$mode" in
-            preflight|auth|v5e1|v6e1|v5e1-train|release-one) ;;
+            preflight|auth|v5e1|v6e1|v5e1-train|v5e1-public|release-one) ;;
             *) echo "::error::Invalid Colab request"; exit 1 ;;
           esac
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           sha=$(sha256sum fork-qualification/native-control-requirements.txt | cut -d' ' -f1)
           echo "requirements_sha=$sha" >> "$GITHUB_OUTPUT"
-          python -m py_compile fork-qualification/colab-native-probe.py fork-qualification/tiny-lfm3-control.py
+          python -m py_compile fork-qualification/colab-native-probe.py fork-qualification/tiny-lfm3-control.py fork-qualification/public-v5e1-lifecycle.py
       - name: Test protected command without credentials
         run: |
           python fork-qualification/test_colab_ci.py -v
