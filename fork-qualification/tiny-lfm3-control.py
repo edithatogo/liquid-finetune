@@ -246,6 +246,61 @@ def run_control(device, work):
     print(PREFIX + json.dumps(validate_receipt(receipt, device), sort_keys=True, allow_nan=False), flush=True)
 
 
+def relay_training(python, script, work):
+    """Forward only approved child diagnostics through the parent kernel stream."""
+    import re
+    import subprocess
+
+    safe_marker = re.compile(
+        r"TINY_LFM3_STAGE=(setup|imports|device_check|model_download|data_load|"
+        r"(lora|full)_(fresh|resume)_(args|init|train|gradient_check|step_done|verify|save)|"
+        r"(lora|full)_(reload|parity|inference|passed))"
+        r"|TINY_LFM3_ERROR=(AssertionError|RuntimeError|NotImplementedError|ValueError|"
+        r"TypeError|AttributeError|ImportError|ModuleNotFoundError|OSError|ConnectionError|"
+        r"TimeoutError|KeyError|IndexError|HTTPError|HfHubHTTPError|RepositoryNotFoundError|"
+        r"LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|Other)"
+        r"|TINY_LFM3_ERROR_CATEGORY=(unsupported_operation|device_mismatch|out_of_memory|"
+        r"dependency_import|download_or_network|assertion|other)"
+        r"|TINY_LFM3_LINE=[1-9][0-9]{0,3}"
+    )
+    print("TINY_LFM3_CHILD=launch_started", flush=True)
+    try:
+        child = subprocess.Popen(
+            [python, "-u", script, "tpu", work],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8", errors="replace",
+        )
+    except (OSError, ValueError):
+        print("TINY_LFM3_CHILD=launch_failed", flush=True)
+        raise SystemExit(1) from None
+    print("TINY_LFM3_CHILD=launched", flush=True)
+    receipt = None
+    receipt_count = 0
+    with child:
+        # Relay progress as it arrives. Unrecognised child output is discarded.
+        for raw in child.stdout:
+            line = raw.rstrip("\r\n")
+            if line.startswith(PREFIX):
+                receipt_count += 1
+                if receipt_count == 1 and len(line) <= 4096:
+                    try:
+                        receipt = validate_receipt(json.loads(line[len(PREFIX):]), "tpu")
+                    except (AssertionError, ValueError, TypeError, KeyError, OverflowError, RecursionError):
+                        receipt = None
+            elif safe_marker.fullmatch(line):
+                print(line, flush=True)
+        rc = child.wait()
+    print(f"TINY_LFM3_CHILD_EXIT={rc}", flush=True)
+    if rc:
+        # POSIX signals are negative subprocess return codes. Preserve the
+        # raw code above, and use conventional 128+signal as the CLI status.
+        raise SystemExit(rc if rc > 0 else 128 - rc)
+    if receipt_count != 1 or receipt is None:
+        print("TINY_LFM3_CHILD=receipt_invalid", flush=True)
+        raise SystemExit(1)
+    print(PREFIX + json.dumps(receipt, sort_keys=True, allow_nan=False), flush=True)
+
+
 if __name__ == "__main__":
     mode, path = sys.argv[1:]
     if mode == "receipt":

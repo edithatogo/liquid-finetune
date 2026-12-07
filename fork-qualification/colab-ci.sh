@@ -90,6 +90,8 @@ report_probe() {
   grep -Ex 'TINY_LFM3_ERROR=(AssertionError|RuntimeError|NotImplementedError|ValueError|TypeError|AttributeError|ImportError|ModuleNotFoundError|OSError|ConnectionError|TimeoutError|KeyError|IndexError|HTTPError|HfHubHTTPError|RepositoryNotFoundError|LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|Other)' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_ERROR_CATEGORY=(unsupported_operation|device_mismatch|out_of_memory|dependency_import|download_or_network|assertion|other)' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_LINE=[1-9][0-9]{0,3}' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_CHILD=(script_written|script_write_failed|relay_setup_failed|launch_started|launched|launch_failed|receipt_invalid)' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_CHILD_EXIT=-?[0-9]{1,3}' "$work/probe.log" || true
 }
 
 # Recover only our allocation endpoint from the pinned CLI's existing receipt.
@@ -261,10 +263,15 @@ import sys
 
 root = pathlib.Path("fork-qualification")
 source = (root / "tiny-lfm3-control.py").read_text()
+compile(source, "tiny-lfm3-control.py", "exec")
 payload = (root / "colab-native-probe.py").read_text()
 payload += "\nprint('TPU_PROBE_STAGE=training_started', flush=True)\n"
-payload += "pathlib.Path('/content/tiny-lfm3-control.py').write_text(" + repr(source) + ")\n"
-payload += "subprocess.run([python, '/content/tiny-lfm3-control.py', 'tpu', '/content/tiny-lfm3-control'], check=True)\n"
+payload += "try:\n    pathlib.Path('/content/tiny-lfm3-control.py').write_text(" + repr(source) + ")\n"
+payload += "except OSError:\n    print('TINY_LFM3_CHILD=script_write_failed', flush=True)\n    raise SystemExit(1) from None\n"
+payload += "print('TINY_LFM3_CHILD=script_written', flush=True)\n"
+payload += "import runpy\ntry:\n    relay = runpy.run_path('/content/tiny-lfm3-control.py')['relay_training']\n"
+payload += "except Exception:\n    print('TINY_LFM3_CHILD=relay_setup_failed', flush=True)\n    raise SystemExit(1) from None\n"
+payload += "relay(python, '/content/tiny-lfm3-control.py', '/content/tiny-lfm3-control')\n"
 payload += "print('TPU_PROBE_STAGE=training_passed', flush=True)\n"
 compile(payload, "<colab-payload>", "exec")
 pathlib.Path(sys.argv[1]).write_text(payload)
