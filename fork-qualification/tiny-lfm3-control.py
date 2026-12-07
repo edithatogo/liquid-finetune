@@ -39,12 +39,53 @@ def validate_receipt(r, device):
     return r
 
 
+def stage(name):
+    print(f"TINY_LFM3_STAGE={name}", flush=True)
+
+
+def report_failure(error):
+    # Do not publish exception text, paths, or any runtime credentials.
+    name = type(error).__name__
+    if name not in ["AssertionError","RuntimeError","NotImplementedError","ValueError","TypeError","AttributeError","ImportError","ModuleNotFoundError","OSError","ConnectionError","TimeoutError","KeyError","IndexError","HTTPError","HfHubHTTPError","RepositoryNotFoundError","LocalEntryNotFoundError","EntryNotFoundError","OutOfMemoryError"]:
+        name = "Other"
+    message = str(error).lower()
+    if name == "NotImplementedError" or any(s in message for s in (
+        "not implemented", "no kernel", "could not run", "unsupported operation",
+    )):
+        category = "unsupported_operation"
+    elif "out of memory" in message or name == "OutOfMemoryError":
+        category = "out_of_memory"
+    elif any(s in message for s in ("same device", "device type", "device mismatch", "expected all tensors")):
+        category = "device_mismatch"
+    elif name in ("ImportError", "ModuleNotFoundError"):
+        category = "dependency_import"
+    elif name in ("ConnectionError", "TimeoutError", "HTTPError", "HfHubHTTPError",
+                  "RepositoryNotFoundError", "LocalEntryNotFoundError", "EntryNotFoundError"):
+        category = "download_or_network"
+    elif name == "AssertionError":
+        category = "assertion"
+    else:
+        category = "other"
+    print(f"TINY_LFM3_ERROR={name}", flush=True)
+    print(f"TINY_LFM3_ERROR_CATEGORY={category}", flush=True)
+    tb = error.__traceback__
+    line = None
+    while tb is not None:
+        if tb.tb_frame.f_code.co_filename == __file__:
+            line = tb.tb_lineno
+        tb = tb.tb_next
+    if line is not None:
+        print(f"TINY_LFM3_LINE={line}", flush=True)
+
+
 def run_control(device, work):
+    stage("setup")
     assert device in ("cpu", "tpu")
     work = Path(work).resolve()
     work.mkdir(parents=True, exist_ok=False)
     os.environ.update(HF_HOME=str(work / "hf"), HF_HUB_DISABLE_TELEMETRY="1",
                       HF_HUB_DISABLE_IMPLICIT_TOKEN="1", WANDB_DISABLED="true")
+    stage("imports")
     import torch
     from datasets import load_dataset
     from huggingface_hub import snapshot_download
@@ -53,13 +94,16 @@ def run_control(device, work):
     from trl import SFTTrainer, get_peft_config, get_quantization_config
     from trl.scripts.sft import make_parser
 
+    stage("device_check")
     assert torch.version.cuda is None
     if device == "tpu":
         assert torch.accelerator.current_accelerator().type == "tpu"
         assert torch.accelerator.device_count() == 1
 
     model_dir = work / "model"
+    stage("model_download")
     snapshot_download(MODEL, revision=REVISION, local_dir=model_dir, token=False)
+    stage("data_load")
     data_dir = work / "data"
     data_dir.mkdir()
     rows = "".join(
@@ -72,7 +116,8 @@ def run_control(device, work):
     dataset = load_dataset(str(data_dir))["train"]
 
     class Audit(TrainerCallback):
-        def __init__(self):
+        def __init__(self, phase):
+            self.phase = phase
             self.start = None
             self.steps = []
             self.grad_checks = 0
@@ -81,6 +126,7 @@ def run_control(device, work):
             self.start = state.global_step
 
         def on_pre_optimizer_step(self, args, state, control, model=None, **kwargs):
+            stage(self.phase + "_gradient_check")
             grads = [p.grad for p in model.parameters() if p.requires_grad and p.grad is not None]
             assert grads and all(g.device.type == device for g in grads)
             assert all(torch.isfinite(g.detach().float().cpu()).all().item() for g in grads)
@@ -88,8 +134,11 @@ def run_control(device, work):
 
         def on_step_end(self, args, state, control, **kwargs):
             self.steps.append(state.global_step)
+            stage(self.phase + "_step_done")
 
     def train(name, resume=False):
+        phase = name + ("_resume" if resume else "_fresh")
+        stage(phase + "_args")
         out = work / (name + ("-resumed" if resume else ""))
         options = [
             "--model_name_or_path", str(model_dir), "--dataset_name", str(data_dir),
@@ -116,7 +165,8 @@ def run_control(device, work):
             attn_implementation=model_args.attn_implementation, dtype=model_args.dtype,
         )
         set_seed(42)
-        audit = Audit()
+        audit = Audit(phase)
+        stage(phase + "_init")
         trainer = SFTTrainer(
             model=model_args.model_name_or_path, args=args, train_dataset=dataset,
             quantization_config=get_quantization_config(model_args),
@@ -129,7 +179,9 @@ def run_control(device, work):
             assert (checkpoint / "trainer_state.json").is_file()
             assert (checkpoint / "optimizer.pt").is_file()
             assert (checkpoint / "scheduler.pt").is_file()
+        stage(phase + "_train")
         trainer.train(resume_from_checkpoint=str(checkpoint) if resume else None)
+        stage(phase + "_verify")
         assert trainer.state.global_step == 5
         assert audit.start == (3 if resume else 0)
         assert audit.steps == (list(range(4, 6)) if resume else list(range(1, 6)))
@@ -140,6 +192,7 @@ def run_control(device, work):
         assert [e["step"] for e in logged] == list(range(1, 6))
         losses = [e["loss"] for e in logged]
         assert all(math.isfinite(x) for x in losses)
+        stage(phase + "_save")
         trainer.save_model(str(out))
         return losses
 
@@ -161,6 +214,7 @@ def run_control(device, work):
     for name in ("lora", "full"):
         losses = train(name)
         resumed_losses = train(name, resume=True)
+        stage(name + "_reload")
         continuous = load_model(name, work / name)
         restarted = load_model(name, work / (name + "-resumed"))
         middle = load_model(name, work / name / "checkpoint-3")
@@ -171,10 +225,12 @@ def run_control(device, work):
         else:
             initial = parameters(load_model(name, model_dir))
             assert delta(initial, a) > 0
+        stage(name + "_parity")
         # Compare resumed and uninterrupted paths on the same device/dtype.
         for n in a:
             torch.testing.assert_close(a[n], b[n], rtol=1e-4, atol=1e-6)
         torch.testing.assert_close(torch.tensor(losses), torch.tensor(resumed_losses), rtol=1e-4, atol=1e-6)
+        stage(name + "_inference")
         with torch.no_grad():
             for model in (continuous, restarted):
                 logits = model.to(device)(input_ids=torch.tensor([[1, 2, 3]], device=device),
@@ -201,4 +257,8 @@ if __name__ == "__main__":
         except (AssertionError, ValueError, TypeError, KeyError, OSError):
             raise SystemExit("Invalid or missing tiny LFM3 receipt; no raw output published.") from None
     else:
-        run_control(mode, path)
+        try:
+            run_control(mode, path)
+        except Exception as error:
+            report_failure(error)
+            raise SystemExit(1) from None

@@ -70,6 +70,11 @@ report_probe() {
     echo "Colab diagnostic=accelerator_rejected"
   elif grep -Eq 'Backend returned HTTP (502|503|504) while allocating' "$work/probe.log"; then
     echo "Colab diagnostic=allocation_backend_unavailable"
+    for status in 502 503 504; do
+      if grep -Fq "Backend returned HTTP $status while allocating" "$work/probe.log"; then
+        echo "Colab allocation HTTP status=$status"
+      fi
+    done
   elif grep -Fq '[colab] Session READY (' "$work/probe.log"; then
     echo "Colab diagnostic=session_ready"
   else
@@ -80,6 +85,11 @@ report_probe() {
       echo "TPU_PROBE_STAGE=$stage"
     fi
   done
+  # Public output is limited to fixed experiment markers and a source line.
+  grep -Ex 'TINY_LFM3_STAGE=(setup|imports|device_check|model_download|data_load|(lora|full)_(fresh|resume)_(args|init|train|gradient_check|step_done|verify|save)|(lora|full)_(reload|parity|inference|passed))' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_ERROR=(AssertionError|RuntimeError|NotImplementedError|ValueError|TypeError|AttributeError|ImportError|ModuleNotFoundError|OSError|ConnectionError|TimeoutError|KeyError|IndexError|HTTPError|HfHubHTTPError|RepositoryNotFoundError|LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|Other)' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_ERROR_CATEGORY=(unsupported_operation|device_mismatch|out_of_memory|dependency_import|download_or_network|assertion|other)' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_LINE=[1-9][0-9]{0,3}' "$work/probe.log" || true
 }
 
 # Recover only our allocation endpoint from the pinned CLI's existing receipt.
