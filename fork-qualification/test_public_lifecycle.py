@@ -280,6 +280,20 @@ class LifecycleTests(unittest.TestCase):
                 "unknown",
                 "unknown",
             ),
+            (
+                [detail("colaboratory.googleapis.com", "NO_RUNTIMES")],
+                "colab",
+                "recognized",
+                "NO_RUNTIMES",
+                "unknown",
+            ),
+            (
+                [detail("googleapis.com", "NO_RUNTIMES")],
+                "googleapis",
+                "unrecognized",
+                "unknown",
+                "unknown",
+            ),
             ([], "unknown", "missing", "unknown", "unknown"),
             (PRIVATE, "unknown", "malformed", "unknown", "unknown"),
         )
@@ -318,6 +332,7 @@ class LifecycleTests(unittest.TestCase):
             "PUBLIC_LIFECYCLE_ERROR_DOMAIN=colab",
             "PUBLIC_LIFECYCLE_ERROR_INFO=unrecognized",
             "PUBLIC_LIFECYCLE_REASON=unknown",
+            "PUBLIC_LIFECYCLE_REASON=NO_RUNTIMES",
             "PUBLIC_LIFECYCLE_REASON_HINT=capacity",
             "PUBLIC_LIFECYCLE=a100_eligible",
             "PUBLIC_LIFECYCLE=a100_smoke_passed",
@@ -394,6 +409,14 @@ class LifecycleTests(unittest.TestCase):
                 {
                     "variant": "VARIANT_GPU",
                     "accelerator": "L4",
+                    "shape": "SHAPE_STANDARD",
+                },
+            ),
+            (
+                "g4",
+                {
+                    "variant": "VARIANT_GPU",
+                    "accelerator": "G4",
                     "shape": "SHAPE_STANDARD",
                 },
             ),
@@ -475,13 +498,16 @@ class LifecycleTests(unittest.TestCase):
             self.assertIn("device='cpu'", created[0].code)
             self.assertNotIn(PRIVATE, created[0].code)
             self.assertNotIn(PRIVATE, out.getvalue())
-        for target in ("t4", "a100", "l4"):
+        for target in ("t4", "a100", "l4", "g4"):
             with self.subTest(target=target), contextlib.redirect_stdout(io.StringIO()):
                 self.assertTrue(
                     api["run_workload"](runtime, target, "", factory=Kernel)
                 )
                 self.assertIn("device='cuda'", created[-1].code)
-                self.assertIn(target.upper(), created[-1].code)
+                self.assertIn(
+                    "RTX PRO 6000" if target == "g4" else target.upper(),
+                    created[-1].code,
+                )
                 self.assertIn("torch.cuda.get_device_name(0)", created[-1].code)
                 self.assertTrue(created[-1].closed)
         for bad in (
@@ -495,7 +521,7 @@ class LifecycleTests(unittest.TestCase):
                 self.assertFalse(
                     api["run_workload"](runtime, "cpu", "", factory=Kernel)
                 )
-        self.assertEqual(len(created), 4)
+        self.assertEqual(len(created), 5)
         runtime["connectionInfo"]["url"] = "https://vm-test.colab.dev/"
         outputs.append({"output_type": "error", "evalue": PRIVATE})
         with contextlib.redirect_stdout(io.StringIO()) as out:
