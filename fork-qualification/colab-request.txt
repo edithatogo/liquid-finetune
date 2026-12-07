@@ -1,1 +1,1 @@
-auth
+g4-public-smoke
