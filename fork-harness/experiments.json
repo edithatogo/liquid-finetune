@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 94,
-      "recorded_attempts": 96
+      "visible_workflow_runs": 99,
+      "recorded_attempts": 101
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T11:32:49Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T11:43:01Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "94 visible workflow runs/96 distinct attempts, all terminal; remote CPU pass and T4 terminal provisioning refusal plus follow-up auth reconciled.",
+    "coverage": "99 visible runs / 101 attempts, all terminal, including initial failed PR checks, corrected PR checks and merged receiving qualification. PR checkout SHAs from checkout logs; workflow path/head immutable. No historical billing inference.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,11 +30,11 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T11:32:49Z",
+    "reconciled_at_utc": "2026-12-07T11:43:01Z",
     "inventory_pages": [
       {
         "page": 1,
-        "returned_runs": 94
+        "returned_runs": 99
       },
       {
         "page": 2,
@@ -327,6 +327,17 @@
       "timing": "monotonic elapsed provision/execution/release boundaries; public logs are buffered; execution includes kernel close",
       "acceptance": "single create, exact matching identity/spec, fixed device success marker, exact delete and both inventories empty; post-usage",
       "authorization": "one per target serially; stop on failure or ambiguity"
+    },
+    "fork_serial_pr_security_v1": {
+      "inherits": "fork_public_smoke_cpu_v1",
+      "scope": "fork qualification workflow security, existing full-tree pre-commit, regression and privacy gates",
+      "zizmor_image": "ghcr.io/zizmorcore/zizmor:1.28.0@sha256:8e6b3e4fb74d1aa5d23e83ea369f386c66eced0d1fb944d32cd8b2aac100b00d",
+      "offline": true,
+      "network_disabled": true,
+      "read_only_mount": true,
+      "default_persona": true,
+      "no_tokens": true,
+      "acceptance": "Exact PR head and base with green PR checks, no unresolved review threads, merge exact head, then receiving push actual pinned CPU control plus privacy and security checks; no protected hardware."
     }
   },
   "decision_heuristics": [
@@ -409,23 +420,23 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "4a8a9b567aeb4f268f87704f3cf5e2a0e746cefc",
+    "qualification_head_sha": "384f3f7ae5fdd0c7d89d074edc81eff823717d60",
     "request_mode": "auth",
-    "latest_failed_attempt_id": "47810652965:1",
+    "latest_failed_attempt_id": "47811699238:1",
     "read_only_inventory_attempt_id": "47810875580:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
     "inventory_observed_at_utc": "2026-12-07T11:32:45.5339614Z",
-    "latest_cpu_attempt_id": "47808035684:1",
+    "latest_cpu_attempt_id": "47812535825:1",
     "latest_failed_native_attempt_id": "47792930251:1",
-    "qualified_source_sha": "d14c100b204371dfcb004741757db374ee40db35",
+    "qualified_source_sha": "384f3f7ae5fdd0c7d89d074edc81eff823717d60",
     "cpu_source_reuse_preflight_attempt_id": "47809802980:1",
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Credential-free hardening and serial fork PRs; owner review of terminal T4 refusal and separately approved V5E1 public execution or supported GPU path. No training or allocation.",
+    "next_experiment": "No new allocation after terminal T4 refusal. Next serial fork PR: harness PR verification/guardrails or narrow security/observability fixes justified by current evidence. Renew exact GPU/V5E1 scope after reviewing refusal; do not retry automatically or submit upstream.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -498,7 +509,7 @@
       "training_executed": false
     },
     "privacy_scan": {
-      "qualification_attempt_id": "47808035684:1",
+      "qualification_attempt_id": "47812535825:1",
       "harness_attempt_id": "47808566241:1",
       "profile": "repository",
       "blocking_findings": 0,
@@ -507,7 +518,14 @@
       "harness_advisories_reviewed": 77,
       "coverage_complete": false,
       "skipped_binary": "banner.png",
-      "runtime_security_review": "bounded source review; not full SAST/DAST, dependency advisory audit pending"
+      "runtime_security_review": "offline scoped workflow lint + bounded source review + actual secret/privacy scan; full dependency advisory audit and suppressed-default review pending",
+      "workflow_security_scan": {
+        "version": "1.28.0",
+        "reported_findings": 0,
+        "suppressed_default": 6,
+        "scope": "two fork qualification workflows",
+        "online_audits": false
+      }
     },
     "smoke_authorization": {
       "scope": "one deliberate standard CPU, one T4 if eligible, one V5E1 native smoke serially; no training, no retry; stop series on failed or ambiguous outcome/release",
@@ -552,6 +570,16 @@
         "status": "not_attempted_series_stopped",
         "attempt_id": null
       }
+    },
+    "last_merged_pr": {
+      "number": 1,
+      "head_sha": "ea843bbeedf0b4c302a35a0621374f964b6fc0d1",
+      "merge_sha": "384f3f7ae5fdd0c7d89d074edc81eff823717d60",
+      "pr_checks": [
+        "47812121498:1",
+        "47812121588:1"
+      ],
+      "receiving_run": "47812535825:1"
     }
   },
   "attempts": [
@@ -7935,6 +7963,414 @@
         "record_origin": "current_protected_job_log_and_run_metadata",
         "historical_plan_sections": [
           "TPU-04 — serial CPU GPU TPU smoke evidence"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47811699179:1",
+      "run_id": 47811699179,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "373c5ac33e027e8ede73dd412f643b21660fb388",
+      "checkout_sha": "fc15b06216967080facd71e3e0d979b0c37dd4e2",
+      "run_created_at_utc": "2026-12-07T11:35:59Z",
+      "attempt_started_at_utc": "2026-12-07T11:35:59Z",
+      "attempt_updated_at_utc": "2026-12-07T11:36:42Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "PR #1 initial workflow security gate",
+      "request_mode": null,
+      "protocol": "fork_serial_pr_security_v1",
+      "outcome": "tooling_invocation_failure",
+      "failure_stage": "zizmor_invocation",
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "zizmor_scan_executed": false,
+        "privacy_scan_executed": false
+      },
+      "hypothesis": "Serial fork PR with unchanged authorization and qualification gates; exact receiving source must pass.",
+      "notes": "Initial pinned wrapper rejected empty GH_TOKEN before scan. No security result; actual failure retained. Native CPU control job result recorded by job metadata.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 40,
+          "existing-regressions": 10
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47811699179/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/373c5ac33e027e8ede73dd412f643b21660fb388",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47811699179/job/146603476410",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47811699179/job/146603476777"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/373c5ac33e027e8ede73dd412f643b21660fb388/.github/workflows/fork-baseline-qualification.yml",
+        "workflow_blob_sha": null,
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — serial fork PR #1 qualification and security gate"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47811699238:1",
+      "run_id": 47811699238,
+      "run_attempt": 1,
+      "workflow": "pre-commit",
+      "kind": "CPU",
+      "workflow_head_sha": "373c5ac33e027e8ede73dd412f643b21660fb388",
+      "checkout_sha": "fc15b06216967080facd71e3e0d979b0c37dd4e2",
+      "run_created_at_utc": "2026-12-07T11:35:59Z",
+      "attempt_started_at_utc": "2026-12-07T11:35:59Z",
+      "attempt_updated_at_utc": "2026-12-07T11:36:26Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "PR #1 inherited full-tree style gate",
+      "request_mode": null,
+      "protocol": "fork_serial_pr_security_v1",
+      "outcome": "pre_commit_failure",
+      "failure_stage": "pre_commit",
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "pre_commit_passed": false,
+        "ruff_errors_autofixed": 2,
+        "python_files_formatted": 8,
+        "markdown_files_formatted": 1
+      },
+      "hypothesis": "Serial fork PR with unchanged authorization and qualification gates; exact receiving source must pass.",
+      "notes": "Existing full-tree pre-commit identified format debt in nine fork-only files, including two unused imports removed by Ruff. Exact hook diff applied and reviewed, no upstream source or lock changes.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "pre-commit": 25
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47811699238/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/373c5ac33e027e8ede73dd412f643b21660fb388",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47811699238/job/146603474638"
+        ],
+        "workflow_path": ".github/workflows/pre-commit.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/373c5ac33e027e8ede73dd412f643b21660fb388/.github/workflows/pre-commit.yml",
+        "workflow_blob_sha": null,
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — serial fork PR #1 qualification and security gate"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47812121498:1",
+      "run_id": 47812121498,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "ea843bbeedf0b4c302a35a0621374f964b6fc0d1",
+      "checkout_sha": "b71aa6e35497dd50059f686ba08c328fe384c852",
+      "run_created_at_utc": "2026-12-07T11:38:37Z",
+      "attempt_started_at_utc": "2026-12-07T11:38:37Z",
+      "attempt_updated_at_utc": "2026-12-07T11:40:31Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #1 revised credential-free security and regression checks",
+      "request_mode": null,
+      "protocol": "fork_serial_pr_security_v1",
+      "outcome": "pr_checks_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 41,
+        "public_lifecycle_tests_passed": 8,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "privacy_scan_executed": true,
+        "privacy_scan": {
+          "gitleaks": {
+            "findings": 0,
+            "status": "clean",
+            "mode": "full_history"
+          },
+          "presidio": {
+            "blocking": 0,
+            "advisory": 70,
+            "files_scanned": 283,
+            "files_selected": 284,
+            "coverage_complete": false,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ]
+          },
+          "zizmor": {
+            "version": "1.28.0",
+            "scope": [
+              "fork-baseline-qualification.yml",
+              "fork-colab-qualification.yml"
+            ],
+            "persona": "default",
+            "reported_findings": 0,
+            "suppressed_count": 6,
+            "online_audits": false,
+            "credential_forwarded": false
+          }
+        },
+        "advisory_context_reviewed_count": 70,
+        "training_executed": false
+      },
+      "hypothesis": "Serial fork PR with unchanged authorization and qualification gates; exact receiving source must pass.",
+      "notes": "Direct pinned scanner container with network disabled, read-only mount, no token or online audit. Zizmor 0 reported, 6 suppressed by default persona, Presidio 0 blocking and 70 advisory, Gitleaks 0. PR trusted-push training step skipped by design.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 111,
+          "native-control-install": 46
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47812121498/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ea843bbeedf0b4c302a35a0621374f964b6fc0d1",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47812121498/job/146604930985",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47812121498/job/146604931424"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/ea843bbeedf0b4c302a35a0621374f964b6fc0d1/.github/workflows/fork-baseline-qualification.yml",
+        "workflow_blob_sha": null,
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — serial fork PR #1 qualification and security gate"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47812121588:1",
+      "run_id": 47812121588,
+      "run_attempt": 1,
+      "workflow": "pre-commit",
+      "kind": "CPU",
+      "workflow_head_sha": "ea843bbeedf0b4c302a35a0621374f964b6fc0d1",
+      "checkout_sha": "b71aa6e35497dd50059f686ba08c328fe384c852",
+      "run_created_at_utc": "2026-12-07T11:38:37Z",
+      "attempt_started_at_utc": "2026-12-07T11:38:37Z",
+      "attempt_updated_at_utc": "2026-12-07T11:39:09Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #1 receiving full-tree pre-commit",
+      "request_mode": null,
+      "protocol": "fork_serial_pr_security_v1",
+      "outcome": "pre_commit_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "pre_commit_passed": true
+      },
+      "hypothesis": "Serial fork PR with unchanged authorization and qualification gates; exact receiving source must pass.",
+      "notes": "All inherited hooks passed on exact PR merge checkout; only reviewed fork formatting changes.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "pre-commit": 28
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47812121588/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ea843bbeedf0b4c302a35a0621374f964b6fc0d1",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47812121588/job/146604931580"
+        ],
+        "workflow_path": ".github/workflows/pre-commit.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/ea843bbeedf0b4c302a35a0621374f964b6fc0d1/.github/workflows/pre-commit.yml",
+        "workflow_blob_sha": null,
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — serial fork PR #1 qualification and security gate"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47812535825:1",
+      "run_id": 47812535825,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "384f3f7ae5fdd0c7d89d074edc81eff823717d60",
+      "checkout_sha": "384f3f7ae5fdd0c7d89d074edc81eff823717d60",
+      "run_created_at_utc": "2026-12-07T11:41:11Z",
+      "attempt_started_at_utc": "2026-12-07T11:41:11Z",
+      "attempt_updated_at_utc": "2026-12-07T11:43:01Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #1 merged qualification receiving-source proof",
+      "request_mode": null,
+      "protocol": "fork_serial_pr_security_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 41,
+        "public_lifecycle_tests_passed": 8,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "privacy_scan_executed": true,
+        "privacy_scan": {
+          "gitleaks": {
+            "findings": 0,
+            "status": "clean",
+            "mode": "full_history"
+          },
+          "presidio": {
+            "blocking": 0,
+            "advisory": 70,
+            "files_scanned": 283,
+            "files_selected": 284,
+            "coverage_complete": false,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ]
+          },
+          "zizmor": {
+            "version": "1.28.0",
+            "scope": [
+              "fork-baseline-qualification.yml",
+              "fork-colab-qualification.yml"
+            ],
+            "persona": "default",
+            "reported_findings": 0,
+            "suppressed_count": 6,
+            "online_audits": false,
+            "credential_forwarded": false
+          }
+        },
+        "advisory_context_reviewed_count": 70,
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "trainer_rng_dispatch_receipt": {
+          "accelerate_generic_rng_get_calls": 1,
+          "accelerate_generic_rng_set_calls": 1,
+          "backend": "mock_privateuseone",
+          "native_hardware_tested": false,
+          "scope": "cpu_checkpoint_dispatch",
+          "status": "characterized",
+          "trainer_cpu_rng_restored": true,
+          "trainer_generic_rng_get_calls": 0,
+          "trainer_generic_rng_set_calls": 0,
+          "training_executed": false,
+          "versions": {
+            "accelerate": "1.16.0",
+            "torch": "2.11.0+cpu",
+            "transformers": "5.21.0"
+          }
+        },
+        "peft_cpu_staging_passed": true,
+        "peft_unsupported_device_reproduced": true,
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0
+      },
+      "hypothesis": "Serial fork PR with unchanged authorization and qualification gates; exact receiving source must pass.",
+      "notes": "Receiving push after merge, 41+8+8 and 293 regressions, pinned actual CPU LoRA/full SFT resume and PEFT staging, 0.0 parity. Offline security and shared privacy scans passed with stated coverage limitations. No allocation.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 107,
+          "native-control-install": 49
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47812535825/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/384f3f7ae5fdd0c7d89d074edc81eff823717d60",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47812535825/job/146606370008",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47812535825/job/146606370411"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/384f3f7ae5fdd0c7d89d074edc81eff823717d60/.github/workflows/fork-baseline-qualification.yml",
+        "workflow_blob_sha": null,
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — serial fork PR #1 qualification and security gate"
         ]
       }
     }
