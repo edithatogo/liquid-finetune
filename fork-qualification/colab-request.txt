@@ -1,1 +1,1 @@
-auth
+a100-public-smoke
