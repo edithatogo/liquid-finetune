@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -48,6 +49,19 @@ if command == 'run':
         print('TPU_PROBE_STAGE=PRIVATE-TEST-TOKEN')
         sys.exit(7)
     print('TPU_PROBE_OK')
+    if case == 'training-error':
+        print('[colab] Session READY (private-session). Executing test.py...')
+        print('TPU_PROBE_STAGE=training_started')
+        print('TINY_LFM3_STAGE=imports')
+        print('TINY_LFM3_STAGE=lora_fresh_train')
+        print('TINY_LFM3_ERROR=NotImplementedError')
+        print('TINY_LFM3_ERROR_CATEGORY=unsupported_operation')
+        print('TINY_LFM3_LINE=123')
+        print('TINY_LFM3_STAGE=PRIVATE-TEST-TOKEN')
+        print('TINY_LFM3_ERROR=RuntimeError: PRIVATE-TEST-TOKEN')
+        print('TINY_LFM3_ERROR_CATEGORY=PRIVATE-TEST-TOKEN')
+        print('TINY_LFM3_LINE=123 PRIVATE-TEST-TOKEN')
+        sys.exit(1)
     if case in ('training-ok', 'training-bad-receipt', 'training-smoke-only'):
         i = args.index('--timeout')
         payload = pathlib.Path(args[i + 2]).read_text()
@@ -231,6 +245,27 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint"])
         self.assertIn("Colab allocation policy: HTTP timeout=600s, assignment retries=0", self.last_output)
+
+    def test_training_failure_reports_only_safe_diagnostics(self):
+        rc, calls = self.run_case("v5e1-train", case="training-error", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("stop test-endpoint", calls)
+        for marker in ("TINY_LFM3_STAGE=imports", "TINY_LFM3_STAGE=lora_fresh_train",
+                       "TINY_LFM3_ERROR=NotImplementedError",
+                       "TINY_LFM3_ERROR_CATEGORY=unsupported_operation", "TINY_LFM3_LINE=123"):
+            self.assertIn(marker, self.last_output)
+
+    def test_control_emits_failure_receipt_without_importing_ml_stack(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tiny-lfm3-control.py"), "invalid", tmp],
+                capture_output=True, text=True, timeout=10,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("TINY_LFM3_ERROR=AssertionError", result.stdout)
+            self.assertRegex(result.stdout, r"(?m)^TINY_LFM3_LINE=[0-9]+$")
+            self.assertNotIn("Traceback", result.stdout)
+            self.assertNotIn(tmp, result.stdout)
 
     def test_training_mode_still_requires_spend_opt_in(self):
         rc, calls = self.run_case("v5e1-train")
