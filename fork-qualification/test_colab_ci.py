@@ -284,6 +284,7 @@ class ProtectedCommandTests(unittest.TestCase):
                 "    if case == 'api-bad-response': return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': 'PRIVATE-TEST-TOKEN'})\n"
                 "    specs = [] if case == 'api-unlisted' else [{'key': {'variant': 'VARIANT_TPU', 'accelerator': 'V5E1', 'shape': 'SHAPE_STANDARD'}, 'eligible': case != 'api-ineligible'}]\n"
                 "    if case != 'api-unlisted':\n"
+                "        specs.append({'key': {'variant': 'VARIANT_TPU', 'accelerator': 'V6E1', 'shape': 'SHAPE_STANDARD'}, 'eligible': case != 'api-v6e1-ineligible'})\n"
                 "        t4 = {'key': {'variant': 'VARIANT_GPU', 'accelerator': 'T4', 'shape': 'SHAPE_HIGHMEM' if case == 'api-t4-wrong-shape' else 'SHAPE_STANDARD'}, 'eligible': case != 'api-t4-ineligible'}\n"
                 "        specs.append(t4)\n"
                 "        if case == 'api-t4-duplicate': specs.append(t4.copy())\n"
@@ -547,11 +548,36 @@ class ProtectedCommandTests(unittest.TestCase):
                 self.assertIn(f"Colab l4 standard eligibility={l4}", self.last_output)
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
 
+    def test_auth_reports_v6e1_eligibility_without_allocation(self):
+        for case, status in (
+            ("ok", "eligible"),
+            ("api-v6e1-ineligible", "ineligible"),
+            ("api-unlisted", "not_listed"),
+            ("api-transport", "unknown"),
+        ):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("auth", case=case)
+                self.assertEqual(rc, 0)
+                self.assertEqual(
+                    calls,
+                    [
+                        "whoami",
+                        "usage",
+                        "test-public-api",
+                        "public-specs-get",
+                        "public-inventory-get",
+                    ],
+                )
+                self.assertIn(
+                    f"Colab v6e1 standard eligibility={status}", self.last_output
+                )
+                self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
+
     def test_alternative_gpu_modes_keep_existing_protected_gates(self):
         workflow = (
             ROOT.parent / ".github/workflows/fork-colab-qualification.yml"
         ).read_text()
-        for mode in ("a100-public-smoke", "l4-public-smoke"):
+        for mode in ("a100-public-smoke", "l4-public-smoke", "v6e1-public-smoke"):
             with self.subTest(mode=mode):
                 self.assertIn(mode, workflow)
                 rc, calls = self.run_case(mode, allow="false")
