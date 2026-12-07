@@ -15,6 +15,73 @@ credentials() {
   cli=(colab --auth=adc --config "$work/sessions.json")
 }
 
+# Reuse the pinned CLI's existing usage query. Raw account values stay private.
+usage_snapshot() {
+  local phase=$1 rc=0 parse_rc=0
+  timeout 60s "${cli[@]}" usage > "$work/usage-$phase.log" 2>&1 || rc=$?
+  if (( rc != 0 )); then
+    : > "$work/usage-$phase.log"
+  fi
+  python - "$work" "$phase" "${MODE:-}" 2>"$work/usage-parse-$phase.log" <<'PY' || parse_rc=$?
+from decimal import Decimal
+import pathlib
+import re
+import sys
+
+work, phase, mode = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+
+def read_usage(which):
+    path = work / f"usage-{which}.log"
+    if not path.is_file():
+        return None
+    lines = path.read_text(errors="replace").splitlines()
+    values = []
+    for prefix, pattern in (
+        ("Current balance:", r"Current balance: ([0-9]{1,12}\.[0-9]{2}) compute units"),
+        ("Usage rate:", r"Usage rate: ([0-9]{1,12}\.[0-9]{2})/hr"),
+        ("Active assignments:", r"Active assignments: ([0-9]{1,9})"),
+    ):
+        candidates = [line for line in lines if line.startswith(prefix)]
+        match = re.fullmatch(pattern, candidates[0]) if len(candidates) == 1 else None
+        if match is None:
+            return None
+        values.append(Decimal(match[1]))
+    return tuple(values)
+
+usage = read_usage(phase)
+balance = rate = assignments = "unknown"
+if usage is not None:
+    balance = "positive" if usage[0] > 0 else "zero"
+    rate = "idle" if usage[1] == 0 else "nonzero"
+    assignments = "empty" if usage[2] == 0 else "nonempty"
+print(f"Colab compute units balance {phase}={balance}")
+print(f"Colab usage rate {phase}={rate}")
+print(f"Colab usage assignments {phase}={assignments}")
+if phase == "after":
+    before = read_usage("before")
+    # A net account change is not attributable usage; suppress exact balance
+    # inference at zero and any comparison with ongoing account activity.
+    comparable = (before is not None and usage is not None and
+                  before[0] > 0 and usage[0] > 0 and
+                  before[1:] == usage[1:] == (0, 0))
+    debit = format(before[0] - usage[0], ".2f") if comparable else "unknown"
+    print(f"Colab account net debit={debit}")
+elif mode in ("v5e1", "v6e1", "v5e1-train"):
+    if (balance, rate, assignments) != ("positive", "idle", "empty"):
+        print("::error::Colab compute-unit budget gate not met; no allocation.")
+        sys.exit(2)
+PY
+  if (( parse_rc != 0 )); then
+    if (( parse_rc != 2 )); then
+      printf '%s\n' "Colab compute units balance $phase=unknown" \
+        "Colab usage rate $phase=unknown" "Colab usage assignments $phase=unknown"
+      if [[ "$phase" == after ]]; then echo "Colab account net debit=unknown"; fi
+    fi
+    return "$parse_rc"
+  fi
+  return "$rc"
+}
+
 # Use the same pinned CLI client's read-only assignment API, not the CLI's
 # local session cache. Only endpoint IDs are saved privately; never proxy tokens.
 inventory() {
@@ -145,14 +212,20 @@ PY
 
 if [[ ${1:-} == cleanup ]]; then
   # Always-run fallback for interruption or unsuccessful primary cleanup.
-  if [[ ! -f "$work/allocation-attempted" ]]; then
+  if [[ ! -f "$work/allocation-attempted" && ! -f "$work/usage-pending" ]]; then
     rm -rf -- "$work"
     exit 0
   fi
   credentials
   trap 'rm -rf -- "$work"' EXIT
-  release
-  exit 0
+  cleanup_rc=0
+  if [[ -f "$work/allocation-attempted" ]]; then
+    release || cleanup_rc=$?
+  fi
+  if [[ -f "$work/usage-pending" ]]; then
+    usage_snapshot after || true
+  fi
+  exit "$cleanup_rc"
 fi
 
 case "$MODE" in
@@ -185,6 +258,10 @@ finish() {
       exit 1
     fi
   fi
+  if [[ -f "$work/usage-pending" ]]; then
+    usage_snapshot after || true
+    rm -f "$work/usage-pending"
+  fi
   rm -rf -- "$work"
   exit "$rc"
 }
@@ -200,8 +277,8 @@ if ! timeout 60s "${cli[@]}" whoami > "$work/identity.log" 2>&1; then
   echo "::error::Google ADC identity check failed."
   exit 1
 fi
-if ! timeout 60s "${cli[@]}" usage > "$work/usage.log" 2>&1; then
-  echo "::error::Colab account usage API check failed."
+if ! usage_snapshot before; then
+  echo "::error::Colab account usage API or compute-unit budget check failed."
   exit 1
 fi
 echo "Colab authentication passed (no allocation)."
@@ -351,7 +428,7 @@ compile(payload, "<colab-payload>", "exec")
 pathlib.Path(sys.argv[1]).write_text(payload)
 PY
 fi
-touch "$work/allocation-attempted"
+touch "$work/allocation-attempted" "$work/usage-pending"
 echo "Requesting $MODE (15-minute wall limit)."
 # Override inherited policy only for this allocation command. The CLI's
 # default retries reconcile by notebook hash but may repeat a timed-out POST.
