@@ -24,6 +24,15 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - name: Audit fork workflows with pinned offline zizmor
+        uses: zizmorcore/zizmor-action@dc57e305f08a25141d9b9f7c4ce7e4d72208d732
+        with:
+          version: '1.28.0'
+          inputs: .github/workflows/fork-baseline-qualification.yml .github/workflows/fork-colab-qualification.yml
+          online-audits: 'false'
+          advanced-security: 'false'
+          token: ''
+          color: 'false'
       - run: python fork-qualification/test_colab_ci.py -v
       - run: python fork-qualification/test_public_lifecycle.py -v
       - run: python fork-qualification/test_cpu_qualification.py -v
