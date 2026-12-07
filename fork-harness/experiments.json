@@ -1,0 +1,2730 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "edithatogo/liquid-finetune",
+  "scope": {
+    "qualification_branch": "fork/tpu-baseline-qualification",
+    "register_branch": "fork/contribution-harness",
+    "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
+    "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
+    "counts": {
+      "visible_workflow_runs": 57,
+      "recorded_attempts": 58
+    },
+    "snapshot_date_local": "2026-12-07",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T02:03:28Z",
+    "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
+    "coverage": "All returned qualification runs and their recorded attempts; first attempt of the one rerun retained separately. Historical semantic observations are transcribed from the versioned ledger; not all older jobs were re-fetched. Pending records require later reconciliation. No deleted or expired evidence reconstructed.",
+    "sources": {
+      "plan": {
+        "path": "fork-harness/PLAN.md",
+        "commit_sha": "0d6f1d02dbf035d8b6e6029f8419ceedfd1e52e1",
+        "blob_sha": "072bc6302ea005bf16880f12515c7cc456c1f40a"
+      },
+      "historical_markdown": {
+        "path": "fork-harness/EXPERIMENTS.md",
+        "commit_sha": "0d6f1d02dbf035d8b6e6029f8419ceedfd1e52e1",
+        "blob_sha": "684a422faf06397f915a919f195f9d87938294bf"
+      }
+    }
+  },
+  "inputs": {
+    "native_control_lock": {
+      "commit_sha": "315510a7656ea00ebe6f7a649492244a1da30ca8",
+      "path": "fork-qualification/native-control-requirements.txt",
+      "blob_sha": "360c7b2095cafa82d82455748310f77367c119e5",
+      "packages": 65,
+      "hashes": 1424,
+      "versions": {
+        "python": "3.12",
+        "uv": "0.10.0",
+        "torch": "2.11.0+cpu",
+        "torchvision": "0.26.0+cpu",
+        "torch_tpu": "0.2.0",
+        "libtpu": "0.0.54",
+        "accelerate": "1.16.0",
+        "transformers": "5.21.0",
+        "peft": "0.22.0",
+        "safetensors": "0.8.0",
+        "trl": "1.9.0",
+        "numpy": "2.4.6",
+        "huggingface_hub": "1.33.0"
+      }
+    },
+    "tiny_lfm3": {
+      "model_id": "optimum-intel-internal-testing/tiny-random-lfm3",
+      "revision": "ee037c801258b00ba28d9af237839e33443137f9",
+      "parameters": 2068608,
+      "synthetic_rows": 6,
+      "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca"
+    },
+    "colab_cli": {
+      "version": "0.8.1",
+      "commit_sha": "e8c602a92302388b72ee2af14549ece191826757"
+    }
+  },
+  "protocols": {
+    "native_probe_v1": {
+      "hardware": "v5e1",
+      "device_count": 1,
+      "gradient_expected": 4,
+      "dependency_lock": "native_control_lock"
+    },
+    "tiny_cpu_sft_v1": {
+      "device": "cpu",
+      "dtype": "float32",
+      "optimizer_steps": 5,
+      "model": "tiny_lfm3",
+      "resume_required": false
+    },
+    "matched_resume_v1": {
+      "model": "tiny_lfm3",
+      "dependency_lock": "native_control_lock",
+      "dtype": "float32",
+      "attention": "sdpa",
+      "sequence_length": 64,
+      "batch_size": 1,
+      "seed": 42,
+      "optimizer": "adamw_torch",
+      "steps": 5,
+      "checkpoint_step": 3,
+      "resumed_steps": [
+        4,
+        5
+      ],
+      "lora": {
+        "rank": 8,
+        "alpha": 16,
+        "learning_rate": 0.0002
+      },
+      "full_learning_rate": 0.00002,
+      "rtol": 0.0001,
+      "atol": 0.000001
+    },
+    "matched_resume_peft_staging_v1": {
+      "inherits": "matched_resume_v1",
+      "adapter_deserialization_device": "cpu",
+      "training_device": "requested_device",
+      "workaround": "Instance-local PEFT load_adapter torch_device=cpu, explicit reload argument; preserve actual Trainer resume semantics.",
+      "upstream_issues": [
+        "https://github.com/huggingface/peft/issues/4242",
+        "https://github.com/safetensors/safetensors/issues/988"
+      ]
+    },
+    "peft_loader_negative_control_v1": {
+      "inherits": "matched_resume_v1",
+      "device": "cpu",
+      "mock": "peft.peft_model.infer_device -> privateuseone",
+      "expected_error": "SafetensorError",
+      "no_tpu_emulation": true
+    },
+    "cpu_regression_unspecified": {
+      "description": "CPU qualification workflow; consult exact workflow head for test protocol and prior detailed ledger."
+    }
+  },
+  "decision_heuristics": [
+    {
+      "id": "H01",
+      "match_outcomes": [
+        "cost_gate_refused",
+        "existing_runtime_refused"
+      ],
+      "decision": "Do not allocate. Resolve the explicit approval or existing-runtime condition; never stop unrelated sessions.",
+      "requires_fresh_owner_approval_for_allocation": true
+    },
+    {
+      "id": "H02",
+      "match_outcomes": [
+        "allocation_unknown",
+        "allocation_timeout",
+        "allocation_backend_unavailable",
+        "inventory_unverified"
+      ],
+      "decision": "Preserve training code and pins; reconcile live inventory using auth-only; if nonempty identify ownership, obtain separate termination approval; no automatic retries. Consider provider evidence or a separately approved availability comparison.",
+      "requires_fresh_owner_approval_for_allocation": true
+    },
+    {
+      "id": "H03",
+      "match_outcomes": [
+        "training_child_failure_unclassified",
+        "training_child_output_missing"
+      ],
+      "decision": "Improve bounded diagnostic visibility offline with a failing reproducer and passing regression; do not speculate about the training backend.",
+      "requires_fresh_owner_approval_for_allocation": true
+    },
+    {
+      "id": "H04",
+      "match_outcomes": [
+        "native_checkpoint_resume_failure"
+      ],
+      "decision": "Isolate adapter, optimizer/scheduler and RNG restoration; reuse existing dependency fixes or documented API staging; require actual device placement, exact resumed steps and unchanged parity assertions.",
+      "requires_fresh_owner_approval_for_allocation": true
+    },
+    {
+      "id": "H05",
+      "match_outcomes": [
+        "expected_red",
+        "workflow_syntax_failure"
+      ],
+      "decision": "Retain the failure and minimal reproducer, fix only demonstrated behavior, record green result at the exact receiving commit; no paid allocation to test orchestration.",
+      "requires_fresh_owner_approval_for_allocation": true
+    },
+    {
+      "id": "H06",
+      "match_outcomes": [
+        "baseline_pass",
+        "preflight_pass",
+        "auth_pass",
+        "inventory_observed",
+        "singleton_release_verified",
+        "cpu_control_pass",
+        "native_probe_pass",
+        "workflow_pass"
+      ],
+      "decision": "Advance only the demonstrated qualification boundary. A CPU, auth or smoke pass cannot satisfy native training; fresh inventory, reviewed code and separate cost approval still required.",
+      "requires_fresh_owner_approval_for_allocation": true
+    },
+    {
+      "id": "H07",
+      "match_outcomes": [
+        "pending",
+        "workflow_failure_unclassified"
+      ],
+      "decision": "Read actual job conclusions and allowlisted evidence before assigning a causal interpretation; do not treat pending or missing evidence as a pass.",
+      "requires_fresh_owner_approval_for_allocation": true
+    }
+  ],
+  "current_state": {
+    "qualification_head_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
+    "request_mode": "auth",
+    "latest_failed_attempt_id": "47731913106:1",
+    "read_only_inventory_attempt_id": "47732752509:1",
+    "inventory_observed_count": 0,
+    "inventory_observation_status": "verified",
+    "native_peft_staging_result": "not_reached",
+    "additional_hardware_authorized": false
+  },
+  "attempts": [
+    {
+      "attempt_id": "47647407416:1",
+      "run_id": 47647407416,
+      "run_attempt": 1,
+      "workflow": "Fork-only baseline qualification",
+      "kind": "Baseline",
+      "workflow_head_sha": "b776080e308bbff2f9719d5ad8a8539c77f5f928",
+      "checkout_sha": "64db0c24160b417c47f4bdf2e74b4f6ced856c5e",
+      "run_created_at_utc": "2026-12-06T12:06:38Z",
+      "attempt_started_at_utc": "2026-12-06T12:06:38Z",
+      "attempt_updated_at_utc": "2026-12-06T12:08:28Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Baseline checkout + dependency resolution",
+      "request_mode": null,
+      "protocol": null,
+      "outcome": "baseline_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "liquid_regressions_passed": 293,
+        "split_isolation_tests_passed": 12,
+        "precommit_hooks_passed": 7,
+        "dependency_packages": 65
+      },
+      "hypothesis": null,
+      "notes": "First workflow explicitly checked out reuse-only baseline, not its workflow head.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47647407416/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/b776080e308bbff2f9719d5ad8a8539c77f5f928",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47647407416/job/146075400635",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47647407416/job/146075400878"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Baseline qualification receipt — 2026-12-06"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47652251023:1",
+      "run_id": 47652251023,
+      "run_attempt": 1,
+      "workflow": ".github/workflows/fork-colab-qualification.yml",
+      "kind": "Workflow syntax",
+      "workflow_head_sha": "c4d2aca1512d79adf8a6428ef1c19218878d975d",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T12:58:38Z",
+      "attempt_started_at_utc": "2026-12-06T12:58:38Z",
+      "attempt_updated_at_utc": "2026-12-06T12:58:38Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "Initial workflow YAML failure",
+      "request_mode": null,
+      "protocol": null,
+      "outcome": "workflow_syntax_failure",
+      "failure_stage": "workflow_validation",
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "YAML failed before runner allocation.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47652251023/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c4d2aca1512d79adf8a6428ef1c19218878d975d",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Colab Actions integration receipt — 2026-12-06"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47652320783:1",
+      "run_id": 47652320783,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "a4601b89485465de509f07949de813c42d3df864",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T12:59:25Z",
+      "attempt_started_at_utc": "2026-12-06T12:59:25Z",
+      "attempt_updated_at_utc": "2026-12-06T12:59:45Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Credential-free CLI preflight",
+      "request_mode": "preflight",
+      "protocol": null,
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Credential-free CLI preflight; protected job skipped.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47652320783/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/a4601b89485465de509f07949de813c42d3df864",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47652320783/job/146090960666"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Colab Actions integration receipt — 2026-12-06"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47653638655:1",
+      "run_id": 47653638655,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "a0d15835a7e7f91481056efbaf388b75ea4ad813",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T13:12:40Z",
+      "attempt_started_at_utc": "2026-12-06T13:12:40Z",
+      "attempt_updated_at_utc": "2026-12-06T13:13:12Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: authentication / cleanup safety tests",
+      "request_mode": "preflight",
+      "protocol": null,
+      "outcome": "expected_red",
+      "failure_stage": null,
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 10,
+        "orchestration_failures": 7
+      },
+      "hypothesis": null,
+      "notes": "Authentication/cleanup safety red tests; no hardware allocation.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47653638655/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/a0d15835a7e7f91481056efbaf388b75ea4ad813",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Pre-login hardening and lean two-tier CI receipt — 2026-12-06"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47653856446:1",
+      "run_id": 47653856446,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "2f1d043a6877fbc34424dabcadd458a9f9f5bb8b",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T13:14:57Z",
+      "attempt_started_at_utc": "2026-12-06T13:14:57Z",
+      "attempt_updated_at_utc": "2026-12-06T13:15:18Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: 10 credential-free tests",
+      "request_mode": "preflight",
+      "protocol": null,
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 10
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47653856446/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/2f1d043a6877fbc34424dabcadd458a9f9f5bb8b",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Pre-login hardening and lean two-tier CI receipt — 2026-12-06"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47654315309:1",
+      "run_id": 47654315309,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "d7f458af28fe8f916904040239818ec782ab7b70",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T13:19:39Z",
+      "attempt_started_at_utc": "2026-12-06T13:19:39Z",
+      "attempt_updated_at_utc": "2026-12-06T13:20:54Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "CPU numerics, meta and graph capture",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 10,
+        "liquid_regressions_passed": 293,
+        "warnings": 16
+      },
+      "hypothesis": null,
+      "notes": "CPU eager/fullgraph and meta check; not XLA emulation.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47654315309/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/d7f458af28fe8f916904040239818ec782ab7b70",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Pre-login hardening and lean two-tier CI receipt — 2026-12-06"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47658083782:1",
+      "run_id": 47658083782,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "168c68340dc2b4a5bd2479a0e32157194084e132",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T13:58:43Z",
+      "attempt_started_at_utc": "2026-12-06T13:58:43Z",
+      "attempt_updated_at_utc": "2026-12-06T13:59:54Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for Read-only ADC authentication and usage",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47658083782/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/168c68340dc2b4a5bd2479a0e32157194084e132",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47658083814:1",
+      "run_id": 47658083814,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "168c68340dc2b4a5bd2479a0e32157194084e132",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T13:58:43Z",
+      "attempt_started_at_utc": "2026-12-06T13:58:43Z",
+      "attempt_updated_at_utc": "2026-12-06T13:59:55Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Read-only ADC authentication and usage",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "auth_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Live ADC identity and usage; initial inventory not recorded.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47658083814/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/168c68340dc2b4a5bd2479a0e32157194084e132",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47658083814/job/146109207178"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Authentication, expenditure gate and tiny LFM3 CPU training receipt — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47658711112:1",
+      "run_id": 47658711112,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T14:05:02Z",
+      "attempt_started_at_utc": null,
+      "attempt_updated_at_utc": null,
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "v6e1 request refused by expenditure gate",
+      "request_mode": "v6e1",
+      "protocol": null,
+      "outcome": "cost_gate_refused",
+      "failure_stage": "cost_gate",
+      "decision_rule_id": "H01",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": null,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Explicit expenditure gate false; no new allocation.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-06T14:05:40.1356201Z",
+          "marker": "COLAB_ALLOW_TPU: false"
+        },
+        {
+          "timestamp_utc": "2026-12-06T14:05:40.1458820Z",
+          "marker": "##[error]TPU allocation disabled; owner approval required."
+        },
+        {
+          "timestamp_utc": "2026-12-06T14:05:40.1467209Z",
+          "marker": "##[error]Process completed with exit code 1."
+        }
+      ],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47658711112/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47658711112/job/146111162641"
+        ],
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "Authentication, expenditure gate and tiny LFM3 CPU training receipt — 2026-12-07",
+          "Owner-authorized v6e1 retry and contribution pathway — 2026-12-07",
+          "v6e1 retry failure receipt — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47658711112:2",
+      "run_id": 47658711112,
+      "run_attempt": 2,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T14:05:02Z",
+      "attempt_started_at_utc": "2026-12-06T14:40:05Z",
+      "attempt_updated_at_utc": "2026-12-06T14:50:05Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "Owner-authorized rerun; allocation outcome unknown",
+      "request_mode": "v6e1",
+      "protocol": null,
+      "outcome": "allocation_unknown",
+      "failure_stage": "allocation",
+      "decision_rule_id": "H02",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": null,
+        "request_started_utc": "2026-12-06T14:40:50.9760093Z",
+        "failure_at_utc": "2026-12-06T14:50:02.7408842Z",
+        "request_elapsed_seconds": 551.765,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "unverified",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Allocation endpoint unknown. Raw failure detail lost; not retrospectively classified as timeout.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47658711112/attempts/2",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47658711112/job/146122069694"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Authentication, expenditure gate and tiny LFM3 CPU training receipt — 2026-12-07",
+          "Owner-authorized v6e1 retry and contribution pathway — 2026-12-07",
+          "v6e1 retry failure receipt — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47658711137:1",
+      "run_id": 47658711137,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T14:05:02Z",
+      "attempt_started_at_utc": "2026-12-06T14:05:02Z",
+      "attempt_updated_at_utc": "2026-12-06T14:06:18Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v6e1 request; first attempt expenditure gate, second unclassified allocation failure",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47658711137/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47660196478:1",
+      "run_id": 47660196478,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "8e62bc7f2d0be1e9388a1609721d1abca1f97c0e",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T14:19:56Z",
+      "attempt_started_at_utc": "2026-12-06T14:19:56Z",
+      "attempt_updated_at_utc": "2026-12-06T14:22:09Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Tiny LFM3 CPU SFT and reload",
+      "request_mode": null,
+      "protocol": "tiny_cpu_sft_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "training_receipt": {
+          "device": "cpu",
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+          "full": {
+            "steps": 5,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ]
+          },
+          "lora": {
+            "steps": 5,
+            "losses": [
+              22.10414695739746,
+              19.738906860351562,
+              18.385658264160156,
+              20.635251998901367,
+              23.978349685668945
+            ]
+          },
+          "checkpoint_reload": true,
+          "weight_updates": true
+        }
+      },
+      "hypothesis": null,
+      "notes": "Final saved model/adapter reload and weight updates; no explicit resumption or checkpoint-5 model reload claim.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47660196478/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/8e62bc7f2d0be1e9388a1609721d1abca1f97c0e",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47660196478/job/146115751128",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47660196478/job/146115751240"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Authentication, expenditure gate and tiny LFM3 CPU training receipt — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47703380017:1",
+      "run_id": 47703380017,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "7fd6f66fbcd29bf87c28e446699166852e51bf45",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T21:21:26Z",
+      "attempt_started_at_utc": "2026-12-06T21:21:26Z",
+      "attempt_updated_at_utc": "2026-12-06T21:22:31Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: unknown allocation and inventory diagnostics",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "expected_red",
+      "failure_stage": null,
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 16,
+        "orchestration_failures": 7
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47703380017/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/7fd6f66fbcd29bf87c28e446699166852e51bf45",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47703380017/job/146252260655"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Safe Colab diagnostic and inventory qualification — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47703650177:1",
+      "run_id": 47703650177,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "7f0d489eb2bc996003bea08d5376ad05b1b21d1c",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T21:23:56Z",
+      "attempt_started_at_utc": "2026-12-06T21:23:56Z",
+      "attempt_updated_at_utc": "2026-12-06T21:25:03Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: 16 tests; auth / inventory zero",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 16
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47703650177/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/7f0d489eb2bc996003bea08d5376ad05b1b21d1c",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47703650177/job/146253288683"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Safe Colab diagnostic and inventory qualification — 2026-12-07",
+          "Further owner-authorized diagnostic v6e1 request — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47703650178:1",
+      "run_id": 47703650178,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "7f0d489eb2bc996003bea08d5376ad05b1b21d1c",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T21:23:56Z",
+      "attempt_started_at_utc": "2026-12-06T21:23:56Z",
+      "attempt_updated_at_utc": "2026-12-06T21:25:21Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: 16 tests; auth / inventory zero",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47703650178/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/7f0d489eb2bc996003bea08d5376ad05b1b21d1c",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "Safe Colab diagnostic and inventory qualification — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47703998835:1",
+      "run_id": 47703998835,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "91df83aacf275b6d434c0caa100a07c417a5377d",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T21:27:20Z",
+      "attempt_started_at_utc": "2026-12-06T21:27:20Z",
+      "attempt_updated_at_utc": "2026-12-06T21:28:46Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v6e1 allocation timeout",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47703998835/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/91df83aacf275b6d434c0caa100a07c417a5377d",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47703998858:1",
+      "run_id": 47703998858,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "91df83aacf275b6d434c0caa100a07c417a5377d",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T21:27:20Z",
+      "attempt_started_at_utc": "2026-12-06T21:27:20Z",
+      "attempt_updated_at_utc": "2026-12-06T21:37:32Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "v6e1 allocation timeout",
+      "request_mode": "v6e1",
+      "protocol": null,
+      "outcome": "allocation_timeout",
+      "failure_stage": "allocation",
+      "decision_rule_id": "H02",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": 552,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": [
+          0,
+          0
+        ],
+        "active_count_after_release": null,
+        "release_status": "unverified",
+        "release_at_utc": null,
+        "compute_units": null,
+        "elapsed_precision": "approximate"
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "No endpoint receipt or remote markers; zero-new observations do not prove historical release.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47703998858/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/91df83aacf275b6d434c0caa100a07c417a5377d",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47703998858/job/146254385345"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Further owner-authorized diagnostic v6e1 request — 2026-12-07",
+          "v6e1 allocation timeout and bounded v5e1 screen — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47707879695:1",
+      "run_id": 47707879695,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "9d4b38a43fafccb3a989d409a067327b9b742a39",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:05:14Z",
+      "attempt_started_at_utc": "2026-12-06T22:05:14Z",
+      "attempt_updated_at_utc": "2026-12-06T22:06:23Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: explicit retry and timeout policy",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "expected_red",
+      "failure_stage": null,
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 17,
+        "orchestration_failures": 1
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47707879695/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/9d4b38a43fafccb3a989d409a067327b9b742a39",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47707879695/job/146266484646"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "v6e1 allocation timeout and bounded v5e1 screen — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47707997672:1",
+      "run_id": 47707997672,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "94904696b6ebe0833d93327fb39b0e8d32f681f4",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:06:19Z",
+      "attempt_started_at_utc": "2026-12-06T22:06:19Z",
+      "attempt_updated_at_utc": "2026-12-06T22:07:36Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v5e1 smoke, native backward and release",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47707997672/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/94904696b6ebe0833d93327fb39b0e8d32f681f4",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "v6e1 allocation timeout and bounded v5e1 screen — 2026-12-07",
+          "Native v5e1 hardware qualification and verified release — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47707997726:1",
+      "run_id": 47707997726,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "94904696b6ebe0833d93327fb39b0e8d32f681f4",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:06:19Z",
+      "attempt_started_at_utc": "2026-12-06T22:06:19Z",
+      "attempt_updated_at_utc": "2026-12-06T22:11:35Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "v5e1 smoke, native backward and release",
+      "request_mode": "v5e1",
+      "protocol": "native_probe_v1",
+      "outcome": "native_probe_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-06T22:07:17.4049779Z",
+        "failure_at_utc": null,
+        "request_elapsed_seconds": 255.05,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "verified",
+        "release_at_utc": "2026-12-06T22:11:33.7045935Z",
+        "compute_units": null,
+        "elapsed_precision": "request_to_probe_exit"
+      },
+      "metrics": {
+        "native_device_check": true,
+        "native_backward_check": true,
+        "orchestration_tests_passed": 17
+      },
+      "hypothesis": null,
+      "notes": "Accelerator and timeout/retry policy changed together; not a single-factor comparison.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47707997726/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/94904696b6ebe0833d93327fb39b0e8d32f681f4",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47707997726/job/146267001232"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "v6e1 allocation timeout and bounded v5e1 screen — 2026-12-07",
+          "Native v5e1 hardware qualification and verified release — 2026-12-07",
+          "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47708728184:1",
+      "run_id": 47708728184,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "90fc10f9a57a661be5f0033ce571b295b83c1e52",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:13:08Z",
+      "attempt_started_at_utc": "2026-12-06T22:13:08Z",
+      "attempt_updated_at_utc": "2026-12-06T22:14:24Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for Disarm successful smoke to preflight",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47708728184/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/90fc10f9a57a661be5f0033ce571b295b83c1e52",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47708728190:1",
+      "run_id": 47708728190,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "90fc10f9a57a661be5f0033ce571b295b83c1e52",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:13:08Z",
+      "attempt_started_at_utc": "2026-12-06T22:13:08Z",
+      "attempt_updated_at_utc": "2026-12-06T22:13:30Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Disarm successful smoke to preflight",
+      "request_mode": "preflight",
+      "protocol": null,
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47708728190/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/90fc10f9a57a661be5f0033ce571b295b83c1e52",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47709294863:1",
+      "run_id": 47709294863,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "8320b1aeb28f1d055d622f121f64759df541b8e5",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:18:38Z",
+      "attempt_started_at_utc": "2026-12-06T22:18:38Z",
+      "attempt_updated_at_utc": "2026-12-06T22:19:40Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: gated training mode and receipt",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "expected_red",
+      "failure_stage": null,
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 21,
+        "orchestration_failures": 3
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47709294863/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/8320b1aeb28f1d055d622f121f64759df541b8e5",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Matched LFM3 CPU training and resume gate — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47709550104:1",
+      "run_id": 47709550104,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "0c5bf44f108cc1d5d55989234d517885dbfc9d52",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:21:04Z",
+      "attempt_started_at_utc": "2026-12-06T22:21:04Z",
+      "attempt_updated_at_utc": "2026-12-06T22:22:22Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: matched CPU training and resume",
+      "request_mode": null,
+      "protocol": "matched_resume_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 21,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "checkpoint_step": 3,
+        "resumed_steps": [
+          4,
+          5
+        ]
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47709550104/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/0c5bf44f108cc1d5d55989234d517885dbfc9d52",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47709550104/job/146271778516",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47709550104/job/146271778906"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Matched LFM3 CPU training and resume gate — 2026-12-07",
+          "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47710278889:1",
+      "run_id": 47710278889,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "ab657e2226e5c24932c9387e62e6d7b3eb3689e3",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:28:12Z",
+      "attempt_started_at_utc": "2026-12-06T22:28:12Z",
+      "attempt_updated_at_utc": "2026-12-06T22:29:08Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "v5e1-train blocked by existing runtime",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_v1",
+      "outcome": "existing_runtime_refused",
+      "failure_stage": "inventory_gate",
+      "decision_rule_id": "H01",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 1,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47710278889/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ab657e2226e5c24932c9387e62e6d7b3eb3689e3",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47710278889/job/146274270684"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07",
+          "Active-runtime safety stop and read-only reconciliation — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47710278890:1",
+      "run_id": 47710278890,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "ab657e2226e5c24932c9387e62e6d7b3eb3689e3",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:28:12Z",
+      "attempt_started_at_utc": "2026-12-06T22:28:12Z",
+      "attempt_updated_at_utc": "2026-12-06T22:29:22Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v5e1-train blocked by existing runtime",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47710278890/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ab657e2226e5c24932c9387e62e6d7b3eb3689e3",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47710690411:1",
+      "run_id": 47710690411,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "c392b3ad69be40b3e66e40422b959ef721e009ce",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:32:12Z",
+      "attempt_started_at_utc": "2026-12-06T22:32:12Z",
+      "attempt_updated_at_utc": "2026-12-06T22:32:56Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Read-only inventory; one active runtime",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 1,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47710690411/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c392b3ad69be40b3e66e40422b959ef721e009ce",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Active-runtime safety stop and read-only reconciliation — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47710690545:1",
+      "run_id": 47710690545,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "c392b3ad69be40b3e66e40422b959ef721e009ce",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:32:12Z",
+      "attempt_started_at_utc": "2026-12-06T22:32:12Z",
+      "attempt_updated_at_utc": "2026-12-06T22:33:39Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for Read-only inventory; one active runtime",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47710690545/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c392b3ad69be40b3e66e40422b959ef721e009ce",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47711444246:1",
+      "run_id": 47711444246,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "575b6665babcde27bfa50f5e2774a56a18027a11",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:39:43Z",
+      "attempt_started_at_utc": "2026-12-06T22:39:43Z",
+      "attempt_updated_at_utc": "2026-12-06T22:40:21Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: singleton release safety",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "expected_red",
+      "failure_stage": null,
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Singleton release safety tests.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47711444246/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/575b6665babcde27bfa50f5e2774a56a18027a11",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized single-runtime termination and verified empty inventory — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47711546883:1",
+      "run_id": 47711546883,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "e1a92f777a3652fe689e4e3efa39f899061ef21a",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:40:43Z",
+      "attempt_started_at_utc": "2026-12-06T22:40:43Z",
+      "attempt_updated_at_utc": "2026-12-06T22:42:01Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: singleton release and verified empty inventory",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47711546883/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/e1a92f777a3652fe689e4e3efa39f899061ef21a",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "Owner-authorized single-runtime termination and verified empty inventory — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47711546895:1",
+      "run_id": 47711546895,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "e1a92f777a3652fe689e4e3efa39f899061ef21a",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:40:43Z",
+      "attempt_started_at_utc": "2026-12-06T22:40:43Z",
+      "attempt_updated_at_utc": "2026-12-06T22:41:38Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: singleton release and verified empty inventory",
+      "request_mode": "release-one",
+      "protocol": null,
+      "outcome": "singleton_release_verified",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 1,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": 0,
+        "release_status": "verified",
+        "release_at_utc": "2026-12-06T22:41:34.7020143Z",
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Owner-authorized termination of exact singleton; origin and past spend unverified.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47711546895/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/e1a92f777a3652fe689e4e3efa39f899061ef21a",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47711546895/job/146278320158"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized single-runtime termination and verified empty inventory — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47711717239:1",
+      "run_id": 47711717239,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "df08e63af7cb23ed72c709fa2348ca1dd634538a",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:42:24Z",
+      "attempt_started_at_utc": "2026-12-06T22:42:24Z",
+      "attempt_updated_at_utc": "2026-12-06T22:42:57Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Disarm completed singleton release",
+      "request_mode": "preflight",
+      "protocol": null,
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47711717239/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/df08e63af7cb23ed72c709fa2348ca1dd634538a",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47711717315:1",
+      "run_id": 47711717315,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "df08e63af7cb23ed72c709fa2348ca1dd634538a",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T22:42:24Z",
+      "attempt_started_at_utc": "2026-12-06T22:42:24Z",
+      "attempt_updated_at_utc": "2026-12-06T22:43:45Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for Disarm completed singleton release",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47711717315/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/df08e63af7cb23ed72c709fa2348ca1dd634538a",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47713709704:1",
+      "run_id": 47713709704,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "ec5729d2d452b9a91e17271d860391c404b56dea",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T23:02:19Z",
+      "attempt_started_at_utc": "2026-12-06T23:02:19Z",
+      "attempt_updated_at_utc": "2026-12-06T23:07:09Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "v5e1-train; provider allocation failure",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_v1",
+      "outcome": "allocation_backend_unavailable",
+      "failure_stage": "allocation",
+      "decision_rule_id": "H02",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-06T23:03:03.8731009Z",
+        "failure_at_utc": "2026-12-06T23:07:04.8418887Z",
+        "request_elapsed_seconds": 240.969,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": [
+          0,
+          0
+        ],
+        "active_count_after_release": null,
+        "release_status": "unverified",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Exact HTTP code not retained; no remote execution.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47713709704/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ec5729d2d452b9a91e17271d860391c404b56dea",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47713709704/job/146285160462"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized v5e1 training after singleton release — 2026-12-07",
+          "v5e1 training request failed at provisioning — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47713709714:1",
+      "run_id": 47713709714,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "ec5729d2d452b9a91e17271d860391c404b56dea",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-06T23:02:19Z",
+      "attempt_started_at_utc": "2026-12-06T23:02:19Z",
+      "attempt_updated_at_utc": "2026-12-06T23:03:51Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v5e1-train; provider allocation failure",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47713709714/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ec5729d2d452b9a91e17271d860391c404b56dea",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "Owner-authorized v5e1 training after singleton release — 2026-12-07",
+          "v5e1 training request failed at provisioning — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47720711339:1",
+      "run_id": 47720711339,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "ea49309d0828c5ff164cac0be064dfc72991b1aa",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:11:18Z",
+      "attempt_started_at_utc": "2026-12-07T00:11:18Z",
+      "attempt_updated_at_utc": "2026-12-07T00:12:14Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Read-only inventory after provisioning failure",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47720711339/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ea49309d0828c5ff164cac0be064dfc72991b1aa",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47720711339/job/146307670952"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "v5e1 training request failed at provisioning — 2026-12-07",
+          "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47720711340:1",
+      "run_id": 47720711340,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "ea49309d0828c5ff164cac0be064dfc72991b1aa",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:11:18Z",
+      "attempt_started_at_utc": "2026-12-07T00:11:18Z",
+      "attempt_updated_at_utc": "2026-12-07T00:12:41Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for Read-only inventory after provisioning failure",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47720711340/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ea49309d0828c5ff164cac0be064dfc72991b1aa",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47720995372:1",
+      "run_id": 47720995372,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "9eeacb0f539f929bd0f9baef714f4d6f56ac0d2b",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:13:51Z",
+      "attempt_started_at_utc": "2026-12-07T00:13:51Z",
+      "attempt_updated_at_utc": "2026-12-07T00:15:07Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v5e1-train; child training invocation failed",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47720995372/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/9eeacb0f539f929bd0f9baef714f4d6f56ac0d2b",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07",
+          "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47720995418:1",
+      "run_id": 47720995418,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "9eeacb0f539f929bd0f9baef714f4d6f56ac0d2b",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:13:51Z",
+      "attempt_started_at_utc": "2026-12-07T00:13:51Z",
+      "attempt_updated_at_utc": "2026-12-07T00:19:09Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "v5e1-train; child training invocation failed",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_v1",
+      "outcome": "training_child_failure_unclassified",
+      "failure_stage": "child_training",
+      "decision_rule_id": "H03",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-07T00:14:55.8058233Z",
+        "failure_at_utc": "2026-12-07T00:19:03.4285670Z",
+        "request_elapsed_seconds": 247.623,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "verified",
+        "release_at_utc": "2026-12-07T00:19:05.1266222Z",
+        "compute_units": null
+      },
+      "metrics": {
+        "native_device_check": true,
+        "native_backward_check": true
+      },
+      "hypothesis": null,
+      "notes": "Parent training_started marker only; no optimizer step verified.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47720995418/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/9eeacb0f539f929bd0f9baef714f4d6f56ac0d2b",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47720995418/job/146308590348"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07",
+          "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47724579843:1",
+      "run_id": 47724579843,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "96a1d83a8d30a60c64d8ed2544c48f1d91e41c47",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:46:01Z",
+      "attempt_started_at_utc": "2026-12-07T00:46:01Z",
+      "attempt_updated_at_utc": "2026-12-07T00:46:49Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: fixed training error receipts",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "expected_red",
+      "failure_stage": null,
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 28,
+        "orchestration_failures": 2
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47724579843/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/96a1d83a8d30a60c64d8ed2544c48f1d91e41c47",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47724742970:1",
+      "run_id": 47724742970,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "ea9f7a02de77cb8c9aa1b2ba1e58d81f4535cccf",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:47:30Z",
+      "attempt_started_at_utc": "2026-12-07T00:47:30Z",
+      "attempt_updated_at_utc": "2026-12-07T00:48:34Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: 28 tests; read-only inventory",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 28
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47724742970/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ea9f7a02de77cb8c9aa1b2ba1e58d81f4535cccf",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47724742970/job/146320465613"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07",
+          "Owner-authorized instrumented v5e1 training request — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47724743011:1",
+      "run_id": 47724743011,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "ea9f7a02de77cb8c9aa1b2ba1e58d81f4535cccf",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:47:30Z",
+      "attempt_started_at_utc": "2026-12-07T00:47:30Z",
+      "attempt_updated_at_utc": "2026-12-07T00:48:45Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: 28 tests; read-only inventory",
+      "request_mode": null,
+      "protocol": "matched_resume_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 28,
+        "liquid_regressions_passed": 293,
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47724743011/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ea9f7a02de77cb8c9aa1b2ba1e58d81f4535cccf",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07",
+          "Owner-authorized instrumented v5e1 training request — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47725093875:1",
+      "run_id": 47725093875,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "3ea798be13fb5a94f100c65c0d9a3f990bddc8ce",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:50:51Z",
+      "attempt_started_at_utc": "2026-12-07T00:50:51Z",
+      "attempt_updated_at_utc": "2026-12-07T00:52:24Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v5e1-train; child markers absent",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47725093875/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/3ea798be13fb5a94f100c65c0d9a3f990bddc8ce",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": [
+          "Owner-authorized instrumented v5e1 training request — 2026-12-07",
+          "Instrumented native training failure: child-output boundary — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47725093876:1",
+      "run_id": 47725093876,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "3ea798be13fb5a94f100c65c0d9a3f990bddc8ce",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T00:50:51Z",
+      "attempt_started_at_utc": "2026-12-07T00:50:51Z",
+      "attempt_updated_at_utc": "2026-12-07T00:55:15Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "v5e1-train; child markers absent",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_v1",
+      "outcome": "training_child_output_missing",
+      "failure_stage": "diagnostic_transport",
+      "decision_rule_id": "H03",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-07T00:51:39.6803936Z",
+        "failure_at_utc": "2026-12-07T00:55:11.7578308Z",
+        "request_elapsed_seconds": 212.077,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "verified",
+        "release_at_utc": "2026-12-07T00:55:13.1710034Z",
+        "compute_units": null
+      },
+      "metrics": {
+        "native_device_check": true,
+        "native_backward_check": true
+      },
+      "hypothesis": null,
+      "notes": "No child markers. Underlying training exception unknown.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47725093876/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/3ea798be13fb5a94f100c65c0d9a3f990bddc8ce",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47725093876/job/146321558910"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized instrumented v5e1 training request — 2026-12-07",
+          "Instrumented native training failure: child-output boundary — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47726827952:1",
+      "run_id": 47726827952,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "69397597ba3de5277580350708b547e5355e0ed4",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:06:45Z",
+      "attempt_started_at_utc": "2026-12-07T01:06:45Z",
+      "attempt_updated_at_utc": "2026-12-07T01:08:03Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for Disarm failed training to preflight",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47726827952/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/69397597ba3de5277580350708b547e5355e0ed4",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47726828014:1",
+      "run_id": 47726828014,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "69397597ba3de5277580350708b547e5355e0ed4",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:06:45Z",
+      "attempt_started_at_utc": "2026-12-07T01:06:45Z",
+      "attempt_updated_at_utc": "2026-12-07T01:07:15Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Disarm failed training to preflight",
+      "request_mode": "preflight",
+      "protocol": null,
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47726828014/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/69397597ba3de5277580350708b547e5355e0ed4",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47727575129:1",
+      "run_id": 47727575129,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "c58e914433c6a872a495d36ad08083c22a626cf5",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:13:19Z",
+      "attempt_started_at_utc": "2026-12-07T01:13:19Z",
+      "attempt_updated_at_utc": "2026-12-07T01:14:10Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: child output transport",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "expected_red",
+      "failure_stage": null,
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 32,
+        "orchestration_failures": 6
+      },
+      "hypothesis": null,
+      "notes": "Six failures across four regression tests/subtests, real synthetic child in simulated kernel stream.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47727575129/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c58e914433c6a872a495d36ad08083c22a626cf5",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47727575129/job/146329279022"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Child-process diagnostic relay qualification — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47727747782:1",
+      "run_id": 47727747782,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "c7cbac4a424d24c12712ef2a609afa73672d6f1e",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:14:53Z",
+      "attempt_started_at_utc": "2026-12-07T01:14:53Z",
+      "attempt_updated_at_utc": "2026-12-07T01:16:21Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: 32 tests; matched CPU resume",
+      "request_mode": null,
+      "protocol": "matched_resume_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 32,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47727747782/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c7cbac4a424d24c12712ef2a609afa73672d6f1e",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47727747782/job/146329834456",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47727747782/job/146329834802"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Child-process diagnostic relay qualification — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47728198791:1",
+      "run_id": 47728198791,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "67637ef0c39a36bcf5f732d1dc763c1220ff8702",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:18:47Z",
+      "attempt_started_at_utc": "2026-12-07T01:18:47Z",
+      "attempt_updated_at_utc": "2026-12-07T01:20:16Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for v5e1-train; fresh LoRA verified, resume fails",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47728198791/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/67637ef0c39a36bcf5f732d1dc763c1220ff8702",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47728198851:1",
+      "run_id": 47728198851,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "67637ef0c39a36bcf5f732d1dc763c1220ff8702",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:18:48Z",
+      "attempt_started_at_utc": "2026-12-07T01:18:48Z",
+      "attempt_updated_at_utc": "2026-12-07T01:20:53Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "v5e1-train; fresh LoRA verified, resume fails",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_v1",
+      "outcome": "native_checkpoint_resume_failure",
+      "failure_stage": "lora_resume_train",
+      "decision_rule_id": "H04",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-07T01:19:52.1398320Z",
+        "failure_at_utc": "2026-12-07T01:20:49.4729385Z",
+        "request_elapsed_seconds": 57.333,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "verified",
+        "release_at_utc": "2026-12-07T01:20:50.9948330Z",
+        "compute_units": null
+      },
+      "metrics": {
+        "native_device_check": true,
+        "native_backward_check": true,
+        "lora_fresh_verified_steps": 5,
+        "lora_fresh_finite_gradient_loss": true,
+        "lora_fresh_saved": true,
+        "checkpoint_presence_verified": true,
+        "resume_completed": false,
+        "error_class": "Other",
+        "error_category": "other",
+        "source_line": 183,
+        "child_exit_code": 1
+      },
+      "hypothesis": {
+        "code": "peft_safetensors_device_rejection",
+        "status": "matching_cpu_reproducer_not_native_confirmed",
+        "evidence_urls": [
+          "https://github.com/huggingface/peft/issues/4242",
+          "https://github.com/safetensors/safetensors/issues/988",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47730406830"
+        ]
+      },
+      "notes": "Fresh adapter weight-change comparison and full SFT not reached; no numeric native loss receipt.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47728198851/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/67637ef0c39a36bcf5f732d1dc763c1220ff8702",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47728198851/job/146331459838"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Native LoRA checkpoint restoration and temporary PEFT compatibility — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47728600769:1",
+      "run_id": 47728600769,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "9d43657e50443eb97b67a63670df403707f37339",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:22:22Z",
+      "attempt_started_at_utc": "2026-12-07T01:22:22Z",
+      "attempt_updated_at_utc": "2026-12-07T01:22:51Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Disarm LoRA resume experiment",
+      "request_mode": "preflight",
+      "protocol": null,
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47728600769/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/9d43657e50443eb97b67a63670df403707f37339",
+        "job_urls": [],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47728600812:1",
+      "run_id": 47728600812,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "9d43657e50443eb97b67a63670df403707f37339",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:22:22Z",
+      "attempt_started_at_utc": "2026-12-07T01:22:22Z",
+      "attempt_updated_at_utc": "2026-12-07T01:23:47Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for Disarm LoRA resume experiment",
+      "request_mode": null,
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47728600812/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/9d43657e50443eb97b67a63670df403707f37339",
+        "job_urls": [],
+        "record_origin": "run_metadata_and_historical_index",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47730406830:1",
+      "run_id": 47730406830,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "d36a840527cfba89be034708f0b725b889192851",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:39:13Z",
+      "attempt_started_at_utc": "2026-12-07T01:39:13Z",
+      "attempt_updated_at_utc": "2026-12-07T01:39:57Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: pinned PEFT/Safetensors out-of-tree loader rejection",
+      "request_mode": null,
+      "protocol": "peft_loader_negative_control_v1",
+      "outcome": "expected_red",
+      "failure_stage": "lora_resume_train",
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 33,
+        "orchestration_failures": 1,
+        "peft_unsupported_device_reproduced": true,
+        "error_class": "SafetensorError"
+      },
+      "hypothesis": null,
+      "notes": "Real pinned CPU trainer; mock only adapter-loader device discovery as privateuseone.",
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47730406830/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/d36a840527cfba89be034708f0b725b889192851",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47730406830/job/146338240422",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47730406830/job/146338240794"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Native LoRA checkpoint restoration and temporary PEFT compatibility — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47730624563:1",
+      "run_id": 47730624563,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "f7a193f64ac4d5489f1b04aab4719d5c48308ed8",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:41:14Z",
+      "attempt_started_at_utc": "2026-12-07T01:41:14Z",
+      "attempt_updated_at_utc": "2026-12-07T01:42:41Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: scoped CPU staging and exact resume",
+      "request_mode": null,
+      "protocol": "matched_resume_peft_staging_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_passed": 33,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true,
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        }
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47730624563/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/f7a193f64ac4d5489f1b04aab4719d5c48308ed8",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47730624563/job/146338923341",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47730624563/job/146338923743"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Native LoRA checkpoint restoration and temporary PEFT compatibility — 2026-12-07",
+          "Owner-authorized native PEFT staging qualification — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47731912990:1",
+      "run_id": 47731912990,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "93d7bb0df86afd680ac87a0914893451aa46551b",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:53:22Z",
+      "attempt_started_at_utc": "2026-12-07T01:53:22Z",
+      "attempt_updated_at_utc": "2026-12-07T01:54:50Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU staging control",
+      "request_mode": null,
+      "protocol": "matched_resume_peft_staging_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47731912990/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/93d7bb0df86afd680ac87a0914893451aa46551b",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47731912990/job/146343015021",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47731912990/job/146343015228"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized native PEFT staging qualification — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47731913106:1",
+      "run_id": 47731913106,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "93d7bb0df86afd680ac87a0914893451aa46551b",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T01:53:22Z",
+      "attempt_started_at_utc": "2026-12-07T01:53:22Z",
+      "attempt_updated_at_utc": "2026-12-07T01:58:37Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "Owner-authorized v5e1 training with PEFT CPU staging",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_peft_staging_v1",
+      "outcome": "allocation_backend_unavailable",
+      "failure_stage": "allocation",
+      "decision_rule_id": "H02",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-07T01:54:33.3503448Z",
+        "failure_at_utc": "2026-12-07T01:58:34.2763929Z",
+        "request_elapsed_seconds": 240.926,
+        "http_status": 502,
+        "probe_exit_code": 1,
+        "new_active_counts_after_failure": [
+          0,
+          0
+        ],
+        "active_count_after_release": null,
+        "release_status": "unverified",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "No remote markers; PEFT workaround untested on hardware. Both cleanup steps failed closed because endpoint unknown. Later read-only inventory is a distinct observation, not proof of historic release.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T01:54:29.6744024Z",
+          "marker": "COLAB_ALLOW_TPU: true"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:54:32.5234355Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:54:33.3089651Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:54:33.3503448Z",
+          "marker": "Requesting v5e1-train (15-minute wall limit)."
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:54:33.3504169Z",
+          "marker": "Colab allocation policy: HTTP timeout=600s, assignment retries=0"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:34.2763929Z",
+          "marker": "Colab probe exit=1"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:34.2820093Z",
+          "marker": "Colab diagnostic=allocation_backend_unavailable"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:34.2833636Z",
+          "marker": "Colab allocation HTTP status=502"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:34.3058156Z",
+          "marker": "##[error]Native TPU probe failed; no CPU fallback."
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:34.9765599Z",
+          "marker": "New active runtimes observed=0"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:34.9788006Z",
+          "marker": "##[error]Allocation endpoint unknown; inspect Colab active runtimes."
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:34.9791644Z",
+          "marker": "##[error]Process completed with exit code 1."
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:35.8104580Z",
+          "marker": "New active runtimes observed=0"
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:35.8106863Z",
+          "marker": "##[error]Allocation endpoint unknown; inspect Colab active runtimes."
+        },
+        {
+          "timestamp_utc": "2026-12-07T01:58:35.8135001Z",
+          "marker": "##[error]Process completed with exit code 1."
+        }
+      ],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47731913106/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/93d7bb0df86afd680ac87a0914893451aa46551b",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47731913106/job/146343015522",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47731913106/job/146343238045"
+        ],
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "Owner-authorized native PEFT staging qualification — 2026-12-07"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47732752445:1",
+      "run_id": 47732752445,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T02:01:15Z",
+      "attempt_started_at_utc": "2026-12-07T02:01:15Z",
+      "attempt_updated_at_utc": "2026-12-07T02:02:47Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Paired CPU control for read-only inventory reconciliation",
+      "request_mode": null,
+      "protocol": "matched_resume_peft_staging_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {},
+      "hypothesis": null,
+      "notes": null,
+      "diagnostics": [],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752445/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/4123cc68c8bd22276431e2bb64a0f7019a4a013f",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752445/job/146345655967",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752445/job/146345656388"
+        ],
+        "record_origin": "historical_ledger_and_run_metadata",
+        "historical_plan_sections": []
+      }
+    },
+    {
+      "attempt_id": "47732752509:1",
+      "run_id": 47732752509,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "4123cc68c8bd22276431e2bb64a0f7019a4a013f",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T02:01:15Z",
+      "attempt_started_at_utc": "2026-12-07T02:01:15Z",
+      "attempt_updated_at_utc": "2026-12-07T02:03:28Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Read-only inventory reconciliation after HTTP 502",
+      "request_mode": "auth",
+      "protocol": null,
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": null,
+      "notes": "Disarm failed request and query account inventory; no new allocation or termination.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T02:03:23.1744260Z",
+          "marker": "COLAB_ALLOW_TPU: true"
+        },
+        {
+          "timestamp_utc": "2026-12-07T02:03:25.6959994Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-07T02:03:26.2572308Z",
+          "marker": "Active Colab runtimes=0"
+        }
+      ],
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752509/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/4123cc68c8bd22276431e2bb64a0f7019a4a013f",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752509/job/146345656235",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47732752509/job/146346129177"
+        ],
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": []
+      }
+    }
+  ]
+}
