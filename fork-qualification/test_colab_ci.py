@@ -49,6 +49,90 @@ if command == 'run':
         print('TPU_PROBE_STAGE=PRIVATE-TEST-TOKEN')
         sys.exit(7)
     print('TPU_PROBE_OK')
+    if case.startswith('relay-'):
+        import contextlib, io, subprocess, tempfile
+
+        payload = pathlib.Path(args[args.index('--timeout') + 2]).read_text()
+        compile(payload, '<colab-payload>', 'exec')
+        # Skip the genuine hardware setup. Execute the actual generated training
+        # tail with a tiny child, keeping the production receipt validator/relay.
+        tail = payload[payload.index("print('TPU_PROBE_STAGE=training_started'"):]
+        source = pathlib.Path('fork-qualification/tiny-lfm3-control.py').read_text()
+        body = [
+            "print('TINY_LFM3_STAGE=setup', flush=True)",
+            "print('TINY_LFM3_STAGE=imports', file=sys.stderr, flush=True)",
+            "print('PRIVATE-TEST-TOKEN', flush=True)",
+            "print('TINY_LFM3_ERROR=RuntimeError: PRIVATE-TEST-TOKEN', file=sys.stderr, flush=True)",
+        ]
+        if case == 'relay-failure':
+            body += [
+                "print('TINY_LFM3_ERROR=NotImplementedError', file=sys.stderr, flush=True)",
+                "print('TINY_LFM3_ERROR_CATEGORY=unsupported_operation', flush=True)",
+                "print('TINY_LFM3_LINE=123', flush=True)",
+                "raise SystemExit(7)",
+            ]
+        elif case == 'relay-signal':
+            body += ["import signal", "os.kill(os.getpid(), signal.SIGTERM)"]
+        else:
+            result = {
+                'model_revision': 'ee037c801258b00ba28d9af237839e33443137f9',
+                'data_sha256': 'db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca',
+                'device': 'tpu', 'dtype': 'float32',
+            }
+            for name in ('lora', 'full'):
+                result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 5,
+                                'steps': 5, 'resume_start': 3, 'resumed_steps': [4, 5],
+                                'finite_gradients': True, 'checkpoint_reload': True,
+                                'weight_updates': True, 'resume_weight_updates': True,
+                                'resume_max_abs_delta': 0.0}
+            if case == 'relay-invalid':
+                result['device'] = 'PRIVATE-TEST-TOKEN'
+            line = "TINY_LFM3_RECEIPT " + json.dumps(result)
+            body += ["print(" + repr(line) + ", flush=True)"]
+            if case == 'relay-duplicate':
+                body += ["print(" + repr(line) + ", flush=True)"]
+        # Keep the exact production standard-library helpers, but replace the
+        # training entrypoint with a deterministic non-ML subprocess.
+        stub = (source.split('\\nif __name__ == "__main__":', 1)[0]
+                + '\\nif __name__ == "__main__":\\n    '
+                + '\\n    '.join(body) + '\\n')
+        # In the parent, Python's stdout is a Jupyter-like stream; inherited OS
+        # stdout/stderr bypass it. Hide those FDs to reproduce the lost markers.
+        with tempfile.TemporaryDirectory() as tmp:
+            script = str(pathlib.Path(tmp) / 'control.py')
+            work = str(pathlib.Path(tmp) / 'work')
+            tail = tail.replace(repr(source), repr(stub), 1)
+            tail = tail.replace("'/content/tiny-lfm3-control.py'", repr(script))
+            tail = tail.replace("'/content/tiny-lfm3-control'", repr(work))
+            assert repr(stub) in tail
+            capture = io.StringIO()
+            sys.stdout.flush()
+            sys.stderr.flush()
+            saved = [os.dup(1), os.dup(2)]
+            rc = 0
+            try:
+                with open(os.devnull, 'w') as sink:
+                    os.dup2(sink.fileno(), 1)
+                    os.dup2(sink.fileno(), 2)
+                    with contextlib.redirect_stdout(capture), contextlib.redirect_stderr(capture):
+                        try:
+                            exec(tail, {'pathlib': pathlib, 'subprocess': subprocess,
+                                        'python': str(pathlib.Path(tmp) / 'missing-python')
+                                        if case == 'relay-launch' else sys.executable})
+                        except SystemExit as e:
+                            rc = e.code if isinstance(e.code, int) else 1
+                        except Exception:
+                            rc = 1
+            finally:
+                for fd, original in zip((1, 2), saved):
+                    os.dup2(original, fd)
+                    os.close(original)
+            output = capture.getvalue()
+            # Assert safety at the remote kernel boundary, not just after grep.
+            if 'PRIVATE-TEST-TOKEN' in output or tmp in output:
+                sys.exit(9)
+            print(output, end='', flush=True)
+            sys.exit(rc)
     if case == 'training-error':
         print('[colab] Session READY (private-session). Executing test.py...')
         print('TPU_PROBE_STAGE=training_started')
@@ -245,6 +329,47 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint"])
         self.assertIn("Colab allocation policy: HTTP timeout=600s, assignment retries=0", self.last_output)
+
+    def test_remote_training_relay_preserves_valid_receipt_and_child_markers(self):
+        rc, calls = self.run_case("v5e1-train", case="relay-success", allow="true")
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint"])
+        for marker in ("TINY_LFM3_CHILD=script_written", "TINY_LFM3_CHILD=launched",
+                       "TINY_LFM3_STAGE=setup", "TINY_LFM3_STAGE=imports",
+                       "TINY_LFM3_CHILD_EXIT=0", "TINY_LFM3_RECEIPT ",
+                       "TPU_PROBE_STAGE=training_passed"):
+            self.assertIn(marker, self.last_output)
+
+    def test_remote_training_relay_reports_failure_exit_and_stderr(self):
+        rc, calls = self.run_case("v5e1-train", case="relay-failure", allow="true")
+        self.assertEqual(rc, 7)
+        self.assertIn("stop test-endpoint", calls)
+        for marker in ("TINY_LFM3_STAGE=setup", "TINY_LFM3_STAGE=imports",
+                       "TINY_LFM3_ERROR=NotImplementedError",
+                       "TINY_LFM3_ERROR_CATEGORY=unsupported_operation",
+                       "TINY_LFM3_LINE=123", "TINY_LFM3_CHILD_EXIT=7"):
+            self.assertIn(marker, self.last_output)
+        self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+
+    def test_remote_training_relay_reports_launch_and_signal_failures(self):
+        for case, marker in (("relay-launch", "TINY_LFM3_CHILD=launch_failed"),
+                             ("relay-signal", "TINY_LFM3_CHILD_EXIT=-15")):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("v5e1-train", case=case, allow="true")
+                self.assertNotEqual(rc, 0)
+                self.assertIn("stop test-endpoint", calls)
+                self.assertIn(marker, self.last_output)
+                self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+
+    def test_remote_training_relay_rejects_invalid_or_duplicate_receipts(self):
+        for case in ("relay-invalid", "relay-duplicate"):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("v5e1-train", case=case, allow="true")
+                self.assertNotEqual(rc, 0)
+                self.assertIn("stop test-endpoint", calls)
+                self.assertIn("TINY_LFM3_CHILD=receipt_invalid", self.last_output)
+                self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
+                self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
 
     def test_training_failure_reports_only_safe_diagnostics(self):
         rc, calls = self.run_case("v5e1-train", case="training-error", allow="true")
