@@ -204,6 +204,76 @@ class LifecycleTests(unittest.TestCase):
                 )
                 self.assertNotIn("PUBLIC_LIFECYCLE=public_release_verified", out)
 
+    def test_refusal_structured_reason_is_bounded_and_private(self):
+        def detail(domain, reason):
+            return {
+                "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                "domain": domain,
+                "reason": reason,
+                "metadata": {"private": PRIVATE},
+            }
+
+        cases = (
+            (
+                [detail("colaboratory.googleapis.com", "QUOTA_EXCEEDED")],
+                "colab", "recognized", "QUOTA_EXCEEDED", "quota",
+            ),
+            (
+                [detail("colaboratory.googleapis.com", "NO_ACCELERATOR_CAPACITY")],
+                "colab", "unrecognized", "unknown", "capacity",
+            ),
+            (
+                [detail("colaboratory.googleapis.com", "TOO_MANY_ACTIVE_RUNTIMES")],
+                "colab", "unrecognized", "unknown", "runtime_limit",
+            ),
+            (
+                [detail("colaboratory.googleapis.com", "PRIVATE_TEST_TOKEN")],
+                "colab", "unrecognized", "unknown", "unknown",
+            ),
+            (
+                [detail("googleapis.com", "SERVICE_DISABLED")],
+                "googleapis", "recognized", "SERVICE_DISABLED", "unknown",
+            ),
+            (
+                [detail("untrusted.example", "QUOTA_EXCEEDED")],
+                "other", "unrecognized", "unknown", "unknown",
+            ),
+            (
+                [detail("colaboratory.googleapis.com", "CAPACITY QUOTA")],
+                "colab", "malformed", "unknown", "unknown",
+            ),
+            (
+                [detail("colaboratory.googleapis.com", "CAPACITY_QUOTA")],
+                "colab", "unrecognized", "unknown", "ambiguous",
+            ),
+            (
+                [
+                    detail("colaboratory.googleapis.com", "QUOTA_EXCEEDED"),
+                    detail("googleapis.com", "SERVICE_DISABLED"),
+                ],
+                "unknown", "ambiguous", "unknown", "unknown",
+            ),
+            ([], "unknown", "missing", "unknown", "unknown"),
+            (PRIVATE, "unknown", "malformed", "unknown", "unknown"),
+        )
+        for details, domain, status, reason, hint in cases:
+            with (
+                self.subTest(status=status, domain=domain, hint=hint),
+                contextlib.redirect_stdout(io.StringIO()) as out,
+            ):
+                api["error_reason"]({"code": 9, "message": PRIVATE, "details": details})
+                self.assertEqual(
+                    set(out.getvalue().splitlines()),
+                    {
+                        f"PUBLIC_LIFECYCLE_ERROR_DOMAIN={domain}",
+                        f"PUBLIC_LIFECYCLE_ERROR_INFO={status}",
+                        f"PUBLIC_LIFECYCLE_REASON={reason}",
+                        f"PUBLIC_LIFECYCLE_REASON_HINT={hint}",
+                    },
+                )
+                self.assertNotIn(PRIVATE, out.getvalue())
+                self.assertNotIn("PRIVATE_TEST_TOKEN", out.getvalue())
+
     def test_ambiguous_or_conflicting_identity_never_deletes(self):
         for case in (
             "timeout",
