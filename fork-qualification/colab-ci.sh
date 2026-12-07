@@ -333,20 +333,24 @@ for name, prefix in (
     status = values[0].lower() if len(values) == 1 and values[0] in ("OK", "FAILED") else "unknown"
     print(f"Colab {name} API access={status}")
 PY
-  # Use the existing authorized session for one documented, read-only GET.
+  # Use the existing authorized session for documented, read-only GETs.
   # Keep the actual scope list, quota-project identifier and response private.
   if ! timeout 60s python - "$work/identity.log" > "$work/public-specs.log" 2>&1 <<'PY'
 import pathlib
+import runpy
 import sys
 from colab_cli.auth import AuthProvider
 from colab_cli.common import state
 
+lifecycle = runpy.run_path("fork-qualification/public-v5e1-lifecycle.py")
 lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
 scope = "unknown"
 if "Scopes:" in lines or "Scopes:        <none>" in lines:
     prefix = "  - https://www.googleapis.com/auth/colaboratory"
     scope = "full" if prefix in lines else "readonly" if prefix + ".readonly" in lines else "missing"
-quota = http = reason = eligibility = "unknown"
+quota = http = reason = public_inventory = "unknown"
+eligibility = dict.fromkeys(("v5e1", "t4"), "unknown")
+session = None
 try:
     state.auth_provider = AuthProvider.ADC
     session = state.client.session
@@ -359,13 +363,12 @@ try:
         specs = response.json().get("runtimeSpecs", [])
         if isinstance(specs, list) and all(isinstance(s, dict) and isinstance(s.get("key"), dict)
                                            for s in specs):
-            matches = [s for s in specs if s["key"].get("variant") == "VARIANT_TPU"
-                       and str(s["key"].get("accelerator", "")).lower() == "v5e1"
-                       and s["key"].get("shape") == "SHAPE_STANDARD"]
-            if not matches:
-                eligibility = "not_listed"
-            elif len(matches) == 1 and type(matches[0].get("eligible")) is bool:
-                eligibility = "eligible" if matches[0]["eligible"] else "ineligible"
+            for target in eligibility:
+                matches = [s for s in specs if lifecycle["spec_matches"](s["key"], target)]
+                if not matches:
+                    eligibility[target] = "not_listed"
+                elif len(matches) == 1 and type(matches[0].get("eligible")) is bool:
+                    eligibility[target] = "eligible" if matches[0]["eligible"] else "ineligible"
     elif isinstance(http, int):
         allowed = {"ACCESS_TOKEN_SCOPE_INSUFFICIENT", "SERVICE_DISABLED", "USER_PROJECT_DENIED",
                    "CONSUMER_INVALID", "BILLING_DISABLED", "ACCESS_TOKEN_EXPIRED",
@@ -378,18 +381,26 @@ try:
             reason = reasons.pop()
 except (Exception, SystemExit):
     pass  # optional diagnostic; unobserved values remain unknown
+if session is not None:
+    try:
+        public_inventory = "empty" if lifecycle["empty_inventory"](session) else "nonempty"
+    except (Exception, SystemExit):
+        pass  # a failed, incomplete or malformed list is not an empty inventory
 print(f"Colab granted scope={scope}")
 print(f"Colab quota project={quota}")
 print(f"Colab runtime specs HTTP={http}")
 print(f"Colab runtime specs reason={reason}")
-print(f"Colab v5e1 standard eligibility={eligibility}")
+for target, status in eligibility.items():
+    print(f"Colab {target} standard eligibility={status}")
+print(f"Colab public inventory={public_inventory}")
 PY
   then
     printf '%s\n' 'Colab granted scope=unknown' 'Colab quota project=unknown' \
       'Colab runtime specs HTTP=unknown' 'Colab runtime specs reason=unknown' \
-      'Colab v5e1 standard eligibility=unknown'
+      'Colab v5e1 standard eligibility=unknown' 'Colab t4 standard eligibility=unknown' \
+      'Colab public inventory=unknown'
   else
-    grep -Ex 'Colab granted scope=(full|readonly|missing|unknown)|Colab quota project=(present|absent|unknown)|Colab runtime specs HTTP=([1-5][0-9]{2}|unknown)|Colab runtime specs reason=(none|unknown|ACCESS_TOKEN_SCOPE_INSUFFICIENT|SERVICE_DISABLED|USER_PROJECT_DENIED|CONSUMER_INVALID|BILLING_DISABLED|ACCESS_TOKEN_EXPIRED|API_KEY_SERVICE_BLOCKED|RESOURCE_USAGE_RESTRICTION_VIOLATED|RATE_LIMIT_EXCEEDED|QUOTA_EXCEEDED|SERVICE_NOT_VISIBLE)|Colab v5e1 standard eligibility=(eligible|ineligible|not_listed|unknown)' "$work/public-specs.log"
+    grep -Ex 'Colab granted scope=(full|readonly|missing|unknown)|Colab quota project=(present|absent|unknown)|Colab runtime specs HTTP=([1-5][0-9]{2}|unknown)|Colab runtime specs reason=(none|unknown|ACCESS_TOKEN_SCOPE_INSUFFICIENT|SERVICE_DISABLED|USER_PROJECT_DENIED|CONSUMER_INVALID|BILLING_DISABLED|ACCESS_TOKEN_EXPIRED|API_KEY_SERVICE_BLOCKED|RESOURCE_USAGE_RESTRICTION_VIOLATED|RATE_LIMIT_EXCEEDED|QUOTA_EXCEEDED|SERVICE_NOT_VISIBLE)|Colab (v5e1|t4) standard eligibility=(eligible|ineligible|not_listed|unknown)|Colab public inventory=(empty|nonempty|unknown)' "$work/public-specs.log"
   fi
   exit 0
 fi

@@ -284,7 +284,7 @@ class ProtectedCommandTests(unittest.TestCase):
                 "    if case == 'api-bad-response': return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': 'PRIVATE-TEST-TOKEN'})\n"
                 "    specs = [] if case == 'api-unlisted' else [{'key': {'variant': 'VARIANT_TPU', 'accelerator': 'V5E1', 'shape': 'SHAPE_STANDARD'}, 'eligible': case != 'api-ineligible'}]\n"
                 "    if case != 'api-unlisted':\n"
-                "        t4 = {'key': {'variant': 'VARIANT_GPU', 'accelerator': 'T4', 'shape': 'SHAPE_HIGH_MEMORY' if case == 'api-t4-wrong-shape' else 'SHAPE_STANDARD'}, 'eligible': case != 'api-t4-ineligible'}\n"
+                "        t4 = {'key': {'variant': 'VARIANT_GPU', 'accelerator': 'T4', 'shape': 'SHAPE_HIGHMEM' if case == 'api-t4-wrong-shape' else 'SHAPE_STANDARD'}, 'eligible': case != 'api-t4-ineligible'}\n"
                 "        specs.append(t4)\n"
                 "        if case == 'api-t4-duplicate': specs.append(t4.copy())\n"
                 "    return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': specs})\n"
@@ -405,7 +405,14 @@ class ProtectedCommandTests(unittest.TestCase):
         rc, calls = self.run_case("auth")
         self.assertEqual(rc, 0)
         self.assertEqual(
-            calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+            calls,
+            [
+                "whoami",
+                "usage",
+                "test-public-api",
+                "public-specs-get",
+                "public-inventory-get",
+            ],
         )
         self.assertIn("Colab public API access=ok", self.last_output)
         self.assertIn("Colab tunnel API access=ok", self.last_output)
@@ -420,7 +427,14 @@ class ProtectedCommandTests(unittest.TestCase):
                 rc, calls = self.run_case("auth", case=case)
                 self.assertEqual(rc, 0)
                 self.assertEqual(
-                    calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+                    calls,
+                    [
+                        "whoami",
+                        "usage",
+                        "test-public-api",
+                        "public-specs-get",
+                        "public-inventory-get",
+                    ],
                 )
                 self.assertIn(f"Colab public API access={public}", self.last_output)
                 self.assertIn(f"Colab tunnel API access={tunnel}", self.last_output)
@@ -449,7 +463,14 @@ class ProtectedCommandTests(unittest.TestCase):
                 rc, calls = self.run_case("auth", case=case)
                 self.assertEqual(rc, 0)
                 self.assertEqual(
-                    calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+                    calls,
+                    [
+                        "whoami",
+                        "usage",
+                        "test-public-api",
+                        "public-specs-get",
+                        "public-inventory-get",
+                    ],
                 )
                 for field, value in (
                     ("Colab granted scope", scope),
@@ -481,17 +502,34 @@ class ProtectedCommandTests(unittest.TestCase):
                 self.assertEqual(rc, 0)
                 self.assertEqual(
                     calls,
-                    ["whoami", "usage", "test-public-api", "public-specs-get", "public-inventory-get"],
+                    [
+                        "whoami",
+                        "usage",
+                        "test-public-api",
+                        "public-specs-get",
+                        "public-inventory-get",
+                    ],
                 )
-                self.assertIn(f"Colab public inventory={inventory_status}", self.last_output)
-                self.assertIn(f"Colab t4 standard eligibility={t4_status}", self.last_output)
+                self.assertIn(
+                    f"Colab public inventory={inventory_status}", self.last_output
+                )
+                self.assertIn(
+                    f"Colab t4 standard eligibility={t4_status}", self.last_output
+                )
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
 
     def test_read_only_auth_reports_server_inventory(self):
         rc, calls = self.run_case("auth", case="active-existing")
         self.assertEqual(rc, 0)
         self.assertEqual(
-            calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+            calls,
+            [
+                "whoami",
+                "usage",
+                "test-public-api",
+                "public-specs-get",
+                "public-inventory-get",
+            ],
         )
         self.assertIn("Active Colab runtimes=1", self.last_output)
 
