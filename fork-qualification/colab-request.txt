@@ -1,1 +1,1 @@
-auth
+cpu-public-smoke
