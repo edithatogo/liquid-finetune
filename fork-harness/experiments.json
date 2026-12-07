@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 125,
-      "recorded_attempts": 127
+      "visible_workflow_runs": 127,
+      "recorded_attempts": 129
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T13:42:54Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T13:44:44Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "125 runs/127 attempts, PR #4 receiving qualification completed successfully; no V6E1 public allocation yet.",
+    "coverage": "125 runs/127 attempts plus V6E1 and disarm auth requests; outcomes pending.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,7 +30,7 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T13:42:54Z",
+    "reconciled_at_utc": "2026-12-07T13:44:44Z",
     "inventory_pages": [
       {
         "page": 1,
@@ -416,6 +416,10 @@
       "inherits": "fork_alternate_gpu_smoke_cpu_v1",
       "scope": "Explicit V6E1 public smoke and read-only eligibility, unchanged native probe and hash pin, exact target, existing protected limits and cleanup; no legacy retry, training or fallback.",
       "hardware_tested": false
+    },
+    "public_v6e1_native_smoke_v1": {
+      "inherits": "public_device_smoke_v1",
+      "scope": "One separately owner-requested standard V6E1 public native probe using exact pinned lock and existing 180s kernel/10m probe limits. One create, no retry, no training or other accelerator."
     }
   },
   "decision_heuristics": [
@@ -498,7 +502,7 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
+    "qualification_head_sha": "300d22be1316ea40d48b00d3e1582654901f51d1",
     "request_mode": "auth",
     "latest_failed_attempt_id": "47832298788:1",
     "read_only_inventory_attempt_id": "47832345689:1",
@@ -514,7 +518,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "One explicitly scoped V6E1 public native smoke with fresh runtime-spec eligibility, budget, both inventory and exact ownership checks; no retry, training or fallback.",
+    "next_experiment": "Reconcile in-flight V6E1 and serialized read-only auth; no additional allocation pending outcome and verified inventory.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -764,15 +768,17 @@
     "new_smoke_authorization": {
       "scope": "Owner asks to proceed with L4 recommendation and test V6E1. One explicit standard L4 public smoke and, separately, one public standard V6E1 native smoke after code qualification and fresh eligibility/budget/empty inventories; no automatic retry, substitution, training, changed limits or upstream publication. Stop on ambiguous ownership/release.",
       "l4_attempt_id": "47832298788:1",
-      "v6e1_attempt_id": null,
+      "v6e1_attempt_id": "47833728138:1",
       "l4_consumed": true,
-      "v6e1_consumed": false
+      "v6e1_consumed": true
     },
     "public_v6e1_smoke": {
-      "status": "merged_cpu_tested_live_unverified",
+      "status": "request_submitted_result_pending",
       "source_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
       "pr_number": 4,
-      "attempt_id": null
+      "attempt_id": "47833728138:1",
+      "request_sha": "914abdbe03783680ac80980ccc51017501608274",
+      "disarm_sha": "300d22be1316ea40d48b00d3e1582654901f51d1"
     }
   },
   "attempts": [
@@ -11090,6 +11096,118 @@
         "record_origin": "current_run_job_metadata_and_reviewed_GREEN_logs",
         "historical_plan_sections": [
           "TPU-04 — PR #4 V6E1 public native smoke"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47833728138:1",
+      "run_id": 47833728138,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "914abdbe03783680ac80980ccc51017501608274",
+      "checkout_sha": "914abdbe03783680ac80980ccc51017501608274",
+      "run_created_at_utc": "2026-12-07T13:43:49Z",
+      "attempt_started_at_utc": "2026-12-07T13:43:49Z",
+      "attempt_updated_at_utc": "2026-12-07T13:44:44Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "One owner-scoped standard V6E1 public native smoke",
+      "request_mode": "v6e1-public-smoke",
+      "protocol": "public_v6e1_native_smoke_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": null,
+      "allocation": {
+        "request_sent": null,
+        "release_status": "unverified",
+        "compute_units": null
+      },
+      "metrics": {
+        "jobs": [
+          {
+            "name": "preflight",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "colab",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "actual_billed_compute_units": null
+      },
+      "hypothesis": "Public route may provision V6E1 and execute native backward where legacy route timed out.",
+      "notes": "Pending receipt; do not infer actual allocation or cost from request-file commit.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 46
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47833728138/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/914abdbe03783680ac80980ccc51017501608274",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47833728138/job/146679038942",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47833728138/job/146679556120"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/914abdbe03783680ac80980ccc51017501608274/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_pending_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — V6E1 public native smoke experiment"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47833780817:1",
+      "run_id": 47833780817,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "300d22be1316ea40d48b00d3e1582654901f51d1",
+      "checkout_sha": "300d22be1316ea40d48b00d3e1582654901f51d1",
+      "run_created_at_utc": "2026-12-07T13:44:07Z",
+      "attempt_started_at_utc": "2026-12-07T13:44:07Z",
+      "attempt_updated_at_utc": "2026-12-07T13:44:11Z",
+      "status": "pending",
+      "conclusion": null,
+      "purpose": "Disarm V6E1 and verify read-only inventory and eligibility",
+      "request_mode": "auth",
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": null,
+      "allocation": {
+        "request_sent": false,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "jobs": [],
+        "actual_billed_compute_units": null
+      },
+      "hypothesis": "Verify account state after request; no mutation.",
+      "notes": "Pending receipt; do not infer actual allocation or cost from request-file commit.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47833780817/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/300d22be1316ea40d48b00d3e1582654901f51d1",
+        "job_urls": [],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/300d22be1316ea40d48b00d3e1582654901f51d1/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_pending_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — V6E1 public native smoke experiment"
         ]
       }
     }
