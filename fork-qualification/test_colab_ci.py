@@ -554,7 +554,7 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(cleanup.count(mapping), 1)
 
     def test_hardware_rerun_refuses_before_credentials(self):
-        for mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public"):
+        for mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public", "cpu-public-smoke", "t4-public-smoke", "v5e1-public-smoke"):
             with self.subTest(mode=mode):
                 rc, calls = self.run_case(mode, allow="true", attempt="2")
                 self.assertNotEqual(rc, 0)
