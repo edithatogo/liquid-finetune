@@ -11,9 +11,9 @@
       "recorded_attempts": 127
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T13:41:13Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T13:42:54Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "122 runs/124 attempts plus three PR #4 green/receiving runs; receiving in_progress/null; no V6E1 allocation yet.",
+    "coverage": "125 runs/127 attempts, PR #4 receiving qualification completed successfully; no V6E1 public allocation yet.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,7 +30,7 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T13:41:13Z",
+    "reconciled_at_utc": "2026-12-07T13:42:54Z",
     "inventory_pages": [
       {
         "page": 1,
@@ -507,14 +507,14 @@
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
     "inventory_observed_at_utc": "2026-12-07T13:38:45.7392758Z",
-    "latest_cpu_attempt_id": "47830210582:1",
+    "latest_cpu_attempt_id": "47833247397:1",
     "latest_failed_native_attempt_id": "47792930251:1",
-    "qualified_source_sha": "a956c023d154f09856c2757a158706b349361b8e",
+    "qualified_source_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
     "cpu_source_reuse_preflight_attempt_id": "47809802980:1",
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "One owner-scoped V6E1 public native smoke after receiving CPU proof, exact standard spec, fresh budget and empty inventory; then disarm and reconcile. No GPU fallback or native training.",
+    "next_experiment": "One explicitly scoped V6E1 public native smoke with fresh runtime-spec eligibility, budget, both inventory and exact ownership checks; no retry, training or fallback.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -689,8 +689,8 @@
         "47832837290:1"
       ],
       "receiving_run": "47833247397:1",
-      "receiving_status": "in_progress",
-      "receiving_conclusion": null
+      "receiving_status": "completed",
+      "receiving_conclusion": "success"
     },
     "harness_receiving_verification": {
       "source_sha": "19ee5f98a079fc846c97e1f523665d68799247f0",
@@ -11038,36 +11038,43 @@
       "checkout_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
       "run_created_at_utc": "2026-12-07T13:41:09Z",
       "attempt_started_at_utc": "2026-12-07T13:41:09Z",
-      "attempt_updated_at_utc": "2026-12-07T13:41:13Z",
-      "status": "in_progress",
-      "conclusion": null,
+      "attempt_updated_at_utc": "2026-12-07T13:42:54Z",
+      "status": "completed",
+      "conclusion": "success",
       "purpose": "TPU-04: V6E1 public smoke implementation and receiving qualification",
       "request_mode": null,
       "protocol": "fork_public_v6e1_smoke_cpu_v1",
-      "outcome": "pending_receiving_qualification",
+      "outcome": "cpu_control_pass",
       "failure_stage": null,
-      "decision_rule_id": null,
+      "decision_rule_id": "H06",
       "allocation": null,
       "metrics": {
         "jobs": [
           {
             "name": "native-control-install",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "name": "existing-regressions",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
-        "hardware_tested": false
+        "hardware_tested": false,
+        "orchestration_tests_passed": 45,
+        "public_lifecycle_tests_passed": 11,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293
       },
       "hypothesis": "Existing public lifecycle can run exact V6E1 native probe without changing safety bounds.",
-      "notes": "Receiving push in_progress/null; no request-file change or allocation.",
+      "notes": "Receiving push after PR #4 completed successfully; no Colab allocation.",
       "diagnostics": [],
       "timing": {
-        "job_wall_seconds": {},
+        "job_wall_seconds": {
+          "native-control-install": 49,
+          "existing-regressions": 103
+        },
         "billable_minutes": null,
         "compute_units": null
       },
