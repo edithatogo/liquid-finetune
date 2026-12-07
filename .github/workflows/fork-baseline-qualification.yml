@@ -70,6 +70,10 @@ jobs:
               assert kernel(torch.empty(6, 8), torch.empty(16, 8), None, torch.empty(6, dtype=torch.long)).shape == ()
           print("CPU fullgraph forward/backward and meta shape checks passed; not TPU emulation.")
           PY
+      - name: Characterize installed Trainer generic RNG checkpoint dispatch (CPU only)
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: .native-control/bin/python fork-qualification/trainer-rng-repro.py
       - name: Validate existing TRL CLI options without training
         run: |
           .native-control/bin/python - <<'PY'
