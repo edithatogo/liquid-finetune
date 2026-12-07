@@ -40,7 +40,46 @@
         "page": 2,
         "returned_runs": 0
       }
-    ]
+    ],
+    "job_wall_time_reconciliation": {
+      "date_local": "2026-12-07",
+      "snapshot_attempt_count": 102,
+      "backfilled_attempts": 58,
+      "method": "For the 58 previously missing attempts, read each Actions attempt's jobs endpoint; subtract started_at from completed_at for jobs assigned a runner, excluding skipped jobs and reused earlier-attempt jobs. Empty job map means no executed job. Retain 44 previously recorded job maps. Wall time is aggregate runner time, not billable minutes, vCPU-hours or accelerator time.",
+      "source_url_template": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs/{run_id}/attempts/{run_attempt}/jobs?per_page=100",
+      "executed_jobs": 183,
+      "runner_wall_seconds": 10765,
+      "by_job": {
+        "existing-regressions": {
+          "jobs": 51,
+          "seconds": 3251
+        },
+        "native-control-resolution": {
+          "jobs": 1,
+          "seconds": 9
+        },
+        "preflight": {
+          "jobs": 43,
+          "seconds": 1282
+        },
+        "native-control-install": {
+          "jobs": 50,
+          "seconds": 2414
+        },
+        "colab": {
+          "jobs": 33,
+          "seconds": 3686
+        },
+        "evidence-and-privacy": {
+          "jobs": 3,
+          "seconds": 70
+        },
+        "pre-commit": {
+          "jobs": 2,
+          "seconds": 53
+        }
+      }
+    }
   },
   "inputs": {
     "native_control_lock": {
@@ -491,7 +530,7 @@
       "account_net_debit_cu": null,
       "exact_balance_published": false
     },
-    "cost_observability_status": "live public lifecycle pre/post usage verified; account debit 0.00 CU at measurement, attribution and delayed billing unknown",
+    "cost_observability_status": "Three public allocation requests recorded immediate net debit 0.00 CU at 0.01 CU precision; ten legacy request debits and all runtime-attributed billed CU remain unknown. No spend inferred from runner wall time.",
     "public_lifecycle_authorization": {
       "scope": "one deliberate standard V5E1 public API create/get/delete lifecycle experiment only; no remote training or second VM",
       "recorded_date_local": "2026-12-07",
@@ -645,6 +684,14 @@
         "historical_plan_sections": [
           "Baseline qualification receipt — 2026-12-06"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 107,
+          "native-control-resolution": 9
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -679,6 +726,11 @@
         "historical_plan_sections": [
           "Colab Actions integration receipt — 2026-12-06"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -715,6 +767,13 @@
         "historical_plan_sections": [
           "Colab Actions integration receipt — 2026-12-06"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 17
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -752,6 +811,13 @@
         "historical_plan_sections": [
           "Pre-login hardening and lean two-tier CI receipt — 2026-12-06"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 7
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -788,6 +854,13 @@
         "historical_plan_sections": [
           "Pre-login hardening and lean two-tier CI receipt — 2026-12-06"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 18
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -826,6 +899,14 @@
         "historical_plan_sections": [
           "Pre-login hardening and lean two-tier CI receipt — 2026-12-06"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 72,
+          "native-control-install": 35
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -858,6 +939,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 68,
+          "native-control-install": 29
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -894,6 +983,14 @@
         "historical_plan_sections": [
           "Authentication, expenditure gate and tiny LFM3 CPU training receipt — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 22,
+          "colab": 25
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -960,6 +1057,14 @@
         ],
         "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/fcce5bacf4c32c66aa0b2c03d330dbda2c03c89f/.github/workflows/fork-colab-qualification.yml",
         "workflow_blob_sha": "f1c3ea8caa83c03a9e87ab72b03960e5690cd041"
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 18,
+          "colab": 16
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1011,6 +1116,13 @@
           "Owner-authorized v6e1 retry and contribution pathway — 2026-12-07",
           "v6e1 retry failure receipt — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "colab": 571
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1043,6 +1155,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 72,
+          "native-control-install": 28
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1107,6 +1227,14 @@
         "historical_plan_sections": [
           "Authentication, expenditure gate and tiny LFM3 CPU training receipt — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 54,
+          "existing-regressions": 76
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1146,6 +1274,14 @@
         "historical_plan_sections": [
           "Safe Colab diagnostic and inventory qualification — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 13,
+          "native-control-install": 61
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1198,6 +1334,14 @@
           "Safe Colab diagnostic and inventory qualification — 2026-12-07",
           "Further owner-authorized diagnostic v6e1 request — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 31,
+          "colab": 31
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1232,6 +1376,14 @@
         "historical_plan_sections": [
           "Safe Colab diagnostic and inventory qualification — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 50,
+          "existing-regressions": 83
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1264,6 +1416,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 53,
+          "existing-regressions": 83
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1318,6 +1478,14 @@
           "Further owner-authorized diagnostic v6e1 request — 2026-12-07",
           "v6e1 allocation timeout and bounded v5e1 screen — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 27,
+          "colab": 579
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1357,6 +1525,14 @@
         "historical_plan_sections": [
           "v6e1 allocation timeout and bounded v5e1 screen — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 10,
+          "native-control-install": 66
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1392,6 +1568,14 @@
           "v6e1 allocation timeout and bounded v5e1 screen — 2026-12-07",
           "Native v5e1 hardware qualification and verified release — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 74,
+          "native-control-install": 55
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1448,6 +1632,14 @@
           "Native v5e1 hardware qualification and verified release — 2026-12-07",
           "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 24,
+          "colab": 287
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1480,6 +1672,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 73,
+          "native-control-install": 53
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1512,6 +1712,13 @@
         "job_urls": [],
         "record_origin": "historical_ledger_and_run_metadata",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 19
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1549,6 +1756,14 @@
         "historical_plan_sections": [
           "Matched LFM3 CPU training and resume gate — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 13,
+          "native-control-install": 58
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1598,6 +1813,14 @@
           "Matched LFM3 CPU training and resume gate — 2026-12-07",
           "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 75,
+          "native-control-install": 40
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1648,6 +1871,14 @@
           "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07",
           "Active-runtime safety stop and read-only reconciliation — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 30,
+          "colab": 20
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1682,6 +1913,14 @@
         "historical_plan_sections": [
           "Owner-authorized native v5e1 tiny LFM3 training and resume request — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 51,
+          "existing-regressions": 68
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1729,6 +1968,14 @@
         "historical_plan_sections": [
           "Active-runtime safety stop and read-only reconciliation — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 19,
+          "colab": 20
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1761,6 +2008,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 83,
+          "native-control-install": 43
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1795,6 +2050,14 @@
         "historical_plan_sections": [
           "Owner-authorized single-runtime termination and verified empty inventory — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 36,
+          "existing-regressions": 10
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1829,6 +2092,14 @@
         "historical_plan_sections": [
           "Owner-authorized single-runtime termination and verified empty inventory — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 48,
+          "existing-regressions": 74
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1878,6 +2149,14 @@
         "historical_plan_sections": [
           "Owner-authorized single-runtime termination and verified empty inventory — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 29,
+          "colab": 20
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1910,6 +2189,13 @@
         "job_urls": [],
         "record_origin": "historical_ledger_and_run_metadata",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 30
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1942,6 +2228,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 78,
+          "native-control-install": 47
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -1995,6 +2289,14 @@
           "Owner-authorized v5e1 training after singleton release — 2026-12-07",
           "v5e1 training request failed at provisioning — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 20,
+          "colab": 264
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2030,6 +2332,14 @@
           "Owner-authorized v5e1 training after singleton release — 2026-12-07",
           "v5e1 training request failed at provisioning — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 47,
+          "existing-regressions": 90
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2080,6 +2390,14 @@
           "v5e1 training request failed at provisioning — 2026-12-07",
           "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 30,
+          "colab": 19
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2114,6 +2432,14 @@
         "historical_plan_sections": [
           "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 79,
+          "native-control-install": 48
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2149,6 +2475,14 @@
           "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07",
           "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 50,
+          "existing-regressions": 73
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2202,6 +2536,14 @@
           "Owner-authorized v5e1 retry after manual session cleanup — 2026-12-07",
           "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 33,
+          "colab": 277
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2239,6 +2581,14 @@
         "historical_plan_sections": [
           "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 45,
+          "existing-regressions": 9
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2291,6 +2641,14 @@
           "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07",
           "Owner-authorized instrumented v5e1 training request — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 34,
+          "colab": 23
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2331,6 +2689,14 @@
           "First native tiny LFM3 control failure and safe diagnostic receipts — 2026-12-07",
           "Owner-authorized instrumented v5e1 training request — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 71,
+          "native-control-install": 40
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2366,6 +2732,14 @@
           "Owner-authorized instrumented v5e1 training request — 2026-12-07",
           "Instrumented native training failure: child-output boundary — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 90,
+          "native-control-install": 44
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2419,6 +2793,14 @@
           "Owner-authorized instrumented v5e1 training request — 2026-12-07",
           "Instrumented native training failure: child-output boundary — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 27,
+          "colab": 231
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2451,6 +2833,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 76,
+          "native-control-install": 47
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2483,6 +2873,13 @@
         "job_urls": [],
         "record_origin": "historical_ledger_and_run_metadata",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 27
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2522,6 +2919,14 @@
         "historical_plan_sections": [
           "Child-process diagnostic relay qualification — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 13,
+          "native-control-install": 47
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2565,6 +2970,14 @@
         "historical_plan_sections": [
           "Child-process diagnostic relay qualification — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 84,
+          "native-control-install": 43
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2597,6 +3010,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 45,
+          "existing-regressions": 85
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2668,6 +3089,14 @@
         ],
         "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/67637ef0c39a36bcf5f732d1dc763c1220ff8702/.github/workflows/fork-colab-qualification.yml",
         "workflow_blob_sha": "e39b473025b104c9c445817b07be867843a180bd"
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 33,
+          "colab": 86
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2700,6 +3129,13 @@
         "job_urls": [],
         "record_origin": "historical_ledger_and_run_metadata",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 26
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2732,6 +3168,14 @@
         "job_urls": [],
         "record_origin": "run_metadata_and_historical_index",
         "historical_plan_sections": []
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 52,
+          "existing-regressions": 82
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2774,6 +3218,14 @@
         "historical_plan_sections": [
           "Native LoRA checkpoint restoration and temporary PEFT compatibility — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 13,
+          "native-control-install": 42
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2880,6 +3332,14 @@
           "Native LoRA checkpoint restoration and temporary PEFT compatibility — 2026-12-07",
           "Owner-authorized native PEFT staging qualification — 2026-12-07"
         ]
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 84,
+          "native-control-install": 44
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -2921,6 +3381,14 @@
         ],
         "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/93d7bb0df86afd680ac87a0914893451aa46551b/.github/workflows/fork-baseline-qualification.yml",
         "workflow_blob_sha": "98f8279d77d654e9f6779156584392e2843b5a50"
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 85,
+          "native-control-install": 48
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -3037,6 +3505,14 @@
         ],
         "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/93d7bb0df86afd680ac87a0914893451aa46551b/.github/workflows/fork-colab-qualification.yml",
         "workflow_blob_sha": "e39b473025b104c9c445817b07be867843a180bd"
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 39,
+          "colab": 270
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -3155,6 +3631,14 @@
         "historical_plan_sections": [],
         "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/4123cc68c8bd22276431e2bb64a0f7019a4a013f/.github/workflows/fork-baseline-qualification.yml",
         "workflow_blob_sha": "98f8279d77d654e9f6779156584392e2843b5a50"
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 53,
+          "existing-regressions": 81
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
@@ -3218,6 +3702,14 @@
         "historical_plan_sections": [],
         "workflow_url": "https://github.com/edithatogo/liquid-finetune/blob/4123cc68c8bd22276431e2bb64a0f7019a4a013f/.github/workflows/fork-colab-qualification.yml",
         "workflow_blob_sha": "e39b473025b104c9c445817b07be867843a180bd"
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 27,
+          "colab": 26
+        },
+        "billable_minutes": null,
+        "compute_units": null
       }
     },
     {
