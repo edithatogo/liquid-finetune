@@ -3,6 +3,7 @@ name: Fork-only CPU qualification
 on:
   push:
     branches: [fork/tpu-baseline-qualification]
+    paths-ignore: [fork-qualification/colab-request.txt]
   pull_request:
     branches: [fork/tpu-baseline-qualification]
 

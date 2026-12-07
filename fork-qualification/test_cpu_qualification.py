@@ -66,12 +66,17 @@ class CpuQualificationTests(unittest.TestCase):
             if args[:2] == ["gh", "api"]:
                 calls.append(args)
                 self.assertIn("--paginate", args)
-                self.assertIn("--slurp", args)
+                self.assertIn("--jq", args)
                 endpoint = args[-1]
                 if "/actions/workflows/" in endpoint:
-                    return json.dumps(runs if runs is not None else [{"workflow_runs": [self.run]}])
-                self.assertIn("/actions/runs/101/attempts/2/jobs", endpoint)
-                return json.dumps(jobs if jobs is not None else [{"jobs": self.jobs}])
+                    pages = runs if runs is not None else [{"workflow_runs": [self.run]}]
+                    key = "workflow_runs"
+                else:
+                    self.assertIn("/actions/runs/101/attempts/2/jobs", endpoint)
+                    pages = jobs if jobs is not None else [{"jobs": self.jobs}]
+                    key = "jobs"
+                self.assertEqual(args[args.index("--jq") + 1], f".{key}[] | @json")
+                return "\n".join(json.dumps(item) for page in pages for item in page[key])
             return original(args, **kwargs)
 
         # Real Git history and diff, fake only the read-only GitHub API.
@@ -155,7 +160,9 @@ class CpuQualificationTests(unittest.TestCase):
 class WorkflowGateTests(unittest.TestCase):
     def test_hardware_preflight_requires_cpu_evidence(self):
         workflow = SCRIPT.parents[1] / ".github/workflows/fork-colab-qualification.yml"
-        self.assertIn("check-cpu-qualification.py", workflow.read_text())
+        text = workflow.read_text()
+        self.assertIn("check-cpu-qualification.py", text)
+        self.assertIn("steps.request.outputs.mode != 'auth' && steps.request.outputs.mode != 'release-one'", text)
 
 
 if __name__ == "__main__":
