@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 99,
-      "recorded_attempts": 101
+      "visible_workflow_runs": 100,
+      "recorded_attempts": 102
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T11:43:01Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T12:02:13Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "99 visible runs / 101 attempts, all terminal, including initial failed PR checks, corrected PR checks and merged receiving qualification. PR checkout SHAs from checkout logs; workflow path/head immutable. No historical billing inference.",
+    "coverage": "100 visible runs/102 attempts, all terminal; expanded existing harness receiving push and actual scan retained. No new hardware or PR activity.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,11 +30,11 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T11:43:01Z",
+    "reconciled_at_utc": "2026-12-07T12:02:13Z",
     "inventory_pages": [
       {
         "page": 1,
-        "returned_runs": 99
+        "returned_runs": 100
       },
       {
         "page": 2,
@@ -338,6 +338,13 @@
       "default_persona": true,
       "no_tokens": true,
       "acceptance": "Exact PR head and base with green PR checks, no unresolved review threads, merge exact head, then receiving push actual pinned CPU control plus privacy and security checks; no protected hardware."
+    },
+    "fork_harness_receiving_v1": {
+      "inherits": "fork_resource_metrics_v1",
+      "acceptance": "Existing unittest discovery covers patch gate and metrics, token-free pinned offline workflow lint and isolated shared full-history/source privacy scan; no credentials or protected workflow; PR event declared, actual PR invocation separate.",
+      "expected_harness_tests": 11,
+      "privacy_action_sha": "b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4",
+      "zizmor_image": "ghcr.io/zizmorcore/zizmor:1.28.0@sha256:8e6b3e4fb74d1aa5d23e83ea369f386c66eced0d1fb944d32cd8b2aac100b00d"
     }
   },
   "decision_heuristics": [
@@ -436,7 +443,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "No new allocation after terminal T4 refusal. Next serial fork PR: harness PR verification/guardrails or narrow security/observability fixes justified by current evidence. Renew exact GPU/V5E1 scope after reviewing refusal; do not retry automatically or submit upstream.",
+    "next_experiment": "Review default-suppressed workflow lint findings, then narrow auth-only public inventory/eligibility visibility if a legitimate residual gap. Reuse existing branch/PR work. No hardware allocation after T4 refusal without renewed scope.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -510,7 +517,7 @@
     },
     "privacy_scan": {
       "qualification_attempt_id": "47812535825:1",
-      "harness_attempt_id": "47808566241:1",
+      "harness_attempt_id": "47815863569:1",
       "profile": "repository",
       "blocking_findings": 0,
       "gitleaks_findings": 0,
@@ -524,6 +531,13 @@
         "reported_findings": 0,
         "suppressed_default": 6,
         "scope": "two fork qualification workflows",
+        "online_audits": false
+      },
+      "harness_workflow_security_scan": {
+        "version": "1.28.0",
+        "reported_findings": 0,
+        "suppressed_default": 2,
+        "scope": "fork-harness-verification.yml",
         "online_audits": false
       }
     },
@@ -580,6 +594,14 @@
         "47812121588:1"
       ],
       "receiving_run": "47812535825:1"
+    },
+    "harness_receiving_verification": {
+      "source_sha": "19ee5f98a079fc846c97e1f523665d68799247f0",
+      "attempt_id": "47815863569:1",
+      "tests_passed": 11,
+      "incoming_pr_event_configured": true,
+      "incoming_pr_event_executed": false,
+      "ledger_only_trigger": false
     }
   },
   "attempts": [
@@ -8371,6 +8393,104 @@
         "record_origin": "current_job_log_and_run_metadata",
         "historical_plan_sections": [
           "TPU-04 — serial fork PR #1 qualification and security gate"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47815863569:1",
+      "run_id": 47815863569,
+      "run_attempt": 1,
+      "workflow": "Fork harness evidence and privacy",
+      "kind": "Harness",
+      "workflow_head_sha": "19ee5f98a079fc846c97e1f523665d68799247f0",
+      "checkout_sha": "19ee5f98a079fc846c97e1f523665d68799247f0",
+      "run_created_at_utc": "2026-12-07T12:01:45Z",
+      "attempt_started_at_utc": "2026-12-07T12:01:45Z",
+      "attempt_updated_at_utc": "2026-12-07T12:02:13Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Verify the expanded existing harness receiving workflow",
+      "request_mode": null,
+      "protocol": "fork_harness_receiving_v1",
+      "outcome": "harness_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "harness_tests_passed": 11,
+        "patch_gate_tests_passed": 10,
+        "resource_metrics_tests_passed": 1,
+        "privacy_scan_executed": true,
+        "privacy_scan": {
+          "gitleaks": {
+            "findings": 0,
+            "status": "clean",
+            "mode": "full_history"
+          },
+          "presidio": {
+            "blocking": 0,
+            "advisory": 77,
+            "files_scanned": 255,
+            "files_selected": 256,
+            "coverage_complete": false,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ]
+          },
+          "zizmor": {
+            "version": "1.28.0",
+            "scope": [
+              "fork-harness-verification.yml"
+            ],
+            "persona": "default",
+            "reported_findings": 0,
+            "suppressed_count": 2,
+            "online_audits": false,
+            "credential_forwarded": false
+          }
+        },
+        "advisory_context_reviewed_count": 77,
+        "incoming_pr_event_configured": true,
+        "incoming_pr_event_executed": false
+      },
+      "hypothesis": "Existing harness suite and security scan can cover receiving changes without branch proliferation or new infrastructure.",
+      "notes": "Eleven tests passed (10 patch gate, 1 optional export). Offline scoped Zizmor zero reported, two default-suppressed; shared scanner Gitleaks zero, Presidio zero blocking and 77 reviewed advisories (69 exact prior source contexts plus 8 numerical loss values at shifted ledger line positions); one binary excluded. Push event actually executed; incoming PR trigger configured, not yet executed. No new hardware or billing/credential changes.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T12:01:53.8841333Z",
+          "marker": "Ran 11 tests in 0.509s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T12:01:53.8841534Z",
+          "marker": "OK"
+        },
+        {
+          "timestamp_utc": "2026-12-07T12:01:56.6909019Z",
+          "marker": "No findings to report. Good job! (2 suppressed)"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "evidence-and-privacy": 24
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47815863569/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/19ee5f98a079fc846c97e1f523665d68799247f0",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47815863569/job/146617742890"
+        ],
+        "workflow_path": ".github/workflows/fork-harness-verification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/19ee5f98a079fc846c97e1f523665d68799247f0/.github/workflows/fork-harness-verification.yml",
+        "workflow_blob_sha": "3d3714e17d86be1318ab67744584a8c811de5f10",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — reuse existing branches; close harness receiving-verification gap (2026-12-07)"
         ]
       }
     }
