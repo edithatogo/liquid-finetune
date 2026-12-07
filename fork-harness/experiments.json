@@ -357,7 +357,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "One separately approved standard V5E1 public-API lifecycle-only qualification: reuse maintained CLI when supported or documented Google client/API, fresh public and tunnel inventories/eligibility/budget, preselected absent runtime ID and UUID4 request ID, one create with bounded operation polling and exact resource cleanup, before/after CU debit receipt. No automatic retry or second allocation via CLI; no training claim until same-runtime native tests pass.",
+    "next_experiment": "Owner approved one bounded standard V5E1 public lifecycle-only experiment; implement and qualify exact owned create/delete, no rerun, cost gates and release proof before one request. No CPU/GPU allocation or external publication in this scope.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -405,7 +405,15 @@
       "account_net_debit_cu": null,
       "exact_balance_published": false
     },
-    "cost_observability_status": "cpu_qualified_live_read_only_pass; post-allocation comparison synthetic-tested, not yet hardware-tested"
+    "cost_observability_status": "cpu_qualified_live_read_only_pass; post-allocation comparison synthetic-tested, not yet hardware-tested",
+    "public_lifecycle_authorization": {
+      "scope": "one deliberate standard V5E1 public API create/get/delete lifecycle experiment only; no remote training or second VM",
+      "recorded_date_local": "2026-12-07",
+      "owner_statement": "Proceed with your recommendations",
+      "automatic_retries": false,
+      "allow_gpu_cpu_v6e1": false,
+      "allow_publication": false
+    }
   },
   "attempts": [
     {
