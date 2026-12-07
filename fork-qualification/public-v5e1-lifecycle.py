@@ -100,7 +100,11 @@ def error_reason(error):
                     ):
                         hints.append("runtime_limit")
                     hint = (
-                        hints[0] if len(hints) == 1 else "ambiguous" if hints else "unknown"
+                        hints[0]
+                        if len(hints) == 1
+                        else "ambiguous"
+                        if hints
+                        else "unknown"
                     )
     for label, value in (
         ("ERROR_DOMAIN", domain),

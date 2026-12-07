@@ -301,7 +301,9 @@ class LifecycleTests(unittest.TestCase):
                 self.assertNotIn(PRIVATE, out.getvalue())
                 self.assertNotIn("PRIVATE_TEST_TOKEN", out.getvalue())
 
-    def test_public_reason_relay_does_not_drop_safe_markers_or_publish_unknown_codes(self):
+    def test_public_reason_relay_does_not_drop_safe_markers_or_publish_unknown_codes(
+        self,
+    ):
         import subprocess
 
         shell = Path(__file__).with_name("colab-ci.sh").read_text()
