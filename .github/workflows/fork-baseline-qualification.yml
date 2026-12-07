@@ -31,6 +31,9 @@ jobs:
       - run: uv sync --locked --no-group cuda --no-group flash-attn
       - run: uv run --no-sync pytest tests/config tests/numerics tests/distribution -q
       - name: Scan source and reachable history with shared privacy baseline
+        # Scanner owns its isolated lock; do not inherit Liquid's NumPy override.
+        env:
+          UV_NO_CONFIG: '1'
         uses: edithatogo/repository-standards/.github/actions/privacy-secrets@b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4
         with:
           mode: full
