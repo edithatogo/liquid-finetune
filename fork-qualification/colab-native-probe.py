@@ -30,8 +30,17 @@ print("TPU_PROBE_STAGE=venv_created", flush=True)
 python = f"{venv}/bin/python"
 subprocess.run(
     [
-        *uv, "pip", "sync", "--python", python, "--require-hashes",
-        "--torch-backend", "cpu", "--only-binary", ":all:", str(requirements),
+        *uv,
+        "pip",
+        "sync",
+        "--python",
+        python,
+        "--require-hashes",
+        "--torch-backend",
+        "cpu",
+        "--only-binary",
+        ":all:",
+        str(requirements),
     ],
     check=True,
 )
@@ -40,7 +49,8 @@ print("TPU_PROBE_STAGE=dependencies_installed", flush=True)
 print("TPU_PROBE_STAGE=device_check_started", flush=True)
 subprocess.run(
     [
-        python, "-c",
+        python,
+        "-c",
         "import sys, torch; from accelerate import Accelerator; "
         "assert torch.accelerator.is_available(); "
         "assert torch.accelerator.current_accelerator().type == 'tpu'; "

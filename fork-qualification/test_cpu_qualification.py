@@ -37,16 +37,33 @@ class CpuQualificationTests(unittest.TestCase):
         self.write(REQUEST, "v5e1-train\n")
         self.head = self.commit("Explicit request")
         self.run = dict(
-            id=101, run_attempt=2, head_sha=self.source, head_branch=BRANCH,
-            status="completed", conclusion="success", event="push", path=WORKFLOW,
-            repository={"full_name": REPO}, head_repository={"full_name": REPO},
+            id=101,
+            run_attempt=2,
+            head_sha=self.source,
+            head_branch=BRANCH,
+            status="completed",
+            conclusion="success",
+            event="push",
+            path=WORKFLOW,
+            repository={"full_name": REPO},
+            head_repository={"full_name": REPO},
         )
-        self.jobs = [dict(name=name, status="completed", conclusion="success",
-                          run_id=101, run_attempt=2, head_sha=self.source)
-                     for name in ("existing-regressions", "native-control-install")]
+        self.jobs = [
+            dict(
+                name=name,
+                status="completed",
+                conclusion="success",
+                run_id=101,
+                run_attempt=2,
+                head_sha=self.source,
+            )
+            for name in ("existing-regressions", "native-control-install")
+        ]
 
     def git(self, *args):
-        return subprocess.check_output(["git", "-C", str(self.root), *args], text=True).strip()
+        return subprocess.check_output(
+            ["git", "-C", str(self.root), *args], text=True
+        ).strip()
 
     def write(self, path, text):
         target = self.root / path
@@ -69,18 +86,23 @@ class CpuQualificationTests(unittest.TestCase):
                 self.assertIn("--jq", args)
                 endpoint = args[-1]
                 if "/actions/workflows/" in endpoint:
-                    pages = runs if runs is not None else [{"workflow_runs": [self.run]}]
+                    pages = (
+                        runs if runs is not None else [{"workflow_runs": [self.run]}]
+                    )
                     key = "workflow_runs"
                 else:
                     self.assertIn("/actions/runs/101/attempts/2/jobs", endpoint)
                     pages = jobs if jobs is not None else [{"jobs": self.jobs}]
                     key = "jobs"
                 self.assertEqual(args[args.index("--jq") + 1], f".{key}[] | @json")
-                return "\n".join(json.dumps(item) for page in pages for item in page[key])
+                return "\n".join(
+                    json.dumps(item) for page in pages for item in page[key]
+                )
             return original(args, **kwargs)
 
         # Real Git history and diff, fake only the read-only GitHub API.
         import os
+
         previous = Path.cwd()
         with patch("subprocess.check_output", side_effect=read):
             os.chdir(self.root)
@@ -96,8 +118,12 @@ class CpuQualificationTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
 
     def test_source_workflow_lock_and_extra_paths_cannot_reuse_old_evidence(self):
-        for path in ("src/control.py", WORKFLOW,
-                     "fork-qualification/native-control-requirements.txt", "README.md"):
+        for path in (
+            "src/control.py",
+            WORKFLOW,
+            "fork-qualification/native-control-requirements.txt",
+            "README.md",
+        ):
             with self.subTest(path=path):
                 self.git("checkout", "--detach", "-q", self.source)
                 self.write(path, "unqualified change\n")
@@ -106,7 +132,14 @@ class CpuQualificationTests(unittest.TestCase):
                     self.qualify()
 
     def test_failed_skipped_missing_and_mixed_attempt_jobs_cannot_pass(self):
-        for condition in ("failure", "skipped", "missing", "wrong-attempt", "wrong-head", "duplicate"):
+        for condition in (
+            "failure",
+            "skipped",
+            "missing",
+            "wrong-attempt",
+            "wrong-head",
+            "duplicate",
+        ):
             with self.subTest(condition=condition):
                 jobs = copy.deepcopy(self.jobs)
                 if condition == "missing":
@@ -124,11 +157,16 @@ class CpuQualificationTests(unittest.TestCase):
 
     def test_invalid_or_foreign_run_metadata_cannot_pass(self):
         for field, value in (
-            ("head_sha", self.old_source), ("head_branch", "main"),
+            ("head_sha", self.old_source),
+            ("head_branch", "main"),
             ("head_repository", {"full_name": "other/liquid-finetune"}),
-            ("event", "pull_request"), ("status", "in_progress"),
-            ("conclusion", "failure"), ("path", ".github/workflows/other.yml"),
-            ("id", True), ("run_attempt", 0), ("head_sha", "--help"),
+            ("event", "pull_request"),
+            ("status", "in_progress"),
+            ("conclusion", "failure"),
+            ("path", ".github/workflows/other.yml"),
+            ("id", True),
+            ("run_attempt", 0),
+            ("head_sha", "--help"),
         ):
             with self.subTest(field=field, value=value):
                 run = dict(self.run, **{field: value})
@@ -162,7 +200,10 @@ class WorkflowGateTests(unittest.TestCase):
         workflow = SCRIPT.parents[1] / ".github/workflows/fork-colab-qualification.yml"
         text = workflow.read_text()
         self.assertIn("check-cpu-qualification.py", text)
-        self.assertIn("steps.request.outputs.mode != 'auth' && steps.request.outputs.mode != 'release-one'", text)
+        self.assertIn(
+            "steps.request.outputs.mode != 'auth' && steps.request.outputs.mode != 'release-one'",
+            text,
+        )
 
 
 if __name__ == "__main__":
