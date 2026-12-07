@@ -72,3 +72,14 @@ For lifecycle-only experiment 47801859278 the workload node is skipped. No publi
 ## D. Dependency contribution disposition
 
 Do not duplicate existing PEFT #4242/Safetensors #988 reports. Retain existing scoped CPU adapter deserialization until the upstream correction qualifies. Trainer RNG omission is characterized in CPU helper dispatch; actual native/stochastic evidence is required before a claim or candidate. PEFT requires triage approval. No external issue, comment, Discussion, PR, or publication is authorized by these drafts.
+
+
+## E. Optional follow-up: provider usage and training efficiency receipts
+
+**Status:** proposed future issue, independent of the initial Colab recipe and native TPU support. Not submitted. Recheck #62 and current maintainer priorities before opening; no additional requirement on the core training path.
+
+**Proposed title:** Optional provider-usage receipts alongside existing experiment tracking
+
+**Proposed body:** Liquid Finetune already supports W&B and Trackio in `training/utils/logging.py`, Trainer's `report_to` in `training/sft.py`, and a Ray reporting seam in `distribution/runtime.py` (local report is a no-op). Existing Modal/SLURM/KubeRay backends make an optional, provider-aware resource receipt a more useful extension than a Colab-only tracker. The protected Colab lifecycle experiment [47801859278](https://github.com/edithatogo/liquid-finetune/actions/runs/47801859278) measured immediate net account debit 0.00 CU and verified release, without training; this is not actual billed units or throughput. Could an opt-in external usage receipt, correlated with an existing logical training run and individual attempt, complement current metrics? Start with the existing Colab usage command, before allocation and after verified cleanup (including failed attempts), preserve unknown/late/ambiguous billing, and only use official provider data when available. Do not require additional credentials in remote training, expose balances or endpoint identifiers, or add a new tracker/FinOps framework. If a tracker is enabled, attach only sanitized summary fields via its existing interface after accounting; if disabled, retain local sanitized JSON. Do not re-open an ended tracker or pretend missing observations are zero. Do not double-count resumed runs. Scope actual cost adapters for other providers only when justified.
+
+**Acceptance for a later small PR:** receipt links exact code, hardware, run/attempt, outcome and release; provider units, attribution and measurement interval explicit; optional measured duration/steps/tokens and efficiency ratios with valid denominator; unknown values null; tests cover tracker disabled, failed/aborted work, delayed/unknown debit, resume/attempt deduplication and privacy, and do not suppress cleanup failure. Existing training behavior/dependencies unchanged. This is an optional extension, not a blocker to the initial recipe or native TPU qualification.
