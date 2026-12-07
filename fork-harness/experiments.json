@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 64,
-      "recorded_attempts": 65
+      "visible_workflow_runs": 68,
+      "recorded_attempts": 69
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T03:50:52Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T04:45:27Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All 64 visible workflow runs and 65 distinct attempts reconciled against two Actions inventory pages. Both new records updated with terminal job metadata and fixed allowlisted diagnostic markers. Prior observations retained; unobserved historical allocation/release and compute-unit consumption remain unknown.",
+    "coverage": "All 68 visible runs and 69 distinct attempts reconciled against two inventory pages. Four new CPU/read-only workflow attempts retain observed results and fixed diagnostic receipts; earlier observations preserved, cost and historic release unknown.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,11 +30,11 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T03:50:52Z",
+    "reconciled_at_utc": "2026-12-07T04:45:27Z",
     "inventory_pages": [
       {
         "page": 1,
-        "returned_runs": 64
+        "returned_runs": 68
       },
       {
         "page": 2,
@@ -187,6 +187,26 @@
       "requests_allocation": false,
       "expected_credential_free_tests": 41,
       "acceptance": "live API/Git CPU proof; credential-free CLI and regression checks pass; protected job skipped; no CPU workflow at request-only SHA"
+    },
+    "fork_auth_api_capability_cpu_v1": {
+      "inherits": "fork_cpu_rng_dispatch_v1",
+      "expected_orchestration_tests": 34,
+      "expected_cpu_evidence_tests": 8,
+      "expected_liquid_regressions": 293,
+      "acceptance": "Auth-only CLI test-public-api invocation; fixed ok/failed/unknown output; malformed or command failure unknown; no credentials or hardware in CPU tests; unchanged CPU training and RNG characterization.",
+      "hardware_tested": false
+    },
+    "fork_auth_api_capability_v1": {
+      "mode": "auth",
+      "cli": "google-colab-cli==0.8.1",
+      "cli_source_sha": "e8c602a92302388b72ee2af14549ece191826757",
+      "command": "test-public-api",
+      "operations": [
+        "read-only public runtime list GET",
+        "read-only legacy tunnel assignment list GET"
+      ],
+      "acceptance": "Existing ADC identity, usage and inventory; fixed access categories. No create/delete, altered scopes or quota project. Access is not eligibility or capacity.",
+      "requests_allocation": false
     }
   },
   "decision_heuristics": [
@@ -269,23 +289,23 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "f74d9c5c4ae101a3e5354731c399724d2edcf867",
+    "qualification_head_sha": "caf06d81a712a8d2ef862c6d393e54745b837523",
     "request_mode": "auth",
-    "latest_failed_attempt_id": "47744512802:1",
-    "read_only_inventory_attempt_id": "47744625267:1",
+    "latest_failed_attempt_id": "47750993017:1",
+    "read_only_inventory_attempt_id": "47751381392:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-07T03:50:48.2622538Z",
-    "latest_cpu_attempt_id": "47743025218:1",
+    "inventory_observed_at_utc": "2026-12-07T04:45:23.6014068Z",
+    "latest_cpu_attempt_id": "47751089076:1",
     "latest_failed_native_attempt_id": "47744512802:1",
-    "qualified_source_sha": "98b800cb81ef4722fc22288f19734e2d1a2d0953",
-    "cpu_source_reuse_preflight_attempt_id": "47743237627:1",
+    "qualified_source_sha": "3a52ce9dbe1637913305517b6c9b1d7a226db330",
+    "cpu_source_reuse_preflight_attempt_id": "47751285483:1",
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Read-only same-account Colab browser availability and entitlement check; reuse existing pinned native control only when there is a materially justified new experiment, with all cost/inventory/cleanup gates. No automatic or identical retry. Changed provider, hardware or execution protocol requires separate approval.",
+    "next_experiment": "Read-only same-account browser availability, terms and entitlement check; resolve public API scope/quota-project authorization with owner or await qualified release of upstream #260. No credential change, quota project, new provider/hardware or allocation outside applicable authorization. Provisioning hold remains.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -296,7 +316,10 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "repeated_502_identical_provisioning_request; no identical repeat until materially new provider/availability/entitlement evidence or separately approved changed protocol"
+    "hardware_execution_hold": "repeated_502_identical_provisioning_request; no identical repeat until materially new provider/availability/entitlement evidence or separately approved changed protocol; public API access not established",
+    "public_api_capability_attempt_id": "47751381392:1",
+    "public_api_access": "failed",
+    "tunnel_api_access": "ok"
   },
   "attempts": [
     {
@@ -3672,6 +3695,473 @@
         "historical_plan_sections": [
           "Standing bounded owner authorization and native request — 2026-12-07",
           "Repeated provisioning failure: Ponytail ultra stop rule — 2026-12-07"
+        ],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
+      }
+    },
+    {
+      "attempt_id": "47750993017:1",
+      "run_id": 47750993017,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "c8d48dd81a8267e3151c3bc332ea28859a5d5cce",
+      "checkout_sha": "c8d48dd81a8267e3151c3bc332ea28859a5d5cce",
+      "run_created_at_utc": "2026-12-07T04:41:04Z",
+      "attempt_started_at_utc": "2026-12-07T04:41:04Z",
+      "attempt_updated_at_utc": "2026-12-07T04:42:02Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: specify missing auth-only dual API diagnostic",
+      "request_mode": null,
+      "protocol": "fork_auth_api_capability_cpu_v1",
+      "outcome": "expected_red",
+      "failure_stage": "orchestration_tests",
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 34,
+        "orchestration_test_failures": 5,
+        "orchestration_tests_passed": null,
+        "cpu_evidence_tests_passed": null,
+        "liquid_regressions_passed": null,
+        "trainer_rng_dispatch_receipt": {
+          "accelerate_generic_rng_get_calls": 1,
+          "accelerate_generic_rng_set_calls": 1,
+          "backend": "mock_privateuseone",
+          "native_hardware_tested": false,
+          "scope": "cpu_checkpoint_dispatch",
+          "status": "characterized",
+          "trainer_cpu_rng_restored": true,
+          "trainer_generic_rng_get_calls": 0,
+          "trainer_generic_rng_set_calls": 0,
+          "training_executed": false,
+          "versions": {
+            "accelerate": "1.16.0",
+            "torch": "2.11.0+cpu",
+            "transformers": "5.21.0"
+          }
+        },
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104135513305664,
+              19.811355590820312,
+              18.541088104248047,
+              20.503019332885742,
+              24.04704475402832
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104135513305664,
+              19.811355590820312,
+              18.541088104248047,
+              20.503019332885742,
+              24.04704475402832
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104135513305664,
+              19.75556755065918,
+              18.36969566345215,
+              20.700902938842773,
+              23.95768928527832
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104135513305664,
+              19.75556755065918,
+              18.36969566345215,
+              20.700902938842773,
+              23.95768928527832
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": "Diagnostic tests fail before minimal implementation.",
+      "notes": "34 tests, five expected failure instances because existing auth did not call test-public-api. Later suites skipped; separate pinned CPU training and RNG characterization passed.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T04:41:38.3402254Z",
+          "marker": "TRAINER_RNG_CONTROL={\"accelerate_generic_rng_get_calls\":1,\"accelerate_generic_rng_set_calls\":1,\"backend\":\"mock_privateuseone\",\"native_hardware_tested\":false,\"scope\":\"cpu_checkpoint_dispatch\",\"status\":\"characterized\",\"trainer_cpu_rng_restored\":true,\"trainer_generic_rng_get_calls\":0,\"trainer_generic_rng_set_calls\":0,\"training_executed\":false,\"versions\":{\"accelerate\":\"1.16.0\",\"torch\":\"2.11.0+cpu\",\"transformers\":\"5.21.0\"}}"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:41:58.6763277Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:41:16.9529507Z",
+          "marker": "Ran 34 tests in 7.288s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:41:16.9529884Z",
+          "marker": "FAILED (failures=5)"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 55,
+          "existing-regressions": 11
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47750993017/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c8d48dd81a8267e3151c3bc332ea28859a5d5cce",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47750993017/job/146403530912",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47750993017/job/146403531039"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/c8d48dd81a8267e3151c3bc332ea28859a5d5cce/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — read-only public API capability result (2026-12-07)"
+        ],
+        "workflow_blob_sha": "6540fc82595c28027c3a28b77793c6a3bb1c3d3d"
+      }
+    },
+    {
+      "attempt_id": "47751089076:1",
+      "run_id": 47751089076,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "3a52ce9dbe1637913305517b6c9b1d7a226db330",
+      "checkout_sha": "3a52ce9dbe1637913305517b6c9b1d7a226db330",
+      "run_created_at_utc": "2026-12-07T04:41:56Z",
+      "attempt_started_at_utc": "2026-12-07T04:41:56Z",
+      "attempt_updated_at_utc": "2026-12-07T04:43:23Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: minimal read-only dual API capability diagnostic",
+      "request_mode": null,
+      "protocol": "fork_auth_api_capability_cpu_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 34,
+        "orchestration_tests_passed": 34,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "trainer_rng_dispatch_receipt": {
+          "accelerate_generic_rng_get_calls": 1,
+          "accelerate_generic_rng_set_calls": 1,
+          "backend": "mock_privateuseone",
+          "native_hardware_tested": false,
+          "scope": "cpu_checkpoint_dispatch",
+          "status": "characterized",
+          "trainer_cpu_rng_restored": true,
+          "trainer_generic_rng_get_calls": 0,
+          "trainer_generic_rng_set_calls": 0,
+          "training_executed": false,
+          "versions": {
+            "accelerate": "1.16.0",
+            "torch": "2.11.0+cpu",
+            "transformers": "5.21.0"
+          }
+        },
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104148864746094,
+              19.811365127563477,
+              18.54109764099121,
+              20.503023147583008,
+              24.04705238342285
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104148864746094,
+              19.811365127563477,
+              18.54109764099121,
+              20.503023147583008,
+              24.04705238342285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104148864746094,
+              19.755577087402344,
+              18.36970329284668,
+              20.700912475585938,
+              23.95769500732422
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104148864746094,
+              19.755577087402344,
+              18.36970329284668,
+              20.700912475585938,
+              23.95769500732422
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": "Existing CLI command plus allowlisted categories closes diagnostic gap without altering allocation or training.",
+      "notes": "34/34 orchestration, 8/8 CPU evidence, 293/293 existing regressions (16 warnings); pinned CPU training and RNG characterization repeated, not hardware proof.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T04:42:31.4898346Z",
+          "marker": "TRAINER_RNG_CONTROL={\"accelerate_generic_rng_get_calls\":1,\"accelerate_generic_rng_set_calls\":1,\"backend\":\"mock_privateuseone\",\"native_hardware_tested\":false,\"scope\":\"cpu_checkpoint_dispatch\",\"status\":\"characterized\",\"trainer_cpu_rng_restored\":true,\"trainer_generic_rng_get_calls\":0,\"trainer_generic_rng_set_calls\":0,\"training_executed\":false,\"versions\":{\"accelerate\":\"1.16.0\",\"torch\":\"2.11.0+cpu\",\"transformers\":\"5.21.0\"}}"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:42:51.4823548Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:42:11.1974709Z",
+          "marker": "Ran 34 tests in 10.082s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:42:11.6761019Z",
+          "marker": "Ran 8 tests in 0.385s"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 84,
+          "native-control-install": 57
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47751089076/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/3a52ce9dbe1637913305517b6c9b1d7a226db330",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47751089076/job/146403839264",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47751089076/job/146403839693"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/3a52ce9dbe1637913305517b6c9b1d7a226db330/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — read-only public API capability result (2026-12-07)"
+        ],
+        "workflow_blob_sha": "6540fc82595c28027c3a28b77793c6a3bb1c3d3d"
+      }
+    },
+    {
+      "attempt_id": "47751285483:1",
+      "run_id": 47751285483,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "f57106660e96a98371bc1cdcd535e8423bdd6631",
+      "checkout_sha": "f57106660e96a98371bc1cdcd535e8423bdd6631",
+      "run_created_at_utc": "2026-12-07T04:43:39Z",
+      "attempt_started_at_utc": "2026-12-07T04:43:39Z",
+      "attempt_updated_at_utc": "2026-12-07T04:44:12Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Exact-source credential-free request proof",
+      "request_mode": "preflight",
+      "protocol": "request_cpu_evidence_v1",
+      "outcome": "preflight_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": null,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 34,
+        "cpu_evidence_tests_passed": 8,
+        "cpu_source_proof": {
+          "run_id": 47751089076,
+          "run_attempt": 1,
+          "source_sha": "3a52ce9dbe1637913305517b6c9b1d7a226db330"
+        },
+        "cpu_workflow_runs_for_request_commit": 0,
+        "protected_job_skipped": true
+      },
+      "hypothesis": "Reuse identical receiving CPU source evidence for request-only push.",
+      "notes": "CPU proof from 47751089076:1 passed; protected job skipped.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T04:43:57.2214914Z",
+          "marker": "CPU_QUALIFICATION run_id=47751089076 run_attempt=1 source_sha=3a52ce9dbe1637913305517b6c9b1d7a226db330"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:44:10.3318524Z",
+          "marker": "Credential-free preflight passed."
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 30
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47751285483/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/f57106660e96a98371bc1cdcd535e8423bdd6631",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47751285483/job/146404457226",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47751285483/job/146404647384"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/f57106660e96a98371bc1cdcd535e8423bdd6631/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — read-only public API capability result (2026-12-07)"
+        ],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
+      }
+    },
+    {
+      "attempt_id": "47751381392:1",
+      "run_id": 47751381392,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "caf06d81a712a8d2ef862c6d393e54745b837523",
+      "checkout_sha": "caf06d81a712a8d2ef862c6d393e54745b837523",
+      "run_created_at_utc": "2026-12-07T04:44:30Z",
+      "attempt_started_at_utc": "2026-12-07T04:44:30Z",
+      "attempt_updated_at_utc": "2026-12-07T04:45:27Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Live read-only public/tunnel API capability and inventory",
+      "request_mode": "auth",
+      "protocol": "fork_auth_api_capability_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 34,
+        "cpu_evidence_tests_passed": 8,
+        "cpu_workflow_runs_for_request_commit": 0,
+        "public_api_access": "failed",
+        "tunnel_api_access": "ok"
+      },
+      "hypothesis": "Existing ADC may access both API surfaces; evidence informs later migration.",
+      "notes": "Public API access failed; tunnel ok; inventory 0. No allocation, termination, scope or quota project change. Cause of access failure, capacity, eligibility and account balance unknown.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T04:45:22.8696563Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:45:23.6014068Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:45:24.6180874Z",
+          "marker": "Colab public API access=failed"
+        },
+        {
+          "timestamp_utc": "2026-12-07T04:45:24.6181557Z",
+          "marker": "Colab tunnel API access=ok"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 30,
+          "colab": 22
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47751381392/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/caf06d81a712a8d2ef862c6d393e54745b837523",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47751381392/job/146404757345",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47751381392/job/146404947606"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/caf06d81a712a8d2ef862c6d393e54745b837523/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — read-only public API capability result (2026-12-07)"
         ],
         "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
       }
