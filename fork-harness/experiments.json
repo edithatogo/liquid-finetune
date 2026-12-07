@@ -8,12 +8,12 @@
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
       "visible_workflow_runs": 77,
-      "recorded_attempts": 78
+      "recorded_attempts": 79
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T10:01:49Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T10:09:33Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All 77 visible Actions runs and 78 attempts reconciled to terminal results; Mac observation separate. Live quota-project wiring diagnostic recorded, effective project absent. Historic allocation release and consumption remain unknown.",
+    "coverage": "77 visible runs / 79 distinct attempts including auth-only rerun; prior results retained. Actual account balance and historical spend not published.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,7 +30,7 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T10:01:49Z",
+    "reconciled_at_utc": "2026-12-07T10:09:33Z",
     "inventory_pages": [
       {
         "page": 1,
@@ -327,12 +327,12 @@
     "qualification_head_sha": "1407ac2ed0421a00d1bfd348473485602538b520",
     "request_mode": "auth",
     "latest_failed_attempt_id": "47792930251:1",
-    "read_only_inventory_attempt_id": "47795773069:1",
+    "read_only_inventory_attempt_id": "47795773069:2",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-07T10:01:45.2834925Z",
+    "inventory_observed_at_utc": "2026-12-07T10:09:27.2316377Z",
     "latest_cpu_attempt_id": "47794705430:1",
     "latest_failed_native_attempt_id": "47792930251:1",
     "qualified_source_sha": "1eaa2259a0ff01a2bcaead0c24145833b3ea0306",
@@ -340,7 +340,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Owner/Mac verifies exact COLAB_QUOTA_PROJECT environment secret name/presence in colab-tpu without revealing value. If present, diagnose native env propagation using boolean only; if absent, set approved existing unbilled project identifier. Require live CI public access, effective quota presence, HTTP 200, V5E1 eligibility and fresh inventory. Separately qualify supported public create/get/delete path using predeclared runtime/request IDs and no automatic retries, only with explicit scope approval. Do not repeat legacy allocation merely because auth passes.",
+    "next_experiment": "Add private compute-unit snapshots using existing colab usage before hardware and after cleanup; credential-free tests, CPU proof and live auth-only check. Then qualify supported public provisioning lifecycle under separately approved scope.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -351,16 +351,16 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Third legacy HTTP 502; latest live read-only check confirms effective quota project remains absent despite CPU-qualified mapping. Verify protected setting before further auth; no hardware.",
-    "public_api_capability_attempt_id": "47795773069:1",
-    "public_api_access": "failed",
+    "hardware_execution_hold": "Three legacy allocation 502s; public read-only auth now passed, creation/deletion still unqualified. No blind legacy retry. Require cost observability and explicit changed-transport scope before public lifecycle experiment.",
+    "public_api_capability_attempt_id": "47795773069:2",
+    "public_api_access": "ok",
     "tunnel_api_access": "ok",
     "public_api_configuration": {
       "granted_colab_scope": "full",
-      "effective_quota_project": "absent",
-      "runtime_specs_http": 403,
-      "runtime_specs_reason": "SERVICE_DISABLED",
-      "standard_v5e1_eligibility": "unknown",
+      "effective_quota_project": "present",
+      "runtime_specs_http": 200,
+      "runtime_specs_reason": "none",
+      "standard_v5e1_eligibility": "eligible",
       "consumer_project_identifier": null
     },
     "local_colab_permission_observation_id": "local-colab-permissions-2026-12-07",
@@ -370,14 +370,14 @@
     "local_inventory_observed_at_utc": null,
     "local_project_billing_enabled": false,
     "quota_project_wiring": {
-      "status": "cpu_qualified_live_auth_not_effective",
+      "status": "live_auth_verified",
       "protected_setting": "COLAB_QUOTA_PROJECT",
       "environment": "colab-tpu",
       "google_auth_variable": "GOOGLE_CLOUD_QUOTA_PROJECT",
-      "setting_value_present": null,
-      "actual_ci_public_auth_with_setting": null,
-      "latest_auth_attempt_id": "47795773069:1",
-      "effective_quota_project": "absent"
+      "setting_value_present": true,
+      "actual_ci_public_auth_with_setting": true,
+      "latest_auth_attempt_id": "47795773069:2",
+      "effective_quota_project": "present"
     }
   },
   "attempts": [
@@ -5324,6 +5324,111 @@
         "record_origin": "current_job_log_and_run_metadata",
         "historical_plan_sections": [
           "TPU-04 — live quota-project configuration check (2026-12-07)"
+        ],
+        "workflow_blob_sha": "2746d598a8046fe1cf8205214459ace35f8cd504"
+      }
+    },
+    {
+      "attempt_id": "47795773069:2",
+      "run_id": 47795773069,
+      "run_attempt": 2,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "1407ac2ed0421a00d1bfd348473485602538b520",
+      "checkout_sha": "1407ac2ed0421a00d1bfd348473485602538b520",
+      "run_created_at_utc": "2026-12-07T10:00:43Z",
+      "attempt_started_at_utc": "2026-12-07T10:09:01Z",
+      "attempt_updated_at_utc": "2026-12-07T10:09:33Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Owner-directed auth-only protected job rerun after Mac verified protected quota configuration",
+      "request_mode": "auth",
+      "protocol": "fork_auth_eligibility_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "preflight_reused_from_attempt_id": "47795773069:1",
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "granted_colab_scope": "full",
+        "quota_project": "present",
+        "runtime_specs_http": 200,
+        "runtime_specs_reason": "none",
+        "v5e1_standard_eligibility": "eligible"
+      },
+      "hypothesis": "Same protected workflow and unchanged ADC can reproduce working Mac public API access via injected quota project.",
+      "notes": "Protected job only rerun after owner/Mac confirmed COLAB_QUOTA_PROJECT set; preflight reused from attempt 1. Full scope, effective quota present, both API checks ok, runtime-spec GET HTTP 200, V5E1 standard eligible, legacy inventory zero. No allocation or termination. Exact compute-unit balance not exposed; no historical release or consumption inferred.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T10:09:26.4809826Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:27.2316377Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:28.4486404Z",
+          "marker": "Colab public API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:28.4486937Z",
+          "marker": "Colab tunnel API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:29.4159072Z",
+          "marker": "Colab granted scope=full"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:29.4160638Z",
+          "marker": "Colab quota project=present"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:29.4161339Z",
+          "marker": "Colab runtime specs HTTP=200"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:29.4162024Z",
+          "marker": "Colab runtime specs reason=none"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:09:29.4162730Z",
+          "marker": "Colab v5e1 standard eligibility=eligible"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "colab": 23
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47795773069/attempts/2",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/1407ac2ed0421a00d1bfd348473485602538b520",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47795773069/job/146553824505"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/1407ac2ed0421a00d1bfd348473485602538b520/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_protected_job_log_and_attempt_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — effective quota verification and cost observability (2026-12-07)"
         ],
         "workflow_blob_sha": "2746d598a8046fe1cf8205214459ace35f8cd504"
       }
