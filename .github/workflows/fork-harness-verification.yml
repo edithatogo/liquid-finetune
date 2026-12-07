@@ -28,6 +28,8 @@ jobs:
           python-version: '3.15.2'
       - run: python fork-harness/test_resource_metrics.py -v
       - name: Scan fork harness and reachable history
+        env:
+          UV_NO_CONFIG: '1'
         uses: edithatogo/repository-standards/.github/actions/privacy-secrets@b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4
         with:
           mode: full
