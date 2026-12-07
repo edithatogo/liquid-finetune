@@ -99,4 +99,38 @@ jobs:
       - name: Qualify existing TRL training and resume on tiny LFM3 (trusted push only)
         if: github.event_name == 'push'
         run: |
-          .native-control/bin/python fork-qualification/tiny-lfm3-control.py cpu "$RUNNER_TEMP/tiny-lfm3"
+          .native-control/bin/python - "$RUNNER_TEMP/tiny-lfm3" <<'PY'
+          import os
+          import runpy
+          import sys
+          from pathlib import Path
+          from unittest.mock import patch
+
+          # Match upstream PEFT #4242: mock only the adapter loader's device
+          # discovery, not the accelerator, tensors, optimizer or trainer.
+          os.environ.update(HF_HOME=str(Path(sys.argv[1]).resolve() / "hf"),
+                            HF_HUB_DISABLE_TELEMETRY="1",
+                            HF_HUB_DISABLE_IMPLICIT_TOKEN="1", WANDB_DISABLED="true")
+          from safetensors import SafetensorError
+          from peft.utils.save_and_load import load_peft_weights
+
+          control = runpy.run_path("fork-qualification/tiny-lfm3-control.py")
+          try:
+              with patch("peft.peft_model.infer_device", return_value="privateuseone"):
+                  control["run_control"]("cpu", sys.argv[1])
+          except SafetensorError as error:
+              assert str(error).endswith("device privateuseone is invalid")
+              print("PEFT_RESTORE_CONTROL=unmodified_resume_rejected_device", flush=True)
+              raise SystemExit(1) from None
+
+          # Retain the underlying negative control even after the workaround.
+          checkpoint = Path(sys.argv[1]) / "lora" / "checkpoint-3"
+          try:
+              load_peft_weights(str(checkpoint), device="privateuseone")
+          except SafetensorError as error:
+              assert str(error).endswith("device privateuseone is invalid")
+          else:
+              raise AssertionError("Pinned upstream limitation no longer reproduces; review workaround")
+          assert load_peft_weights(str(checkpoint), device="cpu")
+          print("PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed", flush=True)
+          PY

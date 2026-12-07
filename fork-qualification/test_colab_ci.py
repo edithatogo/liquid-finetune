@@ -71,6 +71,15 @@ if command == 'run':
                 "print('TINY_LFM3_LINE=123', flush=True)",
                 "raise SystemExit(7)",
             ]
+        elif case == 'relay-safetensor':
+            body += [
+                "class SafetensorError(Exception): pass",
+                "try:",
+                "    raise SafetensorError('Error while deserializing header: device tpu:0 is invalid')",
+                "except SafetensorError as error:",
+                "    report_failure(error)",
+                "raise SystemExit(1)",
+            ]
         elif case == 'relay-signal':
             body += ["import signal", "os.kill(os.getpid(), signal.SIGTERM)"]
         else:
@@ -350,6 +359,14 @@ class ProtectedCommandTests(unittest.TestCase):
                        "TINY_LFM3_LINE=123", "TINY_LFM3_CHILD_EXIT=7"):
             self.assertIn(marker, self.last_output)
         self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+
+    def test_remote_training_relay_identifies_safetensors_device_rejection(self):
+        rc, calls = self.run_case("v5e1-train", case="relay-safetensor", allow="true")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("stop test-endpoint", calls)
+        self.assertIn("TINY_LFM3_ERROR=SafetensorError", self.last_output)
+        self.assertIn("TINY_LFM3_ERROR_CATEGORY=adapter_device_unsupported", self.last_output)
+        self.assertNotIn("device tpu:0 is invalid", self.last_output)
 
     def test_remote_training_relay_reports_launch_and_signal_failures(self):
         for case, marker in (("relay-launch", "TINY_LFM3_CHILD=launch_failed"),
