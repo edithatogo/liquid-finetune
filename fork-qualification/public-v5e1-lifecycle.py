@@ -121,6 +121,7 @@ TARGETS = {
     "a100": ("VARIANT_GPU", "A100"),
     "l4": ("VARIANT_GPU", "L4"),
     "v5e1": ("VARIANT_TPU", "V5E1"),
+    "v6e1": ("VARIANT_TPU", "V6E1"),
 }
 MODES = {
     "v5e1-public": ("v5e1", False),
@@ -129,6 +130,7 @@ MODES = {
     "a100-public-smoke": ("a100", True),
     "l4-public-smoke": ("l4", True),
     "v5e1-public-smoke": ("v5e1", True),
+    "v6e1-public-smoke": ("v6e1", True),
 }
 
 
@@ -171,14 +173,14 @@ def run_workload(runtime, target, sha, *, factory=None):
             or len(token) > 16384
         ):
             raise ValueError("Unexpected runtime connection information")
-        if target == "v5e1":
+        if TARGETS[target][0] == "VARIANT_TPU":
             if not re.fullmatch(r"[0-9a-f]{64}", sha):
                 raise ValueError("Missing exact lock digest")
             # Reuse the already qualified hash-pinned native probe, not a new training loop.
             script = Path(__file__).with_name("colab-native-probe.py")
             code = (
                 "import sys\nsys.argv = "
-                + repr([script.name, "v5e1", sha])
+                + repr([script.name, target, sha])
                 + "\n"
                 + script.read_text()
             )
