@@ -21,6 +21,16 @@ case = os.environ['CASE']
 if command == 'whoami' and case == 'bad-auth':
     print('PRIVATE-TEST-TOKEN')
     sys.exit(1)
+if command == 'whoami':
+    print('Email: PRIVATE-TEST-TOKEN')
+    print('Scopes:')
+    print('  - https://www.googleapis.com/auth/userinfo.email')
+    if case == 'api-scope-missing':
+        pass
+    elif case == 'api-readonly':
+        print('  - https://www.googleapis.com/auth/colaboratory.readonly')
+    else:
+        print('  - https://www.googleapis.com/auth/colaboratory')
 if command == 'usage' and case == 'bad-usage':
     sys.exit(1)
 if command == 'test-public-api':
@@ -233,7 +243,18 @@ class ProtectedCommandTests(unittest.TestCase):
                 "    with open(os.environ['CALLS'], 'a') as f: f.write('unassign ' + endpoint + '\\n')\n"
                 "    if os.environ['CASE'] == 'release-failed': raise RuntimeError('PRIVATE-TEST-TOKEN')\n"
                 "    pathlib.Path(os.environ['STOPPED']).touch()\n"
-                "state = types.SimpleNamespace(client=types.SimpleNamespace(list_assignments=list_assignments, unassign=unassign))\n"
+                "def public_specs(url, *, timeout, allow_redirects):\n"
+                "    assert url == 'https://colaboratory.googleapis.com/v1beta/runtimespecs' and timeout == 20 and not allow_redirects\n"
+                "    case = os.environ['CASE']\n"
+                "    with open(os.environ['CALLS'], 'a') as f: f.write('public-specs-get\\n')\n"
+                "    if case == 'api-transport': raise RuntimeError('PRIVATE-TEST-TOKEN')\n"
+                "    reasons = {'api-scope-missing': 'ACCESS_TOKEN_SCOPE_INSUFFICIENT', 'api-disabled': 'SERVICE_DISABLED', 'api-unrecognized': 'PRIVATE-TEST-TOKEN'}\n"
+                "    if case in reasons: return types.SimpleNamespace(status_code=403, json=lambda: {'error': {'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'domain': 'googleapis.com', 'reason': reasons[case], 'metadata': {'consumer': 'PRIVATE-TEST-TOKEN'}}]}})\n"
+                "    if case == 'api-bad-response': return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': 'PRIVATE-TEST-TOKEN'})\n"
+                "    specs = [] if case == 'api-unlisted' else [{'key': {'variant': 'VARIANT_TPU', 'accelerator': 'V5E1', 'shape': 'SHAPE_STANDARD'}, 'eligible': case != 'api-ineligible'}]\n"
+                "    return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': specs})\n"
+                "session = types.SimpleNamespace(get=public_specs, credentials=types.SimpleNamespace(quota_project_id=None if os.environ['CASE'] == 'api-scope-missing' else 'PRIVATE-TEST-TOKEN'))\n"
+                "state = types.SimpleNamespace(client=types.SimpleNamespace(list_assignments=list_assignments, unassign=unassign, session=session))\n"
             )
             calls = work / "calls"
             env = dict(
@@ -303,7 +324,7 @@ class ProtectedCommandTests(unittest.TestCase):
     def test_auth_does_not_allocate(self):
         rc, calls = self.run_case("auth")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "test-public-api"])
+        self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
         self.assertIn("Colab public API access=ok", self.last_output)
         self.assertIn("Colab tunnel API access=ok", self.last_output)
 
@@ -316,15 +337,37 @@ class ProtectedCommandTests(unittest.TestCase):
             with self.subTest(case=case):
                 rc, calls = self.run_case("auth", case=case)
                 self.assertEqual(rc, 0)
-                self.assertEqual(calls, ["whoami", "usage", "test-public-api"])
+                self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
                 self.assertIn(f"Colab public API access={public}", self.last_output)
                 self.assertIn(f"Colab tunnel API access={tunnel}", self.last_output)
+                self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
+
+    def test_auth_reports_only_bounded_scope_quota_and_runtime_spec_status(self):
+        for case, scope, quota, http, reason, eligibility in (
+            ("ok", "full", "present", "200", "none", "eligible"),
+            ("api-readonly", "readonly", "present", "200", "none", "eligible"),
+            ("api-scope-missing", "missing", "absent", "403", "ACCESS_TOKEN_SCOPE_INSUFFICIENT", "unknown"),
+            ("api-disabled", "full", "present", "403", "SERVICE_DISABLED", "unknown"),
+            ("api-unrecognized", "full", "present", "403", "unknown", "unknown"),
+            ("api-bad-response", "full", "present", "200", "none", "unknown"),
+            ("api-ineligible", "full", "present", "200", "none", "ineligible"),
+            ("api-unlisted", "full", "present", "200", "none", "not_listed"),
+            ("api-transport", "full", "present", "unknown", "unknown", "unknown"),
+        ):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("auth", case=case)
+                self.assertEqual(rc, 0)
+                self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
+                for field, value in (("Colab granted scope", scope), ("Colab quota project", quota),
+                                     ("Colab runtime specs HTTP", http), ("Colab runtime specs reason", reason),
+                                     ("Colab v5e1 standard eligibility", eligibility)):
+                    self.assertIn(f"{field}={value}", self.last_output)
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
 
     def test_read_only_auth_reports_server_inventory(self):
         rc, calls = self.run_case("auth", case="active-existing")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "test-public-api"])
+        self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
         self.assertIn("Active Colab runtimes=1", self.last_output)
 
     def test_inventory_api_failure_blocks_hardware(self):
