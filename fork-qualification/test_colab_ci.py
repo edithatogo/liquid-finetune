@@ -568,6 +568,9 @@ class ProtectedCommandTests(unittest.TestCase):
                 self.assertIn(
                     "Colab compute-unit budget gate not met", self.last_output
                 )
+                rc, calls = self.run_case(mode, case="active-existing", allow="true")
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, ["whoami", "usage"])
 
     def test_read_only_auth_reports_server_inventory(self):
         rc, calls = self.run_case("auth", case="active-existing")

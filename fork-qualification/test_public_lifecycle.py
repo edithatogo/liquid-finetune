@@ -402,9 +402,7 @@ class LifecycleTests(unittest.TestCase):
                 tempfile.TemporaryDirectory() as tmp,
                 contextlib.redirect_stdout(io.StringIO()) as out,
             ):
-                self.assertEqual(
-                    api["MODES"][target + "-public-smoke"], (target, True)
-                )
+                self.assertEqual(api["MODES"][target + "-public-smoke"], (target, True))
                 server = Server(spec=spec)
                 journal = Path(tmp) / "journal.json"
                 observed = []
