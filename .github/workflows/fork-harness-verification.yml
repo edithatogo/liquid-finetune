@@ -1,0 +1,34 @@
+name: Fork harness evidence and privacy
+
+on:
+  push:
+    branches: [fork/contribution-harness]
+    paths:
+      - 'fork-harness/resource-metrics.py'
+      - 'fork-harness/test_resource_metrics.py'
+      - 'fork-harness/ENVIRONMENT-SETUP.md'
+      - '.github/workflows/fork-harness-verification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-and-privacy:
+    if: github.repository == 'edithatogo/liquid-finetune'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.15.2'
+      - run: python fork-harness/test_resource_metrics.py -v
+      - name: Scan fork harness and reachable history
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4
+        with:
+          mode: full
+          profile: repository
