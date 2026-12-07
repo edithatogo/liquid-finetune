@@ -323,6 +323,8 @@ class LifecycleTests(unittest.TestCase):
             "PUBLIC_LIFECYCLE=a100_smoke_passed",
             "PUBLIC_LIFECYCLE=l4_eligible",
             "PUBLIC_LIFECYCLE=l4_smoke_passed",
+            "PUBLIC_LIFECYCLE=v6e1_eligible",
+            "PUBLIC_LIFECYCLE=v6e1_smoke_passed",
         ]
         unsafe = [
             "PUBLIC_LIFECYCLE_REASON=PRIVATE_TEST_TOKEN",
@@ -396,6 +398,7 @@ class LifecycleTests(unittest.TestCase):
                 },
             ),
             ("v5e1", SPEC),
+            ("v6e1", dict(SPEC, accelerator="V6E1")),
         ):
             with (
                 self.subTest(target=target),
@@ -499,6 +502,60 @@ class LifecycleTests(unittest.TestCase):
             self.assertFalse(api["run_workload"](runtime, "cpu", "", factory=Kernel))
             self.assertTrue(created[-1].closed)
             self.assertNotIn(PRIVATE, out.getvalue())
+
+    def test_native_public_smoke_reuses_exact_probe_and_selected_device(self):
+        class Kernel:
+            def __init__(self, url, token):
+                created.append(self)
+
+            def execute_code(self, code, **kwargs):
+                self.code = code
+                self.kwargs = kwargs
+                return [
+                    {
+                        "output_type": "stream",
+                        "name": "stdout",
+                        "text": "TPU_PROBE_OK\n" + PRIVATE,
+                    }
+                ]
+
+            def stop(self, shutdown_kernel=False):
+                self.closed = shutdown_kernel
+
+        created = []
+        sha = "a" * 64
+        native = Path(__file__).with_name("colab-native-probe.py").read_text()
+        for target in ("v5e1", "v6e1"):
+            runtime = {
+                "name": NAME,
+                "runtimeSpec": dict(SPEC, accelerator=target.upper()),
+                "connectionInfo": {
+                    "url": "https://vm-test.colab.dev/",
+                    "token": PRIVATE,
+                },
+            }
+            with (
+                self.subTest(target=target),
+                contextlib.redirect_stdout(io.StringIO()) as out,
+            ):
+                self.assertFalse(
+                    api["run_workload"](runtime, target, "bad", factory=Kernel)
+                )
+                self.assertTrue(
+                    api["run_workload"](runtime, target, sha, factory=Kernel)
+                )
+                expected = (
+                    "import sys\nsys.argv = "
+                    + repr(["colab-native-probe.py", target, sha])
+                    + "\n"
+                    + native
+                )
+                self.assertEqual(created[-1].code, expected)
+                self.assertTrue(created[-1].closed)
+                self.assertEqual(created[-1].kwargs["timeout"], 180)
+                self.assertIn(f"PUBLIC_LIFECYCLE={target}_smoke_passed", out.getvalue())
+                self.assertNotIn(PRIVATE, out.getvalue())
+        self.assertEqual(len(created), 2)
 
     def test_duplicate_attempt_and_existing_journal_never_create(self):
         with (
