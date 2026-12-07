@@ -283,8 +283,21 @@ class ProtectedCommandTests(unittest.TestCase):
                 "    if case in reasons: return types.SimpleNamespace(status_code=403, json=lambda: {'error': {'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'domain': 'googleapis.com', 'reason': reasons[case], 'metadata': {'consumer': 'PRIVATE-TEST-TOKEN'}}]}})\n"
                 "    if case == 'api-bad-response': return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': 'PRIVATE-TEST-TOKEN'})\n"
                 "    specs = [] if case == 'api-unlisted' else [{'key': {'variant': 'VARIANT_TPU', 'accelerator': 'V5E1', 'shape': 'SHAPE_STANDARD'}, 'eligible': case != 'api-ineligible'}]\n"
+                "    if case != 'api-unlisted':\n"
+                "        t4 = {'key': {'variant': 'VARIANT_GPU', 'accelerator': 'T4', 'shape': 'SHAPE_HIGH_MEMORY' if case == 'api-t4-wrong-shape' else 'SHAPE_STANDARD'}, 'eligible': case != 'api-t4-ineligible'}\n"
+                "        specs.append(t4)\n"
+                "        if case == 'api-t4-duplicate': specs.append(t4.copy())\n"
                 "    return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': specs})\n"
-                "session = types.SimpleNamespace(get=public_specs, credentials=types.SimpleNamespace(quota_project_id=None if os.environ['CASE'] == 'api-scope-missing' else 'PRIVATE-TEST-TOKEN'))\n"
+                "def public_inventory(method, url, *, timeout, allow_redirects):\n"
+                "    assert method == 'GET' and url == 'https://colaboratory.googleapis.com/v1beta/runtimes' and timeout == 10 and not allow_redirects\n"
+                "    case = os.environ['CASE']\n"
+                "    with open(os.environ['CALLS'], 'a') as f: f.write('public-inventory-get\\n')\n"
+                "    if case == 'api-public-transport': raise RuntimeError('PRIVATE-TEST-TOKEN')\n"
+                "    if case == 'api-public-denied': return types.SimpleNamespace(status_code=403, json=lambda: {'error': 'PRIVATE-TEST-TOKEN'})\n"
+                "    if case == 'api-public-malformed': return types.SimpleNamespace(status_code=200, json=lambda: {'runtimes': 'PRIVATE-TEST-TOKEN'})\n"
+                "    if case == 'api-public-paginated': return types.SimpleNamespace(status_code=200, json=lambda: {'runtimes': [], 'nextPageToken': 'PRIVATE-TEST-TOKEN'})\n"
+                "    return types.SimpleNamespace(status_code=200, json=lambda: {'runtimes': [{'name': 'PRIVATE-TEST-TOKEN'}] if case == 'api-public-active' else []})\n"
+                "session = types.SimpleNamespace(get=public_specs, request=public_inventory, credentials=types.SimpleNamespace(quota_project_id=None if os.environ['CASE'] == 'api-scope-missing' else 'PRIVATE-TEST-TOKEN'))\n"
                 "state = types.SimpleNamespace(client=types.SimpleNamespace(list_assignments=list_assignments, unassign=unassign, session=session))\n"
             )
             calls = work / "calls"
@@ -446,6 +459,32 @@ class ProtectedCommandTests(unittest.TestCase):
                     ("Colab v5e1 standard eligibility", eligibility),
                 ):
                     self.assertIn(f"{field}={value}", self.last_output)
+                self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
+
+    def test_auth_reports_public_inventory_and_t4_eligibility(self):
+        for case, inventory_status, t4_status in (
+            ("ok", "empty", "eligible"),
+            ("api-public-active", "nonempty", "eligible"),
+            ("api-public-denied", "unknown", "eligible"),
+            ("api-public-malformed", "unknown", "eligible"),
+            ("api-public-paginated", "unknown", "eligible"),
+            ("api-public-transport", "unknown", "eligible"),
+            ("api-t4-ineligible", "empty", "ineligible"),
+            ("api-t4-duplicate", "empty", "unknown"),
+            ("api-t4-wrong-shape", "empty", "not_listed"),
+            ("api-unlisted", "empty", "not_listed"),
+            ("api-bad-response", "empty", "unknown"),
+            ("api-transport", "empty", "unknown"),
+        ):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("auth", case=case)
+                self.assertEqual(rc, 0)
+                self.assertEqual(
+                    calls,
+                    ["whoami", "usage", "test-public-api", "public-specs-get", "public-inventory-get"],
+                )
+                self.assertIn(f"Colab public inventory={inventory_status}", self.last_output)
+                self.assertIn(f"Colab t4 standard eligibility={t4_status}", self.last_output)
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
 
     def test_read_only_auth_reports_server_inventory(self):
