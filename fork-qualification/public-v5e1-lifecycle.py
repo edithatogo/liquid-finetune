@@ -1,10 +1,11 @@
-"""Fork-only, single public V5E1 lifecycle diagnostic; no kernel or training."""
+"""Fork-only public runtime lifecycle and opt-in device smoke; no training."""
 import json
 from pathlib import Path
 import re
 import sys
 import time
 import uuid
+from urllib.parse import urlsplit
 
 BASE = "https://colaboratory.googleapis.com"
 REASONS = {"SERVICE_DISABLED", "USER_PROJECT_DENIED", "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
@@ -48,9 +49,81 @@ def error_reason(error):
           flush=True)
 
 
-def v5e1(spec):
-    return isinstance(spec, dict) and spec.get("variant") == "VARIANT_TPU" and (
-        str(spec.get("accelerator", "")).upper() == "V5E1" and spec.get("shape") == "SHAPE_STANDARD")
+TARGETS = {"cpu": ("VARIANT_CPU", "NONE"), "t4": ("VARIANT_GPU", "T4"),
+           "v5e1": ("VARIANT_TPU", "V5E1")}
+MODES = {"v5e1-public": ("v5e1", False), "cpu-public-smoke": ("cpu", True),
+         "t4-public-smoke": ("t4", True), "v5e1-public-smoke": ("v5e1", True)}
+
+
+def spec_matches(spec, target):
+    variant, accelerator = TARGETS[target]
+    return (isinstance(spec, dict) and spec.get("variant") == variant
+            and str(spec.get("accelerator", "")).upper() == accelerator
+            and spec.get("shape") == "SHAPE_STANDARD")
+
+
+def metric(stage, start):
+    print(f"PUBLIC_METRIC_SECONDS={stage}:{time.monotonic() - start:.2f}", flush=True)
+
+
+def run_workload(runtime, target, sha, *, factory=None):
+    """Use the pinned CLI's existing kernel client, never its allocating run command."""
+    kernel = None
+    start = time.monotonic()
+    try:
+        connection = runtime["connectionInfo"]
+        url, token = connection["url"], connection["token"]
+        parts = urlsplit(url)
+        host = parts.hostname or ""
+        if (parts.scheme != "https" or parts.port not in (None, 443) or parts.username
+                or parts.password or parts.query or parts.fragment
+                or not re.fullmatch(r"(?:[a-z0-9-]+\.)+colab\.dev|[a-z0-9-]+-colab\.googleusercontent\.com|colab\.research\.google\.com", host)
+                or not isinstance(token, str) or not token or len(token) > 16384):
+            raise ValueError("Unexpected runtime connection information")
+        if target == "v5e1":
+            if not re.fullmatch(r"[0-9a-f]{64}", sha):
+                raise ValueError("Missing exact lock digest")
+            # Reuse the already qualified hash-pinned native probe, not a new training loop.
+            script = Path(__file__).with_name("colab-native-probe.py")
+            code = "import sys\nsys.argv = " + repr([script.name, "v5e1", sha]) + "\n" + script.read_text()
+            marker = "TPU_PROBE_OK"
+        else:
+            device = "cuda" if target == "t4" else "cpu"
+            code = ("import torch\n"
+                    + ("assert torch.cuda.is_available() and torch.cuda.device_count() == 1 and 'T4' in torch.cuda.get_device_name(0)\n"
+                       if target == "t4" else "assert not torch.cuda.is_available()\n")
+                    + f"x = torch.ones((2, 2), device={device!r}, requires_grad=True)\n"
+                    + "(x @ x).sum().backward()\n"
+                    + f"assert x.grad.device.type == {device!r}\n"
+                    + "assert torch.allclose(x.grad.cpu(), torch.full((2, 2), 4.0))\n"
+                    + "print('COLAB_DEVICE_SMOKE_OK', flush=True)\n")
+            marker = "COLAB_DEVICE_SMOKE_OK"
+        if factory is None:
+            from colab_cli.runtime import ColabRuntime
+            factory = ColabRuntime
+        kernel = factory(url, token)
+        mark("execution_started")
+        outputs = kernel.execute_code(code, allow_stdin=False, timeout=180)
+        if not isinstance(outputs, list) or not all(isinstance(o, dict) for o in outputs):
+            return False
+        if any(o.get("output_type") == "error" for o in outputs):
+            return False
+        stdout = "".join(o.get("text", "") for o in outputs
+                         if o.get("output_type") == "stream" and o.get("name") == "stdout"
+                         and isinstance(o.get("text"), str))
+        if stdout.splitlines().count(marker) != 1:
+            return False
+        mark(target + "_smoke_passed")
+        return True
+    except Exception:
+        return False
+    finally:
+        if kernel is not None:
+            try:
+                kernel.stop(shutdown_kernel=True)
+            except Exception:
+                pass  # exact VM release is verified separately
+        metric("execution", start)
 
 
 def empty_inventory(session):
@@ -73,8 +146,8 @@ def get_runtime(session, name):
     return body(response)
 
 
-def matches(runtime, name):
-    return isinstance(runtime, dict) and runtime.get("name") == name and v5e1(runtime.get("runtimeSpec"))
+def matches(runtime, name, target="v5e1"):
+    return isinstance(runtime, dict) and runtime.get("name") == name and spec_matches(runtime.get("runtimeSpec"), target)
 
 
 def save(journal, state):
@@ -105,7 +178,7 @@ def settle(session, journal, state, operation, polls, delay):
                     state["phase"] = "conflict" if code == 6 else "refused" if code in (3, 7, 8, 9, 16) else "ambiguous"
                     save(journal, state)
                 return False
-            if "error" in operation or not matches(operation.get("response"), state["runtime"]):
+            if "error" in operation or not matches(operation.get("response"), state["runtime"], state.get("target", "v5e1")):
                 state["phase"] = "ambiguous"
                 save(journal, state)
                 return False
@@ -126,9 +199,11 @@ def settle(session, journal, state, operation, polls, delay):
     return False
 
 
-def probe(session, journal, run_id, attempt, *, polls=48, delay=5):
+def probe(session, journal, run_id, attempt, *, target="v5e1", workload=None, polls=48, delay=5):
     try:
         name = name_for(run_id, attempt)
+        if target not in TARGETS:
+            raise ValueError("Unapproved target")
         if journal.exists() or not empty_inventory(session) or get_runtime(session, name) is not None:
             mark("precondition_refused")
             return False
@@ -140,14 +215,15 @@ def probe(session, journal, run_id, attempt, *, polls=48, delay=5):
         if not isinstance(specs, list):
             raise ValueError("Invalid specs")
         eligible = [s["key"] for s in specs if isinstance(s, dict)
-                    and v5e1(s.get("key")) and s.get("eligible") is True]
+                    and spec_matches(s.get("key"), target) and s.get("eligible") is True]
         if len(eligible) != 1:
             mark("precondition_refused")
             return False
-        mark("v5e1_eligible")
-        state = {"runtime": name, "request_id": str(uuid.uuid4()), "operation": None, "phase": "submitted"}
+        mark(target + "_eligible")
+        state = {"runtime": name, "request_id": str(uuid.uuid4()), "operation": None, "phase": "submitted", "target": target}
         with journal.open("x") as handle:
             json.dump(state, handle)
+        start = time.monotonic()
         mark("create_requested")
         response = call(session, "POST", "/v1beta/runtimes",
                         params={"runtimeId": name.split("/")[1], "requestId": state["request_id"]},
@@ -163,9 +239,14 @@ def probe(session, journal, run_id, attempt, *, polls=48, delay=5):
             return False
         if not settle(session, journal, state, body(response), polls, delay):
             return False
-        if not matches(get_runtime(session, name), name):
+        runtime = get_runtime(session, name)
+        if not matches(runtime, name, target):
             return False
         mark("runtime_verified")
+        metric("provision", start)
+        if workload is not None and not workload(runtime, target):
+            mark("execution_failed")
+            return False
         return True
     except Exception:
         mark("probe_failed_closed")
@@ -175,7 +256,11 @@ def probe(session, journal, run_id, attempt, *, polls=48, delay=5):
 def cleanup(session, journal, run_id, attempt, *, polls=3, delay=5):
     try:
         name = name_for(run_id, attempt)
+        start = time.monotonic()
         state = json.loads(journal.read_text())
+        target = state.get("target", "v5e1")
+        if target not in TARGETS:
+            raise ValueError("Unapproved target")
         if state["runtime"] != name or uuid.UUID(state["request_id"]).version != 4:
             raise ValueError("Invalid journal identity")
         if state["phase"] == "pending":
@@ -193,7 +278,7 @@ def cleanup(session, journal, run_id, attempt, *, polls=3, delay=5):
         elif state["phase"] == "owned":
             runtime = get_runtime(session, name)
             if runtime is not None:
-                if not matches(runtime, name):
+                if not matches(runtime, name, target):
                     raise ValueError("Ownership mismatch")
                 mark("delete_requested")
                 response = call(session, "DELETE", "/v1beta/" + name, params={"allowMissing": "true"})
@@ -202,6 +287,7 @@ def cleanup(session, journal, run_id, attempt, *, polls=3, delay=5):
                     raise ValueError("Delete failed")
             if get_runtime(session, name) is None and empty_inventory(session):
                 mark("public_release_verified")
+                metric("release", start)
                 return True
     except Exception:
         pass
@@ -221,6 +307,14 @@ if __name__ == "__main__":
         if not session.credentials.quota_project_id:
             mark("precondition_refused")
             sys.exit(1)
-        action, journal, run_id, attempt = sys.argv[1:]
-        fn = {"probe": probe, "cleanup": cleanup}[action]
-        sys.exit(0 if fn(session, Path(journal), run_id, attempt) else 1)
+        action, journal, run_id, attempt, *options = sys.argv[1:]
+        if action == "probe":
+            mode, sha = options
+            target, smoke = MODES[mode]
+            workload = (lambda runtime, selected: run_workload(runtime, selected, sha)) if smoke else None
+            ok = probe(session, Path(journal), run_id, attempt, target=target, workload=workload)
+        elif action == "cleanup":
+            ok = cleanup(session, Path(journal), run_id, attempt)
+        else:
+            raise SystemExit(1)
+        sys.exit(0 if ok else 1)

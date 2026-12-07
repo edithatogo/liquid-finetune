@@ -66,7 +66,7 @@ if phase == "after":
                   before[1:] == usage[1:] == (0, 0))
     debit = format(before[0] - usage[0], ".2f") if comparable else "unknown"
     print(f"Colab account net debit={debit}")
-elif mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public"):
+elif mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public", "cpu-public-smoke", "t4-public-smoke", "v5e1-public-smoke"):
     if (balance, rate, assignments) != ("positive", "idle", "empty"):
         print("::error::Colab compute-unit budget gate not met; no allocation.")
         sys.exit(2)
@@ -215,9 +215,9 @@ public_lifecycle() {
   local action=$1 limit=120s rc=0
   if [[ "$action" == probe ]]; then limit=10m; fi
   timeout --kill-after=10s "$limit" python fork-qualification/public-v5e1-lifecycle.py \
-    "$action" "$work/public-lifecycle.json" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+    "$action" "$work/public-lifecycle.json" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${MODE:-}" "${REQUIREMENTS_SHA:-}" \
     > "$work/public-$action.log" 2>&1 || rc=$?
-  grep -Ex 'PUBLIC_LIFECYCLE=(precondition_refused|public_inventory_empty|v5e1_eligible|create_requested|operation_pending|operation_succeeded|runtime_verified|probe_failed_closed|refusal_no_runtime_observed|delete_requested|public_release_verified|release_unverified)|PUBLIC_LIFECYCLE_(HTTP|DELETE_HTTP)=[1-5][0-9]{2}|PUBLIC_LIFECYCLE_RPC=([1-9]|1[0-6])|PUBLIC_LIFECYCLE_REASON=(SERVICE_DISABLED|USER_PROJECT_DENIED|ACCESS_TOKEN_SCOPE_INSUFFICIENT|BILLING_DISABLED|CONSUMER_INVALID|QUOTA_EXCEEDED|RATE_LIMIT_EXCEEDED|RESOURCE_USAGE_RESTRICTION_VIOLATED|SERVICE_NOT_VISIBLE|unknown)' "$work/public-$action.log" || true
+  grep -Ex 'PUBLIC_LIFECYCLE=(precondition_refused|public_inventory_empty|cpu_eligible|t4_eligible|v5e1_eligible|execution_started|execution_failed|cpu_smoke_passed|t4_smoke_passed|v5e1_smoke_passed|create_requested|operation_pending|operation_succeeded|runtime_verified|probe_failed_closed|refusal_no_runtime_observed|delete_requested|public_release_verified|release_unverified)|PUBLIC_LIFECYCLE_(HTTP|DELETE_HTTP)=[1-5][0-9]{2}|PUBLIC_LIFECYCLE_RPC=([1-9]|1[0-6])|PUBLIC_LIFECYCLE_REASON=(SERVICE_DISABLED|USER_PROJECT_DENIED|ACCESS_TOKEN_SCOPE_INSUFFICIENT|BILLING_DISABLED|CONSUMER_INVALID|QUOTA_EXCEEDED|RATE_LIMIT_EXCEEDED|RESOURCE_USAGE_RESTRICTION_VIOLATED|SERVICE_NOT_VISIBLE|unknown)|PUBLIC_METRIC_SECONDS=(provision|execution|release):[0-9]{1,5}\.[0-9]{2}' "$work/public-$action.log" || true
   if [[ "$action" == cleanup && "$rc" == 0 ]]; then
     if ! inventory "$work/public-after-legacy.json" ||
        ! python -c 'import json,sys; assert json.load(open(sys.argv[1])) == []' "$work/public-after-legacy.json" >/dev/null 2>&1; then
@@ -259,7 +259,7 @@ case "$MODE" in
       exit 1
     fi ;;
 
-  v5e1|v6e1|v5e1-train|v5e1-public)
+  v5e1|v6e1|v5e1-train|v5e1-public|cpu-public-smoke|t4-public-smoke|v5e1-public-smoke)
     if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
       echo "::error::Hardware allocation requests cannot be rerun."
       exit 1
@@ -434,7 +434,7 @@ if [[ "$active" != 0 ]]; then
   exit 1
 fi
 
-if [[ "$MODE" == v5e1-public ]]; then
+if [[ "$MODE" == v5e1-public || "$MODE" == *-public-smoke ]]; then
   touch "$work/usage-pending"
   public_lifecycle probe
   exit 0

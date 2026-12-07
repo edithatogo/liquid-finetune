@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+          submodules: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -28,6 +30,11 @@ jobs:
       - run: python -m pip install uv==0.10.0
       - run: uv sync --locked --no-group cuda --no-group flash-attn
       - run: uv run --no-sync pytest tests/config tests/numerics tests/distribution -q
+      - name: Scan source and reachable history with shared privacy baseline
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4
+        with:
+          mode: full
+          profile: repository
 
   native-control-install:
     if: github.repository == 'edithatogo/liquid-finetune'
