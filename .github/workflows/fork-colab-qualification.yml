@@ -47,6 +47,7 @@ jobs:
       - name: Test protected command without credentials
         run: |
           python fork-qualification/test_colab_ci.py -v
+          python fork-qualification/test_public_lifecycle.py -v
           python fork-qualification/test_cpu_qualification.py -v
       - name: Require successful CPU qualification of the exact source
         if: steps.request.outputs.mode != 'auth' && steps.request.outputs.mode != 'release-one'

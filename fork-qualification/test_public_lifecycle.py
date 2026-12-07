@@ -1,0 +1,146 @@
+"""Credential-free lifecycle contract tests; fake only Google's HTTP boundary."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import re
+import runpy
+import tempfile
+import unittest
+import uuid
+
+api = runpy.run_path(str(Path(__file__).with_name("public-v5e1-lifecycle.py")))
+SPEC = {"variant": "VARIANT_TPU", "accelerator": "V5E1", "shape": "SHAPE_STANDARD"}
+NAME = "runtimes/r-lft-123-1"
+OP = "operations/test-op"
+PRIVATE = "PRIVATE-TEST-TOKEN"
+
+
+class Response:
+    def __init__(self, status, body=None):
+        self.status_code = status
+        self.body = body
+    def json(self):
+        return self.body
+
+
+class Server:
+    def __init__(self, case="ok"):
+        self.case = case
+        self.calls = []
+        self.runtime = False
+        self.created = False
+        self.polls = 0
+
+    def request(self, method, url, *, timeout, allow_redirects, **kwargs):
+        assert url.startswith(api["BASE"]) and not allow_redirects and 0 < timeout <= 60
+        path = url.removeprefix(api["BASE"])
+        self.calls.append((method, path))
+        if path == "/v1beta/runtimespecs":
+            return Response(200, {"runtimeSpecs": [{"key": SPEC, "eligible": self.case != "ineligible"}]})
+        if path == "/v1beta/runtimes" and method == "GET":
+            if self.case == "bad-list":
+                return Response(200, {"runtimes": PRIVATE})
+            return Response(200, {"runtimes": [{"name": "runtimes/unrelated"}] if self.case == "active" else
+                                  [{"name": NAME, "runtimeSpec": SPEC}] if self.runtime else []})
+        if path == "/v1beta/" + NAME and method == "GET":
+            if self.case == "preexisting" or self.runtime:
+                spec = dict(SPEC, accelerator="V6E1") if self.case == "wrong-get" else SPEC
+                return Response(200, {"name": NAME, "runtimeSpec": spec, "connectionInfo": {"token": PRIVATE}})
+            return Response(404, {"error": {"message": PRIVATE}})
+        if method == "POST" and path == "/v1beta/runtimes":
+            assert kwargs["params"]["runtimeId"] == NAME.split("/")[1]
+            assert uuid.UUID(kwargs["params"]["requestId"]).version == 4
+            assert kwargs["json"] == {"runtimeSpec": SPEC}
+            assert not self.created
+            self.created = True
+            if self.case == "timeout":
+                raise TimeoutError(PRIVATE)
+            if self.case == "http403":
+                return Response(403, {"error": {"details": [{"@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                    "domain": "googleapis.com", "reason": "SERVICE_DISABLED", "metadata": {"secret": PRIVATE}}]}})
+            if self.case == "collision":
+                self.runtime = True
+                return Response(200, {"name": OP, "done": True, "error": {"code": 6, "message": PRIVATE}})
+            if self.case == "refused":
+                return Response(200, {"name": OP, "done": True, "error": {"code": 9, "message": PRIVATE}})
+            if self.case == "invalid-op":
+                return Response(200, {"name": "operations/../" + PRIVATE})
+            return Response(200, {"name": OP})
+        if method == "GET" and path == "/v1/" + OP:
+            self.polls += 1
+            if self.case == "pending":
+                return Response(200, {"name": OP})
+            if self.case == "wrong-response":
+                return Response(200, {"name": OP, "done": True, "response": {"name": "runtimes/unrelated", "runtimeSpec": SPEC}})
+            self.runtime = True
+            return Response(200, {"name": OP, "done": True, "response": {"name": NAME, "runtimeSpec": SPEC}})
+        if method == "DELETE" and path == "/v1beta/" + NAME:
+            assert kwargs["params"] == {"allowMissing": "true"}
+            if self.case == "delete-failed":
+                return Response(503, {"error": {"message": PRIVATE}})
+            if self.case != "release-not-verified":
+                self.runtime = False
+            return Response(200, {})
+        raise AssertionError("Unexpected request")
+
+
+class LifecycleTests(unittest.TestCase):
+    def exercise(self, case, *, expect_probe, expect_cleanup, expect_delete):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as out:
+            server = Server(case)
+            journal = Path(tmp) / "journal.json"
+            probe = api["probe"](server, journal, "123", "1", polls=2, delay=0)
+            self.assertEqual(probe, expect_probe)
+            cleanup = api["cleanup"](server, journal, "123", "1", polls=1, delay=0) if journal.exists() else None
+            self.assertEqual(cleanup, expect_cleanup)
+            posts = [c for c in server.calls if c[0] == "POST"]
+            deletes = [c for c in server.calls if c[0] == "DELETE"]
+            self.assertLessEqual(len(posts), 1)
+            self.assertEqual(len(deletes), expect_delete)
+            self.assertNotIn(PRIVATE, out.getvalue())
+            self.assertNotIn(NAME, out.getvalue())
+            self.assertNotIn(OP, out.getvalue())
+            return out.getvalue()
+
+    def test_exact_create_poll_get_delete_and_verify(self):
+        out = self.exercise("ok", expect_probe=True, expect_cleanup=True, expect_delete=1)
+        self.assertIn("PUBLIC_LIFECYCLE=runtime_verified", out)
+        self.assertIn("PUBLIC_LIFECYCLE=public_release_verified", out)
+
+    def test_preconditions_never_create(self):
+        for case in ("active", "bad-list", "ineligible", "preexisting"):
+            with self.subTest(case=case):
+                out = self.exercise(case, expect_probe=False, expect_cleanup=None, expect_delete=0)
+                self.assertNotIn("PUBLIC_LIFECYCLE=create_requested", out)
+
+    def test_terminal_refusal_never_claims_release(self):
+        for case in ("refused", "http403"):
+            with self.subTest(case=case):
+                out = self.exercise(case, expect_probe=False, expect_cleanup=True, expect_delete=0)
+                self.assertNotIn("PUBLIC_LIFECYCLE=public_release_verified", out)
+
+    def test_ambiguous_or_conflicting_identity_never_deletes(self):
+        for case in ("timeout", "pending", "collision", "wrong-response", "wrong-get", "invalid-op"):
+            with self.subTest(case=case):
+                out = self.exercise(case, expect_probe=False, expect_cleanup=False, expect_delete=0)
+                self.assertNotIn("PUBLIC_LIFECYCLE=public_release_verified", out)
+
+    def test_failed_delete_or_server_verification_fails_closed(self):
+        for case in ("delete-failed", "release-not-verified"):
+            with self.subTest(case=case):
+                self.exercise(case, expect_probe=True, expect_cleanup=False, expect_delete=1)
+
+    def test_duplicate_attempt_and_existing_journal_never_create(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            server = Server()
+            journal = Path(tmp) / "journal.json"
+            self.assertFalse(api["probe"](server, journal, "123", "2", polls=1, delay=0))
+            self.assertEqual(server.calls, [])
+            journal.write_text("{}")
+            self.assertFalse(api["probe"](server, journal, "123", "1", polls=1, delay=0))
+            self.assertEqual(server.calls, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

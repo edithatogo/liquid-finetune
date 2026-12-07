@@ -553,6 +553,13 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(main.count(mapping), 1)
         self.assertEqual(cleanup.count(mapping), 1)
 
+    def test_hardware_rerun_refuses_before_credentials(self):
+        for mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public"):
+            with self.subTest(mode=mode):
+                rc, calls = self.run_case(mode, allow="true", attempt="2")
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, [])
+
     def test_training_mode_still_requires_spend_opt_in(self):
         rc, calls = self.run_case("v5e1-train")
         self.assertNotEqual(rc, 0)
