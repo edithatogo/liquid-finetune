@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 72,
-      "recorded_attempts": 73
+      "visible_workflow_runs": 74,
+      "recorded_attempts": 75
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T08:36:24Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T09:44:40Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "72 visible Actions runs and 73 distinct Actions attempts remain reconciled; separately recorded one Mac-side read-only observation from the versioned receipt and owner handover, not counted as an Actions attempt. Historical release and cost remain unknown.",
+    "coverage": "74 visible Actions runs and 75 distinct attempts, including two current nonterminal records; one separate Mac observation, not an Actions run. Terminal receipts pending; historical costs/releases unknown.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,11 +30,11 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T08:36:24Z",
+    "reconciled_at_utc": null,
     "inventory_pages": [
       {
         "page": 1,
-        "returned_runs": 72
+        "returned_runs": 74
       },
       {
         "page": 2,
@@ -316,7 +316,7 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "2db8029a436f109a7f2b93c96bafceb965dc092d",
+    "qualification_head_sha": "b20e9dcbdf3e28a4a1b50a04efd89cdd4970e437",
     "request_mode": "auth",
     "latest_failed_attempt_id": "47781218861:1",
     "read_only_inventory_attempt_id": "47781771644:1",
@@ -332,7 +332,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "One unchanged protected v5e1-train request, CLI 0.8.1 legacy assign/unassign path. Preserve exact input, limits, no billing/ADC/secret change, zero retries. The runner's prior public quota configuration remains absent and unmodified; do not treat local access as CI public-API access or a repair to legacy 502. Disarm to auth and reconcile final evidence. If provisioning fails, stop without a second allocation or trainer modification.",
+    "next_experiment": "Reconcile exact terminal native and queued auth-only receipts before any additional request. Request disarmed; no new allocation.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -343,7 +343,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "One owner-directed bounded v5e1-train attempt permitted by new local entitlement/access evidence; existing protected runner must independently pass exact CPU proof, cost, identity, usage, empty legacy inventory and release gates; no automatic or additional retry.",
+    "hardware_execution_hold": "Current owner-authorized bounded legacy retest in progress; no further allocation or retry while pending or after failure without separately justified changed evidence.",
     "public_api_capability_attempt_id": "47781771644:1",
     "public_api_access": "failed",
     "tunnel_api_access": "ok",
@@ -360,7 +360,9 @@
     "local_standard_v5e1_eligibility": "eligible",
     "local_public_inventory_observed_count": 0,
     "local_inventory_observed_at_utc": null,
-    "local_project_billing_enabled": false
+    "local_project_billing_enabled": false,
+    "pending_native_attempt_id": "47792930251:1",
+    "pending_inventory_attempt_id": "47793058836:1"
   },
   "attempts": [
     {
@@ -4695,6 +4697,147 @@
         "record_origin": "current_job_log_and_run_metadata",
         "historical_plan_sections": [
           "TPU-04 — confirmed public API configuration barrier (2026-12-07)"
+        ],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
+      }
+    },
+    {
+      "attempt_id": "47792930251:1",
+      "run_id": 47792930251,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "ba916a8d522f0a2f56bd652c58c9b3021bb826cb",
+      "checkout_sha": "ba916a8d522f0a2f56bd652c58c9b3021bb826cb",
+      "run_created_at_utc": "2026-12-07T09:43:51Z",
+      "attempt_started_at_utc": "2026-12-07T09:43:51Z",
+      "attempt_updated_at_utc": "2026-12-07T09:44:40Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "Owner-authorized one bounded V5E1 legacy provisioning retest after local permission evidence",
+      "request_mode": "v5e1-train",
+      "protocol": "matched_resume_peft_staging_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H07",
+      "allocation": {
+        "request_sent": null,
+        "initial_active_count": null,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "unverified",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 35,
+        "cpu_evidence_tests_passed": 8,
+        "cpu_source_proof": {
+          "run_id": 47781379462,
+          "run_attempt": 1,
+          "source_sha": "2dc3c7de29e9974fe0722e498c9f097fab5f5c39"
+        },
+        "cpu_workflow_runs_for_request_commit": 0
+      },
+      "hypothesis": "Local entitlement/access evidence justifies one legacy provisioning retest; if actual allocation succeeds, native PEFT staging, resumed updates, full SFT and parity can be tested. No assumption local quota setting affects legacy CI.",
+      "notes": "Nonterminal snapshot. Do not infer native success, capacity, cost or release from workflow status. No automatic retry.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T09:44:16.8889858Z",
+          "marker": "Ran 35 tests in 9.672s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T09:44:17.1778184Z",
+          "marker": "Ran 8 tests in 0.227s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T09:44:20.0622514Z",
+          "marker": "CPU_QUALIFICATION run_id=47781379462 run_attempt=1 source_sha=2dc3c7de29e9974fe0722e498c9f097fab5f5c39"
+        },
+        {
+          "timestamp_utc": "2026-12-07T09:44:32.3620531Z",
+          "marker": "Credential-free preflight passed."
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 41
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47792930251/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ba916a8d522f0a2f56bd652c58c9b3021bb826cb",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47792930251/job/146539439614",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47792930251/job/146539856103"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/ba916a8d522f0a2f56bd652c58c9b3021bb826cb/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_metadata_nonterminal_snapshot",
+        "historical_plan_sections": [
+          "TPU-04 — Mac handover and single bounded legacy V5E1 qualification (2026-12-07)"
+        ],
+        "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
+      }
+    },
+    {
+      "attempt_id": "47793058836:1",
+      "run_id": 47793058836,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "b20e9dcbdf3e28a4a1b50a04efd89cdd4970e437",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T09:44:36Z",
+      "attempt_started_at_utc": "2026-12-07T09:44:36Z",
+      "attempt_updated_at_utc": "2026-12-07T09:44:38Z",
+      "status": "pending",
+      "conclusion": null,
+      "purpose": "Disarm and verify post-attempt inventory read-only",
+      "request_mode": "auth",
+      "protocol": "fork_auth_eligibility_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H07",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": null,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": null,
+        "probe_exit_code": null,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "not_applicable",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {},
+      "hypothesis": "Read-only auth after the native run can observe current inventory without allocating or stopping.",
+      "notes": "Nonterminal snapshot. Do not infer native success, capacity, cost or release from workflow status. No automatic retry.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47793058836/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/b20e9dcbdf3e28a4a1b50a04efd89cdd4970e437",
+        "job_urls": [],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/b20e9dcbdf3e28a4a1b50a04efd89cdd4970e437/.github/workflows/fork-colab-qualification.yml",
+        "record_origin": "current_job_metadata_nonterminal_snapshot",
+        "historical_plan_sections": [
+          "TPU-04 — Mac handover and single bounded legacy V5E1 qualification (2026-12-07)"
         ],
         "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
       }
