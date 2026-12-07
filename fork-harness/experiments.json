@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 122,
-      "recorded_attempts": 124
+      "visible_workflow_runs": 125,
+      "recorded_attempts": 127
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T13:38:50Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T13:41:13Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "Prior 118 runs/120 attempts plus L4, auth and PR #4 RED checks. No V6E1 public allocation yet.",
+    "coverage": "122 runs/124 attempts plus three PR #4 green/receiving runs; receiving in_progress/null; no V6E1 allocation yet.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,7 +30,7 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T13:38:50Z",
+    "reconciled_at_utc": "2026-12-07T13:41:13Z",
     "inventory_pages": [
       {
         "page": 1,
@@ -498,7 +498,7 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "c92c3a1bfb947f4bc7fd63a0e6ff16cb767648b9",
+    "qualification_head_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
     "request_mode": "auth",
     "latest_failed_attempt_id": "47832298788:1",
     "read_only_inventory_attempt_id": "47832345689:1",
@@ -514,7 +514,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Complete PR #4 V6E1 public mode CPU/precommit/receiving qualification; then one explicit V6E1 smoke if fresh gates pass. No GPU retry.",
+    "next_experiment": "One owner-scoped V6E1 public native smoke after receiving CPU proof, exact standard spec, fresh budget and empty inventory; then disarm and reconcile. No GPU fallback or native training.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -681,16 +681,16 @@
       }
     },
     "last_merged_pr": {
-      "number": 3,
-      "head_sha": "312c1fa31f2d61a0344ad749e688e3f05d82b062",
-      "merge_sha": "a956c023d154f09856c2757a158706b349361b8e",
+      "number": 4,
+      "head_sha": "99fa6b85c89a11aeb1733aa7949449b9a37053e1",
+      "merge_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
       "pr_checks": [
-        "47829777125:1",
-        "47829777251:1"
+        "47832837265:1",
+        "47832837290:1"
       ],
-      "receiving_run": "47830210582:1",
-      "receiving_status": "completed",
-      "receiving_conclusion": "success"
+      "receiving_run": "47833247397:1",
+      "receiving_status": "in_progress",
+      "receiving_conclusion": null
     },
     "harness_receiving_verification": {
       "source_sha": "19ee5f98a079fc846c97e1f523665d68799247f0",
@@ -767,6 +767,12 @@
       "v6e1_attempt_id": null,
       "l4_consumed": true,
       "v6e1_consumed": false
+    },
+    "public_v6e1_smoke": {
+      "status": "merged_cpu_tested_live_unverified",
+      "source_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
+      "pr_number": 4,
+      "attempt_id": null
     }
   },
   "attempts": [
@@ -10901,6 +10907,184 @@
       "hypothesis": "Public V6E1 requires explicit mode, eligibility and existing native probe target.",
       "notes": "RED pre-commit passed; code still required.",
       "diagnostics": []
+    },
+    {
+      "attempt_id": "47832837265:1",
+      "run_id": 47832837265,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "99fa6b85c89a11aeb1733aa7949449b9a37053e1",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T13:38:52Z",
+      "attempt_started_at_utc": "2026-12-07T13:38:52Z",
+      "attempt_updated_at_utc": "2026-12-07T13:40:40Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "TPU-04: V6E1 public smoke implementation and receiving qualification",
+      "request_mode": null,
+      "protocol": "fork_public_v6e1_smoke_cpu_v1",
+      "outcome": "pr_checks_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "jobs": [
+          {
+            "name": "native-control-install",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "existing-regressions",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "hardware_tested": false,
+        "orchestration_tests_passed": 45,
+        "public_lifecycle_tests_passed": 11,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293
+      },
+      "hypothesis": "Existing public lifecycle can run exact V6E1 native probe without changing safety bounds.",
+      "notes": "Exact GREEN CPU qualification: 45+11+8 and 293 core regressions, 16 warnings; no native hardware.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 36,
+          "existing-regressions": 105
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47832837265/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/99fa6b85c89a11aeb1733aa7949449b9a37053e1",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47832837265/job/146675922871",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47832837265/job/146675923489"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/99fa6b85c89a11aeb1733aa7949449b9a37053e1/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_run_job_metadata_and_reviewed_GREEN_logs",
+        "historical_plan_sections": [
+          "TPU-04 — PR #4 V6E1 public native smoke"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47832837290:1",
+      "run_id": 47832837290,
+      "run_attempt": 1,
+      "workflow": "pre-commit",
+      "kind": "CPU",
+      "workflow_head_sha": "99fa6b85c89a11aeb1733aa7949449b9a37053e1",
+      "checkout_sha": null,
+      "run_created_at_utc": "2026-12-07T13:38:52Z",
+      "attempt_started_at_utc": "2026-12-07T13:38:52Z",
+      "attempt_updated_at_utc": "2026-12-07T13:39:18Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "TPU-04: V6E1 public smoke implementation and receiving qualification",
+      "request_mode": null,
+      "protocol": "fork_public_v6e1_smoke_cpu_v1",
+      "outcome": "pre_commit_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "jobs": [
+          {
+            "name": "pre-commit",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "hardware_tested": false,
+        "pre_commit_passed": true
+      },
+      "hypothesis": "Existing public lifecycle can run exact V6E1 native probe without changing safety bounds.",
+      "notes": "Exact GREEN pre-commit passed.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "pre-commit": 23
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47832837290/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/99fa6b85c89a11aeb1733aa7949449b9a37053e1",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47832837290/job/146675923126"
+        ],
+        "workflow_path": ".github/workflows/pre-commit.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/99fa6b85c89a11aeb1733aa7949449b9a37053e1/.github/workflows/pre-commit.yml",
+        "record_origin": "current_run_job_metadata_and_reviewed_GREEN_logs",
+        "historical_plan_sections": [
+          "TPU-04 — PR #4 V6E1 public native smoke"
+        ]
+      }
+    },
+    {
+      "attempt_id": "47833247397:1",
+      "run_id": 47833247397,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
+      "checkout_sha": "1dd92818232f9b0a3100e0e75e51a48bbdef943f",
+      "run_created_at_utc": "2026-12-07T13:41:09Z",
+      "attempt_started_at_utc": "2026-12-07T13:41:09Z",
+      "attempt_updated_at_utc": "2026-12-07T13:41:13Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "TPU-04: V6E1 public smoke implementation and receiving qualification",
+      "request_mode": null,
+      "protocol": "fork_public_v6e1_smoke_cpu_v1",
+      "outcome": "pending_receiving_qualification",
+      "failure_stage": null,
+      "decision_rule_id": null,
+      "allocation": null,
+      "metrics": {
+        "jobs": [
+          {
+            "name": "native-control-install",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "existing-regressions",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "hardware_tested": false
+      },
+      "hypothesis": "Existing public lifecycle can run exact V6E1 native probe without changing safety bounds.",
+      "notes": "Receiving push in_progress/null; no request-file change or allocation.",
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47833247397/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/1dd92818232f9b0a3100e0e75e51a48bbdef943f",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47833247397/job/146677350447",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47833247397/job/146677351037"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/1dd92818232f9b0a3100e0e75e51a48bbdef943f/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_run_job_metadata_and_reviewed_GREEN_logs",
+        "historical_plan_sections": [
+          "TPU-04 — PR #4 V6E1 public native smoke"
+        ]
+      }
     }
   ],
   "local_observations": [
