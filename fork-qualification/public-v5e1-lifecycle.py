@@ -118,12 +118,16 @@ def error_reason(error):
 TARGETS = {
     "cpu": ("VARIANT_CPU", "NONE"),
     "t4": ("VARIANT_GPU", "T4"),
+    "a100": ("VARIANT_GPU", "A100"),
+    "l4": ("VARIANT_GPU", "L4"),
     "v5e1": ("VARIANT_TPU", "V5E1"),
 }
 MODES = {
     "v5e1-public": ("v5e1", False),
     "cpu-public-smoke": ("cpu", True),
     "t4-public-smoke": ("t4", True),
+    "a100-public-smoke": ("a100", True),
+    "l4-public-smoke": ("l4", True),
     "v5e1-public-smoke": ("v5e1", True),
 }
 
@@ -180,12 +184,14 @@ def run_workload(runtime, target, sha, *, factory=None):
             )
             marker = "TPU_PROBE_OK"
         else:
-            device = "cuda" if target == "t4" else "cpu"
+            device = "cuda" if TARGETS[target][0] == "VARIANT_GPU" else "cpu"
+            model = r"\b" + TARGETS[target][1] + r"\b"
             code = (
-                "import torch\n"
+                "import re\nimport torch\n"
                 + (
-                    "assert torch.cuda.is_available() and torch.cuda.device_count() == 1 and 'T4' in torch.cuda.get_device_name(0)\n"
-                    if target == "t4"
+                    "assert torch.cuda.is_available() and torch.cuda.device_count() == 1"
+                    f" and re.search({model!r}, torch.cuda.get_device_name(0).upper())\n"
+                    if device == "cuda"
                     else "assert not torch.cuda.is_available()\n"
                 )
                 + f"x = torch.ones((2, 2), device={device!r}, requires_grad=True)\n"

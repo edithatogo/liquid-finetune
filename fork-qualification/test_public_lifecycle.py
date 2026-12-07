@@ -319,6 +319,10 @@ class LifecycleTests(unittest.TestCase):
             "PUBLIC_LIFECYCLE_ERROR_INFO=unrecognized",
             "PUBLIC_LIFECYCLE_REASON=unknown",
             "PUBLIC_LIFECYCLE_REASON_HINT=capacity",
+            "PUBLIC_LIFECYCLE=a100_eligible",
+            "PUBLIC_LIFECYCLE=a100_smoke_passed",
+            "PUBLIC_LIFECYCLE=l4_eligible",
+            "PUBLIC_LIFECYCLE=l4_smoke_passed",
         ]
         unsafe = [
             "PUBLIC_LIFECYCLE_REASON=PRIVATE_TEST_TOKEN",
@@ -375,6 +379,22 @@ class LifecycleTests(unittest.TestCase):
                     "shape": "SHAPE_STANDARD",
                 },
             ),
+            (
+                "a100",
+                {
+                    "variant": "VARIANT_GPU",
+                    "accelerator": "A100",
+                    "shape": "SHAPE_STANDARD",
+                },
+            ),
+            (
+                "l4",
+                {
+                    "variant": "VARIANT_GPU",
+                    "accelerator": "L4",
+                    "shape": "SHAPE_STANDARD",
+                },
+            ),
             ("v5e1", SPEC),
         ):
             with (
@@ -382,6 +402,7 @@ class LifecycleTests(unittest.TestCase):
                 tempfile.TemporaryDirectory() as tmp,
                 contextlib.redirect_stdout(io.StringIO()) as out,
             ):
+                self.assertEqual(api["MODES"][target + "-public-smoke"], (target, True))
                 server = Server(spec=spec)
                 journal = Path(tmp) / "journal.json"
                 observed = []
@@ -451,6 +472,15 @@ class LifecycleTests(unittest.TestCase):
             self.assertIn("device='cpu'", created[0].code)
             self.assertNotIn(PRIVATE, created[0].code)
             self.assertNotIn(PRIVATE, out.getvalue())
+        for target in ("t4", "a100", "l4"):
+            with self.subTest(target=target), contextlib.redirect_stdout(io.StringIO()):
+                self.assertTrue(
+                    api["run_workload"](runtime, target, "", factory=Kernel)
+                )
+                self.assertIn("device='cuda'", created[-1].code)
+                self.assertIn(target.upper(), created[-1].code)
+                self.assertIn("torch.cuda.get_device_name(0)", created[-1].code)
+                self.assertTrue(created[-1].closed)
         for bad in (
             "http://vm-test.colab.dev/",
             "https://vm-test.colab.dev.evil.example/",
@@ -462,7 +492,7 @@ class LifecycleTests(unittest.TestCase):
                 self.assertFalse(
                     api["run_workload"](runtime, "cpu", "", factory=Kernel)
                 )
-        self.assertEqual(len(created), 1)
+        self.assertEqual(len(created), 4)
         runtime["connectionInfo"]["url"] = "https://vm-test.colab.dev/"
         outputs.append({"output_type": "error", "evalue": PRIVATE})
         with contextlib.redirect_stdout(io.StringIO()) as out:

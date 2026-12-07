@@ -287,6 +287,8 @@ class ProtectedCommandTests(unittest.TestCase):
                 "        t4 = {'key': {'variant': 'VARIANT_GPU', 'accelerator': 'T4', 'shape': 'SHAPE_HIGHMEM' if case == 'api-t4-wrong-shape' else 'SHAPE_STANDARD'}, 'eligible': case != 'api-t4-ineligible'}\n"
                 "        specs.append(t4)\n"
                 "        if case == 'api-t4-duplicate': specs.append(t4.copy())\n"
+                "        for accelerator in ('A100', 'L4'):\n"
+                "            specs.append({'key': {'variant': 'VARIANT_GPU', 'accelerator': accelerator, 'shape': 'SHAPE_STANDARD'}, 'eligible': case != 'api-' + accelerator.lower() + '-ineligible'})\n"
                 "    return types.SimpleNamespace(status_code=200, json=lambda: {'runtimeSpecs': specs})\n"
                 "def public_inventory(method, url, *, timeout, allow_redirects):\n"
                 "    assert method == 'GET' and url == 'https://colaboratory.googleapis.com/v1beta/runtimes' and timeout == 10 and not allow_redirects\n"
@@ -517,6 +519,58 @@ class ProtectedCommandTests(unittest.TestCase):
                     f"Colab t4 standard eligibility={t4_status}", self.last_output
                 )
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
+
+    def test_auth_reports_alternative_gpu_eligibility_without_allocation(self):
+        for case, a100, l4 in (
+            ("ok", "eligible", "eligible"),
+            ("api-a100-ineligible", "ineligible", "eligible"),
+            ("api-l4-ineligible", "eligible", "ineligible"),
+            ("api-unlisted", "not_listed", "not_listed"),
+            ("api-transport", "unknown", "unknown"),
+        ):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("auth", case=case)
+                self.assertEqual(rc, 0)
+                self.assertEqual(
+                    calls,
+                    [
+                        "whoami",
+                        "usage",
+                        "test-public-api",
+                        "public-specs-get",
+                        "public-inventory-get",
+                    ],
+                )
+                self.assertIn(
+                    f"Colab a100 standard eligibility={a100}", self.last_output
+                )
+                self.assertIn(f"Colab l4 standard eligibility={l4}", self.last_output)
+                self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
+
+    def test_alternative_gpu_modes_keep_existing_protected_gates(self):
+        workflow = (
+            ROOT.parent / ".github/workflows/fork-colab-qualification.yml"
+        ).read_text()
+        for mode in ("a100-public-smoke", "l4-public-smoke"):
+            with self.subTest(mode=mode):
+                self.assertIn(mode, workflow)
+                rc, calls = self.run_case(mode, allow="false")
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, [])
+                self.assertIn("owner approval required", self.last_output)
+                rc, calls = self.run_case(mode, allow="true", attempt="2")
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, [])
+                self.assertIn("cannot be rerun", self.last_output)
+                rc, calls = self.run_case(mode, case="usage-empty", allow="true")
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, ["whoami", "usage"])
+                self.assertIn(
+                    "Colab compute-unit budget gate not met", self.last_output
+                )
+                rc, calls = self.run_case(mode, case="active-existing", allow="true")
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, ["whoami", "usage"])
 
     def test_read_only_auth_reports_server_inventory(self):
         rc, calls = self.run_case("auth", case="active-existing")
