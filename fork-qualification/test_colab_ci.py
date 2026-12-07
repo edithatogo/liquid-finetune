@@ -577,7 +577,12 @@ class ProtectedCommandTests(unittest.TestCase):
         workflow = (
             ROOT.parent / ".github/workflows/fork-colab-qualification.yml"
         ).read_text()
-        for mode in ("a100-public-smoke", "l4-public-smoke", "v6e1-public-smoke"):
+        for mode in (
+            "a100-public-smoke",
+            "g4-public-smoke",
+            "l4-public-smoke",
+            "v6e1-public-smoke",
+        ):
             with self.subTest(mode=mode):
                 self.assertIn(mode, workflow)
                 rc, calls = self.run_case(mode, allow="false")

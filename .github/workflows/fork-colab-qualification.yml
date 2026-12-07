@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           mode=$(cat fork-qualification/colab-request.txt)
           case "$mode" in
-            preflight|auth|v5e1|v6e1|v5e1-train|v5e1-public|cpu-public-smoke|t4-public-smoke|a100-public-smoke|l4-public-smoke|v5e1-public-smoke|v6e1-public-smoke|release-one) ;;
+            preflight|auth|v5e1|v6e1|v5e1-train|v5e1-public|cpu-public-smoke|t4-public-smoke|a100-public-smoke|g4-public-smoke|l4-public-smoke|v5e1-public-smoke|v6e1-public-smoke|release-one) ;;
             *) echo "::error::Invalid Colab request"; exit 1 ;;
           esac
           echo "mode=$mode" >> "$GITHUB_OUTPUT"

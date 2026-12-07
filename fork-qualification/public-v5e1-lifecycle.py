@@ -86,7 +86,7 @@ def error_reason(error):
             else:
                 status = "unrecognized"
                 if domain in ("googleapis", "colab"):
-                    if code in REASONS:
+                    if code in REASONS or (domain == "colab" and code == "NO_RUNTIMES"):
                         status, reason = "recognized", code
                     # Lexical hints are not verified provider reason semantics.
                     words = set(code.split("_"))
@@ -119,6 +119,7 @@ TARGETS = {
     "cpu": ("VARIANT_CPU", "NONE"),
     "t4": ("VARIANT_GPU", "T4"),
     "a100": ("VARIANT_GPU", "A100"),
+    "g4": ("VARIANT_GPU", "G4"),
     "l4": ("VARIANT_GPU", "L4"),
     "v5e1": ("VARIANT_TPU", "V5E1"),
     "v6e1": ("VARIANT_TPU", "V6E1"),
@@ -128,6 +129,7 @@ MODES = {
     "cpu-public-smoke": ("cpu", True),
     "t4-public-smoke": ("t4", True),
     "a100-public-smoke": ("a100", True),
+    "g4-public-smoke": ("g4", True),
     "l4-public-smoke": ("l4", True),
     "v5e1-public-smoke": ("v5e1", True),
     "v6e1-public-smoke": ("v6e1", True),
@@ -187,7 +189,11 @@ def run_workload(runtime, target, sha, *, factory=None):
             marker = "TPU_PROBE_OK"
         else:
             device = "cuda" if TARGETS[target][0] == "VARIANT_GPU" else "cpu"
-            model = r"\b" + TARGETS[target][1] + r"\b"
+            model = (
+                r"\bRTX PRO 6000\b"
+                if target == "g4"
+                else r"\b" + TARGETS[target][1] + r"\b"
+            )
             code = (
                 "import re\nimport torch\n"
                 + (
