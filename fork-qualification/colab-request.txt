@@ -1,1 +1,1 @@
-auth
+t4-public-smoke
