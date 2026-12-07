@@ -509,7 +509,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "No identical GPU retry or automatic L4 fallback. Review possible owner-private exact provider reason capture if needed. V5E1 public native execution is independent next research milestone under explicit scope and existing gates.",
+    "next_experiment": "One L4 public smoke with existing exact-source proof; then V6E1 public native-smoke support in a serial PR, separately qualified. Disarm and inspect read-only inventory after each.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -747,6 +747,13 @@
         "a100": "eligible",
         "l4": "eligible"
       }
+    },
+    "new_smoke_authorization": {
+      "scope": "Owner asks to proceed with L4 recommendation and test V6E1. One explicit standard L4 public smoke and, separately, one public standard V6E1 native smoke after code qualification and fresh eligibility/budget/empty inventories; no automatic retry, substitution, training, changed limits or upstream publication. Stop on ambiguous ownership/release.",
+      "l4_attempt_id": null,
+      "v6e1_attempt_id": null,
+      "l4_consumed": false,
+      "v6e1_consumed": false
     }
   },
   "attempts": [
