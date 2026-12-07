@@ -13,7 +13,7 @@
     "snapshot_date_local": "2026-12-07",
     "latest_run_metadata_updated_at_utc": "2026-12-07T08:36:24Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All 72 visible runs and 73 distinct attempts reconciled against two inventory pages. Four new CPU/read-only attempts retain observed results and fixed diagnostic receipts; earlier observations preserved, cost and historic release unknown.",
+    "coverage": "72 visible Actions runs and 73 distinct Actions attempts remain reconciled; separately recorded one Mac-side read-only observation from the versioned receipt and owner handover, not counted as an Actions attempt. Historical release and cost remain unknown.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -332,7 +332,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Owner chooses existing dedicated research GCP project, verifies service usage permission, enables colaboratory.googleapis.com if authorized, attaches quota project to same ADC and updates protected secret locally. No scope expansion required on current grant. Repeat auth-only diagnostic on updated credential; only eligibility and access are measured, not capacity. Reuse upstream #260 after release and qualify create/delete identity before hardware. No project or credential mutation in this batch.",
+    "next_experiment": "One unchanged protected v5e1-train request, CLI 0.8.1 legacy assign/unassign path. Preserve exact input, limits, no billing/ADC/secret change, zero retries. The runner's prior public quota configuration remains absent and unmodified; do not treat local access as CI public-API access or a repair to legacy 502. Disarm to auth and reconcile final evidence. If provisioning fails, stop without a second allocation or trainer modification.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -343,7 +343,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "repeated legacy 502; public API unavailable due to absent quota project and SERVICE_DISABLED; no identical repeat until materially new provider/availability/entitlement evidence or separately approved changed protocol",
+    "hardware_execution_hold": "One owner-directed bounded v5e1-train attempt permitted by new local entitlement/access evidence; existing protected runner must independently pass exact CPU proof, cost, identity, usage, empty legacy inventory and release gates; no automatic or additional retry.",
     "public_api_capability_attempt_id": "47781771644:1",
     "public_api_access": "failed",
     "tunnel_api_access": "ok",
@@ -354,7 +354,13 @@
       "runtime_specs_reason": "SERVICE_DISABLED",
       "standard_v5e1_eligibility": "unknown",
       "consumer_project_identifier": null
-    }
+    },
+    "local_colab_permission_observation_id": "local-colab-permissions-2026-12-07",
+    "local_public_api_access": "ok",
+    "local_standard_v5e1_eligibility": "eligible",
+    "local_public_inventory_observed_count": 0,
+    "local_inventory_observed_at_utc": null,
+    "local_project_billing_enabled": false
   },
   "attempts": [
     {
@@ -4692,6 +4698,58 @@
         ],
         "workflow_blob_sha": "476ba09adfa8f595a2d9636f3e688588ef8dc26c"
       }
+    }
+  ],
+  "local_observations": [
+    {
+      "observation_id": "local-colab-permissions-2026-12-07",
+      "observed_date_local": "2026-12-07",
+      "observed_at_utc": null,
+      "source": "owner handover and versioned Mac-side receipt",
+      "receipt_commit_sha": "29c51dd7b66edc9b0fce48cd2a38b9fb28544f31",
+      "receipt_path": "fork-harness/COLAB-LOCAL-PERMISSIONS.md",
+      "receipt_blob_sha": "e26f2d4b353855531419677791d2e8c787e3a0b5",
+      "receipt_url": "https://github.com/edithatogo/liquid-finetune/blob/29c51dd7b66edc9b0fce48cd2a38b9fb28544f31/fork-harness/COLAB-LOCAL-PERMISSIONS.md",
+      "qualification_head_sha": "2db8029a436f109a7f2b93c96bafceb965dc092d",
+      "cli_version": "0.8.1",
+      "cli_source_sha": "e8c602a92302388b72ee2af14549ece191826757",
+      "initial_comparison": {
+        "no_quota_header_http": 403,
+        "no_quota_header_reason": "SERVICE_DISABLED",
+        "default_project_http": 403,
+        "default_project_reason": "USER_PROJECT_DENIED",
+        "default_project_service_usage_permissions_returned": []
+      },
+      "authorized_existing_project": {
+        "project_identifier": null,
+        "billing_enabled": false,
+        "billing_linked": false,
+        "colab_api_enabled": true,
+        "serviceusage_services_use": true,
+        "iam_changed": false,
+        "subscription_get_http": 200,
+        "runtime_specs_get_http": 200,
+        "temporary_quota_setting": true,
+        "standard_v5e_eligible": true
+      },
+      "owner_handover_additional_observations": {
+        "subscription": "Colab Pro",
+        "standard_v5e1_eligible": true,
+        "standard_v6e1_eligible": true,
+        "orchestration_tests_passed": 35,
+        "cpu_evidence_tests_passed": 8,
+        "actual_auth_script_passed": true,
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "final_public_inventory_count": 0,
+        "mac_session_completed": true
+      },
+      "allocation_requested": false,
+      "allocation": null,
+      "actions_triggered": false,
+      "shared_adc_changed": false,
+      "github_secret_changed": false,
+      "interpretation": "Receipt establishes local read-only API access with billing off; additional detailed Mac assertions attributed to owner handover, not independently observed by this chat. No Actions attempt ID because no Actions job. Does not establish live capacity, runner quota-project setting, or a change to legacy allocation behavior."
     }
   ]
 }
