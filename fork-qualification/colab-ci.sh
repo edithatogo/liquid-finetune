@@ -209,6 +209,22 @@ inventory "$work/before.json" || exit 1
 active=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$work/before.json")
 echo "Active Colab runtimes=$active"
 if [[ "$MODE" == auth ]]; then
+  # Existing CLI read-only dual-API GET probe; never expose its raw output.
+  api_rc=0
+  timeout 60s "${cli[@]}" test-public-api > "$work/api-access.log" 2>&1 || api_rc=$?
+  python - "$work/api-access.log" "$api_rc" <<'PY'
+import pathlib
+import sys
+
+lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines() if sys.argv[2] == "0" else []
+for name, prefix in (
+    ("public", "Public API (colaboratory.googleapis.com): "),
+    ("tunnel", "Tunnel API (colab.research.google.com):   "),
+):
+    values = [line[len(prefix):] for line in lines if line.startswith(prefix)]
+    status = values[0].lower() if len(values) == 1 and values[0] in ("OK", "FAILED") else "unknown"
+    print(f"Colab {name} API access={status}")
+PY
   exit 0
 fi
 if [[ "$MODE" == release-one ]]; then
