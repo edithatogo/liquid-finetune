@@ -86,9 +86,9 @@ report_probe() {
     fi
   done
   # Public output is limited to fixed experiment markers and a source line.
-  grep -Ex 'TINY_LFM3_STAGE=(setup|imports|device_check|model_download|data_load|(lora|full)_(fresh|resume)_(args|init|train|gradient_check|step_done|verify|save)|(lora|full)_(reload|parity|inference|passed))' "$work/probe.log" || true
-  grep -Ex 'TINY_LFM3_ERROR=(AssertionError|RuntimeError|NotImplementedError|ValueError|TypeError|AttributeError|ImportError|ModuleNotFoundError|OSError|ConnectionError|TimeoutError|KeyError|IndexError|HTTPError|HfHubHTTPError|RepositoryNotFoundError|LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|Other)' "$work/probe.log" || true
-  grep -Ex 'TINY_LFM3_ERROR_CATEGORY=(unsupported_operation|device_mismatch|out_of_memory|dependency_import|download_or_network|assertion|other)' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_STAGE=(setup|imports|device_check|model_download|data_load|(lora|full)_(fresh|resume)_(args|init|train|gradient_check|step_done|verify|save)|(lora|full)_(reload|parity|inference|passed)|lora_resume_adapter_cpu_staging)' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_ERROR=(AssertionError|RuntimeError|NotImplementedError|ValueError|TypeError|AttributeError|ImportError|ModuleNotFoundError|OSError|ConnectionError|TimeoutError|KeyError|IndexError|HTTPError|HfHubHTTPError|RepositoryNotFoundError|LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|SafetensorError|Other)' "$work/probe.log" || true
+  grep -Ex 'TINY_LFM3_ERROR_CATEGORY=(unsupported_operation|device_mismatch|out_of_memory|dependency_import|download_or_network|assertion|adapter_device_unsupported|other)' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_LINE=[1-9][0-9]{0,3}' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_CHILD=(script_written|script_write_failed|relay_setup_failed|launch_started|launched|launch_failed|receipt_invalid)' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_CHILD_EXIT=-?[0-9]{1,3}' "$work/probe.log" || true

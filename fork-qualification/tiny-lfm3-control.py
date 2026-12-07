@@ -6,6 +6,9 @@ import math
 import os
 from pathlib import Path
 import sys
+from contextlib import nullcontext
+from functools import partial
+from unittest.mock import patch
 
 MODEL = "optimum-intel-internal-testing/tiny-random-lfm3"
 REVISION = "ee037c801258b00ba28d9af237839e33443137f9"
@@ -46,10 +49,15 @@ def stage(name):
 def report_failure(error):
     # Do not publish exception text, paths, or any runtime credentials.
     name = type(error).__name__
-    if name not in ["AssertionError","RuntimeError","NotImplementedError","ValueError","TypeError","AttributeError","ImportError","ModuleNotFoundError","OSError","ConnectionError","TimeoutError","KeyError","IndexError","HTTPError","HfHubHTTPError","RepositoryNotFoundError","LocalEntryNotFoundError","EntryNotFoundError","OutOfMemoryError"]:
+    if name not in ["AssertionError","RuntimeError","NotImplementedError","ValueError","TypeError","AttributeError","ImportError","ModuleNotFoundError","OSError","ConnectionError","TimeoutError","KeyError","IndexError","HTTPError","HfHubHTTPError","RepositoryNotFoundError","LocalEntryNotFoundError","EntryNotFoundError","OutOfMemoryError","SafetensorError"]:
         name = "Other"
     message = str(error).lower()
-    if name == "NotImplementedError" or any(s in message for s in (
+    if name == "SafetensorError" and any(
+        message.endswith(f"device {device} is invalid")
+        for device in ("tpu", "tpu:0", "privateuseone", "privateuseone:0")
+    ):
+        category = "adapter_device_unsupported"
+    elif name == "NotImplementedError" or any(s in message for s in (
         "not implemented", "no kernel", "could not run", "unsupported operation",
     )):
         category = "unsupported_operation"
@@ -180,7 +188,18 @@ def run_control(device, work):
             assert (checkpoint / "optimizer.pt").is_file()
             assert (checkpoint / "scheduler.pt").is_file()
         stage(phase + "_train")
-        trainer.train(resume_from_checkpoint=str(checkpoint) if resume else None)
+        # Temporary adapter file I/O staging for PEFT #4242 / safetensors #988.
+        # Scope to this model instance and this resume call only; the original
+        # Trainer still restores model, optimizer, scheduler and RNG state.
+        restore = nullcontext()
+        if resume and name == "lora":
+            stage("lora_resume_adapter_cpu_staging")
+            restore = patch.object(
+                trainer.model, "load_adapter",
+                partial(trainer.model.load_adapter, torch_device="cpu"),
+            )
+        with restore:
+            trainer.train(resume_from_checkpoint=str(checkpoint) if resume else None)
         stage(phase + "_verify")
         assert trainer.state.global_step == 5
         assert audit.start == (3 if resume else 0)
@@ -201,7 +220,7 @@ def run_control(device, work):
             model_dir if name == "lora" else path, trust_remote_code=True,
             dtype=torch.float32, attn_implementation="sdpa",
         )
-        return (PeftModel.from_pretrained(base, path) if name == "lora" else base).eval()
+        return (PeftModel.from_pretrained(base, path, torch_device="cpu") if name == "lora" else base).eval()
 
     def parameters(model):
         return {n: p.detach().float().cpu().clone() for n, p in model.named_parameters()}
@@ -254,13 +273,13 @@ def relay_training(python, script, work):
     safe_marker = re.compile(
         r"TINY_LFM3_STAGE=(setup|imports|device_check|model_download|data_load|"
         r"(lora|full)_(fresh|resume)_(args|init|train|gradient_check|step_done|verify|save)|"
-        r"(lora|full)_(reload|parity|inference|passed))"
+        r"(lora|full)_(reload|parity|inference|passed)|lora_resume_adapter_cpu_staging)"
         r"|TINY_LFM3_ERROR=(AssertionError|RuntimeError|NotImplementedError|ValueError|"
         r"TypeError|AttributeError|ImportError|ModuleNotFoundError|OSError|ConnectionError|"
         r"TimeoutError|KeyError|IndexError|HTTPError|HfHubHTTPError|RepositoryNotFoundError|"
-        r"LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|Other)"
+        r"LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|SafetensorError|Other)"
         r"|TINY_LFM3_ERROR_CATEGORY=(unsupported_operation|device_mismatch|out_of_memory|"
-        r"dependency_import|download_or_network|assertion|other)"
+        r"dependency_import|download_or_network|assertion|adapter_device_unsupported|other)"
         r"|TINY_LFM3_LINE=[1-9][0-9]{0,3}"
     )
     print("TINY_LFM3_CHILD=launch_started", flush=True)
