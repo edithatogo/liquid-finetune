@@ -53,26 +53,66 @@ def body(response):
 
 
 def error_reason(error):
-    details = error.get("details", [])
-    if not isinstance(details, list):
-        return
-    reasons = {
-        d["reason"]
-        for d in details
-        if isinstance(d, dict)
-        and d.get("@type") == "type.googleapis.com/google.rpc.ErrorInfo"
-        and d.get("domain") == "googleapis.com"
-        and isinstance(d.get("reason"), str)
-    }
-    print(
-        "PUBLIC_LIFECYCLE_REASON="
-        + (
-            next(iter(reasons))
-            if len(reasons) == 1 and reasons <= REASONS
-            else "unknown"
-        ),
-        flush=True,
-    )
+    """Publish only fixed categories and explicitly allowlisted provider codes."""
+    domain = status = reason = hint = "unknown"
+    details = error.get("details", []) if isinstance(error, dict) else None
+    if not isinstance(details, list) or any(not isinstance(d, dict) for d in details):
+        status = "malformed"
+    else:
+        entries = [
+            d
+            for d in details
+            if d.get("@type") == "type.googleapis.com/google.rpc.ErrorInfo"
+        ]
+        if not entries:
+            status = "missing"
+        elif len(entries) != 1:
+            status = "ambiguous"
+        else:
+            entry = entries[0]
+            provider, code = entry.get("domain"), entry.get("reason")
+            if provider == "googleapis.com":
+                domain = "googleapis"
+            elif provider == "colaboratory.googleapis.com":
+                domain = "colab"
+            elif isinstance(provider, str) and provider:
+                domain = "other"
+            if (
+                domain == "unknown"
+                or not isinstance(code, str)
+                or not re.fullmatch(r"[A-Z][A-Z0-9_]{1,61}[A-Z0-9]", code)
+            ):
+                status = "malformed"
+            else:
+                status = "unrecognized"
+                if domain in ("googleapis", "colab"):
+                    if code in REASONS:
+                        status, reason = "recognized", code
+                    # Lexical hints are not verified provider reason semantics.
+                    words = set(code.split("_"))
+                    hints = []
+                    if words & {"CAPACITY", "STOCKOUT"}:
+                        hints.append("capacity")
+                    if "QUOTA" in words or {"RATE", "LIMIT"} <= words:
+                        hints.append("quota")
+                    if words & {"RUNTIME", "RUNTIMES"} and (
+                        words & {"LIMIT", "MAX"} or {"TOO", "MANY"} <= words
+                    ):
+                        hints.append("runtime_limit")
+                    hint = (
+                        hints[0]
+                        if len(hints) == 1
+                        else "ambiguous"
+                        if hints
+                        else "unknown"
+                    )
+    for label, value in (
+        ("ERROR_DOMAIN", domain),
+        ("ERROR_INFO", status),
+        ("REASON", reason),
+        ("REASON_HINT", hint),
+    ):
+        print(f"PUBLIC_LIFECYCLE_{label}={value}", flush=True)
 
 
 TARGETS = {
