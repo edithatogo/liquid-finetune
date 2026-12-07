@@ -23,6 +23,15 @@ if command == 'whoami' and case == 'bad-auth':
     sys.exit(1)
 if command == 'usage' and case == 'bad-usage':
     sys.exit(1)
+if command == 'test-public-api':
+    print('PRIVATE-TEST-TOKEN')
+    print('Public API (colaboratory.googleapis.com): ' + ('FAILED' if case == 'api-denied' else 'OK'))
+    print('Tunnel API (colab.research.google.com):   OK')
+    if case == 'api-malformed':
+        print('Public API (colaboratory.googleapis.com): FAILED')
+        print('Tunnel API (colab.research.google.com):   PRIVATE-TEST-TOKEN')
+    if case == 'api-error':
+        sys.exit(1)
 if command == 'run':
     if case == 'bounded-request':
         expected = {'COLAB_CLI_REQUEST_TIMEOUT': '600', 'COLAB_CLI_ASSIGN_RETRIES': '0', 'COLAB_CLI_RETRY_BACKOFF': '0'}
@@ -294,12 +303,28 @@ class ProtectedCommandTests(unittest.TestCase):
     def test_auth_does_not_allocate(self):
         rc, calls = self.run_case("auth")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage"])
+        self.assertEqual(calls, ["whoami", "usage", "test-public-api"])
+        self.assertIn("Colab public API access=ok", self.last_output)
+        self.assertIn("Colab tunnel API access=ok", self.last_output)
+
+    def test_auth_reports_only_allowlisted_api_access(self):
+        for case, public, tunnel in (
+            ("api-denied", "failed", "ok"),
+            ("api-malformed", "unknown", "unknown"),
+            ("api-error", "unknown", "unknown"),
+        ):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("auth", case=case)
+                self.assertEqual(rc, 0)
+                self.assertEqual(calls, ["whoami", "usage", "test-public-api"])
+                self.assertIn(f"Colab public API access={public}", self.last_output)
+                self.assertIn(f"Colab tunnel API access={tunnel}", self.last_output)
+                self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
 
     def test_read_only_auth_reports_server_inventory(self):
         rc, calls = self.run_case("auth", case="active-existing")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage"])
+        self.assertEqual(calls, ["whoami", "usage", "test-public-api"])
         self.assertIn("Active Colab runtimes=1", self.last_output)
 
     def test_inventory_api_failure_blocks_hardware(self):
