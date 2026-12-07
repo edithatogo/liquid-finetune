@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 81,
-      "recorded_attempts": 83
+      "visible_workflow_runs": 83,
+      "recorded_attempts": 85
     },
     "snapshot_date_local": "2026-12-07",
-    "latest_run_metadata_updated_at_utc": "2026-12-07T10:20:31Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-07T10:34:27Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "81 visible runs / 83 distinct attempts including the earlier protected auth rerun; four new CPU/read-only attempts retain fixed evidence and validated CPU receipts. Actual historical spend, billed minutes and unknown historical releases remain unknown.",
+    "coverage": "83 visible runs / 85 attempts, both CPU workflow runs reconciled, prior attempts retained, hardware not yet requested.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,11 +30,11 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-07T10:20:31Z",
+    "reconciled_at_utc": "2026-12-07T10:34:27Z",
     "inventory_pages": [
       {
         "page": 1,
-        "returned_runs": 81
+        "returned_runs": 83
       },
       {
         "page": 2,
@@ -259,6 +259,34 @@
       "preallocation_gate": "positive balance, reported idle rate, empty assignments plus existing gates",
       "postattempt_receipt": "signed net account debit before minus after at CLI 0.01 CU precision only when both balances positive and rate and assignments idle/empty; otherwise unknown; no attribution or raw balance; no extra allocation",
       "requests_allocation": false
+    },
+    "fork_public_lifecycle_cpu_v1": {
+      "inherits": "fork_cost_observability_cpu_v1",
+      "expected_orchestration_tests": 41,
+      "expected_public_lifecycle_tests": 6,
+      "expected_cpu_evidence_tests": 8,
+      "expected_liquid_regressions": 293,
+      "acceptance": "Mock only documented public API HTTP boundary, one POST, bounded read-only operation checks, positive exact ownership before delete, verify GET/list, no unsafe deletion or hardware rerun; unchanged existing actual CPU controls.",
+      "hardware_tested": false
+    },
+    "public_v5e1_lifecycle_v1": {
+      "mode": "v5e1-public",
+      "api": "colaboratory.googleapis.com/v1beta/runtimes",
+      "accelerator": "standard V5E1",
+      "create_requests_max": 1,
+      "automatic_create_retries": 0,
+      "request_id": "UUID4; private",
+      "runtime_identity": "derived from unique run ID and attempt; private",
+      "post_timeout_seconds": 60,
+      "read_timeout_seconds": 10,
+      "probe_outer_timeout_seconds": 600,
+      "cleanup_outer_timeout_seconds": 120,
+      "protected_job_timeout_minutes": 25,
+      "workload": "none; lifecycle only",
+      "preconditions": "owner explicit one experiment, protected environment, exact CPU source proof, COLAB_ALLOW_TPU true, positive balance, idle rate, no assignments, fresh empty legacy and public inventory, exact target absent, eligible standard spec, first attempt, effective quota",
+      "acceptance": "terminal operation response and exact GET identify owned standard V5E1 runtime; exact DELETE or already absent after positive ownership; exact GET 404 and empty public/legacy inventory; after usage observation; ambiguous operation/refusal is not release or training evidence",
+      "failure_policy": "fail closed; no second create; exact owned cleanup only; manual reconcile pending/missing operation after interruption",
+      "training_executed": false
     }
   },
   "decision_heuristics": [
@@ -341,23 +369,23 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "8b135b0fdf82ce85be383534d93108fcf4e94f98",
+    "qualification_head_sha": "4d757eb96414bfb2e0975a180153ce2002b27f3c",
     "request_mode": "auth",
-    "latest_failed_attempt_id": "47798197715:1",
+    "latest_failed_attempt_id": "47800909151:1",
     "read_only_inventory_attempt_id": "47798956969:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
     "inventory_observed_at_utc": "2026-12-07T10:20:26.5608330Z",
-    "latest_cpu_attempt_id": "47798484701:1",
+    "latest_cpu_attempt_id": "47801250453:1",
     "latest_failed_native_attempt_id": "47792930251:1",
-    "qualified_source_sha": "9843df6eddd2e511f53e7ab8a46a3a76eb8426c5",
+    "qualified_source_sha": "4d757eb96414bfb2e0975a180153ce2002b27f3c",
     "cpu_source_reuse_preflight_attempt_id": "47798795019:1",
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Owner approved one bounded standard V5E1 public lifecycle-only experiment; implement and qualify exact owned create/delete, no rerun, cost gates and release proof before one request. No CPU/GPU allocation or external publication in this scope.",
+    "next_experiment": "One owner-approved request-only v5e1-public lifecycle experiment on exact CPU-qualified source, then return to auth; no legacy retry or additional hardware.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -413,7 +441,8 @@
       "automatic_retries": false,
       "allow_gpu_cpu_v6e1": false,
       "allow_publication": false
-    }
+    },
+    "public_lifecycle_status": "cpu_qualified_not_live"
   },
   "attempts": [
     {
@@ -5981,6 +6010,316 @@
           "TPU-04 — compute-unit accounting verification (2026-12-07)"
         ],
         "workflow_blob_sha": "2746d598a8046fe1cf8205214459ace35f8cd504"
+      }
+    },
+    {
+      "attempt_id": "47800909151:1",
+      "run_id": 47800909151,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "81150d1d17a7525fdf35b7722c56c5d75af347a9",
+      "checkout_sha": "81150d1d17a7525fdf35b7722c56c5d75af347a9",
+      "run_created_at_utc": "2026-12-07T10:30:56Z",
+      "attempt_started_at_utc": "2026-12-07T10:30:56Z",
+      "attempt_updated_at_utc": "2026-12-07T10:31:52Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "purpose": "RED: prohibit hardware reruns and specify public lifecycle ownership",
+      "request_mode": null,
+      "protocol": "fork_public_lifecycle_cpu_v1",
+      "outcome": "expected_red",
+      "failure_stage": "orchestration_tests",
+      "decision_rule_id": "H05",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 41,
+        "orchestration_test_failures": 3,
+        "orchestration_tests_passed": null,
+        "public_lifecycle_tests_passed": null,
+        "cpu_evidence_tests_passed": null,
+        "liquid_regressions_passed": null,
+        "trainer_rng_dispatch_receipt": {
+          "accelerate_generic_rng_get_calls": 1,
+          "accelerate_generic_rng_set_calls": 1,
+          "backend": "mock_privateuseone",
+          "native_hardware_tested": false,
+          "scope": "cpu_checkpoint_dispatch",
+          "status": "characterized",
+          "trainer_cpu_rng_restored": true,
+          "trainer_generic_rng_get_calls": 0,
+          "trainer_generic_rng_set_calls": 0,
+          "training_executed": false,
+          "versions": {
+            "accelerate": "1.16.0",
+            "torch": "2.11.0+cpu",
+            "transformers": "5.21.0"
+          }
+        },
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104135513305664,
+              19.811355590820312,
+              18.541088104248047,
+              20.503019332885742,
+              24.04704475402832
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104135513305664,
+              19.811355590820312,
+              18.541088104248047,
+              20.503019332885742,
+              24.04704475402832
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.104135513305664,
+              19.75556755065918,
+              18.36969566345215,
+              20.700902938842773,
+              23.95768928527832
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.104135513305664,
+              19.75556755065918,
+              18.36969566345215,
+              20.700902938842773,
+              23.95768928527832
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": "Legacy hardware reruns allocate again without guard; public lifecycle tests require implementation.",
+      "notes": "41 tests, three expected failures in existing hardware rerun cases; new public suite and later regression steps skipped. Independent pinned CPU controls passed. No credentials or actual hardware.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T10:31:28.9445907Z",
+          "marker": "TRAINER_RNG_CONTROL={\"accelerate_generic_rng_get_calls\":1,\"accelerate_generic_rng_set_calls\":1,\"backend\":\"mock_privateuseone\",\"native_hardware_tested\":false,\"scope\":\"cpu_checkpoint_dispatch\",\"status\":\"characterized\",\"trainer_cpu_rng_restored\":true,\"trainer_generic_rng_get_calls\":0,\"trainer_generic_rng_set_calls\":0,\"training_executed\":false,\"versions\":{\"accelerate\":\"1.16.0\",\"torch\":\"2.11.0+cpu\",\"transformers\":\"5.21.0\"}}"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:31:49.2807328Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:31:21.0474505Z",
+          "marker": "Ran 41 tests in 19.616s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:31:21.0474720Z",
+          "marker": "FAILED (failures=3)"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 24,
+          "native-control-install": 54
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47800909151/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/81150d1d17a7525fdf35b7722c56c5d75af347a9",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47800909151/job/146566434436",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47800909151/job/146566434885"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/81150d1d17a7525fdf35b7722c56c5d75af347a9/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — public lifecycle credential-free qualification (2026-12-07)"
+        ],
+        "workflow_blob_sha": "6234e56f790454a788eade91ba1eb49c15c61c28"
+      }
+    },
+    {
+      "attempt_id": "47801250453:1",
+      "run_id": 47801250453,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "4d757eb96414bfb2e0975a180153ce2002b27f3c",
+      "checkout_sha": "4d757eb96414bfb2e0975a180153ce2002b27f3c",
+      "run_created_at_utc": "2026-12-07T10:33:01Z",
+      "attempt_started_at_utc": "2026-12-07T10:33:01Z",
+      "attempt_updated_at_utc": "2026-12-07T10:34:27Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "GREEN: single public lifecycle and rerun guard",
+      "request_mode": null,
+      "protocol": "fork_public_lifecycle_cpu_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "orchestration_tests_total": 41,
+        "orchestration_tests_passed": 41,
+        "public_lifecycle_tests_passed": 6,
+        "cpu_evidence_tests_passed": 8,
+        "liquid_regressions_passed": 293,
+        "warnings": 16,
+        "trainer_rng_dispatch_receipt": {
+          "accelerate_generic_rng_get_calls": 1,
+          "accelerate_generic_rng_set_calls": 1,
+          "backend": "mock_privateuseone",
+          "native_hardware_tested": false,
+          "scope": "cpu_checkpoint_dispatch",
+          "status": "characterized",
+          "trainer_cpu_rng_restored": true,
+          "trainer_generic_rng_get_calls": 0,
+          "trainer_generic_rng_set_calls": 0,
+          "training_executed": false,
+          "versions": {
+            "accelerate": "1.16.0",
+            "torch": "2.11.0+cpu",
+            "transformers": "5.21.0"
+          }
+        },
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "checkpoint_reload": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9"
+        },
+        "lora_resume_max_abs_delta": 0,
+        "full_resume_max_abs_delta": 0,
+        "peft_unsupported_device_reproduced": true,
+        "peft_cpu_staging_passed": true
+      },
+      "hypothesis": "Single documented public API lifecycle can be qualified at mocked external boundary, preserving native CPU and cleanup tests.",
+      "notes": "41/41 orchestration, 6/6 public lifecycle (subtests for refusal, malformed/ambiguous responses, ownership conflict, pending operation, exact release, duplicate attempts and failed delete), 8/8 source evidence, 293/293 existing regressions (16 warnings); pinned actual CPU LoRA and full SFT resume parity 0.0. Public lifecycle boundary fake only, no native hardware. Existing historical runs on old commits cannot be retroactively protected by new rerun guard.",
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-07T10:33:38.3331907Z",
+          "marker": "TRAINER_RNG_CONTROL={\"accelerate_generic_rng_get_calls\":1,\"accelerate_generic_rng_set_calls\":1,\"backend\":\"mock_privateuseone\",\"native_hardware_tested\":false,\"scope\":\"cpu_checkpoint_dispatch\",\"status\":\"characterized\",\"trainer_cpu_rng_restored\":true,\"trainer_generic_rng_get_calls\":0,\"trainer_generic_rng_set_calls\":0,\"training_executed\":false,\"versions\":{\"accelerate\":\"1.16.0\",\"torch\":\"2.11.0+cpu\",\"transformers\":\"5.21.0\"}}"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:33:55.0573729Z",
+          "marker": "PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:33:26.4638087Z",
+          "marker": "Ran 41 tests in 20.315s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:33:26.5592428Z",
+          "marker": "Ran 6 tests in 0.013s"
+        },
+        {
+          "timestamp_utc": "2026-12-07T10:33:27.0969632Z",
+          "marker": "Ran 8 tests in 0.433s"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 84,
+          "native-control-install": 55
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/47801250453/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/4d757eb96414bfb2e0975a180153ce2002b27f3c",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47801250453/job/146567603029",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/47801250453/job/146567603421"
+        ],
+        "workflow_path": ".github/workflows/fork-baseline-qualification.yml",
+        "workflow_source_url": "https://github.com/edithatogo/liquid-finetune/blob/4d757eb96414bfb2e0975a180153ce2002b27f3c/.github/workflows/fork-baseline-qualification.yml",
+        "record_origin": "current_job_log_and_run_metadata",
+        "historical_plan_sections": [
+          "TPU-04 — public lifecycle credential-free qualification (2026-12-07)"
+        ],
+        "workflow_blob_sha": "6234e56f790454a788eade91ba1eb49c15c61c28"
       }
     }
   ],
