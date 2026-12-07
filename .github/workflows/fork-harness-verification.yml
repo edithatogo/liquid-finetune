@@ -1,11 +1,15 @@
 name: Fork harness evidence and privacy
 
 on:
+  pull_request:
+    branches: [fork/contribution-harness]
   push:
     branches: [fork/contribution-harness]
     paths:
       - 'fork-harness/resource-metrics.py'
       - 'fork-harness/test_resource_metrics.py'
+      - 'fork-harness/check_patch.py'
+      - 'fork-harness/test_check_patch.py'
       - 'fork-harness/ENVIRONMENT-SETUP.md'
       - '.github/workflows/fork-harness-verification.yml'
 
@@ -26,7 +30,15 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.15.2'
-      - run: python fork-harness/test_resource_metrics.py -v
+      - run: python -m unittest discover -s fork-harness -p 'test_*.py' -v
+      - name: Audit harness workflow with pinned offline zizmor
+        # Same immutable image and token-free invocation as the qualification branch.
+        run: |
+          docker run --rm --network=none \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" --workdir /workspace \
+            ghcr.io/zizmorcore/zizmor:1.28.0@sha256:8e6b3e4fb74d1aa5d23e83ea369f386c66eced0d1fb944d32cd8b2aac100b00d \
+            --no-online-audits --color=never \
+            .github/workflows/fork-harness-verification.yml
       - name: Scan fork harness and reachable history
         env:
           UV_NO_CONFIG: '1'
