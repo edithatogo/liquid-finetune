@@ -477,6 +477,16 @@ class ProtectedCommandTests(unittest.TestCase):
             self.assertNotIn("Traceback", result.stdout)
             self.assertNotIn(tmp, result.stdout)
 
+    def test_quota_project_is_mapped_only_to_protected_commands(self):
+        workflow = (ROOT.parent / ".github/workflows/fork-colab-qualification.yml").read_text()
+        preflight, protected = workflow.split("\n  colab:\n", 1)
+        mapping = "GOOGLE_CLOUD_QUOTA_PROJECT: ${{ secrets.COLAB_QUOTA_PROJECT }}"
+        self.assertNotIn("COLAB_QUOTA_PROJECT", preflight)
+        self.assertIn("environment: colab-tpu", protected)
+        main, cleanup = protected.split("name: Always retry cleanup", 1)
+        self.assertEqual(main.count(mapping), 1)
+        self.assertEqual(cleanup.count(mapping), 1)
+
     def test_training_mode_still_requires_spend_opt_in(self):
         rc, calls = self.run_case("v5e1-train")
         self.assertNotEqual(rc, 0)

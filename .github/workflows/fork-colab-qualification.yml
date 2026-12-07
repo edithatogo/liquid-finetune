@@ -89,6 +89,7 @@ jobs:
           REQUIREMENTS_SHA: ${{ needs.preflight.outputs.requirements_sha }}
           COLAB_ALLOW_TPU: ${{ vars.COLAB_ALLOW_TPU }}
           COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+          GOOGLE_CLOUD_QUOTA_PROJECT: ${{ secrets.COLAB_QUOTA_PROJECT }}
           NO_COLOR: '1'
           TERM: dumb
         shell: bash
@@ -97,4 +98,5 @@ jobs:
         if: always()
         env:
           COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+          GOOGLE_CLOUD_QUOTA_PROJECT: ${{ secrets.COLAB_QUOTA_PROJECT }}
         run: bash fork-qualification/colab-ci.sh cleanup
