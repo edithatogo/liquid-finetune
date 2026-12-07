@@ -1,4 +1,5 @@
 """Credential-free behavior tests for the protected Colab command."""
+
 import json
 import os
 from pathlib import Path
@@ -8,7 +9,14 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).parent
-ADC = json.dumps(dict(type="authorized_user", refresh_token="test-only", client_id="test", client_secret="test"))
+ADC = json.dumps(
+    dict(
+        type="authorized_user",
+        refresh_token="test-only",
+        client_id="test",
+        client_secret="test",
+    )
+)
 
 # Fake only the external Colab boundary; never use real credentials or allocate hardware.
 FAKE = """#!/usr/bin/env python3
@@ -281,13 +289,24 @@ class ProtectedCommandTests(unittest.TestCase):
             )
             calls = work / "calls"
             env = dict(
-                os.environ, PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
-                PYTHONPATH=str(work), RUNNER_TEMP=tmp, HOME=tmp,
-                MODE=mode, CASE=case, CALLS=str(calls), STOPPED=str(work / "stopped"),
+                os.environ,
+                PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
+                PYTHONPATH=str(work),
+                RUNNER_TEMP=tmp,
+                HOME=tmp,
+                MODE=mode,
+                CASE=case,
+                CALLS=str(calls),
+                STOPPED=str(work / "stopped"),
                 RUN_STARTED=str(work / "run-started"),
-                COLAB_ADC_JSON=adc, COLAB_ALLOW_TPU=allow,
-                COLAB_CLI_REQUEST_TIMEOUT="30", COLAB_CLI_ASSIGN_RETRIES="9", COLAB_CLI_RETRY_BACKOFF="99",
-                REQUIREMENTS_SHA="test-hash", GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT=attempt,
+                COLAB_ADC_JSON=adc,
+                COLAB_ALLOW_TPU=allow,
+                COLAB_CLI_REQUEST_TIMEOUT="30",
+                COLAB_CLI_ASSIGN_RETRIES="9",
+                COLAB_CLI_RETRY_BACKOFF="99",
+                REQUIREMENTS_SHA="test-hash",
+                GITHUB_RUN_ID="123",
+                GITHUB_RUN_ATTEMPT=attempt,
             )
             script = ROOT / "colab-ci.sh"
             if script.exists():
@@ -295,10 +314,22 @@ class ProtectedCommandTests(unittest.TestCase):
             else:
                 # Exercise the previous inline implementation for the red test.
                 import textwrap
-                workflow = (ROOT.parent / ".github/workflows/fork-colab-qualification.yml").read_text()
-                body = workflow.split("name: Authenticate and optionally run a bounded native TPU probe", 1)[1]
-                command = ["bash", "-c", textwrap.dedent(body.split("        run: |\n", 1)[1])]
-            result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15)
+
+                workflow = (
+                    ROOT.parent / ".github/workflows/fork-colab-qualification.yml"
+                ).read_text()
+                body = workflow.split(
+                    "name: Authenticate and optionally run a bounded native TPU probe",
+                    1,
+                )[1]
+                command = [
+                    "bash",
+                    "-c",
+                    textwrap.dedent(body.split("        run: |\n", 1)[1]),
+                ]
+            result = subprocess.run(
+                command, env=env, capture_output=True, text=True, timeout=15
+            )
             self.last_output = result.stdout + result.stderr
             self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
             self.assertNotIn("test-endpoint", self.last_output)
@@ -306,10 +337,15 @@ class ProtectedCommandTests(unittest.TestCase):
             self.assertNotIn("test-only", result.stdout + result.stderr)
             # Exercise the same always-run fallback as GitHub Actions.
             for private in work.glob("colab.*"):
-                self.assertFalse((private / "adc.json").exists(), "ADC survived primary failure")
+                self.assertFalse(
+                    (private / "adc.json").exists(), "ADC survived primary failure"
+                )
             cleanup = subprocess.run(
                 ["bash", str(ROOT / "colab-ci.sh"), "cleanup"],
-                env=env, capture_output=True, text=True, timeout=15,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=15,
             )
             self.assertNotIn("test-only", cleanup.stdout + cleanup.stderr)
             self.assertNotIn("PRIVATE-TEST-TOKEN", cleanup.stdout + cleanup.stderr)
@@ -317,10 +353,15 @@ class ProtectedCommandTests(unittest.TestCase):
             self.last_output += cleanup.stdout + cleanup.stderr
             for raw_balance in ("98.76", "97.65", "101.00", "Current balance:"):
                 self.assertNotIn(raw_balance, self.last_output)
-            self.assertFalse(list(work.glob("colab.*")), "private temp directory not removed")
+            self.assertFalse(
+                list(work.glob("colab.*")), "private temp directory not removed"
+            )
             if result.returncode == 0:
                 self.assertEqual(cleanup.returncode, 0)
-            return result.returncode, calls.read_text().splitlines() if calls.exists() else []
+            return (
+                result.returncode,
+                calls.read_text().splitlines() if calls.exists() else [],
+            )
 
     def test_empty_credentials_fail_before_cli(self):
         rc, calls = self.run_case("auth", adc="")
@@ -350,7 +391,9 @@ class ProtectedCommandTests(unittest.TestCase):
     def test_auth_does_not_allocate(self):
         rc, calls = self.run_case("auth")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
+        self.assertEqual(
+            calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+        )
         self.assertIn("Colab public API access=ok", self.last_output)
         self.assertIn("Colab tunnel API access=ok", self.last_output)
 
@@ -363,7 +406,9 @@ class ProtectedCommandTests(unittest.TestCase):
             with self.subTest(case=case):
                 rc, calls = self.run_case("auth", case=case)
                 self.assertEqual(rc, 0)
-                self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
+                self.assertEqual(
+                    calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+                )
                 self.assertIn(f"Colab public API access={public}", self.last_output)
                 self.assertIn(f"Colab tunnel API access={tunnel}", self.last_output)
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
@@ -372,7 +417,14 @@ class ProtectedCommandTests(unittest.TestCase):
         for case, scope, quota, http, reason, eligibility in (
             ("ok", "full", "present", "200", "none", "eligible"),
             ("api-readonly", "readonly", "present", "200", "none", "eligible"),
-            ("api-scope-missing", "missing", "absent", "403", "ACCESS_TOKEN_SCOPE_INSUFFICIENT", "unknown"),
+            (
+                "api-scope-missing",
+                "missing",
+                "absent",
+                "403",
+                "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
+                "unknown",
+            ),
             ("api-disabled", "full", "present", "403", "SERVICE_DISABLED", "unknown"),
             ("api-unrecognized", "full", "present", "403", "unknown", "unknown"),
             ("api-bad-response", "full", "present", "200", "none", "unknown"),
@@ -383,17 +435,25 @@ class ProtectedCommandTests(unittest.TestCase):
             with self.subTest(case=case):
                 rc, calls = self.run_case("auth", case=case)
                 self.assertEqual(rc, 0)
-                self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
-                for field, value in (("Colab granted scope", scope), ("Colab quota project", quota),
-                                     ("Colab runtime specs HTTP", http), ("Colab runtime specs reason", reason),
-                                     ("Colab v5e1 standard eligibility", eligibility)):
+                self.assertEqual(
+                    calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+                )
+                for field, value in (
+                    ("Colab granted scope", scope),
+                    ("Colab quota project", quota),
+                    ("Colab runtime specs HTTP", http),
+                    ("Colab runtime specs reason", reason),
+                    ("Colab v5e1 standard eligibility", eligibility),
+                ):
                     self.assertIn(f"{field}={value}", self.last_output)
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
 
     def test_read_only_auth_reports_server_inventory(self):
         rc, calls = self.run_case("auth", case="active-existing")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "test-public-api", "public-specs-get"])
+        self.assertEqual(
+            calls, ["whoami", "usage", "test-public-api", "public-specs-get"]
+        )
         self.assertIn("Active Colab runtimes=1", self.last_output)
 
     def test_auth_reports_private_budget_availability_without_allocating(self):
@@ -406,12 +466,20 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertNotIn("run", calls)
 
     def test_budget_guard_refuses_hardware_on_zero_unknown_or_busy_usage(self):
-        for case in ("usage-empty", "usage-malformed", "usage-busy", "usage-active", "usage-duplicate"):
+        for case in (
+            "usage-empty",
+            "usage-malformed",
+            "usage-busy",
+            "usage-active",
+            "usage-duplicate",
+        ):
             with self.subTest(case=case):
                 rc, calls = self.run_case("v5e1-train", case=case, allow="true")
                 self.assertNotEqual(rc, 0)
                 self.assertEqual(calls, ["whoami", "usage"])
-                self.assertIn("Colab compute-unit budget gate not met", self.last_output)
+                self.assertIn(
+                    "Colab compute-unit budget gate not met", self.last_output
+                )
 
     def test_attempted_allocation_has_net_debit_receipt_even_after_failure(self):
         for case in ("training-ok", "run-failed", "no-receipt-empty"):
@@ -426,9 +494,11 @@ class ProtectedCommandTests(unittest.TestCase):
                     self.assertNotEqual(rc, 0)
 
     def test_invalid_or_busy_after_snapshot_does_not_hide_cleanup(self):
-        for case, debit in (("usage-after-failed", "unknown"),
-                            ("usage-after-busy", "unknown"),
-                            ("usage-after-topup", "-2.24")):
+        for case, debit in (
+            ("usage-after-failed", "unknown"),
+            ("usage-after-busy", "unknown"),
+            ("usage-after-topup", "-2.24"),
+        ):
             with self.subTest(case=case):
                 rc, calls = self.run_case("v5e1", case=case, allow="true")
                 self.assertEqual(rc, 0)
@@ -470,27 +540,43 @@ class ProtectedCommandTests(unittest.TestCase):
     def test_v5e1_overrides_inherited_retry_policy_and_keeps_single_request(self):
         rc, calls = self.run_case("v5e1", case="bounded-request", allow="true")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"])
-        self.assertIn("Colab allocation policy: HTTP timeout=600s, assignment retries=0", self.last_output)
+        self.assertEqual(
+            calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"]
+        )
+        self.assertIn(
+            "Colab allocation policy: HTTP timeout=600s, assignment retries=0",
+            self.last_output,
+        )
 
     def test_remote_training_relay_preserves_valid_receipt_and_child_markers(self):
         rc, calls = self.run_case("v5e1-train", case="relay-success", allow="true")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"])
-        for marker in ("TINY_LFM3_CHILD=script_written", "TINY_LFM3_CHILD=launched",
-                       "TINY_LFM3_STAGE=setup", "TINY_LFM3_STAGE=imports",
-                       "TINY_LFM3_CHILD_EXIT=0", "TINY_LFM3_RECEIPT ",
-                       "TPU_PROBE_STAGE=training_passed"):
+        self.assertEqual(
+            calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"]
+        )
+        for marker in (
+            "TINY_LFM3_CHILD=script_written",
+            "TINY_LFM3_CHILD=launched",
+            "TINY_LFM3_STAGE=setup",
+            "TINY_LFM3_STAGE=imports",
+            "TINY_LFM3_CHILD_EXIT=0",
+            "TINY_LFM3_RECEIPT ",
+            "TPU_PROBE_STAGE=training_passed",
+        ):
             self.assertIn(marker, self.last_output)
 
     def test_remote_training_relay_reports_failure_exit_and_stderr(self):
         rc, calls = self.run_case("v5e1-train", case="relay-failure", allow="true")
         self.assertEqual(rc, 7)
         self.assertIn("stop test-endpoint", calls)
-        for marker in ("TINY_LFM3_STAGE=setup", "TINY_LFM3_STAGE=imports",
-                       "TINY_LFM3_ERROR=NotImplementedError",
-                       "TINY_LFM3_ERROR_CATEGORY=unsupported_operation",
-                       "TINY_LFM3_LINE=123", "TINY_LFM3_CHILD_EXIT=7"):
+        for marker in (
+            "TINY_LFM3_STAGE=setup",
+            "TINY_LFM3_STAGE=imports",
+            "TINY_LFM3_ERROR=NotImplementedError",
+            "TINY_LFM3_ERROR_CATEGORY=unsupported_operation",
+            "TINY_LFM3_LINE=123",
+            "TINY_LFM3_CHILD_EXIT=7",
+        ):
             self.assertIn(marker, self.last_output)
         self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
 
@@ -499,12 +585,16 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertIn("stop test-endpoint", calls)
         self.assertIn("TINY_LFM3_ERROR=SafetensorError", self.last_output)
-        self.assertIn("TINY_LFM3_ERROR_CATEGORY=adapter_device_unsupported", self.last_output)
+        self.assertIn(
+            "TINY_LFM3_ERROR_CATEGORY=adapter_device_unsupported", self.last_output
+        )
         self.assertNotIn("device tpu:0 is invalid", self.last_output)
 
     def test_remote_training_relay_reports_launch_and_signal_failures(self):
-        for case, marker in (("relay-launch", "TINY_LFM3_CHILD=launch_failed"),
-                             ("relay-signal", "TINY_LFM3_CHILD_EXIT=-15")):
+        for case, marker in (
+            ("relay-launch", "TINY_LFM3_CHILD=launch_failed"),
+            ("relay-signal", "TINY_LFM3_CHILD_EXIT=-15"),
+        ):
             with self.subTest(case=case):
                 rc, calls = self.run_case("v5e1-train", case=case, allow="true")
                 self.assertNotEqual(rc, 0)
@@ -526,16 +616,22 @@ class ProtectedCommandTests(unittest.TestCase):
         rc, calls = self.run_case("v5e1-train", case="training-error", allow="true")
         self.assertNotEqual(rc, 0)
         self.assertIn("stop test-endpoint", calls)
-        for marker in ("TINY_LFM3_STAGE=imports", "TINY_LFM3_STAGE=lora_fresh_train",
-                       "TINY_LFM3_ERROR=NotImplementedError",
-                       "TINY_LFM3_ERROR_CATEGORY=unsupported_operation", "TINY_LFM3_LINE=123"):
+        for marker in (
+            "TINY_LFM3_STAGE=imports",
+            "TINY_LFM3_STAGE=lora_fresh_train",
+            "TINY_LFM3_ERROR=NotImplementedError",
+            "TINY_LFM3_ERROR_CATEGORY=unsupported_operation",
+            "TINY_LFM3_LINE=123",
+        ):
             self.assertIn(marker, self.last_output)
 
     def test_control_emits_failure_receipt_without_importing_ml_stack(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
                 [sys.executable, str(ROOT / "tiny-lfm3-control.py"), "invalid", tmp],
-                capture_output=True, text=True, timeout=10,
+                capture_output=True,
+                text=True,
+                timeout=10,
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("TINY_LFM3_ERROR=AssertionError", result.stdout)
@@ -544,7 +640,9 @@ class ProtectedCommandTests(unittest.TestCase):
             self.assertNotIn(tmp, result.stdout)
 
     def test_quota_project_is_mapped_only_to_protected_commands(self):
-        workflow = (ROOT.parent / ".github/workflows/fork-colab-qualification.yml").read_text()
+        workflow = (
+            ROOT.parent / ".github/workflows/fork-colab-qualification.yml"
+        ).read_text()
         preflight, protected = workflow.split("\n  colab:\n", 1)
         mapping = "GOOGLE_CLOUD_QUOTA_PROJECT: ${{ secrets.COLAB_QUOTA_PROJECT }}"
         self.assertNotIn("COLAB_QUOTA_PROJECT", preflight)
@@ -554,7 +652,15 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(cleanup.count(mapping), 1)
 
     def test_hardware_rerun_refuses_before_credentials(self):
-        for mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public", "cpu-public-smoke", "t4-public-smoke", "v5e1-public-smoke"):
+        for mode in (
+            "v5e1",
+            "v6e1",
+            "v5e1-train",
+            "v5e1-public",
+            "cpu-public-smoke",
+            "t4-public-smoke",
+            "v5e1-public-smoke",
+        ):
             with self.subTest(mode=mode):
                 rc, calls = self.run_case(mode, allow="true", attempt="2")
                 self.assertNotEqual(rc, 0)
@@ -568,17 +674,23 @@ class ProtectedCommandTests(unittest.TestCase):
     def test_training_mode_uses_one_v5e1_and_accepts_valid_receipt(self):
         rc, calls = self.run_case("v5e1-train", case="training-ok", allow="true")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"])
+        self.assertEqual(
+            calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"]
+        )
         self.assertIn("TINY_LFM3_RECEIPT ", self.last_output)
         self.assertIn("TPU_PROBE_STAGE=training_passed", self.last_output)
 
     def test_training_mode_rejects_smoke_only_and_still_releases(self):
-        rc, calls = self.run_case("v5e1-train", case="training-smoke-only", allow="true")
+        rc, calls = self.run_case(
+            "v5e1-train", case="training-smoke-only", allow="true"
+        )
         self.assertNotEqual(rc, 0)
         self.assertIn("stop test-endpoint", calls)
 
     def test_training_mode_rejects_invalid_receipt_without_printing_it(self):
-        rc, calls = self.run_case("v5e1-train", case="training-bad-receipt", allow="true")
+        rc, calls = self.run_case(
+            "v5e1-train", case="training-bad-receipt", allow="true"
+        )
         self.assertNotEqual(rc, 0)
         self.assertIn("stop test-endpoint", calls)
         self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
@@ -610,7 +722,9 @@ class ProtectedCommandTests(unittest.TestCase):
                 rc, calls = self.run_case("release-one", case=case)
                 self.assertNotEqual(rc, 0)
                 self.assertEqual(calls, ["whoami", "usage", "unassign test-endpoint"])
-                self.assertNotIn("Single Colab runtime release verified.", self.last_output)
+                self.assertNotIn(
+                    "Single Colab runtime release verified.", self.last_output
+                )
 
     def test_release_one_rerun_cannot_stop_any_runtime(self):
         rc, calls = self.run_case("release-one", case="release-ok", attempt="2")
@@ -620,7 +734,9 @@ class ProtectedCommandTests(unittest.TestCase):
     def test_native_probe_and_exact_endpoint_cleanup(self):
         rc, calls = self.run_case("v6e1", allow="true")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"])
+        self.assertEqual(
+            calls, ["whoami", "usage", "run", "stop test-endpoint", "usage"]
+        )
 
     def test_failed_run_still_cleans_up(self):
         rc, calls = self.run_case("v5e1", case="run-failed", allow="true")

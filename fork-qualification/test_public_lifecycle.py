@@ -1,9 +1,8 @@
 """Credential-free lifecycle contract tests; fake only Google's HTTP boundary."""
+
 import contextlib
 import io
-import json
 from pathlib import Path
-import re
 import runpy
 import tempfile
 import unittest
@@ -20,6 +19,7 @@ class Response:
     def __init__(self, status, body=None):
         self.status_code = status
         self.body = body
+
     def json(self):
         return self.body
 
@@ -38,16 +38,42 @@ class Server:
         path = url.removeprefix(api["BASE"])
         self.calls.append((method, path))
         if path == "/v1beta/runtimespecs":
-            return Response(200, {"runtimeSpecs": [{"key": self.spec, "eligible": self.case != "ineligible"}]})
+            return Response(
+                200,
+                {
+                    "runtimeSpecs": [
+                        {"key": self.spec, "eligible": self.case != "ineligible"}
+                    ]
+                },
+            )
         if path == "/v1beta/runtimes" and method == "GET":
             if self.case == "bad-list":
                 return Response(200, {"runtimes": PRIVATE})
-            return Response(200, {"runtimes": [{"name": "runtimes/unrelated"}] if self.case == "active" else
-                                  [{"name": NAME, "runtimeSpec": self.spec}] if self.runtime else []})
+            return Response(
+                200,
+                {
+                    "runtimes": [{"name": "runtimes/unrelated"}]
+                    if self.case == "active"
+                    else [{"name": NAME, "runtimeSpec": self.spec}]
+                    if self.runtime
+                    else []
+                },
+            )
         if path == "/v1beta/" + NAME and method == "GET":
             if self.case == "preexisting" or self.runtime:
-                spec = dict(self.spec, accelerator="V6E1") if self.case == "wrong-get" else self.spec
-                return Response(200, {"name": NAME, "runtimeSpec": spec, "connectionInfo": {"token": PRIVATE}})
+                spec = (
+                    dict(self.spec, accelerator="V6E1")
+                    if self.case == "wrong-get"
+                    else self.spec
+                )
+                return Response(
+                    200,
+                    {
+                        "name": NAME,
+                        "runtimeSpec": spec,
+                        "connectionInfo": {"token": PRIVATE},
+                    },
+                )
             return Response(404, {"error": {"message": PRIVATE}})
         if method == "POST" and path == "/v1beta/runtimes":
             assert kwargs["params"]["runtimeId"] == NAME.split("/")[1]
@@ -58,13 +84,40 @@ class Server:
             if self.case == "timeout":
                 raise TimeoutError(PRIVATE)
             if self.case == "http403":
-                return Response(403, {"error": {"details": [{"@type": "type.googleapis.com/google.rpc.ErrorInfo",
-                    "domain": "googleapis.com", "reason": "SERVICE_DISABLED", "metadata": {"secret": PRIVATE}}]}})
+                return Response(
+                    403,
+                    {
+                        "error": {
+                            "details": [
+                                {
+                                    "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                                    "domain": "googleapis.com",
+                                    "reason": "SERVICE_DISABLED",
+                                    "metadata": {"secret": PRIVATE},
+                                }
+                            ]
+                        }
+                    },
+                )
             if self.case == "collision":
                 self.runtime = True
-                return Response(200, {"name": OP, "done": True, "error": {"code": 6, "message": PRIVATE}})
+                return Response(
+                    200,
+                    {
+                        "name": OP,
+                        "done": True,
+                        "error": {"code": 6, "message": PRIVATE},
+                    },
+                )
             if self.case == "refused":
-                return Response(200, {"name": OP, "done": True, "error": {"code": 9, "message": PRIVATE}})
+                return Response(
+                    200,
+                    {
+                        "name": OP,
+                        "done": True,
+                        "error": {"code": 9, "message": PRIVATE},
+                    },
+                )
             if self.case == "invalid-op":
                 return Response(200, {"name": "operations/../" + PRIVATE})
             return Response(200, {"name": OP})
@@ -73,9 +126,26 @@ class Server:
             if self.case == "pending":
                 return Response(200, {"name": OP})
             if self.case == "wrong-response":
-                return Response(200, {"name": OP, "done": True, "response": {"name": "runtimes/unrelated", "runtimeSpec": self.spec}})
+                return Response(
+                    200,
+                    {
+                        "name": OP,
+                        "done": True,
+                        "response": {
+                            "name": "runtimes/unrelated",
+                            "runtimeSpec": self.spec,
+                        },
+                    },
+                )
             self.runtime = True
-            return Response(200, {"name": OP, "done": True, "response": {"name": NAME, "runtimeSpec": self.spec}})
+            return Response(
+                200,
+                {
+                    "name": OP,
+                    "done": True,
+                    "response": {"name": NAME, "runtimeSpec": self.spec},
+                },
+            )
         if method == "DELETE" and path == "/v1beta/" + NAME:
             assert kwargs["params"] == {"allowMissing": "true"}
             if self.case == "delete-failed":
@@ -88,12 +158,19 @@ class Server:
 
 class LifecycleTests(unittest.TestCase):
     def exercise(self, case, *, expect_probe, expect_cleanup, expect_delete):
-        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as out:
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            contextlib.redirect_stdout(io.StringIO()) as out,
+        ):
             server = Server(case)
             journal = Path(tmp) / "journal.json"
             probe = api["probe"](server, journal, "123", "1", polls=2, delay=0)
             self.assertEqual(probe, expect_probe)
-            cleanup = api["cleanup"](server, journal, "123", "1", polls=1, delay=0) if journal.exists() else None
+            cleanup = (
+                api["cleanup"](server, journal, "123", "1", polls=1, delay=0)
+                if journal.exists()
+                else None
+            )
             self.assertEqual(cleanup, expect_cleanup)
             posts = [c for c in server.calls if c[0] == "POST"]
             deletes = [c for c in server.calls if c[0] == "DELETE"]
@@ -105,53 +182,105 @@ class LifecycleTests(unittest.TestCase):
             return out.getvalue()
 
     def test_exact_create_poll_get_delete_and_verify(self):
-        out = self.exercise("ok", expect_probe=True, expect_cleanup=True, expect_delete=1)
+        out = self.exercise(
+            "ok", expect_probe=True, expect_cleanup=True, expect_delete=1
+        )
         self.assertIn("PUBLIC_LIFECYCLE=runtime_verified", out)
         self.assertIn("PUBLIC_LIFECYCLE=public_release_verified", out)
 
     def test_preconditions_never_create(self):
         for case in ("active", "bad-list", "ineligible", "preexisting"):
             with self.subTest(case=case):
-                out = self.exercise(case, expect_probe=False, expect_cleanup=None, expect_delete=0)
+                out = self.exercise(
+                    case, expect_probe=False, expect_cleanup=None, expect_delete=0
+                )
                 self.assertNotIn("PUBLIC_LIFECYCLE=create_requested", out)
 
     def test_terminal_refusal_never_claims_release(self):
         for case in ("refused", "http403"):
             with self.subTest(case=case):
-                out = self.exercise(case, expect_probe=False, expect_cleanup=True, expect_delete=0)
+                out = self.exercise(
+                    case, expect_probe=False, expect_cleanup=True, expect_delete=0
+                )
                 self.assertNotIn("PUBLIC_LIFECYCLE=public_release_verified", out)
 
     def test_ambiguous_or_conflicting_identity_never_deletes(self):
-        for case in ("timeout", "pending", "collision", "wrong-response", "wrong-get", "invalid-op"):
+        for case in (
+            "timeout",
+            "pending",
+            "collision",
+            "wrong-response",
+            "wrong-get",
+            "invalid-op",
+        ):
             with self.subTest(case=case):
-                out = self.exercise(case, expect_probe=False, expect_cleanup=False, expect_delete=0)
+                out = self.exercise(
+                    case, expect_probe=False, expect_cleanup=False, expect_delete=0
+                )
                 self.assertNotIn("PUBLIC_LIFECYCLE=public_release_verified", out)
 
     def test_failed_delete_or_server_verification_fails_closed(self):
         for case in ("delete-failed", "release-not-verified"):
             with self.subTest(case=case):
-                self.exercise(case, expect_probe=True, expect_cleanup=False, expect_delete=1)
+                self.exercise(
+                    case, expect_probe=True, expect_cleanup=False, expect_delete=1
+                )
 
     def test_serial_target_contract_and_cleanup_after_workload(self):
         for target, spec in (
-            ("cpu", {"variant": "VARIANT_CPU", "accelerator": "NONE", "shape": "SHAPE_STANDARD"}),
-            ("t4", {"variant": "VARIANT_GPU", "accelerator": "T4", "shape": "SHAPE_STANDARD"}),
+            (
+                "cpu",
+                {
+                    "variant": "VARIANT_CPU",
+                    "accelerator": "NONE",
+                    "shape": "SHAPE_STANDARD",
+                },
+            ),
+            (
+                "t4",
+                {
+                    "variant": "VARIANT_GPU",
+                    "accelerator": "T4",
+                    "shape": "SHAPE_STANDARD",
+                },
+            ),
             ("v5e1", SPEC),
         ):
-            with self.subTest(target=target), tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as out:
+            with (
+                self.subTest(target=target),
+                tempfile.TemporaryDirectory() as tmp,
+                contextlib.redirect_stdout(io.StringIO()) as out,
+            ):
                 server = Server(spec=spec)
                 journal = Path(tmp) / "journal.json"
                 observed = []
+
                 def workload(runtime, selected):
                     self.assertEqual(runtime["name"], NAME)
                     self.assertEqual(selected, target)
                     observed.append(selected)
                     return False  # failed remote workload must still allow release
-                self.assertFalse(api["probe"](server, journal, "123", "1", target=target, workload=workload, polls=2, delay=0))
+
+                self.assertFalse(
+                    api["probe"](
+                        server,
+                        journal,
+                        "123",
+                        "1",
+                        target=target,
+                        workload=workload,
+                        polls=2,
+                        delay=0,
+                    )
+                )
                 self.assertEqual(observed, [target])
-                self.assertTrue(api["cleanup"](server, journal, "123", "1", polls=1, delay=0))
+                self.assertTrue(
+                    api["cleanup"](server, journal, "123", "1", polls=1, delay=0)
+                )
                 self.assertEqual(sum(method == "POST" for method, _ in server.calls), 1)
-                self.assertEqual(sum(method == "DELETE" for method, _ in server.calls), 1)
+                self.assertEqual(
+                    sum(method == "DELETE" for method, _ in server.calls), 1
+                )
                 self.assertNotIn(PRIVATE, out.getvalue())
 
     def test_workload_checks_host_and_exact_receipt_without_raw_output(self):
@@ -159,27 +288,49 @@ class LifecycleTests(unittest.TestCase):
             def __init__(self, url, token):
                 self.url, self.token = url, token
                 created.append(self)
+
             def execute_code(self, code, **kwargs):
                 self.code = code
                 self.kwargs = kwargs
                 return outputs
+
             def stop(self, shutdown_kernel=False):
                 self.closed = shutdown_kernel
 
-        runtime = {"name": NAME, "runtimeSpec": {"variant": "VARIANT_CPU", "accelerator": "NONE", "shape": "SHAPE_STANDARD"},
-                   "connectionInfo": {"url": "https://vm-test.colab.dev/", "token": PRIVATE}}
+        runtime = {
+            "name": NAME,
+            "runtimeSpec": {
+                "variant": "VARIANT_CPU",
+                "accelerator": "NONE",
+                "shape": "SHAPE_STANDARD",
+            },
+            "connectionInfo": {"url": "https://vm-test.colab.dev/", "token": PRIVATE},
+        }
         created = []
-        outputs = [{"output_type": "stream", "name": "stdout", "text": "COLAB_DEVICE_SMOKE_OK\n" + PRIVATE}]
+        outputs = [
+            {
+                "output_type": "stream",
+                "name": "stdout",
+                "text": "COLAB_DEVICE_SMOKE_OK\n" + PRIVATE,
+            }
+        ]
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertTrue(api["run_workload"](runtime, "cpu", "", factory=Kernel))
             self.assertTrue(created[0].closed)
             self.assertIn("device='cpu'", created[0].code)
             self.assertNotIn(PRIVATE, created[0].code)
             self.assertNotIn(PRIVATE, out.getvalue())
-        for bad in ("http://vm-test.colab.dev/", "https://vm-test.colab.dev.evil.example/", "https://user@vm-test.colab.dev/", "https://vm-test.colab.dev/?token=bad"):
+        for bad in (
+            "http://vm-test.colab.dev/",
+            "https://vm-test.colab.dev.evil.example/",
+            "https://user@vm-test.colab.dev/",
+            "https://vm-test.colab.dev/?token=bad",
+        ):
             with self.subTest(url=bad), contextlib.redirect_stdout(io.StringIO()):
                 runtime["connectionInfo"]["url"] = bad
-                self.assertFalse(api["run_workload"](runtime, "cpu", "", factory=Kernel))
+                self.assertFalse(
+                    api["run_workload"](runtime, "cpu", "", factory=Kernel)
+                )
         self.assertEqual(len(created), 1)
         runtime["connectionInfo"]["url"] = "https://vm-test.colab.dev/"
         outputs.append({"output_type": "error", "evalue": PRIVATE})
@@ -189,13 +340,20 @@ class LifecycleTests(unittest.TestCase):
             self.assertNotIn(PRIVATE, out.getvalue())
 
     def test_duplicate_attempt_and_existing_journal_never_create(self):
-        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
             server = Server()
             journal = Path(tmp) / "journal.json"
-            self.assertFalse(api["probe"](server, journal, "123", "2", polls=1, delay=0))
+            self.assertFalse(
+                api["probe"](server, journal, "123", "2", polls=1, delay=0)
+            )
             self.assertEqual(server.calls, [])
             journal.write_text("{}")
-            self.assertFalse(api["probe"](server, journal, "123", "1", polls=1, delay=0))
+            self.assertFalse(
+                api["probe"](server, journal, "123", "1", polls=1, delay=0)
+            )
             self.assertEqual(server.calls, [])
 
 

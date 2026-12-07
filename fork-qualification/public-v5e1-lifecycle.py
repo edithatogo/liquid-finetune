@@ -1,4 +1,5 @@
 """Fork-only public runtime lifecycle and opt-in device smoke; no training."""
+
 import json
 from pathlib import Path
 import re
@@ -8,9 +9,17 @@ import uuid
 from urllib.parse import urlsplit
 
 BASE = "https://colaboratory.googleapis.com"
-REASONS = {"SERVICE_DISABLED", "USER_PROJECT_DENIED", "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
-           "BILLING_DISABLED", "CONSUMER_INVALID", "QUOTA_EXCEEDED", "RATE_LIMIT_EXCEEDED",
-           "RESOURCE_USAGE_RESTRICTION_VIOLATED", "SERVICE_NOT_VISIBLE"}
+REASONS = {
+    "SERVICE_DISABLED",
+    "USER_PROJECT_DENIED",
+    "ACCESS_TOKEN_SCOPE_INSUFFICIENT",
+    "BILLING_DISABLED",
+    "CONSUMER_INVALID",
+    "QUOTA_EXCEEDED",
+    "RATE_LIMIT_EXCEEDED",
+    "RESOURCE_USAGE_RESTRICTION_VIOLATED",
+    "SERVICE_NOT_VISIBLE",
+}
 
 
 def mark(value):
@@ -24,8 +33,13 @@ def name_for(run_id, attempt):
 
 
 def call(session, method, path, **kwargs):
-    response = session.request(method, BASE + path, timeout=60 if method == "POST" else 10,
-                               allow_redirects=False, **kwargs)
+    response = session.request(
+        method,
+        BASE + path,
+        timeout=60 if method == "POST" else 10,
+        allow_redirects=False,
+        **kwargs,
+    )
     if type(response.status_code) is not int or not 100 <= response.status_code <= 599:
         raise ValueError("Invalid status")
     return response
@@ -42,24 +56,46 @@ def error_reason(error):
     details = error.get("details", [])
     if not isinstance(details, list):
         return
-    reasons = {d["reason"] for d in details if isinstance(d, dict)
-               and d.get("@type") == "type.googleapis.com/google.rpc.ErrorInfo"
-               and d.get("domain") == "googleapis.com" and isinstance(d.get("reason"), str)}
-    print("PUBLIC_LIFECYCLE_REASON=" + (next(iter(reasons)) if len(reasons) == 1 and reasons <= REASONS else "unknown"),
-          flush=True)
+    reasons = {
+        d["reason"]
+        for d in details
+        if isinstance(d, dict)
+        and d.get("@type") == "type.googleapis.com/google.rpc.ErrorInfo"
+        and d.get("domain") == "googleapis.com"
+        and isinstance(d.get("reason"), str)
+    }
+    print(
+        "PUBLIC_LIFECYCLE_REASON="
+        + (
+            next(iter(reasons))
+            if len(reasons) == 1 and reasons <= REASONS
+            else "unknown"
+        ),
+        flush=True,
+    )
 
 
-TARGETS = {"cpu": ("VARIANT_CPU", "NONE"), "t4": ("VARIANT_GPU", "T4"),
-           "v5e1": ("VARIANT_TPU", "V5E1")}
-MODES = {"v5e1-public": ("v5e1", False), "cpu-public-smoke": ("cpu", True),
-         "t4-public-smoke": ("t4", True), "v5e1-public-smoke": ("v5e1", True)}
+TARGETS = {
+    "cpu": ("VARIANT_CPU", "NONE"),
+    "t4": ("VARIANT_GPU", "T4"),
+    "v5e1": ("VARIANT_TPU", "V5E1"),
+}
+MODES = {
+    "v5e1-public": ("v5e1", False),
+    "cpu-public-smoke": ("cpu", True),
+    "t4-public-smoke": ("t4", True),
+    "v5e1-public-smoke": ("v5e1", True),
+}
 
 
 def spec_matches(spec, target):
     variant, accelerator = TARGETS[target]
-    return (isinstance(spec, dict) and spec.get("variant") == variant
-            and str(spec.get("accelerator", "")).upper() == accelerator
-            and spec.get("shape") == "SHAPE_STANDARD")
+    return (
+        isinstance(spec, dict)
+        and spec.get("variant") == variant
+        and str(spec.get("accelerator", "")).upper() == accelerator
+        and spec.get("shape") == "SHAPE_STANDARD"
+    )
 
 
 def metric(stage, start):
@@ -75,42 +111,70 @@ def run_workload(runtime, target, sha, *, factory=None):
         url, token = connection["url"], connection["token"]
         parts = urlsplit(url)
         host = parts.hostname or ""
-        if (parts.scheme != "https" or parts.port not in (None, 443) or parts.username
-                or parts.password or parts.query or parts.fragment
-                or not re.fullmatch(r"(?:[a-z0-9-]+\.)+colab\.dev|[a-z0-9-]+-colab\.googleusercontent\.com|colab\.research\.google\.com", host)
-                or not isinstance(token, str) or not token or len(token) > 16384):
+        if (
+            parts.scheme != "https"
+            or parts.port not in (None, 443)
+            or parts.username
+            or parts.password
+            or parts.query
+            or parts.fragment
+            or not re.fullmatch(
+                r"(?:[a-z0-9-]+\.)+colab\.dev|[a-z0-9-]+-colab\.googleusercontent\.com|colab\.research\.google\.com",
+                host,
+            )
+            or not isinstance(token, str)
+            or not token
+            or len(token) > 16384
+        ):
             raise ValueError("Unexpected runtime connection information")
         if target == "v5e1":
             if not re.fullmatch(r"[0-9a-f]{64}", sha):
                 raise ValueError("Missing exact lock digest")
             # Reuse the already qualified hash-pinned native probe, not a new training loop.
             script = Path(__file__).with_name("colab-native-probe.py")
-            code = "import sys\nsys.argv = " + repr([script.name, "v5e1", sha]) + "\n" + script.read_text()
+            code = (
+                "import sys\nsys.argv = "
+                + repr([script.name, "v5e1", sha])
+                + "\n"
+                + script.read_text()
+            )
             marker = "TPU_PROBE_OK"
         else:
             device = "cuda" if target == "t4" else "cpu"
-            code = ("import torch\n"
-                    + ("assert torch.cuda.is_available() and torch.cuda.device_count() == 1 and 'T4' in torch.cuda.get_device_name(0)\n"
-                       if target == "t4" else "assert not torch.cuda.is_available()\n")
-                    + f"x = torch.ones((2, 2), device={device!r}, requires_grad=True)\n"
-                    + "(x @ x).sum().backward()\n"
-                    + f"assert x.grad.device.type == {device!r}\n"
-                    + "assert torch.allclose(x.grad.cpu(), torch.full((2, 2), 4.0))\n"
-                    + "print('COLAB_DEVICE_SMOKE_OK', flush=True)\n")
+            code = (
+                "import torch\n"
+                + (
+                    "assert torch.cuda.is_available() and torch.cuda.device_count() == 1 and 'T4' in torch.cuda.get_device_name(0)\n"
+                    if target == "t4"
+                    else "assert not torch.cuda.is_available()\n"
+                )
+                + f"x = torch.ones((2, 2), device={device!r}, requires_grad=True)\n"
+                + "(x @ x).sum().backward()\n"
+                + f"assert x.grad.device.type == {device!r}\n"
+                + "assert torch.allclose(x.grad.cpu(), torch.full((2, 2), 4.0))\n"
+                + "print('COLAB_DEVICE_SMOKE_OK', flush=True)\n"
+            )
             marker = "COLAB_DEVICE_SMOKE_OK"
         if factory is None:
             from colab_cli.runtime import ColabRuntime
+
             factory = ColabRuntime
         kernel = factory(url, token)
         mark("execution_started")
         outputs = kernel.execute_code(code, allow_stdin=False, timeout=180)
-        if not isinstance(outputs, list) or not all(isinstance(o, dict) for o in outputs):
+        if not isinstance(outputs, list) or not all(
+            isinstance(o, dict) for o in outputs
+        ):
             return False
         if any(o.get("output_type") == "error" for o in outputs):
             return False
-        stdout = "".join(o.get("text", "") for o in outputs
-                         if o.get("output_type") == "stream" and o.get("name") == "stdout"
-                         and isinstance(o.get("text"), str))
+        stdout = "".join(
+            o.get("text", "")
+            for o in outputs
+            if o.get("output_type") == "stream"
+            and o.get("name") == "stdout"
+            and isinstance(o.get("text"), str)
+        )
         if stdout.splitlines().count(marker) != 1:
             return False
         mark(target + "_smoke_passed")
@@ -132,7 +196,11 @@ def empty_inventory(session):
         raise ValueError("Inventory unavailable")
     data = body(response)
     values = data.get("runtimes", [])
-    if not isinstance(values, list) or data.get("nextPageToken") or set(data) - {"runtimes", "nextPageToken"}:
+    if (
+        not isinstance(values, list)
+        or data.get("nextPageToken")
+        or set(data) - {"runtimes", "nextPageToken"}
+    ):
         raise ValueError("Invalid inventory")
     return not values
 
@@ -147,7 +215,11 @@ def get_runtime(session, name):
 
 
 def matches(runtime, name, target="v5e1"):
-    return isinstance(runtime, dict) and runtime.get("name") == name and spec_matches(runtime.get("runtimeSpec"), target)
+    return (
+        isinstance(runtime, dict)
+        and runtime.get("name") == name
+        and spec_matches(runtime.get("runtimeSpec"), target)
+    )
 
 
 def save(journal, state):
@@ -159,7 +231,10 @@ def save(journal, state):
 def settle(session, journal, state, operation, polls, delay):
     for i in range(polls + 1):
         name = operation.get("name")
-        if not isinstance(name, str) or not re.fullmatch(r"operations/(?:[A-Za-z0-9_-][A-Za-z0-9._~-]*/)*[A-Za-z0-9_-][A-Za-z0-9._~-]*", name):
+        if not isinstance(name, str) or not re.fullmatch(
+            r"operations/(?:[A-Za-z0-9_-][A-Za-z0-9._~-]*/)*[A-Za-z0-9_-][A-Za-z0-9._~-]*",
+            name,
+        ):
             raise ValueError("Invalid operation identity")
         if state.get("operation") not in (None, name):
             raise ValueError("Operation identity changed")
@@ -175,10 +250,18 @@ def settle(session, journal, state, operation, polls, delay):
                 if type(code) is int and 1 <= code <= 16:
                     print(f"PUBLIC_LIFECYCLE_RPC={code}", flush=True)
                     error_reason(error)
-                    state["phase"] = "conflict" if code == 6 else "refused" if code in (3, 7, 8, 9, 16) else "ambiguous"
+                    state["phase"] = (
+                        "conflict"
+                        if code == 6
+                        else "refused"
+                        if code in (3, 7, 8, 9, 16)
+                        else "ambiguous"
+                    )
                     save(journal, state)
                 return False
-            if "error" in operation or not matches(operation.get("response"), state["runtime"], state.get("target", "v5e1")):
+            if "error" in operation or not matches(
+                operation.get("response"), state["runtime"], state.get("target", "v5e1")
+            ):
                 state["phase"] = "ambiguous"
                 save(journal, state)
                 return False
@@ -199,12 +282,26 @@ def settle(session, journal, state, operation, polls, delay):
     return False
 
 
-def probe(session, journal, run_id, attempt, *, target="v5e1", workload=None, polls=48, delay=5):
+def probe(
+    session,
+    journal,
+    run_id,
+    attempt,
+    *,
+    target="v5e1",
+    workload=None,
+    polls=48,
+    delay=5,
+):
     try:
         name = name_for(run_id, attempt)
         if target not in TARGETS:
             raise ValueError("Unapproved target")
-        if journal.exists() or not empty_inventory(session) or get_runtime(session, name) is not None:
+        if (
+            journal.exists()
+            or not empty_inventory(session)
+            or get_runtime(session, name) is not None
+        ):
             mark("precondition_refused")
             return False
         mark("public_inventory_empty")
@@ -214,20 +311,39 @@ def probe(session, journal, run_id, attempt, *, target="v5e1", workload=None, po
         specs = body(response).get("runtimeSpecs")
         if not isinstance(specs, list):
             raise ValueError("Invalid specs")
-        eligible = [s["key"] for s in specs if isinstance(s, dict)
-                    and spec_matches(s.get("key"), target) and s.get("eligible") is True]
+        eligible = [
+            s["key"]
+            for s in specs
+            if isinstance(s, dict)
+            and spec_matches(s.get("key"), target)
+            and s.get("eligible") is True
+        ]
         if len(eligible) != 1:
             mark("precondition_refused")
             return False
         mark(target + "_eligible")
-        state = {"runtime": name, "request_id": str(uuid.uuid4()), "operation": None, "phase": "submitted", "target": target}
+        state = {
+            "runtime": name,
+            "request_id": str(uuid.uuid4()),
+            "operation": None,
+            "phase": "submitted",
+            "target": target,
+        }
         with journal.open("x") as handle:
             json.dump(state, handle)
         start = time.monotonic()
         mark("create_requested")
-        response = call(session, "POST", "/v1beta/runtimes",
-                        params={"runtimeId": name.split("/")[1], "requestId": state["request_id"]},
-                        json={"runtimeSpec": {k: eligible[0][k] for k in ("variant", "accelerator", "shape")}})
+        response = call(
+            session,
+            "POST",
+            "/v1beta/runtimes",
+            params={"runtimeId": name.split("/")[1], "requestId": state["request_id"]},
+            json={
+                "runtimeSpec": {
+                    k: eligible[0][k] for k in ("variant", "accelerator", "shape")
+                }
+            },
+        )
         print(f"PUBLIC_LIFECYCLE_HTTP={response.status_code}", flush=True)
         if response.status_code not in (200, 201, 202):
             if response.status_code == 409:
@@ -265,7 +381,10 @@ def cleanup(session, journal, run_id, attempt, *, polls=3, delay=5):
             raise ValueError("Invalid journal identity")
         if state["phase"] == "pending":
             operation = state["operation"]
-            if not isinstance(operation, str) or not re.fullmatch(r"operations/(?:[A-Za-z0-9_-][A-Za-z0-9._~-]*/)*[A-Za-z0-9_-][A-Za-z0-9._~-]*", operation):
+            if not isinstance(operation, str) or not re.fullmatch(
+                r"operations/(?:[A-Za-z0-9_-][A-Za-z0-9._~-]*/)*[A-Za-z0-9_-][A-Za-z0-9._~-]*",
+                operation,
+            ):
                 raise ValueError("Invalid operation identity")
             response = call(session, "GET", "/v1/" + operation)
             if response.status_code != 200:
@@ -281,8 +400,15 @@ def cleanup(session, journal, run_id, attempt, *, polls=3, delay=5):
                 if not matches(runtime, name, target):
                     raise ValueError("Ownership mismatch")
                 mark("delete_requested")
-                response = call(session, "DELETE", "/v1beta/" + name, params={"allowMissing": "true"})
-                print(f"PUBLIC_LIFECYCLE_DELETE_HTTP={response.status_code}", flush=True)
+                response = call(
+                    session,
+                    "DELETE",
+                    "/v1beta/" + name,
+                    params={"allowMissing": "true"},
+                )
+                print(
+                    f"PUBLIC_LIFECYCLE_DELETE_HTTP={response.status_code}", flush=True
+                )
                 if response.status_code not in (200, 204):
                     raise ValueError("Delete failed")
             if get_runtime(session, name) is None and empty_inventory(session):
@@ -301,8 +427,9 @@ if __name__ == "__main__":
     from google.auth.transport.requests import AuthorizedSession
     from requests.adapters import HTTPAdapter
 
-    with AuthorizedSession(get_credentials(provider=AuthProvider.ADC).credentials,
-                           max_refresh_attempts=0) as session:
+    with AuthorizedSession(
+        get_credentials(provider=AuthProvider.ADC).credentials, max_refresh_attempts=0
+    ) as session:
         session.mount("https://", HTTPAdapter(max_retries=0))
         if not session.credentials.quota_project_id:
             mark("precondition_refused")
@@ -311,8 +438,19 @@ if __name__ == "__main__":
         if action == "probe":
             mode, sha = options
             target, smoke = MODES[mode]
-            workload = (lambda runtime, selected: run_workload(runtime, selected, sha)) if smoke else None
-            ok = probe(session, Path(journal), run_id, attempt, target=target, workload=workload)
+            workload = (
+                (lambda runtime, selected: run_workload(runtime, selected, sha))
+                if smoke
+                else None
+            )
+            ok = probe(
+                session,
+                Path(journal),
+                run_id,
+                attempt,
+                target=target,
+                workload=workload,
+            )
         elif action == "cleanup":
             ok = cleanup(session, Path(journal), run_id, attempt)
         else:

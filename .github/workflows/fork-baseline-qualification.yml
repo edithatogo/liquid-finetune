@@ -25,14 +25,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Audit fork workflows with pinned offline zizmor
-        uses: zizmorcore/zizmor-action@dc57e305f08a25141d9b9f7c4ce7e4d72208d732
-        with:
-          version: '1.28.0'
-          inputs: .github/workflows/fork-baseline-qualification.yml .github/workflows/fork-colab-qualification.yml
-          online-audits: 'false'
-          advanced-security: 'false'
-          token: ''
-          color: 'false'
+        # Same immutable image as repository-standards; no token forwarded.
+        run: |
+          docker run --rm --network=none \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" --workdir /workspace \
+            ghcr.io/zizmorcore/zizmor:1.28.0@sha256:8e6b3e4fb74d1aa5d23e83ea369f386c66eced0d1fb944d32cd8b2aac100b00d \
+            --no-online-audits --color=never \
+            .github/workflows/fork-baseline-qualification.yml \
+            .github/workflows/fork-colab-qualification.yml
       - run: python fork-qualification/test_colab_ci.py -v
       - run: python fork-qualification/test_public_lifecycle.py -v
       - run: python fork-qualification/test_cpu_qualification.py -v
