@@ -33,3 +33,18 @@ Official references: [subscription](https://developers.google.com/colab/api/refe
 [runtime specs](https://developers.google.com/colab/api/reference/rest/v1beta/runtimespecs/list),
 [quota project](https://docs.cloud.google.com/docs/quotas/set-quota-project),
 [permission test](https://cloud.google.com/resource-manager/reference/rest/v1/projects/testIamPermissions).
+
+## Follow-up: public API access verified with billing off
+
+The owner authorised selecting an existing project without billing. A
+different project already granted the local Colab principal
+`serviceusage.services.use`; no IAM change was needed. The consumer Colab
+API was enabled there, and billing was verified off and unlinked both
+before and after enablement. With only the per-request quota header, both
+read-only endpoints returned HTTP 200, and the runtime-spec list marked
+a v5e option eligible. No project identifier, subscription details or
+credential material is recorded here.
+
+This verifies local public API access without Cloud billing; it does not
+verify live TPU capacity, allocation, training, or GitHub Actions use.
+No credential settings, GitHub secrets, or runtime state were changed.
