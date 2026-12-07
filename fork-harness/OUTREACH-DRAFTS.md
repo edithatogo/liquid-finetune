@@ -1,53 +1,74 @@
-# Human-review contribution drafts
+# Human-review contribution drafts and maturity checklist
 
-Prepared 7 December 2026 (Australia/Brisbane). **Not submitted.** Recheck repository policies, related work and evidence immediately before any owner-approved publication. The fork's human-only publication gate remains in force. No maintainer has yet approved the scope of an accelerator CI contribution.
+Updated 7 December 2026 (Australia/Brisbane). **Not submitted.** Receiving policy and current related work must be rechecked immediately before human publication. Do not submit external PRs where prohibited. No maintainer has approved scope. The fork remains a research/qualification lane, not an upstream patch.
 
-## Liquid Finetune issue draft
+## A. Liquid Finetune maintainer scope inquiry
 
-**Destination:** Liquid4All/liquid-finetune, subject to its current contribution policy.
+**Destination:** Liquid4All/liquid-finetune, subject to current contribution rules.
 
-**Title:** Optional accelerator-backed qualification aligned with the native runtime in #62
+**Proposed title:** Optional protected Colab-backed training and qualification recipe (CPU/GPU/TPU)
 
-### Proposed body
+**Proposed body**
 
-I am qualifying the existing Liquid models and training stack on a single Google TPU, building on the ExecutionPlan, Runtime and native Trainer work in #62. The goal is to extend the existing implementation where measured compatibility gaps remain.
+Would a small optional Colab-backed training example be useful in Liquid Finetune, independent of the ongoing native runtime changes in #62? The existing Google Colab CLI already accepts CPU, GPU and TPU targets, so I would reuse that interface rather than add another backend scheduler or orchestration framework. The proposed example is manual opt-in, has credential-free validation, an isolated protected environment, a single bounded allocation, account-level usage checks and positive runtime release verification. It would use a pinned public/synthetic fixture, not medical data, credentials or model weights in CI artifacts.
 
-Would a small, optional accelerator-backed qualification example be useful alongside that runtime work? My fork currently keeps all Colab orchestration and research evidence separate from the upstream-aligned source. The example could document a manual, explicitly approved hardware check with a small pinned synthetic fixture, while ordinary pull requests retain credential-free CPU tests.
+Current evidence: [native V5E1 probe](https://github.com/edithatogo/liquid-finetune/actions/runs/47707997726) demonstrated actual TorchTPU placement and forward/backward checks with verified release. [Tiny LoRA run](https://github.com/edithatogo/liquid-finetune/actions/runs/47728198851) completed five native optimizer steps but failed before resumption. [Pinned CPU control](https://github.com/edithatogo/liquid-finetune/actions/runs/47801250453) passes matched tiny LoRA/full SFT checkpoint reload and resume, with exact within-device resumed-parameter parity and existing regression tests. [Protected auth](https://github.com/edithatogo/liquid-finetune/actions/runs/47795773069/attempts/2) establishes the public API quota configuration, and [public lifecycle diagnostic](https://github.com/edithatogo/liquid-finetune/actions/runs/47801859278) establishes one standard V5E1 create/get/delete with empty final public/legacy inventories. It used official public REST with existing Google Auth, not released CLI public provisioning; no kernel/training. The account-level net debit snapshot was 0.00 CU, not attributed billing. The legacy 502 issue remains distinct. Remote CPU/GPU smoke and Liquid launcher end-to-end are not yet verified. Native resume/full SFT, direct device RNG and matched cross-device evidence remain open. No broad CPU/GPU/TPU training-support claim.
 
-The current evidence establishes native TorchTPU execution, actual tensor placement, backward numerical checks and verified runtime release through Google Colab CLI and GitHub Actions ([successful v5e1 probe](https://github.com/edithatogo/liquid-finetune/actions/runs/47707997726)). A later native tiny LFM3 LoRA run completed five optimizer steps with finite gradients and loss checks, then failed before checkpoint-resumed updates ([run](https://github.com/edithatogo/liquid-finetune/actions/runs/47728198851)). The matched CPU LoRA and full-SFT controls pass checkpoint reload and exact resumed-parameter parity ([CPU evidence](https://github.com/edithatogo/liquid-finetune/actions/runs/47730624563)).
+I propose two independently reviewable scopes: (1) general optional Colab-backed recipe/qualification, using maintained CLI and safe lifecycle controls with remote CPU smoke and optional one representative GPU smoke if warranted; (2) native TPU compatibility aligned with receiving #62 architecture, only demonstrated residual runtime/dependency changes after native training/resume evidence, preserving CUDA/ROCm locks and #63 split isolation. Would maintainers prefer a linked external recipe first, or a small in-repository example? What should be the supported hardware/CI scope?
 
-Native checkpoint resumption and full SFT are still open gates. PEFT/Safetensors adapter deserialization has an independently reproduced compatibility issue; the fork uses PEFT's existing `torch_device="cpu"` argument only to stage serialized adapter data ([PEFT #4242](https://github.com/huggingface/peft/issues/4242), [Safetensors #988](https://github.com/safetensors/safetensors/issues/988)). That workaround has passed the CPU control but has not yet reached its native test because the latest hardware request failed at provisioning. Native RNG restoration also needs explicit qualification. These results do not establish that Liquid's own launcher already supports TPU.
+**Corresponding PR outline (not ready):** one concise optional recipe/example and documented manual validation path using existing maintained CLI, no new mandatory CI dependency, no secrets or spending on PRs, no wholesale copy of fork workflows/harness. Acceptance: actual remote CPU smoke, exact release and safe cost observation, existing receiving regression/pre-commit pass; optional GPU smoke before explicit verified GPU claim. A separate TPU patch should be based on receiving main after #62/maintainer decision, demonstrate actual native Liquid execution and checkpoint/resume; no speculative new accelerator abstraction. Apply existing clean-worktree patch gate and attribution/licence review. No PR created.
 
-If this direction fits the project, I would keep the contribution small and aligned with #62: first a reproducible opt-in qualification example, then only demonstrated runtime or isolated TPU-environment changes. #63 supplies the dataset split-isolation work already used in the experimental fork baseline. Root CUDA/ROCm dependency resolution, default GPU workflows and the existing training loop would stay within their established architecture. The proposed example would exclude medical datasets, credentials, agent scaffolding, automatic hardware spending and the fork's experiment register.
+## B. Google Colab CLI Discussion draft
 
-Do maintainers prefer an in-repository example after #62 lands, or a linked external recipe while the runtime and native checkpoint gates are being qualified?
+**Destination:** googlecolab/google-colab-cli Discussions or an existing thread if maintainers prefer. [Current CONTRIBUTING](https://github.com/googlecolab/google-colab-cli/blob/3754c41f37bfdafd82023ae6855420853a27306c/CONTRIBUTING.md) says external PRs are not accepted. Avoid duplicate issues or PRs. Existing #260 and #289 cover public API migration; #282 and #292 describe similar legacy GPU allocation failures.
 
-### Corresponding PR disposition
+**Proposed title:** Bounded protected GitHub Actions runtime lifecycle: V5E1 legacy allocation failures and public API success
 
-No PR candidate has been opened or represented as ready. #62 is still unmerged, maintainers have not welcomed a scope, and native resume/Liquid execution remain unqualified. A candidate must be based on the receiving architecture at that time, preserve source attribution, and satisfy the existing patch gate and hardware evidence requirements. Do not cherry-pick the fork CI/harness wholesale.
+**Proposed body**
 
-## Google Colab CLI Discussion draft
+We have been qualifying ephemeral Colab accelerator workloads in GitHub Actions with CLI 0.8.1, using an isolated protected ADC and approved quota project. [Earlier V5E1 native probe](https://github.com/edithatogo/liquid-finetune/actions/runs/47707997726) demonstrated actual native TorchTPU device placement and backward numerical checks and verified release. The shared tiny training control reached five native LoRA steps, but native resume remains open; this is not a claim of complete training support.
 
-**Destination:** googlecolab/google-colab-cli Discussions; choose the current appropriate category manually. The policy at `e8c602a92302388b72ee2af14549ece191826757` prefers Discussions and does not accept external PRs.
+Three independent single legacy assignment requests returned HTTP 502 before remote execution (240.926, 240.785, 240.940 s; [first](https://github.com/edithatogo/liquid-finetune/actions/runs/47731913106), [second](https://github.com/edithatogo/liquid-finetune/actions/runs/47744512802), [third](https://github.com/edithatogo/liquid-finetune/actions/runs/47792930251)). All had empty initial inventory, zero assignment retries and 600-second HTTP timeout. No endpoint was identified, subsequent inventories were empty, historical release and spending remain unknown. Similar timing is not proof of a particular provider timeout. The third experiment did not propagate the successful Mac quota configuration; we stopped identical legacy requests.
 
-**Title:** Working native TorchTPU checks from GitHub Actions through Colab CLI
+The read-only public API initially returned HTTP 403 SERVICE_DISABLED despite full scope. With an existing authorized unbilled project, API enabled and job-scoped GOOGLE_CLOUD_QUOTA_PROJECT, [protected auth](https://github.com/edithatogo/liquid-finetune/actions/runs/47795773069/attempts/2) reproduced both API checks OK, HTTP 200 and V5E1 eligibility without ADC rotation. Since released CLI 0.8.1 still uses legacy create/delete, we qualified one fork-only official REST lifecycle using existing Google Auth session, no extra dependency or training: [run](https://github.com/edithatogo/liquid-finetune/actions/runs/47801859278) create HTTP 200, terminal operation success, exact V5E1 identity GET, delete HTTP 200, exact GET 404, empty public and legacy inventories. Observed net account debit 0.00 CU at two-decimal CLI precision; delayed cost/attribution unknown. This is evidence for alternate public provisioning, not a fix to legacy allocation or proof of remote execution through the public path. We intend to retire the diagnostic once the maintained public lifecycle is released.
 
-### Proposed body
+Operational pattern: credential-free CPU/source qualification, trusted protected environment and explicit spend gate; fresh positive-balance/idle/empty checks and both inventories; one identified create with UUID4 request ID, bounded operation polling, no automatic mutation replay; exact owned deletion and independent server verification, before/after usage; fail closed if ownership/operation/release uncertain. No raw credential, proxy token, endpoint identifier, exact balance, model weight or clinical data in public logs. [Fork runbook](https://github.com/edithatogo/liquid-finetune/blob/fork/tpu-baseline-qualification/fork-qualification/README.md) and [versioned experiment register](https://github.com/edithatogo/liquid-finetune/blob/fork/contribution-harness/fork-harness/experiments.json) preserve exact provenance and limitations.
 
-Sharing a working use of Colab CLI for a small, hardware-backed GitHub Actions qualification lane. The CLI's existing ADC authentication and ephemeral `run` support let us test the native TorchTPU stack on a Colab v5e1 runtime, with no additional orchestration service.
+Does this protected ephemeral pattern fit planned #260/#289 support, and is there a preferred maintained way to attach the existing CLI execution path to a public-created runtime without allocating a second VM? We can provide sanitized evidence; no competing client or external PR proposed.
 
-The [successful run](https://github.com/edithatogo/liquid-finetune/actions/runs/47707997726) verified the real TPU device, Accelerate placement, a small forward/backward numerical check and server-side release of the exact allocated runtime. The workflow uses CLI 0.8.1, Python 3.12 and a separate hash-pinned environment with CPU PyTorch 2.11.0, TorchTPU 0.2.0 and libtpu 0.0.54. CPU-wheel PyTorch is the native TorchTPU installation choice here; computation was checked on the TPU itself.
+## C. Maturity and reproducibility checklist
 
-We subsequently ran five native LoRA optimizer steps on a public tiny random LFM3 fixture. Checkpoint resumption remains under investigation, so this is an integration report rather than a claim of complete LFM3 or Liquid Finetune TPU support. The experiment uses six invented nonclinical rows and publishes only sanitized stage markers and validated numeric receipts.
+| Area | Evidence now | Gate before a reusable contribution |
+| --- | --- | --- |
+| Transport | Legacy native success historically; three legacy 502 failures; public V5E1 lifecycle success | Adopt released maintained public lifecycle or qualified same-runtime execution; retire temporary diagnostic |
+| Hardware matrix | Hosted CPU actual controls; historical native V5E1; GPU path upstream | One actual remote CPU smoke; optional representative GPU smoke before explicit verified GPU claim; actual V5E1 training/resume |
+| Lifecycle | No keep; CLI finally + exact release verification; public identified operation/GET/delete/empty lists | Runner-loss recovery procedure, reconcile pending operation/identity; avoid historical workflow reruns; never stop unrelated sessions |
+| Budget | Positive/idle/empty guard; live public debit 0.00 at snapshot | Observed costs per useful test, delayed-charge reconciliation, owner-approved explicit limits; no misleading zero-cost or hard spend-cap claims |
+| Security | Protected environment, pinned action refs, isolated HOME, no raw logs or secrets in PR, synthetic fixture | Check receiving branch protections, dependency provenance/hash pins and review any artifacts; do not forward secrets to remote code |
+| Numerical | Pinned FP32 tiny matched CPU LoRA/full SFT exact resume, native placement/LoRA partial | Same-runtime native resume/full SFT, cross-device tolerances, independent native RNG restoration, BF16 and full-size only after gates |
+| Documentation | Canonical JSON, PLAN, historical EXPERIMENTS, Mac permission receipt, README and this draft | Compact public recipe with clear prerequisites, cost/release recovery, exact revisions, reproducible commands, acceptance tests, limitations and licences |
+| Receiving PR | Targeted fork CPU tests passed; no upstream candidate or external publication | Maintainer scope, clean receiving-main branch, original policies, full relevant tests/pre-commit, patch budget, human review |
 
-The useful operational pattern was: credential-free CPU/preflight checks first; a protected GitHub environment with owner approval and an explicit expenditure variable; a fresh server-side runtime inventory; one approved allocation with a 600-second HTTP timeout, zero assignment retries and a 15-minute execution bound; then endpoint-specific release verification. Authentication-only mode can query the active-runtime count without allocating or terminating anything.
+Flow (qualification, not an automated retry policy):
 
-Two lessons may help other users. First, the remote command executes through a notebook kernel, so an isolated child Python process needed explicit stdout relay to expose its bounded diagnostics. Second, failed provisioning can leave no identifiable endpoint. We retain the original failure, compare read-only server inventories and avoid treating an empty snapshot as proof of historical release or zero cost. Two independently authorized requests returned HTTP 502 before remote execution, at 240.926 and 240.785 seconds respectively ([first](https://github.com/edithatogo/liquid-finetune/actions/runs/47731913106), [second](https://github.com/edithatogo/liquid-finetune/actions/runs/47744512802)). Both had successful authentication and empty initial server inventory, a single bounded assignment request with retries disabled, and no remote training markers. A later read-only [inventory check](https://github.com/edithatogo/liquid-finetune/actions/runs/47744625267) observed zero active runtimes. The repeated timing is not proof of a specific server-side timeout or account entitlement issue. We have stopped identical requests pending new provider or availability evidence. Earlier v6e1 failures and v5e1 success also used different timeout/retry settings, so we cannot attribute their difference to accelerator type alone.
+```mermaid
+flowchart TD
+ A[Explicit request and CPU source proof] --> B[Protected auth and usage gate]
+ B --> C{Empty inventories and eligible spec?}
+ C -->|No| D[Refuse; record evidence]
+ C -->|Yes| E[One identified allocation]
+ E --> F{Terminal ownership verified?}
+ F -->|No| G[Fail closed; manual reconciliation]
+ F -->|Yes| H[Bounded workload when authorized]
+ H --> I[Exact owned runtime deletion]
+ I --> J{Release verified?}
+ J -->|No| G
+ J -->|Yes| K[After usage snapshot and evidence receipt]
+ K --> L[Disarm; read-only inventory]
+```
 
-The fork-only [runbook](https://github.com/edithatogo/liquid-finetune/blob/fork/tpu-baseline-qualification/fork-qualification/README.md) and [versioned experiment register](https://github.com/edithatogo/liquid-finetune/blob/fork/contribution-harness/fork-harness/experiments.json) contain the reproducible context and limitations. No credentials, endpoint identifiers, model weights or raw remote diagnostics are published. Compute-unit consumption was not measured; these are not cost or speed benchmarks.
+For lifecycle-only experiment 47801859278 the workload node is skipped. No public kernel or training validation from this run. A released maintained client should provide the shared lifecycle for CPU/GPU/TPU; do not generalize the temporary diagnostic into a new framework. No automatic retry or recurring hardware expenditure. Retain known unknowns. Independent remote CPU smoke and GPU optional test require explicit scoped approval; do not select V6E1 merely because eligible. Prefer a single useful combined smoke/training workload on an owned runtime after the lifecycle is qualified, release when done, no repeated installation for avoidable experiments.
 
-The upcoming public-API transition discussed in #289 is on our requalification checklist. Thanks for providing a CLI that makes this kind of explicit, bounded hardware qualification possible. If a different documented pattern is preferred for the 1.0 authentication/quota-project transition, that would be useful to reflect in the example.
+## D. Dependency contribution disposition
 
-## Dependency contribution disposition
-
-Do not duplicate the existing PEFT/Safetensors reports. Retain the released control and scoped loading argument until an upstream correction is qualified. A Transformers RNG report or patch needs a minimal reproducer on current upstream and an actual relevant native checkpoint case; the current source observation alone is not a ready contribution. PEFT also requires explicit triage approval before a PR, including a draft. No external issue, comment, Discussion or PR is authorized by this document.
+Do not duplicate existing PEFT #4242/Safetensors #988 reports. Retain existing scoped CPU adapter deserialization until the upstream correction qualifies. Trainer RNG omission is characterized in CPU helper dispatch; actual native/stochastic evidence is required before a claim or candidate. PEFT requires triage approval. No external issue, comment, Discussion, PR, or publication is authorized by these drafts.
