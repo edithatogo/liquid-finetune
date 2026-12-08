@@ -2455,26 +2455,63 @@
       "status": "armed_pending",
       "request_sha": "8bcee5a8891b6653cb5eb6f22bfcb72e6165805b",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
-      "parent_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "parent_sha": "7ec37bef148d40a29cfe9abe9f5e419892dfaec6",
       "mode": "v5e1-train",
       "protocol": "serialized_rng_reconstructed_v1",
       "cpu_proof": "48186630017:1",
-      "fresh_auth_attempt": "48062068224:2",
+      "fresh_auth_attempt": "48189606625:1",
       "native_attempt_id": "48190800270:1",
       "bounds": {
         "http_timeout_seconds": 600,
         "assignment_retries": 0,
         "execution_wall_seconds": 900
       },
-      "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
+      "hardware_result": null,
       "native_rng_result": "unqualified",
       "armed_at_utc": "2026-12-08T23:52:23Z",
       "allocation_acquired": null,
-      "release_status": "unverified",
-      "disarm_sha": "7ec37bef148d40a29cfe9abe9f5e419892dfaec6",
-      "disarm_auth_attempt_id": "48189606625:1",
-      "next_request_armed": false,
-      "retry_disposition": "Separate deliberate unchanged request may follow current gate reconciliation; no automatic assignment retries or run rerun."
+      "release_status": null,
+      "next_request_armed": true,
+      "retry_disposition": "One request is active; await actual outcome and cleanup before any further request.",
+      "previous_provisioning_attempt": {
+        "attempt_id": "48188411104:1",
+        "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
+        "allocation_acquired": null,
+        "release_status": "unverified",
+        "disarm_sha": "7ec37bef148d40a29cfe9abe9f5e419892dfaec6",
+        "disarm_auth_attempt_id": "48189606625:1"
+      }
+    },
+    "upstream_convergence_20261208T2352": {
+      "record_mode": "observed_read_only",
+      "training_observed_utc": [
+        "2026-12-08T23:45:48Z",
+        "2026-12-08T23:52:42Z"
+      ],
+      "training_receipt_sha256": "b630d9f837d007654c0bd747644b5057ae7fa3a4ee9225e6fcd5a402bf5b8df3",
+      "native_decision_at_utc": "2026-12-08T23:50:55Z",
+      "native_receipt_completed_utc": "2026-12-08T23:51:50Z",
+      "native_receipt_sha256": "25787eb153ae5c068998a229401a7715ae655304c2ad6697615c31ee3fb24b84",
+      "changed_main_heads": {
+        "google-pytorch/torch_tpu": "4602f7d4d7633e7e244fe6bb2d62e15430bc277e",
+        "huggingface/transformers": "61a74f023997861252da227d113bb57c18e03067",
+        "ray-project/ray": "d6f546effbb26183440b074964414379b580525f"
+      },
+      "scope": "18 repository advertised branch/tag inventories; incremental open/closed issues/PRs, watched fixes, release/prerelease metadata, manifests, relevant source/tests and accessible Discussions. Source inspection only; no upstream tests executed.",
+      "material_changes": "TorchTPU four commits/seven test, perflab and nightly-pin paths; Transformers one Inkling2 quantization commit/six model+test paths; Ray one Parquet date-pruning commit/four source+test paths. Native generator and device API, Trainer RNG, PEFT loader and Safetensors parser remain unchanged.",
+      "required_watches": "Liquid62/63/64, PEFT4242/4243, Safetensors988, ColabCLI260/352 unchanged; no merged or released replacement for measured boundaries.",
+      "coverage_limits": [
+        "Three training Discussion indexes load partially; no complete-history/comment absence claim.",
+        "DeepSpeed/vLLM/Triton Discussions first100 only; TorchTPU/PyTorch/vllm-tpu unavailable410.",
+        "Historical large-repository PR/release lists bounded; complete advertised refs do not imply exhaustive branch-source inspection.",
+        "Public libtpu package/manifests only; no private compiler or separate nightly-source coverage.",
+        "Nontransactional activity pagination may overlap; raw duplicates retained and deduplicated explicitly."
+      ],
+      "reuse_decision": "Keep frozen65-package FP32 native control and existing68-package Liquid source-import overlay. No supported remedy for allocationHTTP502 found; do not change pins/tolerances or create new infrastructure. Measure unchanged fork/PR62-derived actual launcher before any minimum product admission patch.",
+      "fork_issues_enabled": false,
+      "product_implementation_changed": false,
+      "native_outcome_inferred": false,
+      "receipt_retention": "Ephemeral full read-only audits; fixed hashes and immutable public source/change links retained in PLAN. No raw credentials or private endpoints published."
     }
   },
   "attempts": [
