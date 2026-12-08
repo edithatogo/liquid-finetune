@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 191,
-      "recorded_attempts": 194
+      "visible_workflow_runs": 194,
+      "recorded_attempts": 198
     },
-    "snapshot_date_local": "2026-12-08",
-    "latest_run_metadata_updated_at_utc": "2026-12-08T14:30:02Z",
+    "snapshot_date_local": "2026-12-09",
+    "latest_run_metadata_updated_at_utc": "2026-12-08T23:29:52Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "Prior191 retained attempts across188 Liquid runs plus the two actual final PR #7 runs and one actual receiving harness run. No receiving pre-commit run is expected on this branch. External central checks and local scanner replays are supporting evidence, not additional Liquid attempts. This append does not claim a new exhaustive Actions inventory.",
+    "coverage": "Prior194 attempts preserved; three actual PR8/receiving runs and one auth-only rerun appended. Targeted run/job/checkout reads, not a new exhaustive historical inventory. Local observations remain separately counted.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,13 +88,13 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 194,
-      "executed_jobs": 344,
-      "runner_wall_seconds": 20933.0,
+      "attempts": 198,
+      "executed_jobs": 350,
+      "runner_wall_seconds": 21367.0,
       "by_job": {
         "existing-regressions": {
-          "jobs": 67,
-          "seconds": 4757
+          "jobs": 69,
+          "seconds": 5045
         },
         "native-control-resolution": {
           "jobs": 1,
@@ -105,23 +105,23 @@
           "seconds": 3837.0
         },
         "native-control-install": {
-          "jobs": 66,
-          "seconds": 3102
+          "jobs": 68,
+          "seconds": 3192
         },
         "colab": {
-          "jobs": 87,
-          "seconds": 8604.0
+          "jobs": 88,
+          "seconds": 8631.0
         },
         "evidence-and-privacy": {
           "jobs": 9,
           "seconds": 249.0
         },
         "pre-commit": {
-          "jobs": 17,
-          "seconds": 375.0
+          "jobs": 18,
+          "seconds": 404.0
         }
       },
-      "method": "Aggregate retained executed runner-job durations; not accelerator runtime, billed minutes or vCPU-hours. External central checks and local observations excluded."
+      "method": "Aggregate retained actually executed runner-job durations, excluding copied earlier-attempt jobs; not accelerator runtime, billed minutes or vCPU-hours."
     },
     "local_cpu_evidence_20261208": {
       "record_mode": "retrospective",
@@ -181,6 +181,22 @@
       "hardware_attempts_added": 0,
       "counting": "These local observations do not change the 194 attempts, 191 Liquid workflow runs, 344 executed runner jobs or 20,933 aggregate runner seconds.",
       "definition_identity_method": "Existing sorted compact ensure_ascii JSON SHA256 conventions; no second result ledger."
+    },
+    "local_rng_reconstruction_evidence_20261208": {
+      "record_mode": "retrospective",
+      "observations_added": 4,
+      "previous_local_observations": 13,
+      "current_local_observations": 17,
+      "workspace_recovery_observations": 1,
+      "input_recovery_observations": 1,
+      "launch_failures_before_python": 1,
+      "actual_control_invocations": 1,
+      "completed_training_control_invocations": 1,
+      "hosted_workflow_attempts_added": 0,
+      "hardware_attempts_added": 0,
+      "counting": "Preserve 194 attempts, 191 Liquid workflow runs, 344 executed runner jobs and 20,933 aggregate runner seconds. Local tests and recovery observations are not additional training or workflow invocations. PR #8 actual hosted results require a later observed-attempt append.",
+      "definition_identity_method": "Reuse the existing sorted compact ensure_ascii JSON SHA256 convention. Reconstructed source receives a new protocol and execution definition; the old candidate/protocol/results remain exact historical records.",
+      "standards_source": "https://github.com/edithatogo/repository-standards/blob/32e2544bd6097713662168dd97ba19c784e5bde0/docs/research-experiment-evidence-standard.md"
     }
   },
   "inputs": {
@@ -453,9 +469,9 @@
         "alpha": 16,
         "learning_rate": 0.0002
       },
-      "full_learning_rate": 0.00002,
+      "full_learning_rate": 2e-05,
       "rtol": 0.0001,
-      "atol": 0.000001
+      "atol": 1e-06
     },
     "matched_resume_peft_staging_v1": {
       "inherits": "matched_resume_v1",
@@ -1078,7 +1094,7 @@
             5
           ],
           "rtol": 0.0001,
-          "atol": 0.000001
+          "atol": 1e-06
         },
         "instrumentation": "Existing prepare_trainer callback records actual state; separate processes and post-run checkpoint inspection. No product source changes or launcher-admission alteration.",
         "observed_command_template": "timeout 300 <isolated-python> <original-hash-bound-observation-driver>",
@@ -1206,6 +1222,53 @@
         }
       },
       "definition_id": "sha256:9f696a372860fe397dc01dd3844916863dd0dfcb1138d2703cc29f14263fec97"
+    },
+    "serialized_rng_reconstructed_v1": {
+      "record_mode": "retrospective definition of newly reconstructed and locally exercised source",
+      "definition": {
+        "inherits": "serialized_rng_v1",
+        "inherited_definition_id": "sha256:9f696a372860fe397dc01dd3844916863dd0dfcb1138d2703cc29f14263fec97",
+        "inheritance_limit": "Scientific intent, fixed input/configuration and acceptance contract only. Original candidate source, execution evidence and download instrumentation are not inherited as qualification of reconstructed bytes.",
+        "question": "Does independent serialized RNG replay plus Trainer-time restoration preserve actual stochastic resume batches, losses, live adapter state and final parameters?",
+        "wire_protocol": "serialized_rng_v1",
+        "source_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "reconstructed_source_tree": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "source_files_sha256": {
+          ".github/workflows/fork-baseline-qualification.yml": "f982144f106807ace3acbacd0d0acdac78a36bbfdb258ead519279c67db0f25d",
+          "fork-qualification/README.md": "fd8545c8f9cbe8d58bcaff36dcec7b95f96d84e56e609c3a9246423fa3d4e980",
+          "fork-qualification/colab-ci.sh": "3275a6c7f5c6696e50d9e8b8c16574b5d811e4b86720981b1aebcadc9da29483",
+          "fork-qualification/test_colab_ci.py": "b617ab633931e8fefe207ef95f77f51bc8fbe718cc733325b3be391422845c62",
+          "fork-qualification/tiny-lfm3-control.py": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac"
+        },
+        "inputs": {
+          "tiny_lfm3": {
+            "ref": "inputs.tiny_lfm3",
+            "canonical_sha256": "sha256:59371837587b397fae7328378dea2925076ffdb20e47601282bf4af76d7e77cf"
+          },
+          "native_control_lock": {
+            "ref": "inputs.native_control_lock",
+            "canonical_sha256": "sha256:25af4742c3c8835fbd99876b090717136faba1b511d8e33db0256c6c336e7f40"
+          },
+          "liquid_cpu_snapshot": {
+            "ref": "inputs.liquid_cpu_snapshot",
+            "canonical_sha256": "sha256:b8ad44e2fb39755a40cc97efe030692f0ac2fe6638bb3f5de7050f4357dd73d2"
+          }
+        },
+        "dtype": "float32",
+        "lora_dropout": 0.05,
+        "schedule_reference": "protocols.matched_resume_v1",
+        "unchanged_scientific_limits": "Five uninterrupted steps and two resumed steps from checkpoint-3, unchanged data, seeds, optimiser, scheduler, precision and numerical tolerances; no new training loop or dependency upgrade.",
+        "direct_rng_probe": "Supported get/set state; seed and consume prefix; torch.save/load of opaque CPU-stored state; advancing-state and omitted-restore negative checks; uniform/dropout replay and final-state equality; restore entry state in finally. Actual tensor devices asserted before materialisation. Same-process proof only.",
+        "trainer_restore": "Qualification-local SFTTrainer save/load overrides call super first, persist device_rng.pt and restore device RNG at the existing Trainer restore point after skipped batches. Retain live adapter, optimiser and scheduler equality and actual batch/loss parity assertions.",
+        "receipt_admission": "At most two fixed-schema finite bounded comparison records. Full success requires two distinct phases, consistency with the final receipt and a successful child exit; malformed, contradictory, nonzero or signalled execution cannot publish full success. Valid partial diagnostics remain visible on failure.",
+        "local_cpu_instrumentation": "HF snapshot download copies nine newly content-verified pinned files. PEFT loader discovery alone is mocked to privateuseone, matching the existing hosted CPU job. No tensor, trainer, optimiser, scheduler or RNG mocking. This local run does not exercise the full hosted network path.",
+        "native_qualification": "Unqualified by local CPU evidence. A later protected exact-source native run is required; deterministic or CPU parity alone does not prove native stochastic RNG restoration or uniquely establish the cause of request 13.",
+        "diagram_documentation": {
+          "ref": "protocols.matched_resume_peft_staging_v1.diagram_documentation",
+          "disposition": "Existing historical Mermaid, BPMN and ER sources retained unchanged; no unexecuted new native stage marked passed."
+        }
+      },
+      "definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77"
     }
   },
   "decision_heuristics": [
@@ -1288,23 +1351,23 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+    "qualification_head_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
     "request_mode": "auth",
     "latest_failed_attempt_id": "48060953293:1",
-    "read_only_inventory_attempt_id": "48062068224:1",
+    "read_only_inventory_attempt_id": "48062068224:2",
     "inventory_observed_count": 0,
-    "inventory_observation_status": "verified_point_in_time",
+    "inventory_observation_status": "verified_empty_at_observation",
     "native_peft_staging_result": "native_LoRA_resume_and_model_reload_completed_parameter_parity_failed",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-08T12:41:45.6440645Z",
-    "latest_cpu_attempt_id": "48029766909:1",
+    "inventory_observed_at_utc": "2026-12-08T23:29:46.7135636Z",
+    "latest_cpu_attempt_id": "48186630017:1",
     "latest_failed_native_attempt_id": "48060953293:1",
-    "qualified_source_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
+    "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
     "cpu_source_reuse_preflight_attempt_id": "48026833918:1",
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "verified",
-    "next_experiment": "PR #7 is merged and receiving-verified. Next: independently serialize/replay native TPU RNG and diagnose matched stochastic checkpoint parity using the unchanged frozen FP32 tiny-LFM3 environment, with the reviewed minimal hooks, numeric failure evidence and fresh exact-source CPU qualification. Existing protected admission, inventory/budget checks, bounded execution and release verification remain required.",
+    "next_experiment": "One deliberate bounded native V5E1 FP32 serialized-RNG and stochastic-checkpoint control from the receiving-qualified source; current request remains auth until the guarded request-only update.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1315,7 +1378,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Provisioning campaign stopped after native runtime acquisition. Exact release and subsequent empty inventories are verified. Diagnose native RNG and parameter parity before selecting any new bounded experiment; no allocation retry follows from this record.",
+    "hardware_execution_hold": "PR8 exact-head and receiving CPU gates passed and fresh dual inventories/budget passed. The separate bounded RNG request is prepared; protected admission and fresh checks inside that request still apply. Historical provisioning campaign remains stopped.",
     "public_api_capability_attempt_id": "47801903384:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -1700,37 +1763,21 @@
       }
     },
     "last_merged_pr": {
-      "number": 7,
-      "head_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
-      "base_sha": "868fd7b746f0b4b05a88689b1013be737e968c80",
-      "merge_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
-      "merge_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
-      "merged_at_utc": "2026-12-08T14:29:16Z",
+      "number": 8,
+      "head_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+      "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "merge_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "merge_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+      "merged_at_utc": "2026-12-08T23:25:59Z",
       "pr_checks": [
-        "48081631554:1",
-        "48081631568:1"
+        "48185932131:1",
+        "48185932160:1"
       ],
-      "receiving_run": "48081981150:1",
+      "receiving_run": "48186630017:1",
       "receiving_status": "completed",
       "receiving_conclusion": "success",
       "receiving_precommit_executed": false,
-      "receiving_precommit_scope": "Existing push trigger applies to main only; exact PR pre-commit passed on the identical receiving tree.",
-      "reviewed_local_sha": "88a0cbfc5bc55df579b1d97dddb4e461364a5de8",
-      "candidate_equivalence": {
-        "local_source_sha": "88a0cbfc5bc55df579b1d97dddb4e461364a5de8",
-        "published_source_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
-        "tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
-        "changed_files": 13,
-        "additions": 514,
-        "deletions": 305,
-        "original_twelve_path_delta_unchanged": true,
-        "normalized_twelve_path_patch_sha256": "2c2c7c22d2773b1d377e26d252ba42d696f6689b835e45beeac5b8d761dfbb2a",
-        "experiments_json_equal_receiving_base": true,
-        "additional_path": ".github/workflows/fork-harness-verification.yml",
-        "additional_change": "One action SHA replacement only; byte-for-byte workflow equality after substituting the old SHA.",
-        "old_privacy_sha": "b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4",
-        "new_privacy_sha": "32e2544bd6097713662168dd97ba19c784e5bde0"
-      }
+      "receiving_precommit_scope": "Push trigger is main-only; successful PR pre-commit checked the identical receiving tree."
     },
     "harness_receiving_verification": {
       "source_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
@@ -2033,15 +2080,17 @@
       "actual_billed_compute_units": null
     },
     "upstream_watch_status": {
-      "updated_at_utc": "2026-12-08T14:29:07.894491+00:00",
+      "updated_at_utc": "2026-12-08T23:07:37.506210+00:00",
       "enabled": true,
+      "active": true,
       "configuration_changed": false,
-      "scope": "Existing hourly plan-only upstream watch re-enabled; schedule and prompt unchanged. No new watcher or hardware scheduling.",
-      "next_scheduled_at_utc": "2026-12-08T14:50:46Z"
+      "scope": "Existing hourly plan-only upstream watch re-enabled; schedule and prompt unchanged. No competing watcher or hardware scheduling.",
+      "next_scheduled_at_utc": null,
+      "health": "Three most recent retained platform records failed; enabled/active status does not establish sustained healthy recurrence."
     },
     "next_implementation_batch": {
       "record_mode": "prospective",
-      "status": "implemented_locally_awaiting_scope_review",
+      "status": "pr8_receiving_verified_ready_for_bounded_native_qualification",
       "definition": {
         "source_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
         "reuse_branch": "fork/checkpoint-state-evidence",
@@ -2210,6 +2259,213 @@
         "src/liquid_finetune/checkpointing/model_loading.py",
         "src/liquid_finetune/training/sft.py"
       ]
+    },
+    "local_rng_reconstruction": {
+      "record_mode": "retrospective reconstruction, local and actual hosted qualification",
+      "status": "pr8_merged_receiving_verified_native_request_prepared",
+      "original_candidate_ref": "current_state.local_rng_candidate",
+      "original_artifact_status": "unpublished complete candidate and raw evidence not recovered; original canonical evidence unchanged",
+      "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "reconstructed_source_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+      "reconstructed_tree": "5d17cf01babd248068a17c74682f0289cc3f440f",
+      "source_files_sha256": {
+        ".github/workflows/fork-baseline-qualification.yml": "f982144f106807ace3acbacd0d0acdac78a36bbfdb258ead519279c67db0f25d",
+        "fork-qualification/README.md": "fd8545c8f9cbe8d58bcaff36dcec7b95f96d84e56e609c3a9246423fa3d4e980",
+        "fork-qualification/colab-ci.sh": "3275a6c7f5c6696e50d9e8b8c16574b5d811e4b86720981b1aebcadc9da29483",
+        "fork-qualification/test_colab_ci.py": "b617ab633931e8fefe207ef95f77f51bc8fbe718cc733325b3be391422845c62",
+        "fork-qualification/tiny-lfm3-control.py": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac"
+      },
+      "actual_local_execution": "Modified worktree at base ab946 before publication; the later commit/tree identifies identical source, not the checkout executed.",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
+      "wire_protocol": "serialized_rng_v1",
+      "diff_scope": {
+        "files": 5,
+        "insertions": 416,
+        "deletions": 32,
+        "total_changed_lines": 448,
+        "non_test_changed_lines": 264,
+        "approved_scope_ceiling": {
+          "files": 5,
+          "total_changed_lines": 448,
+          "non_test_changed_lines": 266
+        },
+        "qualification_request_changed": false
+      },
+      "publication": {
+        "pr_number": 8,
+        "url": "https://github.com/edithatogo/liquid-finetune/pull/8",
+        "created_at_utc": "2026-12-08T23:21:42Z",
+        "head_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+        "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "branch": "fork/checkpoint-state-evidence",
+        "metadata_source": "Observed GitHub publication receipt; guarded non-force branch update from d9ab6f7518469f03b2ac97f774588e4040294369.",
+        "merged": true,
+        "receiving_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "receiving_checks": "passed",
+        "actual_pr_checkout_sha": "0b94ae0114a006bf898a884736fa97f81b41bfc5",
+        "receiving_attempt": "48186630017:1",
+        "merged_at_utc": "2026-12-08T23:25:59Z"
+      },
+      "local_observation_ids": [
+        "local-workspace-recovery-2026-12-08",
+        "local-tiny-input-recovery-2026-12-08",
+        "local-rng-reconstructed-launch-unavailable-2026-12-08",
+        "local-rng-reconstructed-cpu-2026-12-08"
+      ],
+      "validation": {
+        "source_context": "Fresh reconstructed dirty worktree at base ab946758157da22f3fa752457befee3a755b7b8b; all five source hashes were identical before/after the 49-test suite. Later published tree is identical; no prior vanished-candidate result is reused.",
+        "colab_orchestration": {
+          "command": "python -m unittest discover -s fork-qualification -p test_colab_ci.py -v",
+          "tests": 49,
+          "skips": 0,
+          "result": "passed",
+          "unittest_seconds": 61.601,
+          "process_wall_seconds": 61.6778156659999,
+          "started_at_utc": "2026-12-08T23:17:02.758988+00:00",
+          "finished_at_utc": "2026-12-08T23:18:04.437061+00:00",
+          "python": "3.12.16",
+          "source_files_unchanged": true,
+          "receipt": {
+            "sha256": "96c21b5368a92e7467f14d18854cbfa494760b782c4e3615675f259a48608996",
+            "bytes": 2754
+          },
+          "log": {
+            "sha256": "62496296e02ec8868f59c4f16fe7937baf247419b561861d79f304ae04d126b9",
+            "bytes": 7675
+          }
+        },
+        "public_lifecycle": {
+          "tests": 11,
+          "skips": 0,
+          "result": "passed",
+          "unittest_seconds": 0.018,
+          "log": {
+            "sha256": "54160e13b9d44090a7f1fabd99df702434825ccd0f7ce5665aa2b8ebee0e1e65",
+            "bytes": 1658
+          }
+        },
+        "cpu_evidence_gate": {
+          "tests": 8,
+          "skips": 0,
+          "result": "passed",
+          "unittest_seconds": 0.362,
+          "log": {
+            "sha256": "9667f3bb0b2346b7648ebdfff54ddd83337e1304b7e19f845a82b6042cd62d98",
+            "bytes": 1284
+          }
+        },
+        "pre_commit": {
+          "result": "passed",
+          "hooks_passed": [
+            "ruff",
+            "ruff format",
+            "prettier",
+            "trim trailing whitespace",
+            "fix end of files",
+            "check yaml",
+            "check for added large files"
+          ],
+          "log": {
+            "sha256": "5940335e7d165bec80527be6b26f9a8e2705667a3fb806e2cd1da0250a3176e5",
+            "bytes": 1432
+          }
+        },
+        "independent_source_review": {
+          "result": "no blocking findings",
+          "scope": "Exact five-file 448-line reconstructed candidate; source and proof admission reviewed without extra execution."
+        },
+        "counting": "Standard-library mock/control-flow tests are validation evidence, not additional model training invocations, hosted attempts or hardware allocations.",
+        "hosted_exact_head_result": {
+          "status": "passed",
+          "cpu_run_id": 48185932160,
+          "pre_commit_run_id": 48185932131,
+          "actual_pr_checkout_sha": "0b94ae0114a006bf898a884736fa97f81b41bfc5",
+          "identical_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+          "evidence_source": "Parent observed GitHub checks; individual actual attempts will be appended separately."
+        },
+        "receiving_result": null
+      },
+      "fresh_convergence": {
+        "training": {
+          "observed_started_at_utc": "2026-12-08T23:05:48Z",
+          "observed_completed_at_utc": "2026-12-08T23:10:06Z",
+          "receipt": {
+            "sha256": "ab2ff1a09127dc34b0fa9307d935af0f7fd3e2612a5789c832e9376c1889e487",
+            "bytes": 109311
+          }
+        },
+        "native_and_optimization": {
+          "observed_started_at_utc": "2026-12-08T23:07:46Z",
+          "audit_completed_at_utc": "2026-12-08T23:14:59.736118+00:00",
+          "receipt": {
+            "sha256": "171787041f3a01796858daec8f0a2da4bf3af4921ce959bbe5390cf77469701d",
+            "bytes": 73207
+          },
+          "critical_source_downloads_completed_by_utc": "2026-12-08T23:10:35.877Z",
+          "gate_clear_communication": "Approximate 23:11 UTC before reconstruction edits; no exact independent timestamp recorded. Later audit completion also includes confirmatory release/custom-wheel metadata and excluded compiler/GPU patch review, not just receipt serialization."
+        },
+        "default_heads": {
+          "Liquid4All/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "edithatogo/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "huggingface/accelerate": "bcc1fe6c8a53945effd3987caf6ee2069148ae84",
+          "huggingface/transformers": "bbe53e34545eb896f75ba3ce3d5b8e621ca19a2b",
+          "huggingface/trl": "9336d81bf7da2977543340536184cbf52b29f7dc",
+          "huggingface/peft": "173dca9bd48a9252f56030a3e0e8763608b93b86",
+          "safetensors/safetensors": "5161af8342259dc61efc8d2f1d7c2161267b958a",
+          "ray-project/ray": "ed5f9c2d3a330c91ac3e5e9f7db13c00aac872ac",
+          "google-pytorch/torch_tpu": "d0d80ab9cefb8326d005e3769b49d109483ba383",
+          "pytorch/pytorch": "d731297dcc183140b15c477471dd0e10cad213b8",
+          "googlecolab/google-colab-cli": "19e4fc21f1fa6b0cf6fc834e14ea7a88897e697f",
+          "DeepSpeedAI/DeepSpeed": "28c6478de747faaffa28d42364f04610192505f0",
+          "bitsandbytes-foundation/bitsandbytes": "003a9ca6fd6f5b350aac40bd456f3a68d5cbd083",
+          "linkedin/Liger-Kernel": "48edc7003b9abffa75bae2fd1e595ac16971d1f0",
+          "vllm-project/vllm": "b624cae81f5dedfd2f72592508c70596ed00b4c3",
+          "vllm-project/vllm-torchtpu": "61fafa7d90ce8383854f16c5b4ca84f61395b160",
+          "Dao-AILab/flash-attention": "d4b584161c398b2c7076829bb8753505b274f9f9",
+          "triton-lang/triton": "a1afb13b3be67593717bad636d18d5ac70ecd857"
+        },
+        "reuse_decision": "No verified supported fix supersedes the frozen native get/set replay and qualification-local Trainer hooks. Preserve hash-pinned torch 2.11.0+cpu / torch_tpu 0.2.0 / libtpu 0.0.54 and Transformers 5.21.0 / TRL 1.9.0; no optional optimization dependency added.",
+        "training_deltas": "Transformers model/cache/attention/pipeline changes leave Trainer RNG and admission sources unchanged. TRL changes online VLM training and test-only pytest bound; SFT source unchanged. PEFT activation-steering layer-index changes leave this loader unchanged. Ray data/import/placement changes do not enter the single-process control.",
+        "native_deltas": "55 TorchTPU commits leave direct RNG implementation and both replay tests byte-identical. SDPA Philox auxiliary rank, fused RMS buffer lifetime and open export-RNG error handling do not replace Trainer persistence. CLI changes update detection/plugin metadata, not provisioning/release.",
+        "mandatory_watches": "Liquid #62/#63/#64, PEFT #4242/#4243 and Safetensors #988 remain unresolved without an applicable released native fix; Colab #260 remains open/unmerged. TorchTPU #6950 remains open; #6967 remains closed/unmerged with separately documented main landing.",
+        "release_observation": "Training stable releases unchanged: Accelerate 1.16.0, Transformers 5.27.0, TRL 1.19.0, PEFT 0.22.0, Safetensors 0.8.0 plus 0.9.0rc1, Ray 2.61.0. Core native public package histories unchanged; bitsandbytes continuous-main prerelease republished but outside this unquantized control.",
+        "coverage": "All advertised heads/tags across 18 repositories; complete bounded incremental open/closed issue/PR windows since the retained 14:30/14:31 snapshots, with historical release/PR pages bounded. Actual overlapping main manifests/source/tests read; unrelated branches not exhaustively read. Three training discussion indexes partially loaded; native CLI/bitsandbytes/Liger/FlashAttention discussion indexes complete, DeepSpeed/vLLM/Triton first 100 only, TorchTPU/PyTorch/vLLM-TorchTPU HTTP 410. Public libtpu metadata only; private compiler lineage/nightly feeds unqualified."
+      },
+      "coordination_snapshot": {
+        "observation_window_utc": "2026-12-08T23:07Z–23:11Z",
+        "harness_base_sha": "69cb03eb0b5eb5d9b33f4901efd0f5680e52fb72",
+        "fork_and_upstream_main": "f773cb715c34320d587f6c456ec0c031330c87c4",
+        "main_clean": true,
+        "fork_issues_enabled": false,
+        "old_ignored_conductor_snapshot": "6 December draft with four tracks; abstract accelerator plan superseded by versioned PLAN; not a new ownership reservation.",
+        "published_conflicting_ownership_found": false,
+        "empty_actions_is_resource_release_proof": false,
+        "request_mode": "auth",
+        "hardware_allocations_by_recovery_or_reconstruction": 0,
+        "native_campaign": "STOPPED_RUNTIME_ACQUIRED; request 13 historical parameter-parity failure and verified release unchanged"
+      },
+      "next_gate": "Verify the actual receiving push at bca0f8df0382b95d0f588bc04888ca92bc720f09 before selecting a deliberately authorized bounded native run. Fresh inventory, budget, protected environment and verified release still apply; this append makes no hardware request.",
+      "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
+    },
+    "serialized_rng_native_request": {
+      "status": "prepared_not_armed",
+      "request_sha": "517fafeb48a776ddf1fc2edb84dcc5962d11bb41",
+      "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
+      "parent_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "mode": "v5e1-train",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "cpu_proof": "48186630017:1",
+      "fresh_auth_attempt": "48062068224:2",
+      "native_attempt_id": null,
+      "bounds": {
+        "http_timeout_seconds": 600,
+        "assignment_retries": 0,
+        "execution_wall_seconds": 900
+      },
+      "hardware_result": "not_attempted",
+      "native_rng_result": "unqualified"
     }
   },
   "attempts": [
@@ -19413,7 +19669,7 @@
         "checkpoint_reload_stage_reached": true,
         "parameter_parity_passed": false,
         "parameter_parity_rtol": 0.0001,
-        "parameter_parity_atol": 0.000001,
+        "parameter_parity_atol": 1e-06,
         "resume_max_abs_delta": null,
         "losses": null,
         "resumed_losses": null,
@@ -20211,6 +20467,427 @@
         "record_origin": "Actual public run/job metadata and allowlisted logs, with actual checkout and whole-tree identity verified; no raw logs retained."
       },
       "notes": "Actual receiving scan passed after the normal PR merge; prior failures remain historical. No receiving pre-commit run exists because that workflow pushes only on main."
+    },
+    {
+      "attempt_id": "48185932131:1",
+      "run_id": 48185932131,
+      "run_attempt": 1,
+      "workflow": "pre-commit",
+      "kind": "CPU",
+      "workflow_head_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+      "checkout_sha": "0b94ae0114a006bf898a884736fa97f81b41bfc5",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-08T23:21:46Z",
+      "attempt_started_at_utc": "2026-12-08T23:21:46Z",
+      "attempt_updated_at_utc": "2026-12-08T23:22:18Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #8 exact-source checks",
+      "request_mode": "auth",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "workflow_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "training_executed": false,
+        "hardware_tested": false,
+        "pre_commit_hooks_passed": 7
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "pre-commit": 29
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48185932131",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48185932131/job/147900850268"
+        ],
+        "checkout_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "head_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "primary_metadata_sha256": "dd76942ab34740f9b34d3f9d20c24272de796cbc3e53a3a215b4fe6b3107b8cd"
+      },
+      "notes": "Actual checkout tree matches reviewed head and receiving merge. All advisory scanner locations are outside the five changed paths; one existing binary banner is unscanned. PR events correctly skip the trusted-push training step. Receiving execution uses genuine download and the existing loader-discovery negative control. Native behavior remains unqualified."
+    },
+    {
+      "attempt_id": "48185932160:1",
+      "run_id": 48185932160,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+      "checkout_sha": "0b94ae0114a006bf898a884736fa97f81b41bfc5",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-08T23:21:46Z",
+      "attempt_started_at_utc": "2026-12-08T23:21:46Z",
+      "attempt_updated_at_utc": "2026-12-08T23:24:01Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #8 exact-source checks",
+      "request_mode": "auth",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "workflow_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "training_executed": false,
+        "hardware_tested": false,
+        "core_tests": 293,
+        "core_warnings": 16,
+        "core_seconds": 18.33,
+        "orchestration_seconds": 44.673,
+        "lifecycle_seconds": 0.016,
+        "cpu_admission_seconds": 0.223,
+        "privacy": {
+          "gitleaks": {
+            "detected": 4,
+            "reviewed": 4,
+            "blocking": 0,
+            "status": "reviewed_nonsecret",
+            "mode": "full_history"
+          },
+          "presidio": {
+            "blocking": 0,
+            "advisory": 70,
+            "files_scanned": 283,
+            "files_selected": 284,
+            "coverage_complete": false,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "advisory_context_reviewed_count": null
+          }
+        },
+        "orchestration_tests": 49,
+        "lifecycle_tests": 11,
+        "cpu_admission_tests": 8,
+        "installed_control_packages": 65,
+        "cpu_fullgraph_meta_passed": true,
+        "trainer_generic_rng_save_calls": 0,
+        "trainer_generic_rng_load_calls": 0,
+        "accelerate_generic_rng_save_calls": 1,
+        "accelerate_generic_rng_load_calls": 1,
+        "privacy_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0"
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 43,
+          "existing-regressions": 132
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48185932160",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48185932160/job/147900849988",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48185932160/job/147900850439"
+        ],
+        "checkout_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "head_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "primary_metadata_sha256": "dd76942ab34740f9b34d3f9d20c24272de796cbc3e53a3a215b4fe6b3107b8cd"
+      },
+      "notes": "Actual checkout tree matches reviewed head and receiving merge. All advisory scanner locations are outside the five changed paths; one existing binary banner is unscanned. PR events correctly skip the trusted-push training step. Receiving execution uses genuine download and the existing loader-discovery negative control. Native behavior remains unqualified."
+    },
+    {
+      "attempt_id": "48186630017:1",
+      "run_id": 48186630017,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "checkout_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "event": "push",
+      "run_created_at_utc": "2026-12-08T23:26:01Z",
+      "attempt_started_at_utc": "2026-12-08T23:26:01Z",
+      "attempt_updated_at_utc": "2026-12-08T23:28:40Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #8 receiving CPU qualification",
+      "request_mode": "auth",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "cpu_control_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "training_executed": true,
+        "hardware_tested": false,
+        "core_tests": 293,
+        "core_warnings": 16,
+        "core_seconds": 27.08,
+        "orchestration_seconds": 66.224,
+        "lifecycle_seconds": 0.029,
+        "cpu_admission_seconds": 0.411,
+        "privacy": {
+          "gitleaks": {
+            "detected": 4,
+            "reviewed": 4,
+            "blocking": 0,
+            "status": "reviewed_nonsecret",
+            "mode": "full_history"
+          },
+          "presidio": {
+            "blocking": 0,
+            "advisory": 70,
+            "files_scanned": 283,
+            "files_selected": 284,
+            "coverage_complete": false,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "advisory_context_reviewed_count": null
+          }
+        },
+        "orchestration_tests": 49,
+        "lifecycle_tests": 11,
+        "cpu_admission_tests": 8,
+        "installed_control_packages": 65,
+        "cpu_fullgraph_meta_passed": true,
+        "trainer_generic_rng_save_calls": 0,
+        "trainer_generic_rng_load_calls": 0,
+        "accelerate_generic_rng_save_calls": 1,
+        "accelerate_generic_rng_load_calls": 1,
+        "privacy_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+          "protocol": "serialized_rng_v1"
+        },
+        "serialized_rng_probe": "cpu_serialized_replay_passed",
+        "peft_restore_control": "unsupported_device_reproduced_cpu_staging_passed",
+        "actual_model_download": true,
+        "process_restart_qualified": false,
+        "native_rng_qualified": false
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "existing-regressions": 156,
+          "native-control-install": 47
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48186630017",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48186630017/job/147903271865",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48186630017/job/147903272345"
+        ],
+        "checkout_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "head_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "primary_metadata_sha256": "dd76942ab34740f9b34d3f9d20c24272de796cbc3e53a3a215b4fe6b3107b8cd"
+      },
+      "notes": "Actual checkout tree matches reviewed head and receiving merge. All advisory scanner locations are outside the five changed paths; one existing binary banner is unscanned. PR events correctly skip the trusted-push training step. Receiving execution uses genuine download and the existing loader-discovery negative control. Native behavior remains unqualified."
+    },
+    {
+      "attempt_id": "48062068224:2",
+      "run_id": 48062068224,
+      "run_attempt": 2,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "checkout_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "run_created_at_utc": "2026-12-08T12:40:31Z",
+      "attempt_started_at_utc": "2026-12-08T23:29:19Z",
+      "attempt_updated_at_utc": "2026-12-08T23:29:52Z",
+      "status": "completed",
+      "conclusion": "success",
+      "timing": {
+        "job_wall_seconds": {
+          "colab": 27
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48062068224/attempts/2",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48062068224/job/147905109101"
+        ],
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ab946758157da22f3fa752457befee3a755b7b8b",
+        "primary_metadata_sha256": "824fff1b6acf2bcc495ae0a7c517e7f958a90643c34a465a01df82710be19ef7"
+      },
+      "purpose": "Fresh read-only protected inventory and budget before reconstructed RNG qualification",
+      "request_mode": "auth",
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "public_inventory_status": "empty",
+        "v5e1_standard_eligibility": "eligible",
+        "granted_colab_scope": "full",
+        "quota_project": "present",
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-08T23:29:45.9898846Z",
+          "marker": "Colab compute units balance before=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:45.9899479Z",
+          "marker": "Colab usage rate before=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:45.9899988Z",
+          "marker": "Colab usage assignments before=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:45.9938710Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:46.7135636Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:47.9103643Z",
+          "marker": "Colab public API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:47.9104671Z",
+          "marker": "Colab tunnel API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9859066Z",
+          "marker": "Colab granted scope=full"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9859709Z",
+          "marker": "Colab quota project=present"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9860303Z",
+          "marker": "Colab runtime specs HTTP=200"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9860896Z",
+          "marker": "Colab runtime specs reason=none"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9861709Z",
+          "marker": "Colab v5e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9862430Z",
+          "marker": "Colab v6e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9863142Z",
+          "marker": "Colab t4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9863802Z",
+          "marker": "Colab a100 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9864469Z",
+          "marker": "Colab l4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9865081Z",
+          "marker": "Colab g4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T23:29:48.9865678Z",
+          "marker": "Colab public inventory=empty"
+        }
+      ],
+      "notes": "Only the existing auth job was deliberately rerun. The copied preflight retains its original12:40/12:41 timestamps and is excluded from executed-job accounting. This old captured auth source yields fresh account facts, not source qualification for PR8. No allocation or termination. Earlier historical release outcomes are unchanged."
     }
   ],
   "local_observations": [
@@ -20764,7 +21441,7 @@
         },
         "uninterrupted_comparison": {
           "rtol": 0.0001,
-          "atol": 0.000001,
+          "atol": 1e-06,
           "adapter_tensor_count": 88,
           "adapter_all_within_tolerance": true,
           "adapter_all_bitwise_equal": true,
@@ -21191,7 +21868,7 @@
         },
         "uninterrupted_comparison": {
           "rtol": 0.0001,
-          "atol": 0.000001,
+          "atol": 1e-06,
           "adapter_tensor_count": 88,
           "adapter_all_within_tolerance": true,
           "adapter_all_bitwise_equal": true,
@@ -22046,6 +22723,580 @@
         "No steady-state throughput or accelerator billing conclusion.",
         "Device RNG means CPU RNG in this execution. The observed 5,056-byte CPU checkpoint state is not a native TPU state-format claim.",
         "No explicit local wall-time timeout was used. Fixed fresh/resumed steps bound the workload; native execution limits were not exercised."
+      ]
+    },
+    {
+      "observation_id": "local-workspace-recovery-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "69cb03eb0b5eb5d9b33f4901efd0f5680e52fb72",
+      "definition": {
+        "question": "Can the original unpublished reviewed candidate and its local raw evidence be recovered without substituting new source?",
+        "canonical_base_sha": "69cb03eb0b5eb5d9b33f4901efd0f5680e52fb72",
+        "original_candidate_ref": "current_state.local_rng_candidate",
+        "original_candidate_sha": "683f379ce4a568b0013da8562ffef2ce2ea313f1",
+        "original_candidate_tree": "0833c895755333417ded098f6a80e5fa6395ce1a",
+        "search_scope": "Two related historical Liquid Git object stores and related workspace roots; parent separately exhausted the related remote commit/tree recovery checks. No universal filesystem or external-archive search claimed.",
+        "evidence_draft": {
+          "sha256": "de4444eb6aa13826cb5dd2a64d231fd745253f0dc7e4dcc230c20ed752622405",
+          "bytes": 14933
+        }
+      },
+      "definition_id": "sha256:ea94ceedd295f1eda2d9d258297fe35df543b63f45fa91888c08f868bf07f769",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observation_window_utc": {
+        "from": "2026-12-08T23:07:00Z",
+        "to": "2026-12-08T23:11:00Z",
+        "precision": "minute-level read-only recovery observation window; not exact loss or search start/end"
+      },
+      "execution_status": "original_artifacts_not_recovered",
+      "exit_code": null,
+      "observations": {
+        "original_complete_candidate_recovered": false,
+        "loss_at_utc": null,
+        "loss_cause": null,
+        "raw_logs_checkpoint_binaries_and_environment_directories": "Absent from the previous transient workspace.",
+        "historical_canonical_evidence_preserved": true,
+        "old_local_observations_retained": 13,
+        "old_hosted_attempts_retained": 194,
+        "reconstructed_candidate_is_original_source": false
+      },
+      "resources": {
+        "hardware_allocation": "none",
+        "wall_seconds": null,
+        "peak_rss_kib": null,
+        "attributed_billing": null
+      },
+      "scientific_acceptance": "Recovery observation only. The original CPU/test evidence remains historical evidence for its original hashes; reconstructed source requires fresh qualification.",
+      "retention": "The versioned canonical identities/results remain available externally. The absence of original raw artifacts is recorded without changing their historical execution claims."
+    },
+    {
+      "observation_id": "local-tiny-input-recovery-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "69cb03eb0b5eb5d9b33f4901efd0f5680e52fb72",
+      "definition": {
+        "question": "Recover the same immutable nine-file tiny-LFM3 input without changing any scientific input definition.",
+        "source_register_sha": "69cb03eb0b5eb5d9b33f4901efd0f5680e52fb72",
+        "model": "optimum-intel-internal-testing/tiny-random-lfm3",
+        "revision": "ee037c801258b00ba28d9af237839e33443137f9",
+        "input_refs": {
+          "tiny_lfm3": "sha256:59371837587b397fae7328378dea2925076ffdb20e47601282bf4af76d7e77cf",
+          "liquid_cpu_snapshot": "sha256:b8ad44e2fb39755a40cc97efe030692f0ac2fe6638bb3f5de7050f4357dd73d2"
+        },
+        "manifest": {
+          "sha256": "725eaee92a2215ab6056154c0a5801bfe012e3b3dba8f9760033f6a9eaf5758d",
+          "bytes": 2105
+        },
+        "transport": "Existing curl with anonymous public pinned URLs; no new package or credential",
+        "connect_timeout_seconds": 10,
+        "per_request_timeout_seconds": 60,
+        "automatic_retries": 0,
+        "maximum_parallel_downloads": 3
+      },
+      "definition_id": "sha256:c737078f7360ff0b883a49a1c704e45dfad744b1e6d023fa5d3431815c7a319c",
+      "started_at_utc": "2026-12-08T23:09:47.345148+00:00",
+      "finished_at_utc": "2026-12-08T23:10:12.345155+00:00",
+      "execution_status": "passed",
+      "exit_code": 0,
+      "observations": {
+        "requested_files": 9,
+        "verified_files": 9,
+        "verified_payload_bytes": 26264125,
+        "ordinary_git_blob_sha1_checks": 7,
+        "lfs_sha256_checks": 2,
+        "all_payload_sha256_and_sizes_match_existing_register": true,
+        "fresh_pinned_hub_metadata_matches": true,
+        "control_environment_modified": false,
+        "credentials_changed": false
+      },
+      "resources": {
+        "wall_seconds": 25.00000731399996,
+        "peak_rss_kib": null,
+        "hardware_allocation": "none",
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "download_processes_exited": true,
+        "remote_resources": "none allocated",
+        "local_payloads": "Retained ephemeral copies for the subsequent CPU control."
+      },
+      "scientific_acceptance": "Immutable input recovery only; no model execution, native result or qualification of the isolated environment network path.",
+      "original_evidence_identities": {
+        "tiny-model-recovery-receipt.json": {
+          "sha256": "32ccf89fcf43e9e0fd908ded57bbec0de90788c0858210d869875e0eca97df33",
+          "bytes": 6924
+        },
+        "tiny-model-recovery-manifest.json": {
+          "sha256": "725eaee92a2215ab6056154c0a5801bfe012e3b3dba8f9760033f6a9eaf5758d",
+          "bytes": 2105
+        },
+        "tiny-model-recovery-metadata.json": {
+          "sha256": "d7880fc1a5eefb6607b4125ac2f6d7311210acc5a33a9bfc6ca10b122bb07de8",
+          "bytes": 2247
+        }
+      },
+      "retention": "Pinned public Hub input snapshot remains external; original input definitions are unchanged. Fresh local payloads and detailed receipts are ephemeral; their safe identities/results are retained here."
+    },
+    {
+      "observation_id": "local-rng-reconstructed-launch-unavailable-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "definition": {
+        "intended_protocol": "serialized_rng_reconstructed_v1",
+        "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
+        "checkout_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "attempted_command": "../native-control-env/bin/python liquid-native-evidence/run-reconstructed-cpu.py",
+        "command_working_directory": "workspace root, one level above the qualification checkout",
+        "failure_boundary": "Incorrect relative interpreter path; shell failed before Python or control execution."
+      },
+      "definition_id": "sha256:1ae9d056ae40317464eae24dd0d56dde17a665015f5aef24749675093ff50ba2",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_at_utc": "2026-12-08T23:17:26Z",
+      "execution_status": "failed_before_python",
+      "exit_code": 127,
+      "observations": {
+        "python_started": false,
+        "control_started": false,
+        "training_started": false,
+        "evidence_source": "Parent execution result and clock observation; no scientific receipt produced."
+      },
+      "resources": {
+        "wall_seconds": null,
+        "peak_rss_kib": null,
+        "compile_only_seconds": null,
+        "steady_state_throughput": null,
+        "hardware_allocation": "none",
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "process_exited": true,
+        "remote_resources": "none allocated"
+      },
+      "scientific_acceptance": "No experiment executed. Retained unsuccessful launch; not a model, RNG or dependency defect."
+    },
+    {
+      "observation_id": "local-rng-reconstructed-cpu-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "definition": {
+        "protocol": "serialized_rng_reconstructed_v1",
+        "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
+        "actual_execution_source": {
+          "checkout_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+          "state": "newly reconstructed modified local worktree before publication",
+          "control_source_sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+          "reviewed_tree": "5d17cf01babd248068a17c74682f0289cc3f440f",
+          "later_identical_source_commit_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+          "later_commit_was_not_the_execution_checkout": true
+        },
+        "command": "native-control-env/bin/python liquid-native-evidence/run-reconstructed-cpu.py",
+        "driver": {
+          "sha256": "a924a006b7d80b94e0a1b6ceb904170d8baca53127a42c7c0c95993da2c63897",
+          "bytes": 4998
+        },
+        "environment": {
+          "inventory": {
+            "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+            "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+            "packages": {
+              "networkx": "3.7",
+              "httpx": "0.29.0",
+              "typer": "0.29.3",
+              "peft": "0.22.0",
+              "torch_tpu": "0.2.0",
+              "tokenizers": "0.23.3",
+              "tqdm": "4.70.1",
+              "idna": "3.21",
+              "mdurl": "0.1.2",
+              "pandas": "3.1.2",
+              "Markdown": "3.11.4",
+              "annotated-types": "0.8.0",
+              "click": "8.5.1",
+              "python-dateutil": "4.0.0",
+              "annotated-doc": "0.0.7",
+              "PyYAML": "6.0.4",
+              "datasets": "5.2.0",
+              "psutil": "7.2.2",
+              "tzdata": "2026.6",
+              "MarkupSafe": "3.0.4",
+              "packaging": "26.4",
+              "torchvision": "0.26.0+cpu",
+              "trl": "1.9.0",
+              "Jinja2": "3.1.6",
+              "pyarrow": "26.0.1",
+              "frozendict": "2.5.1",
+              "numpy": "2.4.6",
+              "typing-inspection": "0.4.5",
+              "pyzmq": "27.3.0",
+              "accelerate": "1.16.0",
+              "protobuf": "7.36.2",
+              "shellingham": "1.5.4",
+              "Werkzeug": "3.1.9",
+              "portpicker": "1.6.0",
+              "filelock": "4.3.3",
+              "anyio": "4.16.0",
+              "transformers": "5.21.0",
+              "safetensors": "0.8.0",
+              "pydantic": "2.14.4",
+              "xxhash": "4.1.0",
+              "torch": "2.11.0+cpu",
+              "huggingface_hub": "1.33.0",
+              "multiprocess": "0.70.19",
+              "fsspec": "2026.9.0",
+              "tensorboard-data-server": "0.7.2",
+              "pydantic_core": "2.50.5",
+              "mpmath": "1.3.0",
+              "grpcio": "1.86.0",
+              "markdown-it-py": "4.3.0",
+              "sympy": "1.14.0",
+              "h11": "0.16.0",
+              "setuptools": "81.0.0",
+              "rich": "15.0.0",
+              "absl-py": "2.5.1",
+              "Pygments": "2.21.0",
+              "immutabledict": "4.3.1",
+              "hf-xet": "1.8.0",
+              "regex": "2026.12.2",
+              "certifi": "2026.11.20",
+              "pillow": "13.0.0",
+              "tensorboard": "2.22.0",
+              "typing_extensions": "4.16.0",
+              "libtpu": "0.0.54",
+              "dill": "0.4.1",
+              "httpcore": "1.0.9"
+            },
+            "lock_sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3",
+            "instrumentation": "HF snapshot download copied nine freshly content-verified pinned files; PEFT loader discovery mocked as in existing hosted CPU job. No accelerator/tensor/trainer/optimizer/RNG mocking."
+          },
+          "canonical_sha256": "sha256:e29cb0881b652037e6deaa13f552c6f819cd7ad13c65a49cf4a146654d0ac58e",
+          "artifact": {
+            "sha256": "a00134f97d1adcdce2cf83061ee1beb0070f73fc66666c246fb1393df098530d",
+            "bytes": 2132
+          },
+          "inventory_observed_at_utc": null,
+          "inventory_order": "Captured by the same parent driver before spawning the actual child.",
+          "runtime_flags": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "OMP_NUM_THREADS": "2",
+            "HF_HUB_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1",
+            "WANDB_DISABLED": "true",
+            "HF_HOME": "fresh local work directory/hf"
+          }
+        },
+        "model_snapshot_ref": "inputs.liquid_cpu_snapshot",
+        "model_manifest": {
+          "sha256": "725eaee92a2215ab6056154c0a5801bfe012e3b3dba8f9760033f6a9eaf5758d",
+          "bytes": 2105
+        },
+        "device": "cpu",
+        "dtype": "float32",
+        "lora_dropout": 0.05,
+        "local_process_wall_limit_seconds": 180,
+        "instrumentation": "HF snapshot download copied nine freshly content-verified pinned files; PEFT loader discovery mocked as in existing hosted CPU job. No accelerator/tensor/trainer/optimizer/RNG mocking."
+      },
+      "definition_id": "sha256:848510ac143c910d5852cc4e650971576966da9514e1fda630216919b2f3f87b",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observation_window_utc": {
+        "from": "2026-12-08T23:17:26Z",
+        "to": "2026-12-08T23:18:12Z",
+        "precision": "Clock observations bracket execution; exact wall-clock start/end were not captured. Do not derive exact timestamps from monotonic duration."
+      },
+      "execution_status": "passed",
+      "exit_code": 0,
+      "resources": {
+        "wall_seconds": 19.106984048000186,
+        "peak_rss_kib": 986616,
+        "cpu_user_seconds": 16.390206,
+        "cpu_system_seconds": 3.682941,
+        "local_process_wall_limit_seconds": 180,
+        "timed_out": false,
+        "hardware_allocation": "none",
+        "compile_only_seconds": null,
+        "steady_state_throughput": null,
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "process_exited": true,
+        "remote_resources": "none allocated",
+        "local_artifacts": "Recovered inputs, driver, raw logs, environment and checkpoints remain ephemeral; no durable raw archive or deletion claimed."
+      },
+      "scientific_acceptance": "New-source CPU RNG/checkpoint engineering control passed; native direct RNG and stochastic checkpoint qualification remain outstanding.",
+      "observations": {
+        "cpu_serialized_rng_probe_passed": true,
+        "independent_native_rng_restoration": null,
+        "native_cpu_rng_isolation": null,
+        "same_process_only": true,
+        "control_source_unchanged_across_execution": true,
+        "receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0.0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0.0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+          "protocol": "serialized_rng_v1"
+        },
+        "comparison_records": [
+          {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "device": "cpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "max_loss_delta": 0.0,
+            "max_parameter_delta": 0.0,
+            "phase": "lora",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.700910568237305,
+              23.95769691467285
+            ]
+          },
+          {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "device": "cpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "max_loss_delta": 0.0,
+            "max_parameter_delta": 0.0,
+            "phase": "full",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.503026962280273,
+              24.047056198120117
+            ]
+          }
+        ],
+        "peft_unsupported_device_reproduced_and_cpu_staging_passed": true
+      },
+      "checkpoint_evidence": {
+        "lora": {
+          "step": 3,
+          "files": {
+            "README.md": {
+              "sha256": "c70857623e0b8cd9f827ff2356f5a505d405152a42672657246ba1f1eb74930b",
+              "bytes": 5340
+            },
+            "adapter_config.json": {
+              "sha256": "ad955feb1b9c1414c23465589f1f9752302748b931da57dcb38c9f774d1c10e1",
+              "bytes": 1295
+            },
+            "adapter_model.safetensors": {
+              "sha256": "bb63ba4ee7daa2fc9c21eec2b8b1beac40e986a4acd21481e5034ba5a0b84860",
+              "bytes": 72752
+            },
+            "chat_template.jinja": {
+              "sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+              "bytes": 12129
+            },
+            "device_rng.pt": {
+              "sha256": "4086e6194c6a5dd287032bc6899c072409d7bc7f182aaa5b4869104f0b72d8e8",
+              "bytes": 6654
+            },
+            "optimizer.pt": {
+              "sha256": "0d86d992bfe773d3e92d7f8830b8c069cddf2156a35dc93db87aa5ee77df50e9",
+              "bytes": 195403
+            },
+            "rng_state.pth": {
+              "sha256": "7e3520c5fde0e7c43c08df29547caca6dc440c3e2cc10288797457ebc930f24b",
+              "bytes": 14455
+            },
+            "scheduler.pt": {
+              "sha256": "f69be9fbe8bbeab709b5c9b17a4026f511c35df9f723ff84922c927306e5a859",
+              "bytes": 1465
+            },
+            "tokenizer.json": {
+              "sha256": "41927bd314d17d7d7fadb44e10cd0919f7b71528d7741596d8cbd15c6945ec44",
+              "bytes": 17908634
+            },
+            "tokenizer_config.json": {
+              "sha256": "c4c568af6fe07ad160383704e05fd5344a6cdf9eba5195969c92886b53886e89",
+              "bytes": 1858
+            },
+            "trainer_state.json": {
+              "sha256": "1f931a799cdd3eb7693db6ed9ddf1a1cf6bab9eab5b8f5ac9e51747fc0ec0985",
+              "bytes": 1533
+            },
+            "training_args.bin": {
+              "sha256": "e36d8500120ee1ed4ef54db1e03a74b5b6374a901da41436067f108e4518a282",
+              "bytes": 5905
+            }
+          },
+          "rng_storage_device": "cpu",
+          "opaque_rng_tensor_bytes": null,
+          "retention": "Original checkpoint files remain ephemeral; safe file SHA256/byte manifests retained here."
+        },
+        "full": {
+          "step": 3,
+          "files": {
+            "chat_template.jinja": {
+              "sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+              "bytes": 12129
+            },
+            "config.json": {
+              "sha256": "5884412305801a2874b944e9ded88306c2d1e4f1d382f2e02a55e0c1b6dc94af",
+              "bytes": 1180
+            },
+            "configuration_lfm3.py": {
+              "sha256": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+              "bytes": 6113
+            },
+            "device_rng.pt": {
+              "sha256": "28d1b237db2b04dc6620a86d51905ccdc286cfdde73833f32d3a6924ca727f18",
+              "bytes": 6654
+            },
+            "generation_config.json": {
+              "sha256": "2e76be84d1fd382255d30f648c1c19cce1f2a0d364a0cbf61aab31332830d88c",
+              "bytes": 231
+            },
+            "lfm3_conv.py": {
+              "sha256": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+              "bytes": 8532
+            },
+            "model.safetensors": {
+              "sha256": "55242ab7a422ffccc8e5e36c3945edb6d7ee40f16c848e24dea07145968994ef",
+              "bytes": 8283088
+            },
+            "modeling_lfm3.py": {
+              "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+              "bytes": 42359
+            },
+            "optimizer.pt": {
+              "sha256": "fad3925b8ab40f53bc303c91e30e5c04054a3e285b55f53b5e821e396262c150",
+              "bytes": 16616843
+            },
+            "rng_state.pth": {
+              "sha256": "c1971a7f5a4b2dbf37c7eaedcc9ddd90b7f2853c5557f35719c1a2082903b821",
+              "bytes": 14455
+            },
+            "scheduler.pt": {
+              "sha256": "6c2fbc4c1ec32a982ec084c22fee8faaa57ed93c08f1b905c17663bc22e6c095",
+              "bytes": 1465
+            },
+            "tokenizer.json": {
+              "sha256": "41927bd314d17d7d7fadb44e10cd0919f7b71528d7741596d8cbd15c6945ec44",
+              "bytes": 17908634
+            },
+            "tokenizer_config.json": {
+              "sha256": "c4c568af6fe07ad160383704e05fd5344a6cdf9eba5195969c92886b53886e89",
+              "bytes": 1858
+            },
+            "trainer_state.json": {
+              "sha256": "a6e7fc46340f3019d98389756d8d1839226b61565788f76c58c51f7c08da2469",
+              "bytes": 1547
+            },
+            "training_args.bin": {
+              "sha256": "11697984ac0e5fb2774a962aa6b06f58137f1c12a268ec69d5c6219031816130",
+              "bytes": 5905
+            }
+          },
+          "rng_storage_device": "cpu",
+          "opaque_rng_tensor_bytes": null,
+          "retention": "Original checkpoint files remain ephemeral; safe file SHA256/byte manifests retained here."
+        }
+      },
+      "original_evidence_identities": {
+        "run-reconstructed-cpu.py": {
+          "sha256": "a924a006b7d80b94e0a1b6ceb904170d8baca53127a42c7c0c95993da2c63897",
+          "bytes": 4998
+        },
+        "rng-reconstructed-cpu-metrics.json": {
+          "sha256": "1b03a31c7f65c8211f3a7624ff29c86fa00999bda2c36d0c59a1a6f51a1a39f2",
+          "bytes": 7079
+        },
+        "rng-reconstructed-environment.json": {
+          "sha256": "a00134f97d1adcdce2cf83061ee1beb0070f73fc66666c246fb1393df098530d",
+          "bytes": 2132
+        },
+        "rng-reconstructed-cpu.log": {
+          "sha256": "5702b61138fbcc283b654331aa0a94dcb60ab18e7a61c4cf29011929d7cb8d3a",
+          "bytes": 13336
+        },
+        "tiny-model-recovery-manifest.json": {
+          "sha256": "725eaee92a2215ab6056154c0a5801bfe012e3b3dba8f9760033f6a9eaf5758d",
+          "bytes": 2105
+        }
+      },
+      "limitations": [
+        "CPU device RNG only; no native accelerator state or CPU/native stream isolation demonstrated.",
+        "Same-process serialization and Trainer resumption, not a fresh-process restart.",
+        "Cached input copying and PEFT loader discovery instrumentation are explicit; hosted full network/dependency execution remains required.",
+        "The 6,654-byte device_rng.pt values are serialized file sizes, not a measured native RNG-state size.",
+        "No isolated compilation timing, steady-state throughput or attributed billing result.",
+        "No approved durable checkpoint/log archive has been selected; source is externally versioned, input remains pinned, safe manifests/results are retained here."
       ]
     }
   ]
