@@ -2,17 +2,17 @@
 
 Fork-only, human-directed research setup. This does not authorize expenditure, IAM or billing changes, clinical data or upstream publication. Consumer Colab is distinct from Colab Enterprise/Vertex AI. Use an existing authorized research account and project.
 
-| Gate | Action | Required evidence |
-| --- | --- | --- |
-| Context | Read AGENTS.md, one active PLAN section, current refs/policies, canonical JSON and scoped source/tests. | Exact base, allowlist, owner-approved scope, no duplicate active job. |
-| Isolated tools | Linux/macOS, Python 3.12, uv 0.10.0, CLI 0.8.1. For native TPU retain hash-pinned lock; do not change root or ROCm resolver. | Version, help, pip check, credential-free tests. |
-| Account permission | Confirm existing user grant, approved project and serviceusage.services.use. Authorized administrator checks/ enables only Colab API if necessary; verify billing-off/unlinked. | Read-only permission/service checks; do not create project, expand IAM or attach billing. |
-| Quota routing | Job/request-scoped GOOGLE_CLOUD_QUOTA_PROJECT; preserve ADC. | Full scope, effective quota, public specs HTTP 200, eligibility; no capacity claim. |
-| Protected GitHub setup | colab-tpu environment, owner review and branch controls, COLAB_ADC_JSON and COLAB_QUOTA_PROJECT secrets, COLAB_ALLOW_TPU expenditure variable. | Owner verifies privately; auth reproduces Mac result. No PR secrets. |
-| Credential-free qualification | Orchestration, lifecycle, source proof, core regression, pinned CPU controls; shared privacy scan and code security review. | Exact receiving source; no blocking or unreviewed finding. |
-| Preflight | Fresh public/legacy inventories, private positive balance/idle/empty usage, exact eligible target and sufficient approved budget. | Positive balance is not sufficient-budget proof; no automatic retries. |
-| Single experiment | One standard CPU, T4 or V5E1 as individually scoped, same runtime kernel, synthetic workload. | Operation/identity, actual device/backward check. |
-| Release and evidence | Stop kernel if possible, exact VM delete, both inventories, after-usage; return auth. | Record actual run, source, outcome, measured durations and cost; stop on ambiguity. |
+| Gate                          | Action                                                                                                                                                                          | Required evidence                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Context                       | Read AGENTS.md, one active PLAN section, current refs/policies, canonical JSON and scoped source/tests.                                                                         | Exact base, allowlist, owner-approved scope, no duplicate active job.                     |
+| Isolated tools                | Linux/macOS, Python 3.12, uv 0.10.0, CLI 0.8.1. For native TPU retain hash-pinned lock; do not change root or ROCm resolver.                                                    | Version, help, pip check, credential-free tests.                                          |
+| Account permission            | Confirm existing user grant, approved project and serviceusage.services.use. Authorized administrator checks/ enables only Colab API if necessary; verify billing-off/unlinked. | Read-only permission/service checks; do not create project, expand IAM or attach billing. |
+| Quota routing                 | Job/request-scoped GOOGLE_CLOUD_QUOTA_PROJECT; preserve ADC.                                                                                                                    | Full scope, effective quota, public specs HTTP 200, eligibility; no capacity claim.       |
+| Protected GitHub setup        | colab-tpu environment, owner review and branch controls, COLAB_ADC_JSON and COLAB_QUOTA_PROJECT secrets, COLAB_ALLOW_TPU expenditure variable.                                  | Owner verifies privately; auth reproduces Mac result. No PR secrets.                      |
+| Credential-free qualification | Orchestration, lifecycle, source proof, core regression, pinned CPU controls; shared privacy scan and code security review.                                                     | Exact receiving source; no blocking or unreviewed finding.                                |
+| Preflight                     | Fresh public/legacy inventories, private positive balance/idle/empty usage, exact eligible target and sufficient approved budget.                                               | Positive balance is not sufficient-budget proof; no automatic retries.                    |
+| Single experiment             | One standard CPU, T4 or V5E1 as individually scoped, same runtime kernel, synthetic workload.                                                                                   | Operation/identity, actual device/backward check.                                         |
+| Release and evidence          | Stop kernel if possible, exact VM delete, both inventories, after-usage; return auth.                                                                                           | Record actual run, source, outcome, measured durations and cost; stop on ambiguity.       |
 
 Local isolated read-only setup:
 
@@ -47,8 +47,8 @@ Use pinned shared Gitleaks+Presidio on complete history/current tracked text in 
 
 Human-reviewed maintainer scope inquiry and CLI Discussion after verified evidence, duplicate search, current contribution policy and privacy review. Corresponding PR only after scope agreement, clean receiving-main branch, exact patch gate, regression/pre-commit/security reviews and necessary real hardware evidence. Keep native TPU and optional resource reporting independent; prefer underlying maintained library claims for untested target variants. No external publication without destination-specific approval; CLI currently declines external PRs and prefers Discussions. See AGENTS.md, PLAN.md and OUTREACH-DRAFTS.md.
 
-
 ### Receiving verification and branch reuse
+
 The existing harness workflow checks all standard-library harness tests (including the clean upstream patch gate) on incoming PRs and relevant implementation pushes, using the same pinned offline Zizmor container and shared full Presidio/Gitleaks action. Ledger-only evidence commits intentionally do not trigger another scan; this avoids recursive evidence bookkeeping. Use the existing appropriate fork branch, reuse compatible review work, and avoid redundant PRs. A successful scan is limited to its declared scope; no patient data, raw Colab logs or credentials are permitted. The T4 public operation refusal was RPC 9 with unclassified provider reason. Eligibility and idle balance do not establish GPU capacity; do not automatically change GPU type or retry. Consult the official runtime creation and availability documentation before proposing a new authorized allocation.
 
 ## Isolated Liquid source-checkout CPU control
