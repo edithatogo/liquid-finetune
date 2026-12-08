@@ -8,12 +8,12 @@
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
       "visible_workflow_runs": 160,
-      "recorded_attempts": 162
+      "recorded_attempts": 163
     },
     "snapshot_date_local": "2026-12-08",
-    "latest_run_metadata_updated_at_utc": "2026-12-08T09:51:39Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-08T10:34:14Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All 160 visible workflow runs and 162 attempts reconciled against two fresh Actions inventory pages on 8 December 2026. All prior attempt records retained; local observations counted separately. Latest receiving failure retained without changing training acceptance or native release status.",
+    "coverage": "160 visible workflow runs and 163 attempts, adding one explicitly separate read-only auth rerun to the prior complete 160-run inventory. Nine local observations remain separate. Earlier attempts and historical release uncertainty are preserved.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,9 +88,9 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 162,
-      "executed_jobs": 286,
-      "runner_wall_seconds": 15989.0,
+      "attempts": 163,
+      "executed_jobs": 287,
+      "runner_wall_seconds": 16016.0,
       "by_job": {
         "existing-regressions": {
           "jobs": 67,
@@ -109,8 +109,8 @@
           "seconds": 3102
         },
         "colab": {
-          "jobs": 60,
-          "seconds": 5030
+          "jobs": 61,
+          "seconds": 5057
         },
         "evidence-and-privacy": {
           "jobs": 6,
@@ -1126,12 +1126,12 @@
     "qualification_head_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
     "request_mode": "auth",
     "latest_failed_attempt_id": "48027716924:1",
-    "read_only_inventory_attempt_id": "48029169137:1",
+    "read_only_inventory_attempt_id": "48029169137:2",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-08T09:26:07.7876676Z",
+    "inventory_observed_at_utc": "2026-12-08T10:34:08.5350299Z",
     "latest_cpu_attempt_id": "48029766909:1",
     "latest_failed_native_attempt_id": "48027716924:1",
     "qualified_source_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
@@ -1139,7 +1139,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Resolve held PR #7 receiving checks and the exact central privacy-review blocker within their existing review processes. Native checkpoint and RNG execution remain separate gates; no automatic allocation retry follows from CPU parity.",
+    "next_experiment": "Run the existing matched native V5E1 FP32 tiny-LFM3 control at qualified source 957cd625. If provisioning fails, inspect terminal evidence and refresh inventory/budget before a separate sequential request. Stop provisioning iteration once a runtime is acquired and assess actual training evidence.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1150,7 +1150,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Latest deliberate native request failed at provisioning. Request is auth; later empty inventories do not prove historical release. No automatic or identical allocation retry.",
+    "hardware_execution_hold": "Fresh read-only dual inventory is empty and budget is positive/idle/empty. Recheck the existing protected gates inside every request; stop further requests if current inventory, ownership, budget or release becomes uncertain. Historical release for 48027716924 remains unverified.",
     "public_api_capability_attempt_id": "47801903384:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -1436,7 +1436,7 @@
       }
     },
     "latest_public_auth": {
-      "attempt_id": "48029169137:1",
+      "attempt_id": "48029169137:2",
       "public_inventory_status": "empty",
       "eligibility": {
         "v5e1": "eligible"
@@ -1537,7 +1537,27 @@
       "receiving_merge_verified": false,
       "no_bypass": "No workflow exclusions, policy changes, broader formatting batch or second implementation PR."
     },
-    "latest_failed_harness_attempt_id": "48033639898:1"
+    "latest_failed_harness_attempt_id": "48033639898:1",
+    "native_retry_campaign": {
+      "scope": "Existing V5E1 FP32 tiny-LFM3 control only",
+      "state": "fresh_auth_passed_before_request",
+      "qualified_source_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
+      "cpu_attempt_id": "48029766909:1",
+      "latest_auth_attempt_id": "48029169137:2",
+      "request_sequence": "Separate explicit request-file changes; hardware run_attempt=1 each time. No concurrent allocation, background scheduler or hidden CLI assignment retries.",
+      "per_invocation_limits": {
+        "http_timeout_seconds": 600,
+        "assignment_retries": 0,
+        "execution_wall_seconds": 900
+      },
+      "stop_on": [
+        "runtime acquired; evaluate training and release evidence",
+        "nonempty or unknown current inventory",
+        "uncertain runtime ownership or recovery",
+        "failed budget or protected-environment gate"
+      ],
+      "prior_native_outcomes_unchanged": true
+    }
   },
   "attempts": [
     {
@@ -14991,6 +15011,122 @@
         "record_origin": "Exact public run/job metadata, allowlisted scanner summary and independent read-only identifier verification."
       },
       "notes": "Scientific CPU observations remain recorded, but receiving verification failed. Manual nonsecret classification does not change scanner admission or check outcome. Full-history findings persist after ordinary current-file edits; no suppression, pin update, central registry publication, history rewrite or rerun."
+    },
+    {
+      "attempt_id": "48029169137:2",
+      "run_id": 48029169137,
+      "run_attempt": 2,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "4181f462992704bbd535f3bb59be7fa882514af5",
+      "checkout_sha": "4181f462992704bbd535f3bb59be7fa882514af5",
+      "run_created_at_utc": "2026-12-08T09:25:01Z",
+      "attempt_started_at_utc": "2026-12-08T10:33:40Z",
+      "attempt_updated_at_utc": "2026-12-08T10:34:14Z",
+      "status": "completed",
+      "conclusion": "success",
+      "timing": {
+        "job_wall_seconds": {
+          "colab": 27
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48029169137/attempts/2",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/4181f462992704bbd535f3bb59be7fa882514af5",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48029169137/job/147389856307"
+        ],
+        "record_origin": "direct_public_GitHub_run_job_metadata_and_allowlisted_log_receipts",
+        "reused_preflight": {
+          "job_id": 147389857876,
+          "original_started_at_utc": "2026-12-08T09:25:03Z",
+          "original_completed_at_utc": "2026-12-08T09:25:46Z",
+          "excluded_from_new_runner_wall": true
+        }
+      },
+      "purpose": "Refresh live inventory, eligibility and budget before serial native-control continuation",
+      "request_mode": "auth",
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "public_inventory_status": "empty",
+        "v5e1_standard_eligibility": "eligible",
+        "granted_colab_scope": "full",
+        "quota_project": "present",
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-08T10:34:07.7878959Z",
+          "marker": "Colab compute units balance before=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:07.7879582Z",
+          "marker": "Colab usage rate before=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:07.7879960Z",
+          "marker": "Colab usage assignments before=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:07.7915796Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:08.5350299Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:10.0479734Z",
+          "marker": "Colab public API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:10.0480122Z",
+          "marker": "Colab tunnel API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:11.1463639Z",
+          "marker": "Colab granted scope=full"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:11.1464350Z",
+          "marker": "Colab quota project=present"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:11.1464685Z",
+          "marker": "Colab runtime specs HTTP=200"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:11.1465013Z",
+          "marker": "Colab runtime specs reason=none"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:11.1465367Z",
+          "marker": "Colab v5e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T10:34:11.1467551Z",
+          "marker": "Colab public inventory=empty"
+        }
+      ],
+      "notes": "Only the read-only protected auth job was rerun. Its workflow, authentication and inventory source files at 4181f462 are identical to the current qualified source 957cd625. The copied preflight metadata retains its original 09:25 timestamps and is not counted again. Live legacy inventory zero at 10:34:08.5350299Z, public inventory empty at 10:34:11.1467551Z; both APIs accessible, eligible V5E1 and positive/idle/empty usage. No allocation or termination. These observations do not establish historical release."
     }
   ],
   "local_observations": [
