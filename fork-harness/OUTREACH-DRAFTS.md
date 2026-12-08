@@ -74,8 +74,9 @@ Preliminary, independently scoped compatibility experiments:
 
 Adapter deserialization on an out-of-tree device overlaps with
 huggingface/peft#4242, huggingface/peft#4243 and safetensors/safetensors#988.
-I would qualify the existing dependency fix first, rather than add a
-Liquid-specific loading workaround. Native TPU resume and RNG restoration
+I would qualify a supported dependency fix first, rather than add a
+Liquid-specific loading workaround. The PEFT proposal awaits reopening
+after maintainer approval; it has not merged. Native TPU resume and RNG restoration
 are still outstanding.
 
 The initial scope would be only the isolated TorchTPU environment and
@@ -177,13 +178,13 @@ prerequisite to accepting a minimal qualified Liquid patch.
 | [Public create API](https://developers.google.com/colab/api/reference/rest/v1beta/runtimes/create), [operations.get](https://developers.google.com/colab/api/reference/rest/v1/operations/get), [ErrorInfo](https://developers.google.com/colab/api/reference/rest/Shared.Types/ErrorInfo) | Separate HTTP create acceptance from terminal operation status; retain only safe reason/domain and exact ownership/release evidence. |
 | [Liquid #34](https://github.com/Liquid4All/liquid-finetune/pull/34), [#41](https://github.com/Liquid4All/liquid-finetune/pull/41), [#62](https://github.com/Liquid4All/liquid-finetune/pull/62) | Native local Trainer precedent and open backend-neutral runtime proposal. Do not add a parallel runtime. |
 | [Liquid #23](https://github.com/Liquid4All/liquid-finetune/pull/23), [#54](https://github.com/Liquid4All/liquid-finetune/pull/54), [#57](https://github.com/Liquid4All/liquid-finetune/pull/57), [#59](https://github.com/Liquid4All/liquid-finetune/pull/59), [#63](https://github.com/Liquid4All/liquid-finetune/pull/63) | Isolated ROCm and LFM3 lineage; open dataset-split fix. Do not carry unrelated retrieval/LFM3 changes into TPU patch. |
-| [PEFT #4242](https://github.com/huggingface/peft/issues/4242), [PR #4243](https://github.com/huggingface/peft/pull/4243), [Safetensors #988](https://github.com/safetensors/safetensors/issues/988) | Prior device deserialization issue and open CPU-staging fix. Test supported upstream fix on TPU before patching Liquid; do not duplicate or claim native validation from CPU tests. |
+| [PEFT #4242](https://github.com/huggingface/peft/issues/4242), [PR #4243](https://github.com/huggingface/peft/pull/4243), [Safetensors #988](https://github.com/safetensors/safetensors/issues/988) | Prior device deserialization issue; #4243 closed by triage, unmerged. [Maintainer approved the original author](https://github.com/huggingface/peft/issues/4242#issuecomment-7481226949), who requested reopening after revising the fallback to catch only invalid-device errors. #4252/#4263/#4266 also closed unmerged. Do not duplicate or assume a released fix. Qualify a supported/reviewed upstream revision on TPU before patching Liquid. |
 | [Standards PR #389](https://github.com/edithatogo/repository-standards/pull/389), [#19](https://github.com/edithatogo/repository-standards/issues/19), [#21](https://github.com/edithatogo/repository-standards/issues/21) | Independent opt-in preflight and existing F04 evidence contract; no live consumer or policy rollout. |
 
 Receiving upstream Liquid main observed `f773cb715c34320d587f6c456ec0c031330c87c4`; open
 #62 head `7af946c6b12cb30923d21f075094611da6b3010e`, #63 head
 `325c006e4ec09723d4506abf97595f982d6efb1b`. PEFT #4243 observed
-closed, head `e14760dba327f56d094e6404e8381fd1b67f01f1`. Earlier targeted author/issue/PR
+closed/unmerged (author-specific triage approval and reopening request, 8 December), head `e14760dba327f56d094e6404e8381fd1b67f01f1`. Earlier targeted author/issue/PR
 searches found no matching author submission. Public Discussion review
 found #141 and #309 but is not exhaustive; recheck in signed-in UI.
 No maintainer consent or release of an open fix inferred.
@@ -247,7 +248,9 @@ suite. The recipe is not a supported released CLI feature.
 ## G. Dependency contribution disposition
 
 Track the existing PEFT issue #4242, PR #4243 and Safetensors issue #988
-rather than duplicate them. Confirm receiving versions and actual native
+rather than duplicate them. #4243 is closed/unmerged and awaits reopening
+following author-specific triage approval. Other proposals #4252, #4263
+and #4266 closed unmerged. Approval does not extend to us. Confirm receiving versions and actual native
 reproducer before selecting a fix. The CPU-staged workaround remains
 provisional pending native checkpoint qualification. Trainer RNG omission
 was characterised using CPU helper dispatch, not native stochastic
