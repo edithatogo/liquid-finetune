@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 166,
-      "recorded_attempts": 169
+      "visible_workflow_runs": 168,
+      "recorded_attempts": 171
     },
     "snapshot_date_local": "2026-12-08",
-    "latest_run_metadata_updated_at_utc": "2026-12-08T11:07:15Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-08T11:16:13Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "166 observed workflow runs and 169 attempts, including two new legacy requests, one public native smoke request and their separate auth refreshes. Nine local observations remain separate; all former outcomes and release uncertainty preserved.",
+    "coverage": "168 observed workflow runs and 171 attempts, including two legacy native requests and two public native smoke requests with separate auth refreshes. Nine local observations remain separate; all prior records and historical release uncertainty are preserved.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,7 +30,7 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-08T11:08:39.459304+00:00",
+    "reconciled_at_utc": "2026-12-08T11:17:14.214198+00:00",
     "inventory_pages": [
       {
         "page": 1,
@@ -88,9 +88,9 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 169,
-      "executed_jobs": 299,
-      "runner_wall_seconds": 17086.0,
+      "attempts": 171,
+      "executed_jobs": 303,
+      "runner_wall_seconds": 17415.0,
       "by_job": {
         "existing-regressions": {
           "jobs": 67,
@@ -101,16 +101,16 @@
           "seconds": 9
         },
         "preflight": {
-          "jobs": 77,
-          "seconds": 2872.0
+          "jobs": 79,
+          "seconds": 2978.0
         },
         "native-control-install": {
           "jobs": 66,
           "seconds": 3102
         },
         "colab": {
-          "jobs": 67,
-          "seconds": 5855.0
+          "jobs": 69,
+          "seconds": 6078.0
         },
         "evidence-and-privacy": {
           "jobs": 6,
@@ -1123,15 +1123,15 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "c4c9f06ed5ad107e50f118bee3e991566f759169",
+    "qualification_head_sha": "1462c148bd6b6129e7011b6a7c2bb3e9ad346e4d",
     "request_mode": "auth",
-    "latest_failed_attempt_id": "48045158878:1",
-    "read_only_inventory_attempt_id": "48046354747:1",
+    "latest_failed_attempt_id": "48047049448:1",
+    "read_only_inventory_attempt_id": "48047836847:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-08T11:07:10.4467106Z",
+    "inventory_observed_at_utc": "2026-12-08T11:16:07.1413453Z",
     "latest_cpu_attempt_id": "48029766909:1",
     "latest_failed_native_attempt_id": "48043356281:1",
     "qualified_source_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
@@ -1139,7 +1139,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Continue separately gated V5E1 requests through the unchanged existing public native smoke after current empty inventories and budget checks; stop on acquired runtime to assess device and cleanup evidence. Native matched training and stochastic RNG restoration remain independent unqualified gates.",
+    "next_experiment": "Return to the existing unchanged v5e1-train request after fresh current admission. It is the existing mode capable of producing the matched checkpoint receipt if provisioning works; no evidence establishes that either transport has better current capacity. Keep native RNG as a separate gate.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1179,8 +1179,8 @@
       "effective_quota_project": "present"
     },
     "compute_unit_observation": {
-      "attempt_id": "48045158878:1",
-      "timestamp_utc": "2026-12-08T11:03:07.3572790Z",
+      "attempt_id": "48047049448:1",
+      "timestamp_utc": "2026-12-08T11:14:26.5852574Z",
       "balance_status": "positive",
       "rate_status": "idle",
       "assignments_status": "empty",
@@ -1436,7 +1436,7 @@
       }
     },
     "latest_public_auth": {
-      "attempt_id": "48046354747:1",
+      "attempt_id": "48047836847:1",
       "public_inventory_status": "empty",
       "eligibility": {
         "v5e1": "eligible"
@@ -1540,10 +1540,10 @@
     "latest_failed_harness_attempt_id": "48033639898:1",
     "native_retry_campaign": {
       "scope": "Existing V5E1 provisioning/native smoke and FP32 tiny-LFM3 control; separate unchanged bounded requests",
-      "state": "two_legacy_HTTP502_and_one_public_RPC4_failure_current_inventories_empty",
+      "state": "two_legacy_HTTP502_and_two_public_RPC4_failures_current_inventories_empty",
       "qualified_source_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
       "cpu_attempt_id": "48029766909:1",
-      "latest_auth_attempt_id": "48046354747:1",
+      "latest_auth_attempt_id": "48047836847:1",
       "request_sequence": "Separate explicit request-file changes; hardware run_attempt=1 each time. No concurrent allocation, background scheduler or hidden CLI assignment retries.",
       "per_invocation_limits": {
         "http_timeout_seconds": 600,
@@ -1560,24 +1560,24 @@
       "request_attempt_ids": [
         "48041690296:1",
         "48043356281:1",
-        "48045158878:1"
+        "48045158878:1",
+        "48047049448:1"
       ],
-      "latest_failed_request": "48045158878:1",
-      "next_request_mode": "v5e1-public-smoke",
+      "latest_failed_request": "48047049448:1",
+      "next_request_mode": "v5e1-train",
       "next_request_limits": {
-        "overall_probe_seconds": 600,
-        "post_timeout_seconds": 60,
-        "kernel_timeout_seconds": 180,
-        "cleanup_seconds": 120
+        "http_timeout_seconds": 600,
+        "assignment_retries": 0,
+        "execution_wall_seconds": 900
       }
     },
     "public_v5e1_smoke": {
       "status": "terminal_RPC4_release_unverified_later_inventory_empty",
-      "attempt_id": "48045158878:1",
-      "request_sha": "b0b31caba5b5f90b4c1240fb0aa16f3e01142a48",
+      "attempt_id": "48047049448:1",
+      "request_sha": "e81cf650686eb1667961ac8e10765c003875fb20",
       "qualified_source_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
-      "disarm_sha": "c4c9f06ed5ad107e50f118bee3e991566f759169",
-      "followup_auth_attempt_id": "48046354747:1",
+      "disarm_sha": "1462c148bd6b6129e7011b6a7c2bb3e9ad346e4d",
+      "followup_auth_attempt_id": "48047836847:1",
       "eligible": true,
       "create_http": 200,
       "terminal_rpc": 4,
@@ -16012,6 +16012,326 @@
         }
       ],
       "notes": "Legacy inventory zero at 11:07:10.4467106Z and public inventory empty at 11:07:12.1278276Z; V5E1 eligible, both APIs accessible, positive idle empty usage. No allocation or termination. Current observations do not verify the earlier failed public create was released."
+    },
+    {
+      "attempt_id": "48047049448:1",
+      "run_id": 48047049448,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "e81cf650686eb1667961ac8e10765c003875fb20",
+      "checkout_sha": "e81cf650686eb1667961ac8e10765c003875fb20",
+      "run_created_at_utc": "2026-12-08T11:10:05Z",
+      "attempt_started_at_utc": "2026-12-08T11:10:05Z",
+      "attempt_updated_at_utc": "2026-12-08T11:14:29Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 56.0,
+          "colab": 200.0
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48047049448/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/e81cf650686eb1667961ac8e10765c003875fb20",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48047049448/job/147410795956",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48047049448/job/147411362175"
+        ],
+        "record_origin": "direct_public_GitHub_run_job_metadata_and_allowlisted_log_receipts"
+      },
+      "purpose": "Fourth sequential V5E1 provisioning request; repeat the unchanged public native smoke after fresh admission",
+      "request_mode": "v5e1-public-smoke",
+      "protocol": "public_device_smoke_v1",
+      "outcome": "public_provisioning_deadline_release_unverified",
+      "failure_stage": "allocation_terminal_operation",
+      "decision_rule_id": "H02",
+      "allocation": {
+        "request_sent": true,
+        "initial_active_count": 0,
+        "request_started_utc": null,
+        "failure_at_utc": null,
+        "request_elapsed_seconds": null,
+        "http_status": 200,
+        "probe_exit_code": 1,
+        "new_active_counts_after_failure": null,
+        "active_count_after_release": null,
+        "release_status": "unverified",
+        "release_at_utc": null,
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 46,
+        "public_lifecycle_tests_passed": 11,
+        "cpu_evidence_tests_passed": 8,
+        "public_create_requests": 1,
+        "transport": "official_public_rest_existing_colab_runtime",
+        "requested_target": "v5e1",
+        "standard_v5e1_eligible": true,
+        "initial_public_inventory_count": 0,
+        "initial_legacy_inventory_count": 0,
+        "public_create_http": 200,
+        "operation_succeeded": false,
+        "terminal_rpc_code": 4,
+        "terminal_rpc_status": "DEADLINE_EXCEEDED",
+        "structured_error_domain": "colab",
+        "structured_error_info": "unrecognized",
+        "structured_error_reason": "unknown",
+        "structured_error_reason_hint": "unknown",
+        "runtime_identity_and_spec_verified": false,
+        "device_smoke_passed": false,
+        "hardware_tested": false,
+        "remote_execution": false,
+        "training_steps": 0,
+        "public_inventory_after_count": null,
+        "legacy_inventory_after_count": null,
+        "public_phase_seconds": null,
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "usage_after": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "account_net_debit_cu": 0.0,
+        "account_net_debit_precision_cu": 0.01,
+        "actual_billed_compute_units": null,
+        "training_executed": false,
+        "cpu_source_proof": {
+          "run_id": 48029766909,
+          "run_attempt": 1,
+          "source_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1"
+        }
+      },
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-08T11:11:21.3424934Z",
+          "marker": "Colab compute units balance before=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:11:21.3425215Z",
+          "marker": "Colab usage rate before=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:11:21.3425411Z",
+          "marker": "Colab usage assignments before=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:11:21.3450769Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:11:21.8463889Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4059595Z",
+          "marker": "PUBLIC_LIFECYCLE=public_inventory_empty"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4059955Z",
+          "marker": "PUBLIC_LIFECYCLE=v5e1_eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4060239Z",
+          "marker": "PUBLIC_LIFECYCLE=create_requested"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4060544Z",
+          "marker": "PUBLIC_LIFECYCLE_HTTP=200"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4060744Z",
+          "marker": "PUBLIC_LIFECYCLE_RPC=4"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4060975Z",
+          "marker": "PUBLIC_LIFECYCLE_ERROR_DOMAIN=colab"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4061284Z",
+          "marker": "PUBLIC_LIFECYCLE_ERROR_INFO=unrecognized"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4061561Z",
+          "marker": "PUBLIC_LIFECYCLE_REASON=unknown"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.4061809Z",
+          "marker": "PUBLIC_LIFECYCLE_REASON_HINT=unknown"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.6838238Z",
+          "marker": "PUBLIC_LIFECYCLE=release_unverified"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.6865379Z",
+          "marker": "##[error]Process completed with exit code 1."
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:25.9694003Z",
+          "marker": "PUBLIC_LIFECYCLE=release_unverified"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:26.5851598Z",
+          "marker": "Colab compute units balance after=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:26.5852002Z",
+          "marker": "Colab usage rate after=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:26.5852284Z",
+          "marker": "Colab usage assignments after=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:26.5852574Z",
+          "marker": "Colab account net debit=0.00"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:14:26.5906684Z",
+          "marker": "##[error]Process completed with exit code 1."
+        }
+      ],
+      "notes": "Repeated public create HTTP 200 then terminal RPC 4 before runtime verification or execution. Both cleanup paths deliberately failed closed without a verified owned runtime. No DELETE or post-attempt dual inventory proof; phase timing unobserved because logs are buffered. Separate later auth observes current empty inventories, not historical release. Account net debit 0.00 CU is not attributed billing."
+    },
+    {
+      "attempt_id": "48047836847:1",
+      "run_id": 48047836847,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "1462c148bd6b6129e7011b6a7c2bb3e9ad346e4d",
+      "checkout_sha": "1462c148bd6b6129e7011b6a7c2bb3e9ad346e4d",
+      "run_created_at_utc": "2026-12-08T11:14:48Z",
+      "attempt_started_at_utc": "2026-12-08T11:14:48Z",
+      "attempt_updated_at_utc": "2026-12-08T11:16:13Z",
+      "status": "completed",
+      "conclusion": "success",
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 50.0,
+          "colab": 23.0
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48047836847/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/1462c148bd6b6129e7011b6a7c2bb3e9ad346e4d",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48047836847/job/147413509496",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48047836847/job/147414067899"
+        ],
+        "record_origin": "direct_public_GitHub_run_job_metadata_and_allowlisted_log_receipts"
+      },
+      "purpose": "Disarm public V5E1 request and refresh both inventories after terminal RPC 4",
+      "request_mode": "auth",
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "public_inventory_status": "empty",
+        "v5e1_standard_eligibility": "eligible",
+        "granted_colab_scope": "full",
+        "quota_project": "present",
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-08T11:16:06.4737119Z",
+          "marker": "Colab compute units balance before=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:06.4738439Z",
+          "marker": "Colab usage rate before=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:06.4739312Z",
+          "marker": "Colab usage assignments before=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:06.4775877Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:07.1413453Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:08.3007734Z",
+          "marker": "Colab public API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:08.3008758Z",
+          "marker": "Colab tunnel API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3330089Z",
+          "marker": "Colab granted scope=full"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3330978Z",
+          "marker": "Colab quota project=present"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3331664Z",
+          "marker": "Colab runtime specs HTTP=200"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3332310Z",
+          "marker": "Colab runtime specs reason=none"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3332881Z",
+          "marker": "Colab v5e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3333606Z",
+          "marker": "Colab v6e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3334186Z",
+          "marker": "Colab t4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3334668Z",
+          "marker": "Colab a100 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3335085Z",
+          "marker": "Colab l4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3335543Z",
+          "marker": "Colab g4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-08T11:16:09.3335990Z",
+          "marker": "Colab public inventory=empty"
+        }
+      ],
+      "notes": "Legacy inventory zero at 2026-12-08T11:16:07.1413453Z and public inventory empty at 2026-12-08T11:16:09.3335990Z; both APIs accessible, V5E1 eligible and usage positive/idle/empty. No allocation or termination. Earlier exact release remains unverified."
     }
   ],
   "local_observations": [
