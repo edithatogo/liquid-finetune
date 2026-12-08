@@ -42,6 +42,8 @@ def validate_receipt(r, device):
             "resumed_steps",
             "finite_gradients",
             "checkpoint_reload",
+            "optimizer_restored",
+            "scheduler_restored",
             "weight_updates",
             "resume_weight_updates",
             "resume_max_abs_delta",
@@ -52,6 +54,8 @@ def validate_receipt(r, device):
         for key in (
             "finite_gradients",
             "checkpoint_reload",
+            "optimizer_restored",
+            "scheduler_restored",
             "weight_updates",
             "resume_weight_updates",
         ):
@@ -200,14 +204,51 @@ def run_control(device, work):
     dataset = load_dataset(str(data_dir))["train"]
 
     class Audit(TrainerCallback):
-        def __init__(self, phase):
+        def __init__(self, phase, checkpoint=None):
             self.phase = phase
+            self.checkpoint = checkpoint
             self.start = None
             self.steps = []
             self.grad_checks = 0
+            self.optimizer_restored = False
+            self.scheduler_restored = False
 
-        def on_train_begin(self, args, state, control, **kwargs):
+        def on_train_begin(
+            self, args, state, control, optimizer=None, lr_scheduler=None, **kwargs
+        ):
             self.start = state.global_step
+            if self.checkpoint is not None:
+                saved = torch.load(
+                    self.checkpoint / "optimizer.pt",
+                    map_location="cpu",
+                    weights_only=True,
+                )
+                assert saved["state"]
+                for value in saved["state"].values():
+                    assert value["step"].item() == state.global_step == 3
+                    assert {"exp_avg", "exp_avg_sq"} <= value.keys()
+                torch.testing.assert_close(
+                    optimizer.state_dict(), saved, rtol=0, atol=0, check_device=False
+                )
+                # Moments follow the model device; AdamW step scalars may stay on CPU.
+                assert all(
+                    value[key].device.type == device
+                    for value in optimizer.state.values()
+                    for key in ("exp_avg", "exp_avg_sq")
+                )
+                self.optimizer_restored = True
+                torch.testing.assert_close(
+                    lr_scheduler.state_dict(),
+                    torch.load(
+                        self.checkpoint / "scheduler.pt",
+                        map_location="cpu",
+                        weights_only=True,
+                    ),
+                    rtol=0,
+                    atol=0,
+                    check_device=False,
+                )
+                self.scheduler_restored = True
 
         def on_pre_optimizer_step(self, args, state, control, model=None, **kwargs):
             stage(self.phase + "_gradient_check")
@@ -311,7 +352,8 @@ def run_control(device, work):
             dtype=model_args.dtype,
         )
         set_seed(42)
-        audit = Audit(phase)
+        checkpoint = work / name / "checkpoint-3"
+        audit = Audit(phase, checkpoint if resume else None)
         stage(phase + "_init")
         trainer = SFTTrainer(
             model=model_args.model_name_or_path,
@@ -323,7 +365,6 @@ def run_control(device, work):
         )
         assert trainer.accelerator.device.type == device
         assert trainer.accelerator.num_processes == 1
-        checkpoint = work / name / "checkpoint-3"
         if resume:
             assert (checkpoint / "trainer_state.json").is_file()
             assert (checkpoint / "optimizer.pt").is_file()
@@ -359,7 +400,7 @@ def run_control(device, work):
         assert all(math.isfinite(x) for x in losses)
         stage(phase + "_save")
         trainer.save_model(str(out))
-        return losses
+        return losses, audit
 
     def load_model(name, path):
         base = AutoModelForCausalLM.from_pretrained(
@@ -387,8 +428,8 @@ def run_control(device, work):
         model_revision=REVISION, data_sha256=DATA_SHA, device=device, dtype="float32"
     )
     for name in ("lora", "full"):
-        losses = train(name)
-        resumed_losses = train(name, resume=True)
+        losses, _ = train(name)
+        resumed_losses, audit = train(name, resume=True)
         stage(name + "_reload")
         continuous = load_model(name, work / name)
         restarted = load_model(name, work / (name + "-resumed"))
@@ -427,6 +468,8 @@ def run_control(device, work):
             resumed_steps=[4, 5],
             finite_gradients=True,
             checkpoint_reload=True,
+            optimizer_restored=audit.optimizer_restored,
+            scheduler_restored=audit.scheduler_restored,
             weight_updates=True,
             resume_weight_updates=True,
             resume_max_abs_delta=delta(a, b),
