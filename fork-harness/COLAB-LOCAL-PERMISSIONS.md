@@ -6,12 +6,12 @@ Colab OAuth scope and no stored quota project. The configured default
 project was tested only as a comparison; it is not an approved research
 project. Its billing was off.
 
-| Check | Observed result |
-| --- | --- |
-| Consumer Colab subscription and runtime specs GETs, no quota header | Both HTTP 403 `SERVICE_DISABLED` |
-| Same calls with the configured default project in `x-goog-user-project` | Both HTTP 403 `USER_PROJECT_DENIED` |
-| Project IAM permission test using the same ADC | HTTP 200; none of `serviceusage.services.use`, `serviceusage.services.get` or `serviceusage.services.enable` returned |
-| Service Usage status GET using the same ADC | HTTP 403 `AUTH_PERMISSION_DENIED` |
+| Check                                                                   | Observed result                                                                                                       |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Consumer Colab subscription and runtime specs GETs, no quota header     | Both HTTP 403 `SERVICE_DISABLED`                                                                                      |
+| Same calls with the configured default project in `x-goog-user-project` | Both HTTP 403 `USER_PROJECT_DENIED`                                                                                   |
+| Project IAM permission test using the same ADC                          | HTTP 200; none of `serviceusage.services.use`, `serviceusage.services.get` or `serviceusage.services.enable` returned |
+| Service Usage status GET using the same ADC                             | HTTP 403 `AUTH_PERMISSION_DENIED`                                                                                     |
 
 This reproduces the no-header failure in
 [the existing CI diagnostic](https://github.com/edithatogo/liquid-finetune/actions/runs/47781771644)
