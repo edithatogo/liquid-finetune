@@ -142,10 +142,13 @@ if command == 'run':
                 result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 5,
                                 'steps': 5, 'resume_start': 3, 'resumed_steps': [4, 5],
                                 'finite_gradients': True, 'checkpoint_reload': True,
+                                'optimizer_restored': True, 'scheduler_restored': True,
                                 'weight_updates': True, 'resume_weight_updates': True,
                                 'resume_max_abs_delta': 0.0}
             if case == 'relay-invalid':
                 result['device'] = 'PRIVATE-TEST-TOKEN'
+            if case in ('relay-optimizer-unrestored', 'relay-scheduler-unrestored'):
+                result['lora'][case.split('-')[1] + '_restored'] = False
             line = "TINY_LFM3_RECEIPT " + json.dumps(result)
             body += ["print(" + repr(line) + ", flush=True)"]
             if case == 'relay-duplicate':
@@ -223,6 +226,7 @@ if command == 'run':
                 result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 5,
                                 'steps': 5, 'resume_start': 3, 'resumed_steps': [4, 5],
                                 'finite_gradients': True, 'checkpoint_reload': True,
+                                'optimizer_restored': True, 'scheduler_restored': True,
                                 'weight_updates': True, 'resume_weight_updates': True,
                                 'resume_max_abs_delta': 0.0}
             if case == 'training-bad-receipt':
@@ -766,6 +770,16 @@ class ProtectedCommandTests(unittest.TestCase):
 
     def test_remote_training_relay_rejects_invalid_or_duplicate_receipts(self):
         for case in ("relay-invalid", "relay-duplicate"):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("v5e1-train", case=case, allow="true")
+                self.assertNotEqual(rc, 0)
+                self.assertIn("stop test-endpoint", calls)
+                self.assertIn("TINY_LFM3_CHILD=receipt_invalid", self.last_output)
+                self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
+                self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+
+    def test_remote_training_rejects_missing_restore_evidence(self):
+        for case in ("relay-optimizer-unrestored", "relay-scheduler-unrestored"):
             with self.subTest(case=case):
                 rc, calls = self.run_case("v5e1-train", case=case, allow="true")
                 self.assertNotEqual(rc, 0)
