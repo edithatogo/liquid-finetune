@@ -168,6 +168,19 @@
       "local_observations_total": 9,
       "primary_metadata_sha256": "58f54f592f25808c7ad0e881e5e21ef1cc37eb075028961d54f4f864179f0156",
       "metadata_retention": "Ephemeral consolidated capture; immutable public run/job/source identifiers and safe metrics retained in the appended attempts."
+    },
+    "local_rng_evidence_20261208": {
+      "record_mode": "retrospective",
+      "observations_added": 4,
+      "previous_local_observations": 9,
+      "current_local_observations": 13,
+      "actual_control_invocations": 3,
+      "completed_training_control_invocations": 2,
+      "launch_failures_before_python": 1,
+      "hosted_workflow_attempts_added": 0,
+      "hardware_attempts_added": 0,
+      "counting": "These local observations do not change the 194 attempts, 191 Liquid workflow runs, 344 executed runner jobs or 20,933 aggregate runner seconds.",
+      "definition_identity_method": "Existing sorted compact ensure_ascii JSON SHA256 conventions; no second result ledger."
     }
   },
   "inputs": {
@@ -371,6 +384,39 @@
         "overlay_ref": "liquid_source_overlay",
         "overlay_sha256": "b9c5f56eee5c48ee710e9591cabdc3e71c49a6eb9454d993677064ba25fc6c36"
       }
+    },
+    "local_rng_cpu_environment": {
+      "record_mode": "retrospective",
+      "python": "3.12.16",
+      "interpreter_role": "existing isolated native-control environment",
+      "dependency_lock_ref": "inputs.native_control_lock",
+      "dependency_lock_sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3",
+      "installed_distribution_count": 65,
+      "complete_distribution_inventory_equals_locked_names_and_versions": true,
+      "inventory_observed_at_utc": "2026-12-08T14:59:38.412083+00:00",
+      "inventory_scope": "Post-run inventory of the unchanged local native-control environment; no installation was performed during these RNG runs.",
+      "inventory_evidence": {
+        "sha256": "d1cbfc0dee5a24a6b61919befd06c6653dad375d105a0493201f54f23f53a12d",
+        "bytes": 4790
+      },
+      "dependency_compatibility_check": "Post-run uv pip check reported all 65 packages compatible; not an additional installation or runtime qualification.",
+      "environment_variables": {
+        "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+        "OMP_NUM_THREADS": "2"
+      },
+      "cached_invocations_additional_environment": {
+        "HF_HUB_OFFLINE": "1"
+      },
+      "local_process_wall_limit_seconds": null,
+      "workload_bounds": {
+        "per_phase_fresh": 5,
+        "per_phase_resume": 2,
+        "phases": [
+          "lora",
+          "full"
+        ]
+      },
+      "timing_interpretation": "Fixed training steps are workload bounds, not a local wall-time timeout. The native 600-second HTTP and 900-second execution limits are unchanged."
     }
   },
   "protocols": {
@@ -1113,6 +1159,53 @@
         "acceptance": "Both exact-head PR check sets pass, then actual receiving harness/privacy passes on the same complete tree. Existing pre-commit push trigger covers main only; no receiving pre-commit execution is claimed. No training or hardware execution."
       },
       "definition_id": "sha256:74a4f69659a937ded82984ab31c30cd90bfd680510fc402b822416dbf37e0495"
+    },
+    "serialized_rng_v1": {
+      "record_mode": "retrospective definition of locally exercised candidate",
+      "definition": {
+        "inherits": "matched_resume_state_receipts_v1",
+        "question": "Does independent same-process serialized RNG replay and Trainer-timed RNG restoration preserve actual consumed batches, losses, live adapter checkpoint values and matched resumed parameters?",
+        "wire_protocol": "serialized_rng_v1",
+        "local_candidate_sha": "683f379ce4a568b0013da8562ffef2ce2ea313f1",
+        "local_candidate_tree": "0833c895755333417ded098f6a80e5fa6395ce1a",
+        "source_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "control_source_sha256": "fbcb5c8edcd9ff899bf009299f0ddd9ba9ee918f5be9bb6e913f595d05e27906",
+        "inputs": [
+          {
+            "ref": "inputs.tiny_lfm3",
+            "canonical_sha256": "sha256:59371837587b397fae7328378dea2925076ffdb20e47601282bf4af76d7e77cf"
+          },
+          {
+            "ref": "inputs.native_control_lock",
+            "canonical_sha256": "sha256:25af4742c3c8835fbd99876b090717136faba1b511d8e33db0256c6c336e7f40"
+          },
+          {
+            "ref": "inputs.liquid_cpu_snapshot",
+            "canonical_sha256": "sha256:b8ad44e2fb39755a40cc97efe030692f0ac2fe6638bb3f5de7050f4357dd73d2"
+          }
+        ],
+        "dtype": "float32",
+        "lora_dropout": 0.05,
+        "schedule_ref": "protocols.matched_resume_v1",
+        "independent_probe": {
+          "api": "CPU uses torch get/set_rng_state; native uses the registered TPU device module. Preserve opaque state.",
+          "draws": "Seed 42, consume 17 values, serialize state with torch.save, reload on CPU with weights_only=True, draw 256 uniform values and dropout(p=0.05) of 256 ones.",
+          "assertions": "Unrestored next draw differs and state advances; restored draw and post-draw state match exactly. Restore entry state in finally and remove probe file.",
+          "cpu_rng_isolation": "Required only for the native branch; CPU-equivalent execution cannot establish a separate device/CPU RNG isolation result.",
+          "restart_scope": "same process; no fresh-process restart claim"
+        },
+        "trainer_extension": "Existing TRL SFTTrainer subclass; super-first _save_rng_state/_load_rng_state, CPU-stored device_rng.pt, restore at the existing Trainer point after skipped-batch handling. Existing loop is retained.",
+        "comparison": "Observe actual training_step tensor content hashes and executed losses; compare live adapter to checkpoint-3 data, preserve optimizer/scheduler assertions, emit bounded phase comparisons before strict final parity assertions.",
+        "failure_contract": "At most two validated fixed-schema comparison records; strict unique full success requires a consistent receipt and successful child exit. Nonzero exit, SIGTERM, malformed or contradictory evidence never becomes a full success.",
+        "local_download_boundary": "Local training substituted only snapshot_download with a scoped content-verified cache copy of the same nine public snapshot files. No fresh download or full hosted path qualification.",
+        "native_status": "unqualified; no native attempt of this protocol",
+        "causality_limit": "CPU replay/parity and a future corrected native resume do not establish exclusive causality for native request 13.",
+        "historical_diagrams": {
+          "ref": "protocols.matched_resume_peft_staging_v1.diagram_documentation",
+          "status": "Existing three hash-bound historical sources retained unchanged; they describe the earlier native protocol and explicitly mark independent RNG unqualified. No speculative graph is substituted for observed execution."
+        }
+      },
+      "definition_id": "sha256:9f696a372860fe397dc01dd3844916863dd0dfcb1138d2703cc29f14263fec97"
     }
   },
   "decision_heuristics": [
@@ -1948,7 +2041,7 @@
     },
     "next_implementation_batch": {
       "record_mode": "prospective",
-      "status": "planned_not_started",
+      "status": "implemented_locally_awaiting_scope_review",
       "definition": {
         "source_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
         "reuse_branch": "fork/checkpoint-state-evidence",
@@ -1985,6 +2078,138 @@
         ]
       },
       "definition_id": "sha256:411011d359432ea98815a2704f3c557c96a3e8662273ea94a714d53a4d5264b3"
+    },
+    "local_rng_candidate": {
+      "record_mode": "retrospective local implementation and CPU observations",
+      "status": "unpublished_local_candidate_awaiting_scope_review",
+      "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "candidate_sha": "683f379ce4a568b0013da8562ffef2ce2ea313f1",
+      "candidate_tree": "0833c895755333417ded098f6a80e5fa6395ce1a",
+      "source_files_sha256": {
+        "fork-qualification/tiny-lfm3-control.py": "fbcb5c8edcd9ff899bf009299f0ddd9ba9ee918f5be9bb6e913f595d05e27906",
+        "fork-qualification/colab-ci.sh": "96feb716c1c0bf4ec43609ab3e843b324dc44883e2e82361d902f4dee8ea4f77",
+        "fork-qualification/test_colab_ci.py": "2741354ebbc62ddd2e38421a8242b08a7516e170fda0f2e51291a641dbc61a92",
+        "fork-qualification/README.md": "6afb14e875ac8172c0f7219762dbd754822a8f28b51dd2f546b090d7f9ae8124",
+        ".github/workflows/fork-baseline-qualification.yml": "f982144f106807ace3acbacd0d0acdac78a36bbfdb258ead519279c67db0f25d"
+      },
+      "diff_scope": {
+        "files": 5,
+        "insertions": 418,
+        "deletions": 30,
+        "changed_lines": 448,
+        "non_test_changed_lines": 266,
+        "recorded_total_ceiling": 400,
+        "recorded_non_test_ceiling": 200,
+        "scope_review_status": "required; no publication or allocation follows from this evidence"
+      },
+      "protocol": "serialized_rng_v1",
+      "local_observation_ids": [
+        "local-rng-control-launch-unavailable-2026-12-08",
+        "local-rng-control-download-import-failed-2026-12-08",
+        "local-rng-control-initial-cpu-2026-12-08",
+        "local-rng-control-final-cpu-2026-12-08"
+      ],
+      "validation": {
+        "initial_development_orchestration_suite": {
+          "tests": 49,
+          "seconds": 52.676,
+          "skips": 0,
+          "result": "OK",
+          "ending_file_sha256": {
+            "fork-qualification/test_colab_ci.py": "f31f30eafad0f67fa7112618fb9a5a71119ee2dad28d7b82dfc130950d0d55be",
+            "fork-qualification/tiny-lfm3-control.py": "a74fd7fca9086fad46ab77f067a6da8ada1feddecb08954a74814e9fa0343251",
+            "fork-qualification/colab-ci.sh": "96feb716c1c0bf4ec43609ab3e843b324dc44883e2e82361d902f4dee8ea4f77"
+          },
+          "provenance": "Test file was not edited during the run. Ending hashes also identify the concurrently root-owned control and shell; no assertion of a separately committed exact head.",
+          "evidence": {
+            "sha256": "360597d2d922fab08fd3c3a753814dd81ad98964503b173d6915a6fca57cb8ce",
+            "bytes": 1898
+          }
+        },
+        "refined_development_orchestration_suite": {
+          "tests": 49,
+          "seconds": 63.589,
+          "skips": 0,
+          "result": "OK",
+          "ending_file_sha256": {
+            "fork-qualification/test_colab_ci.py": "2741354ebbc62ddd2e38421a8242b08a7516e170fda0f2e51291a641dbc61a92",
+            "fork-qualification/tiny-lfm3-control.py": "fbcb5c8edcd9ff899bf009299f0ddd9ba9ee918f5be9bb6e913f595d05e27906",
+            "fork-qualification/colab-ci.sh": "96feb716c1c0bf4ec43609ab3e843b324dc44883e2e82361d902f4dee8ea4f77"
+          },
+          "provenance": "The test file was unchanged during execution. Root applied a two-line relay refinement during this run, preserving validated comparison diagnostics when a final receipt contradicts them. Both-boundary contradiction assertions subsequently passed. This is dirty-worktree development evidence, not a claim that a frozen committed head executed the entire suite. Final exact-head hosted checks remain required.",
+          "evidence": {
+            "sha256": "64ad67e6371396715475cad193c79055cf71ccb9ca0e7b2dbcedec4b2ea0e6c3",
+            "bytes": 2404
+          }
+        },
+        "existing_public_lifecycle_suite": {
+          "tests": 11,
+          "seconds": 0.019,
+          "result": "OK",
+          "evidence": {
+            "sha256": "9bc116d6bff17e07c3c407275bcf2af500d836ad84cf51d3e54dd60cf2099131",
+            "bytes": 1658
+          }
+        },
+        "existing_cpu_evidence_gate_suite": {
+          "tests": 8,
+          "seconds": 0.375,
+          "result": "OK",
+          "evidence": {
+            "sha256": "c9df371fc604060fe90fa2c457b6e6fe269fede4a6319a65bc2168712da8e768",
+            "bytes": 1284
+          }
+        },
+        "pre_commit": {
+          "hooks_passed": 7,
+          "result": "passed as observed during local candidate preparation; separate structured hook receipt not retained"
+        },
+        "independent_final_source_review": "No findings reported against the frozen local candidate; not a hosted review or receiving-branch result.",
+        "frozen_full_suite_claim": false,
+        "hosted_exact_head_checks": "not run; candidate unpublished",
+        "receiving_exact_source_cpu_proof": "not available for the new candidate"
+      },
+      "native_execution": {
+        "attempt_id": null,
+        "result": "unknown_not_attempted",
+        "rng_restoration": "unqualified"
+      },
+      "unchanged_gates": "Protected environment, fresh inventory/budget and exact-source trusted CPU proof, bounded single V5E1 FP32 control and endpoint-specific cleanup remain required."
+    },
+    "liquid_launcher_next_gate_review": {
+      "record_mode": "read-only source review; no native Liquid execution",
+      "source_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "product_equal_to_retained_cpu_source_sha": "28338fc4e287f3d1d461dde76a3d347d0d5ae51f",
+      "compared_paths": [
+        "src",
+        "pyproject.toml",
+        "uv.lock",
+        "envs",
+        "tests"
+      ],
+      "product_diff_empty": true,
+      "existing_upstream_work": "Qualification contains upstream main plus the open #62 local execution architecture and #63 dataset fixes. Reuse them; do not send fork-only history upstream.",
+      "first_expected_boundary": "probe_runtime returns CPU/count zero when CUDA is unavailable; the launcher then exits through the CUDA admission guard. Source prediction requires an actual native attempt.",
+      "actual_entrypoint": "python -c 'from liquid_finetune import main; main()' run <config>",
+      "entrypoint_caveat": "The cli.main module has no executable __main__ call; python -m liquid_finetune.cli.main is not an execution substitute.",
+      "configuration_findings": [
+        "Absent peft_config resolves to None, so the previous admission-only YAML would select full SFT if admission were passed; next LoRA attempt must explicitly configure PEFT and dropout.",
+        "Actual model loader explicitly requests BF16 base weights even with TrainingArguments bf16=false; a real Liquid tiny training attempt is a distinct BF16-base/FP32-adapter gate from the FP32 TRL control.",
+        "max_length=64 is not actual 64-token padding; retained Liquid CPU examples use 20-token inputs and the collator does not set pad_to_multiple_of=64.",
+        "Existing compiled loss is independent of TrainingArguments torch_compile. Supported eager/disable flags exist but must be recorded as experimental changes if used.",
+        "Use a local immutable model/tokenizer snapshot and explicit checkpoint path; worker model loading does not forward a revision field and latest may fall back to fresh training."
+      ],
+      "supported_reuse": "Pinned Transformers 5.21 and Accelerate 1.16 already select registered native TPU devices for a single process; existing local execution avoids Ray. No extra launcher, trainer registry or training loop is indicated.",
+      "next_measurement": "After independent native RNG qualification, run the actual unchanged launcher with registered native device proof, explicit LoRA, frozen 68-package import overlay and valid pinned tiny inputs. Preserve the actual exit/stage; only then patch the lowest measured discovery/admission boundary and qualify actual local-trainer execution separately.",
+      "source_paths": [
+        "src/liquid_finetune/cli/main.py",
+        "src/liquid_finetune/distribution/plan.py",
+        "src/liquid_finetune/distribution/local_trainer.py",
+        "src/liquid_finetune/distribution/runtime.py",
+        "src/liquid_finetune/config/parser.py",
+        "src/liquid_finetune/checkpointing/model_loading.py",
+        "src/liquid_finetune/training/sft.py"
+      ]
     }
   },
   "attempts": [
@@ -21264,6 +21489,564 @@
         "remote_resources": "none allocated",
         "local_checkpoint_artifacts": "ephemeral; no deletion or durable archive claim"
       }
+    },
+    {
+      "observation_id": "local-rng-control-launch-unavailable-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "protocol": "serialized_rng_v1",
+      "definition": {
+        "protocol": "serialized_rng_v1",
+        "protocol_definition_id": "sha256:9f696a372860fe397dc01dd3844916863dd0dfcb1138d2703cc29f14263fec97",
+        "phase": "local resource-timer launch",
+        "command": "/usr/bin/time",
+        "intended_interpreter": "existing native-control environment Python 3.12.16",
+        "execution_source": "Control did not start; no executed control hash is inferred from a later receipt."
+      },
+      "definition_id": "sha256:02ca8110be9dd96ef0e1f19a0cfb71eb91d2d86f7ae21fe3087bcb85cdd0d01d",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "execution_status": "failed_before_control_execution",
+      "resources": {
+        "wall_seconds": null,
+        "peak_rss_kib": null,
+        "local_process_wall_limit_seconds": null,
+        "hardware_allocation": "none",
+        "compile_only_seconds": null,
+        "steady_state_throughput": null,
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "process_exited": true,
+        "remote_resources": "none allocated",
+        "local_artifacts": "Original local logs, cached model copies and checkpoints remain ephemeral; no durable raw archive or deletion claim."
+      },
+      "exit_code": 127,
+      "observations": {
+        "command_unavailable": "/usr/bin/time",
+        "python_started": false,
+        "control_started": false,
+        "training_started": false
+      },
+      "original_evidence_identities": {
+        "rng-control-cpu-receipt.json": {
+          "sha256": "abe5d9787eae006e2f7a0a6c592b8daf9fb7c3ba2a4ae98ef5c28f5743e52279",
+          "bytes": 3042
+        },
+        "rng-control-cpu-metrics.json": {
+          "sha256": "aa2770e3cfa802f412ce24f4af55130fa216700d809c0cd9690d25fb281cd980",
+          "bytes": 385
+        }
+      },
+      "limitations": "Initial command timestamps/resource counters and a standalone raw launch receipt were not retained; null values are not inferred from the later Python invocation."
+    },
+    {
+      "observation_id": "local-rng-control-download-import-failed-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "protocol": "serialized_rng_v1",
+      "definition": {
+        "protocol": "serialized_rng_v1",
+        "protocol_definition_id": "sha256:9f696a372860fe397dc01dd3844916863dd0dfcb1138d2703cc29f14263fec97",
+        "actual_execution_source": {
+          "checkout_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+          "state": "modified local worktree before candidate publication",
+          "control_source_sha256": "ba202fd65ce6a09e8f730935eb140f44c97060f12e4ee6b93fb37e2b1c204b46",
+          "later_identical_control_commit_sha": null,
+          "later_commit_was_not_the_execution_checkout": true
+        },
+        "environment": {
+          "ref": "inputs.local_rng_cpu_environment",
+          "canonical_sha256": "sha256:26f6923f888b4799d8f8fd84505cc6656d5d4b9bdaa49df6fc436ade6075c9dd"
+        },
+        "phase": "original download attempt",
+        "device": "cpu",
+        "dtype": "float32",
+        "download_path": "original snapshot_download path",
+        "local_process_wall_limit_seconds": null
+      },
+      "definition_id": "sha256:c6396e59438ac0390a32a4c32816be540ae7bbc6209b9dd4a08dcf24827e8c07",
+      "started_at_utc": "2026-12-08T14:42:47.882660+00:00",
+      "finished_at_utc": "2026-12-08T14:42:55.205603+00:00",
+      "execution_status": "failed",
+      "resources": {
+        "wall_seconds": 7.3229490960002295,
+        "peak_rss_kib": 500356,
+        "local_process_wall_limit_seconds": null,
+        "hardware_allocation": "none",
+        "compile_only_seconds": null,
+        "steady_state_throughput": null,
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "process_exited": true,
+        "remote_resources": "none allocated",
+        "local_artifacts": "Original local logs, cached model copies and checkpoints remain ephemeral; no durable raw archive or deletion claim."
+      },
+      "exit_code": 1,
+      "failure_boundary": "model_download",
+      "observations": {
+        "cpu_serialized_rng_probe_passed": true,
+        "error_type": "ImportError",
+        "error_category": "dependency_import",
+        "missing_proxy_dependency": "socksio",
+        "control_source_line": 312,
+        "training_started": false
+      },
+      "original_evidence_identities": {
+        "rng-control-cpu-metrics.json": {
+          "sha256": "aa2770e3cfa802f412ce24f4af55130fa216700d809c0cd9690d25fb281cd980",
+          "bytes": 385
+        },
+        "rng-control-cpu-receipt.json": {
+          "sha256": "abe5d9787eae006e2f7a0a6c592b8daf9fb7c3ba2a4ae98ef5c28f5743e52279",
+          "bytes": 3042
+        },
+        "rng-control-cpu.log": {
+          "sha256": "85e55079d4f53958f255df7797902ca2a88ce6b254789197cb8e911e4682c021",
+          "bytes": 239
+        }
+      },
+      "limitations": "CPU RNG marker precedes the failed original download. No package was added; the later cache substitution is recorded separately. Intermediate control source is hash-identified but has no retained immutable commit snapshot."
+    },
+    {
+      "observation_id": "local-rng-control-initial-cpu-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "protocol": "serialized_rng_v1",
+      "definition": {
+        "protocol": "serialized_rng_v1",
+        "protocol_definition_id": "sha256:9f696a372860fe397dc01dd3844916863dd0dfcb1138d2703cc29f14263fec97",
+        "actual_execution_source": {
+          "checkout_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+          "state": "modified local worktree before candidate publication",
+          "control_source_sha256": "ba202fd65ce6a09e8f730935eb140f44c97060f12e4ee6b93fb37e2b1c204b46",
+          "later_identical_control_commit_sha": null,
+          "later_commit_was_not_the_execution_checkout": true
+        },
+        "environment": {
+          "ref": "inputs.local_rng_cpu_environment",
+          "canonical_sha256": "sha256:26f6923f888b4799d8f8fd84505cc6656d5d4b9bdaa49df6fc436ade6075c9dd"
+        },
+        "phase": "initial cached training control",
+        "device": "cpu",
+        "dtype": "float32",
+        "download_path": "verified cached snapshot",
+        "local_process_wall_limit_seconds": null,
+        "driver": {
+          "sha256": "9b3a0c2fa90cb671119912056554461c75ece85abf77e6e7ea4ea5081578ebfd",
+          "bytes": 2058
+        },
+        "model_manifest": {
+          "sha256": "30f39f44fc46674641e09a7d1ff0bf8d2d21fd6d87526300d64fd4c0e961f861",
+          "bytes": 1769
+        },
+        "model_snapshot_ref": "inputs.liquid_cpu_snapshot"
+      },
+      "definition_id": "sha256:dd3a000a49accb85159b2d85a7bd3a13aef426ccb7e5ca201445ddfd7b52678b",
+      "started_at_utc": "2026-12-08T14:45:02.697154+00:00",
+      "finished_at_utc": "2026-12-08T14:45:20.042699+00:00",
+      "execution_status": "passed",
+      "resources": {
+        "wall_seconds": 17.345552222999686,
+        "peak_rss_kib": 1221732,
+        "local_process_wall_limit_seconds": null,
+        "hardware_allocation": "none",
+        "compile_only_seconds": null,
+        "steady_state_throughput": null,
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "process_exited": true,
+        "remote_resources": "none allocated",
+        "local_artifacts": "Original local logs, cached model copies and checkpoints remain ephemeral; no durable raw archive or deletion claim."
+      },
+      "exit_code": 0,
+      "scientific_acceptance": "CPU-equivalent RNG/checkpoint engineering control only; native protocol remains unqualified",
+      "observations": {
+        "cpu_serialized_rng_probe_passed": true,
+        "independent_native_rng_restoration": null,
+        "native_cpu_rng_isolation": null,
+        "same_process_only": true,
+        "receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0.0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0.0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+          "protocol": "serialized_rng_v1"
+        },
+        "comparison_records": [
+          {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "device": "cpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "max_loss_delta": 0.0,
+            "max_parameter_delta": 0.0,
+            "phase": "lora",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.700910568237305,
+              23.95769691467285
+            ]
+          },
+          {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "device": "cpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "max_loss_delta": 0.0,
+            "max_parameter_delta": 0.0,
+            "phase": "full",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.503026962280273,
+              24.047056198120117
+            ]
+          }
+        ]
+      },
+      "checkpoint_evidence": {
+        "method": "Live assertions and full successful receipt; per-file checkpoint manifest not retained in this initial receipt."
+      },
+      "original_evidence_identities": {
+        "rng-control-cpu-cached-metrics.json": {
+          "sha256": "8fc5c5fd90069f4494e076fd1da76814e2100985707686b642c9f1d86db845b9",
+          "bytes": 423
+        },
+        "rng-control-cpu-receipt.json": {
+          "sha256": "abe5d9787eae006e2f7a0a6c592b8daf9fb7c3ba2a4ae98ef5c28f5743e52279",
+          "bytes": 3042
+        },
+        "rng-control-cpu-cached.log": {
+          "sha256": "4f1c2733757c67991c993a9954673df5f9f4768def2ff3df151d441f746f8f17",
+          "bytes": 13388
+        },
+        "run-rng-cpu-cached.py": {
+          "sha256": "9b3a0c2fa90cb671119912056554461c75ece85abf77e6e7ea4ea5081578ebfd",
+          "bytes": 2058
+        },
+        "rng-cached-model-manifest.json": {
+          "sha256": "30f39f44fc46674641e09a7d1ff0bf8d2d21fd6d87526300d64fd4c0e961f861",
+          "bytes": 1769
+        }
+      },
+      "original_evidence_retention": "Exact safe definitions, results and file identities retained in this register. Raw logs, driver, cached snapshot and checkpoints remain local ephemeral evidence; no durable binary preservation claim.",
+      "limitations": [
+        "Same-process serialized replay and resumption; not fresh-process restart.",
+        "Content-verified cached public snapshot replaced only the local download boundary.",
+        "No native TPU evidence; exact-source trusted hosted CPU proof still required.",
+        "Intermediate control was exercised before later strict diagnostic/receipt refinements; do not attribute this execution to the final candidate commit.",
+        "No explicit local wall-time timeout was used. Fixed fresh/resumed steps bound the workload; native execution limits were not exercised."
+      ]
+    },
+    {
+      "observation_id": "local-rng-control-final-cpu-2026-12-08",
+      "record_mode": "retrospective",
+      "workflow_run_id": null,
+      "source_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+      "protocol": "serialized_rng_v1",
+      "definition": {
+        "protocol": "serialized_rng_v1",
+        "protocol_definition_id": "sha256:9f696a372860fe397dc01dd3844916863dd0dfcb1138d2703cc29f14263fec97",
+        "actual_execution_source": {
+          "checkout_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+          "state": "modified local worktree before candidate publication",
+          "control_source_sha256": "fbcb5c8edcd9ff899bf009299f0ddd9ba9ee918f5be9bb6e913f595d05e27906",
+          "later_identical_control_commit_sha": "683f379ce4a568b0013da8562ffef2ce2ea313f1",
+          "later_commit_was_not_the_execution_checkout": true
+        },
+        "environment": {
+          "ref": "inputs.local_rng_cpu_environment",
+          "canonical_sha256": "sha256:26f6923f888b4799d8f8fd84505cc6656d5d4b9bdaa49df6fc436ade6075c9dd"
+        },
+        "phase": "final cached training control",
+        "device": "cpu",
+        "dtype": "float32",
+        "download_path": "verified cached snapshot",
+        "local_process_wall_limit_seconds": null,
+        "driver": {
+          "sha256": "9b3a0c2fa90cb671119912056554461c75ece85abf77e6e7ea4ea5081578ebfd",
+          "bytes": 2058
+        },
+        "model_manifest": {
+          "sha256": "30f39f44fc46674641e09a7d1ff0bf8d2d21fd6d87526300d64fd4c0e961f861",
+          "bytes": 1769
+        },
+        "model_snapshot_ref": "inputs.liquid_cpu_snapshot"
+      },
+      "definition_id": "sha256:6499f831bde7e682e0ee147876cd3aaa65e79a55a6f8a66169ecafc0437fe729",
+      "started_at_utc": "2026-12-08T14:52:14.147016+00:00",
+      "finished_at_utc": "2026-12-08T14:52:33.127755+00:00",
+      "execution_status": "passed",
+      "resources": {
+        "wall_seconds": 18.980792882997775,
+        "peak_rss_kib": 1221520,
+        "local_process_wall_limit_seconds": null,
+        "hardware_allocation": "none",
+        "compile_only_seconds": null,
+        "steady_state_throughput": null,
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "process_exited": true,
+        "remote_resources": "none allocated",
+        "local_artifacts": "Original local logs, cached model copies and checkpoints remain ephemeral; no durable raw archive or deletion claim."
+      },
+      "exit_code": 0,
+      "scientific_acceptance": "CPU-equivalent RNG/checkpoint engineering control only; native protocol remains unqualified",
+      "observations": {
+        "cpu_serialized_rng_probe_passed": true,
+        "independent_native_rng_restoration": null,
+        "native_cpu_rng_isolation": null,
+        "same_process_only": true,
+        "receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "cpu",
+          "dtype": "float32",
+          "full": {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.811365127563477,
+              18.54109764099121,
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0.0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.10414695739746,
+              19.755578994750977,
+              18.36970329284668,
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0.0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+          "protocol": "serialized_rng_v1"
+        },
+        "comparison_records": [
+          {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "device": "cpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.700910568237305,
+              23.95769691467285
+            ],
+            "max_loss_delta": 0.0,
+            "max_parameter_delta": 0.0,
+            "phase": "lora",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.700910568237305,
+              23.95769691467285
+            ]
+          },
+          {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "device": "cpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.503026962280273,
+              24.047056198120117
+            ],
+            "max_loss_delta": 0.0,
+            "max_parameter_delta": 0.0,
+            "phase": "full",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.503026962280273,
+              24.047056198120117
+            ]
+          }
+        ]
+      },
+      "checkpoint_evidence": {
+        "lora": {
+          "step": 3,
+          "opaque_rng_bytes": 5056,
+          "rng_storage_device": "cpu",
+          "files": {
+            "tokenizer.json": "sha256:41927bd314d17d7d7fadb44e10cd0919f7b71528d7741596d8cbd15c6945ec44",
+            "README.md": "sha256:5d4dca72c0df9293f76e287412484393d1d99abb723e2873aa35d0e53ce48470",
+            "scheduler.pt": "sha256:f69be9fbe8bbeab709b5c9b17a4026f511c35df9f723ff84922c927306e5a859",
+            "rng_state.pth": "sha256:7e3520c5fde0e7c43c08df29547caca6dc440c3e2cc10288797457ebc930f24b",
+            "device_rng.pt": "sha256:4086e6194c6a5dd287032bc6899c072409d7bc7f182aaa5b4869104f0b72d8e8",
+            "training_args.bin": "sha256:a87d92046f07a356c07999dbc463942e523544115e58f162433bf56b23415329",
+            "tokenizer_config.json": "sha256:c4c568af6fe07ad160383704e05fd5344a6cdf9eba5195969c92886b53886e89",
+            "trainer_state.json": "sha256:1f931a799cdd3eb7693db6ed9ddf1a1cf6bab9eab5b8f5ac9e51747fc0ec0985",
+            "adapter_model.safetensors": "sha256:bb63ba4ee7daa2fc9c21eec2b8b1beac40e986a4acd21481e5034ba5a0b84860",
+            "adapter_config.json": "sha256:b160cd3661cea718bae99714afcaca9dc9424b0c47fcf105f4189d6e3994aac1",
+            "optimizer.pt": "sha256:0d86d992bfe773d3e92d7f8830b8c069cddf2156a35dc93db87aa5ee77df50e9",
+            "chat_template.jinja": "sha256:f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818"
+          }
+        },
+        "full": {
+          "step": 3,
+          "opaque_rng_bytes": 5056,
+          "rng_storage_device": "cpu",
+          "files": {
+            "configuration_lfm3.py": "sha256:176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+            "tokenizer.json": "sha256:41927bd314d17d7d7fadb44e10cd0919f7b71528d7741596d8cbd15c6945ec44",
+            "modeling_lfm3.py": "sha256:e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+            "scheduler.pt": "sha256:6c2fbc4c1ec32a982ec084c22fee8faaa57ed93c08f1b905c17663bc22e6c095",
+            "model.safetensors": "sha256:55242ab7a422ffccc8e5e36c3945edb6d7ee40f16c848e24dea07145968994ef",
+            "config.json": "sha256:5884412305801a2874b944e9ded88306c2d1e4f1d382f2e02a55e0c1b6dc94af",
+            "rng_state.pth": "sha256:c1971a7f5a4b2dbf37c7eaedcc9ddd90b7f2853c5557f35719c1a2082903b821",
+            "device_rng.pt": "sha256:28d1b237db2b04dc6620a86d51905ccdc286cfdde73833f32d3a6924ca727f18",
+            "training_args.bin": "sha256:58e65daa4fe98f222b3abac73640943bf49ed498d72e7bc551a81baef752329c",
+            "generation_config.json": "sha256:2e76be84d1fd382255d30f648c1c19cce1f2a0d364a0cbf61aab31332830d88c",
+            "tokenizer_config.json": "sha256:c4c568af6fe07ad160383704e05fd5344a6cdf9eba5195969c92886b53886e89",
+            "trainer_state.json": "sha256:a6e7fc46340f3019d98389756d8d1839226b61565788f76c58c51f7c08da2469",
+            "optimizer.pt": "sha256:fad3925b8ab40f53bc303c91e30e5c04054a3e285b55f53b5e821e396262c150",
+            "lfm3_conv.py": "sha256:80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+            "chat_template.jinja": "sha256:f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818"
+          }
+        }
+      },
+      "original_evidence_identities": {
+        "rng-control-cpu-final-metrics.json": {
+          "sha256": "458fc6fa0103a6c23ce1bef5e8c82bb02f2f2df8533ad2b300c967cb9f93c278",
+          "bytes": 423
+        },
+        "rng-control-cpu-final-receipt.json": {
+          "sha256": "fcd72c057158dba0cd71d8909a4a393cab065715272ea9763cb34c8e09b21bae",
+          "bytes": 7080
+        },
+        "rng-control-cpu-final.log": {
+          "sha256": "98e5eca23a7fd63b7ac4d61249fa020755714c42ed850af0cccc3ccbe080bd26",
+          "bytes": 13453
+        },
+        "run-rng-cpu-cached.py": {
+          "sha256": "9b3a0c2fa90cb671119912056554461c75ece85abf77e6e7ea4ea5081578ebfd",
+          "bytes": 2058
+        },
+        "rng-cached-model-manifest.json": {
+          "sha256": "30f39f44fc46674641e09a7d1ff0bf8d2d21fd6d87526300d64fd4c0e961f861",
+          "bytes": 1769
+        }
+      },
+      "original_evidence_retention": "Exact safe definitions, results and file identities retained in this register. Raw logs, driver, cached snapshot and checkpoints remain local ephemeral evidence; no durable binary preservation claim.",
+      "limitations": [
+        "CPU evidence only; native device state is unqualified.",
+        "Same-process serialized replay and resumption, not a fresh-process restart.",
+        "Only the model download was replaced with a content-verified cached snapshot; full hosted download path remains required.",
+        "No steady-state throughput or accelerator billing conclusion.",
+        "Device RNG means CPU RNG in this execution. The observed 5,056-byte CPU checkpoint state is not a native TPU state-format claim.",
+        "No explicit local wall-time timeout was used. Fixed fresh/resumed steps bound the workload; native execution limits were not exercised."
+      ]
     }
   ]
 }
