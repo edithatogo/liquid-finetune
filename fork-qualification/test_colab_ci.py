@@ -26,6 +26,52 @@ command = args[args.index('--config') + 2]
 with open(os.environ['CALLS'], 'a') as f:
     f.write(command + (' ' + args[-1] if command == 'stop' else '') + '\\n')
 case = os.environ['CASE']
+def comparison_lines():
+    records = [dict(protocol='serialized_rng_v1', phase=phase, device='tpu',
+                    losses=[1.0, 1.0], resumed_losses=[1.0, 1.0],
+                    max_parameter_delta=0.0, max_loss_delta=0.0, batch_parity=True,
+                    device_rng_restored=True, adapter_restored=True if phase == 'lora' else None)
+               for phase in ('lora', 'full')]
+    defect = case.split('-', 1)[1]
+    changes = {
+        'nonfinite': ('max_loss_delta', float('nan')),
+        'negative': ('max_parameter_delta', -1.0),
+        'oversized-number': ('max_parameter_delta', 1000001.0),
+        'boolean-number': ('max_parameter_delta', True),
+        'numeric-rng': ('device_rng_restored', 1),
+        'numeric-adapter': ('adapter_restored', 1),
+        'numeric-batch': ('batch_parity', 1),
+        'unexpected-key': ('PRIVATE-TEST-TOKEN', True),
+        'contradiction-batch': ('batch_parity', False),
+        'contradiction-loss': ('losses', [2.0, 1.0]),
+        'contradiction-resumed': ('resumed_losses', [2.0, 1.0]),
+        'contradiction-parameter': ('max_parameter_delta', 0.25),
+        'contradiction-loss-delta': ('max_loss_delta', 0.25),
+    }
+    if defect in changes:
+        key, value = changes[defect]
+        records[0][key] = value
+    if defect == 'missing-proof':
+        del records[0]['device_rng_restored']
+    if defect == 'full-adapter':
+        records[1]['adapter_restored'] = True
+    if defect == 'duplicate-phase':
+        records[1] = records[0].copy()
+    if defect == 'partial':
+        records[0].update(max_parameter_delta=0.25, batch_parity=False)
+    if defect in ('partial', 'one-comparison'):
+        records = records[:1]
+    if defect == 'no-comparison':
+        records = []
+    lines = ['TINY_LFM3_COMPARISON ' + json.dumps(record) for record in records]
+    if defect == 'malformed':
+        lines[-1] = 'TINY_LFM3_COMPARISON {PRIVATE-TEST-TOKEN'
+    if defect == 'oversized':
+        lines[-1] = 'TINY_LFM3_COMPARISON ' + ' ' * 4097 + json.dumps(records[-1])
+    if defect == 'too-many':
+        lines += lines[:1]
+    return lines
+
 if command == 'whoami' and case == 'bad-auth':
     print('PRIVATE-TEST-TOKEN')
     sys.exit(1)
@@ -111,6 +157,7 @@ if command == 'run':
         body = [
             "print('TINY_LFM3_STAGE=setup', flush=True)",
             "print('TINY_LFM3_STAGE=imports', file=sys.stderr, flush=True)",
+            "print('TINY_LFM3_RNG=tpu_serialized_replay_passed', flush=True)",
             "print('PRIVATE-TEST-TOKEN', flush=True)",
             "print('TINY_LFM3_ERROR=RuntimeError: PRIVATE-TEST-TOKEN', file=sys.stderr, flush=True)",
         ]
@@ -132,27 +179,39 @@ if command == 'run':
             ]
         elif case == 'relay-signal':
             body += ["import signal", "os.kill(os.getpid(), signal.SIGTERM)"]
+        elif case == 'relay-partial':
+            body += ["print(" + repr(line) + ", flush=True)" for line in comparison_lines()]
+            body += ["raise SystemExit(7)"]
         else:
             result = {
+                'protocol': 'serialized_rng_v1',
                 'model_revision': 'ee037c801258b00ba28d9af237839e33443137f9',
                 'data_sha256': 'db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca',
                 'device': 'tpu', 'dtype': 'float32',
             }
             for name in ('lora', 'full'):
-                result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 5,
+                result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 2,
                                 'steps': 5, 'resume_start': 3, 'resumed_steps': [4, 5],
                                 'finite_gradients': True, 'checkpoint_reload': True,
                                 'optimizer_restored': True, 'scheduler_restored': True,
+                                'device_rng_restored': True, 'batch_parity': True,
+                                'adapter_restored': True if name == 'lora' else None,
                                 'weight_updates': True, 'resume_weight_updates': True,
                                 'resume_max_abs_delta': 0.0}
             if case == 'relay-invalid':
                 result['device'] = 'PRIVATE-TEST-TOKEN'
-            if case in ('relay-optimizer-unrestored', 'relay-scheduler-unrestored'):
+            if case in ('relay-optimizer-unrestored', 'relay-scheduler-unrestored',
+                        'relay-device_rng-unrestored', 'relay-adapter-unrestored'):
                 result['lora'][case.split('-')[1] + '_restored'] = False
+            body += ["print(" + repr(line) + ", flush=True)" for line in comparison_lines()]
             line = "TINY_LFM3_RECEIPT " + json.dumps(result)
             body += ["print(" + repr(line) + ", flush=True)"]
             if case == 'relay-duplicate':
                 body += ["print(" + repr(line) + ", flush=True)"]
+            if case == 'relay-forged-failure':
+                body += ["raise SystemExit(7)"]
+            if case == 'relay-forged-signal':
+                body += ["import signal", "os.kill(os.getpid(), signal.SIGTERM)"]
         # Keep the exact production standard-library helpers, but replace the
         # training entrypoint with a deterministic non-ML subprocess.
         stub = (source.split('\\nif __name__ == "__main__":', 1)[0]
@@ -208,7 +267,7 @@ if command == 'run':
         print('TINY_LFM3_ERROR_CATEGORY=PRIVATE-TEST-TOKEN')
         print('TINY_LFM3_LINE=123 PRIVATE-TEST-TOKEN')
         sys.exit(1)
-    if case in ('training-ok', 'training-bad-receipt', 'training-smoke-only'):
+    if case.startswith('training-'):
         i = args.index('--timeout')
         payload = pathlib.Path(args[i + 2]).read_text()
         compile(payload, '<colab-payload>', 'exec')
@@ -217,21 +276,39 @@ if command == 'run':
         if case != 'training-smoke-only':
             print('TPU_PROBE_STAGE=training_started')
             print('TPU_PROBE_STAGE=training_passed')
+            print('TINY_LFM3_RNG=tpu_serialized_replay_passed')
+            for line in comparison_lines():
+                print(line)
+            if case == 'training-partial':
+                sys.exit(7)
             result = {
+                'protocol': 'serialized_rng_v1',
                 'model_revision': 'ee037c801258b00ba28d9af237839e33443137f9',
                 'data_sha256': 'db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca',
                 'device': 'tpu', 'dtype': 'float32',
             }
             for name in ('lora', 'full'):
-                result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 5,
+                result[name] = {'losses': [1.0] * 5, 'resumed_losses': [1.0] * 2,
                                 'steps': 5, 'resume_start': 3, 'resumed_steps': [4, 5],
                                 'finite_gradients': True, 'checkpoint_reload': True,
                                 'optimizer_restored': True, 'scheduler_restored': True,
+                                'device_rng_restored': True, 'batch_parity': True,
+                                'adapter_restored': True if name == 'lora' else None,
                                 'weight_updates': True, 'resume_weight_updates': True,
                                 'resume_max_abs_delta': 0.0}
             if case == 'training-bad-receipt':
                 result['device'] = 'PRIVATE-TEST-TOKEN'
             print('TINY_LFM3_RECEIPT ' + json.dumps(result))
+            if case != 'training-child-exit-missing':
+                print('TINY_LFM3_CHILD_EXIT=' + ('7' if case == 'training-child-exit-nonzero' else '0'))
+            if case == 'training-child-exit-duplicate':
+                print('TINY_LFM3_CHILD_EXIT=0')
+            sys.stdout.flush()
+            if case == 'training-forged-failure':
+                sys.exit(7)
+            if case == 'training-forged-signal':
+                import signal
+                os.kill(os.getpid(), signal.SIGTERM)
 if command == 'stop':
     if case == 'orphan':
         sys.exit(1)
@@ -242,6 +319,13 @@ if command == 'sessions':
 
 
 class ProtectedCommandTests(unittest.TestCase):
+    def comparison_records(self):
+        return [
+            json.loads(line.split(" ", 1)[1])
+            for line in self.last_output.splitlines()
+            if line.startswith("TINY_LFM3_COMPARISON ")
+        ]
+
     def run_case(self, mode, case="ok", adc=ADC, allow="false", attempt="1"):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
@@ -730,6 +814,9 @@ class ProtectedCommandTests(unittest.TestCase):
             "TPU_PROBE_STAGE=training_passed",
         ):
             self.assertIn(marker, self.last_output)
+        self.assertEqual(
+            [x["phase"] for x in self.comparison_records()], ["lora", "full"]
+        )
 
     def test_remote_training_relay_reports_failure_exit_and_stderr(self):
         rc, calls = self.run_case("v5e1-train", case="relay-failure", allow="true")
@@ -779,7 +866,12 @@ class ProtectedCommandTests(unittest.TestCase):
                 self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
 
     def test_remote_training_rejects_missing_restore_evidence(self):
-        for case in ("relay-optimizer-unrestored", "relay-scheduler-unrestored"):
+        for case in (
+            "relay-optimizer-unrestored",
+            "relay-scheduler-unrestored",
+            "relay-device_rng-unrestored",
+            "relay-adapter-unrestored",
+        ):
             with self.subTest(case=case):
                 rc, calls = self.run_case("v5e1-train", case=case, allow="true")
                 self.assertNotEqual(rc, 0)
@@ -787,6 +879,85 @@ class ProtectedCommandTests(unittest.TestCase):
                 self.assertIn("TINY_LFM3_CHILD=receipt_invalid", self.last_output)
                 self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
                 self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+
+    def test_partial_training_failure_preserves_comparison_and_rng_proof(self):
+        for boundary in ("relay", "training"):
+            with self.subTest(boundary=boundary):
+                rc, calls = self.run_case(
+                    "v5e1-train", case=boundary + "-partial", allow="true"
+                )
+                self.assertEqual(rc, 7)
+                self.assertIn("stop test-endpoint", calls)
+                records = self.comparison_records()
+                self.assertEqual([x["phase"] for x in records], ["lora"])
+                self.assertEqual(records[0]["max_parameter_delta"], 0.25)
+                self.assertIs(records[0]["batch_parity"], False)
+                self.assertIn(
+                    "TINY_LFM3_RNG=tpu_serialized_replay_passed", self.last_output
+                )
+                self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
+                self.assertNotIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+
+    def test_training_rejects_all_partial_output_for_invalid_comparison_sets(self):
+        for boundary in ("relay", "training"):
+            for defect in (
+                "malformed",
+                "nonfinite",
+                "oversized",
+                "duplicate-phase",
+                "too-many",
+                "missing-proof",
+                "numeric-rng",
+                "numeric-adapter",
+                "numeric-batch",
+                "full-adapter",
+                "negative",
+                "oversized-number",
+                "boolean-number",
+                "unexpected-key",
+            ):
+                with self.subTest(boundary=boundary, defect=defect):
+                    rc, calls = self.run_case(
+                        "v5e1-train", case=boundary + "-" + defect, allow="true"
+                    )
+                    self.assertNotEqual(rc, 0)
+                    self.assertIn("stop test-endpoint", calls)
+                    self.assertEqual(self.comparison_records(), [])
+                    self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
+                    self.assertNotIn(
+                        "TPU_PROBE_STAGE=training_passed", self.last_output
+                    )
+
+    def test_training_success_requires_consistent_complete_proof_and_exit(self):
+        for boundary in ("relay", "training"):
+            defects = [
+                ("no-comparison", 0),
+                ("one-comparison", 1),
+                ("contradiction-batch", 2),
+                ("contradiction-loss", 2),
+                ("contradiction-resumed", 2),
+                ("contradiction-parameter", 2),
+                ("contradiction-loss-delta", 2),
+                ("forged-failure", 2),
+                ("forged-signal", 2),
+            ]
+            if boundary == "training":
+                defects += [
+                    (f"child-exit-{kind}", 2)
+                    for kind in ("nonzero", "missing", "duplicate")
+                ]
+            for defect, expected in defects:
+                with self.subTest(boundary=boundary, defect=defect):
+                    rc, calls = self.run_case(
+                        "v5e1-train", case=boundary + "-" + defect, allow="true"
+                    )
+                    self.assertNotEqual(rc, 0)
+                    self.assertIn("stop test-endpoint", calls)
+                    self.assertEqual(len(self.comparison_records()), expected)
+                    self.assertNotIn("TINY_LFM3_RECEIPT ", self.last_output)
+                    self.assertNotIn(
+                        "TPU_PROBE_STAGE=training_passed", self.last_output
+                    )
 
     def test_training_failure_reports_only_safe_diagnostics(self):
         rc, calls = self.run_case("v5e1-train", case="training-error", allow="true")
@@ -855,6 +1026,9 @@ class ProtectedCommandTests(unittest.TestCase):
         )
         self.assertIn("TINY_LFM3_RECEIPT ", self.last_output)
         self.assertIn("TPU_PROBE_STAGE=training_passed", self.last_output)
+        self.assertEqual(
+            [x["phase"] for x in self.comparison_records()], ["lora", "full"]
+        )
 
     def test_training_mode_rejects_smoke_only_and_still_releases(self):
         rc, calls = self.run_case(

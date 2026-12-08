@@ -14,9 +14,11 @@ MODEL = "optimum-intel-internal-testing/tiny-random-lfm3"
 REVISION = "ee037c801258b00ba28d9af237839e33443137f9"
 DATA_SHA = "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca"
 PREFIX = "TINY_LFM3_RECEIPT "
+COMPARISON = "TINY_LFM3_COMPARISON "
+PROTOCOL = "serialized_rng_v1"
 
 
-def validate_receipt(r, device):
+def validate_receipt(r, device, diagnostic_lines=None):
     """Accept only fixed public metadata, bounded finite numbers and success flags."""
     assert set(r) == {
         "model_revision",
@@ -25,7 +27,9 @@ def validate_receipt(r, device):
         "dtype",
         "lora",
         "full",
+        "protocol",
     }
+    assert r["protocol"] == PROTOCOL
     assert (r["model_revision"], r["data_sha256"], r["device"], r["dtype"]) == (
         REVISION,
         DATA_SHA,
@@ -47,6 +51,9 @@ def validate_receipt(r, device):
             "weight_updates",
             "resume_weight_updates",
             "resume_max_abs_delta",
+            "device_rng_restored",
+            "adapter_restored",
+            "batch_parity",
         }
         assert type(v["steps"]) is int and v["steps"] == 5
         assert type(v["resume_start"]) is int and v["resume_start"] == 3
@@ -58,17 +65,111 @@ def validate_receipt(r, device):
             "scheduler_restored",
             "weight_updates",
             "resume_weight_updates",
+            "device_rng_restored",
+            "batch_parity",
         ):
             assert v[key] is True
+        assert v["adapter_restored"] is (True if name == "lora" else None)
         for key in ("losses", "resumed_losses"):
-            assert isinstance(v[key], list) and len(v[key]) == 5
+            assert isinstance(v[key], list) and len(v[key]) == (
+                5 if key == "losses" else 2
+            )
             assert all(
                 type(x) in (int, float) and math.isfinite(x) and 0 <= x <= 1e6
                 for x in v[key]
             )
         x = v["resume_max_abs_delta"]
         assert type(x) in (int, float) and math.isfinite(x) and 0 <= x <= 1e6
+    if diagnostic_lines is not None:
+        records = [
+            json.loads(s[len(COMPARISON) :]) for s in comparisons(diagnostic_lines)
+        ]
+        assert {v["phase"] for v in records} == {"lora", "full"}
+        for v in records:
+            phase = r[v["phase"]]
+            assert v["batch_parity"] is True
+            assert v["losses"] == phase["losses"][3:]
+            assert v["resumed_losses"] == phase["resumed_losses"]
+            assert v["max_parameter_delta"] == phase["resume_max_abs_delta"]
+            assert v["max_loss_delta"] == max(
+                abs(a - b) for a, b in zip(v["losses"], v["resumed_losses"])
+            )
     return r
+
+
+def comparisons(lines):
+    """Validate the complete bounded diagnostic set before releasing any record."""
+    assert len(lines) <= 2
+    result, seen = [], set()
+    for line in lines:
+        assert line.startswith(COMPARISON) and len(line) <= 4096
+        v = json.loads(line[len(COMPARISON) :])
+        assert set(v) == {
+            "protocol",
+            "phase",
+            "device",
+            "losses",
+            "resumed_losses",
+            "max_parameter_delta",
+            "max_loss_delta",
+            "batch_parity",
+            "device_rng_restored",
+            "adapter_restored",
+        }
+        assert v["protocol"] == PROTOCOL and v["device"] == "tpu"
+        assert v["phase"] in ("lora", "full") and v["phase"] not in seen
+        seen.add(v["phase"])
+        assert type(v["batch_parity"]) is bool and v["device_rng_restored"] is True
+        assert v["adapter_restored"] is (True if v["phase"] == "lora" else None)
+        for key in ("losses", "resumed_losses"):
+            assert isinstance(v[key], list) and len(v[key]) == 2
+        assert all(
+            type(x) in (int, float) and math.isfinite(x) and 0 <= x <= 1e6
+            for x in v["losses"]
+            + v["resumed_losses"]
+            + [v["max_parameter_delta"], v["max_loss_delta"]]
+        )
+        result.append(COMPARISON + json.dumps(v, sort_keys=True, allow_nan=False))
+    return result
+
+
+def check_rng(torch, rng, device, work):
+    """Exercise serialized device state independently of the Trainer checkpoint."""
+    entry, cpu_entry = rng.get_rng_state(), torch.get_rng_state()
+    path = work / "rng-probe.pt"
+
+    def draw():
+        uniform = torch.rand(256, device=device)
+        dropout = torch.nn.functional.dropout(torch.ones(256, device=device), p=0.05)
+        assert uniform.device.type == dropout.device.type == device
+        return uniform.cpu(), dropout.cpu()
+
+    try:
+        rng.manual_seed(42)
+        torch.rand(17, device=device).cpu()  # Check restoration after consumption.
+        saved = rng.get_rng_state()
+        assert (
+            saved.device.type == "cpu" and saved.dtype == torch.uint8 and saved.numel()
+        )
+        torch.save(saved, path)
+        saved = torch.load(path, map_location="cpu", weights_only=True)
+        expected = draw()
+        advanced = rng.get_rng_state()
+        without_restore = draw()
+        assert not torch.equal(expected[0], without_restore[0])
+        assert not torch.equal(saved, advanced)
+        rng.set_rng_state(saved)
+        assert torch.equal(rng.get_rng_state(), saved)
+        replay = draw()
+        assert all(torch.equal(a, b) for a, b in zip(expected, replay))
+        assert torch.equal(rng.get_rng_state(), advanced)
+        if device == "tpu":
+            assert torch.equal(torch.get_rng_state(), cpu_entry)
+        print(f"TINY_LFM3_RNG={device}_serialized_replay_passed", flush=True)
+    finally:
+        rng.set_rng_state(entry)
+        torch.set_rng_state(cpu_entry)
+        path.unlink(missing_ok=True)
 
 
 def stage(name):
@@ -172,7 +273,8 @@ def run_control(device, work):
     import torch
     from datasets import load_dataset
     from huggingface_hub import snapshot_download
-    from peft import PeftModel
+    from peft import PeftModel, get_peft_model_state_dict
+    from safetensors.torch import load_file
     from transformers import AutoModelForCausalLM, TrainerCallback, set_seed
     from trl import SFTTrainer, get_peft_config, get_quantization_config
     from trl.scripts.sft import make_parser
@@ -182,6 +284,35 @@ def run_control(device, work):
     if device == "tpu":
         assert torch.accelerator.current_accelerator().type == "tpu"
         assert torch.accelerator.device_count() == 1
+    rng = torch if device == "cpu" else torch.get_device_module(device)
+    check_rng(torch, rng, device, work)
+
+    class CheckpointTrainer(SFTTrainer):
+        def _save_rng_state(self, output_dir):
+            super()._save_rng_state(output_dir)
+            torch.save(rng.get_rng_state(), Path(output_dir) / "device_rng.pt")
+
+        def _load_rng_state(self, checkpoint):
+            super()._load_rng_state(checkpoint)
+            saved = torch.load(
+                Path(checkpoint) / "device_rng.pt",
+                map_location="cpu",
+                weights_only=True,
+            )
+            rng.set_rng_state(saved)
+            assert torch.equal(rng.get_rng_state(), saved)
+            self.device_rng_restored = True
+
+        def training_step(self, model, inputs, num_items_in_batch=None):
+            batch = hashlib.sha256()
+            for key, value in sorted(inputs.items()):
+                value = value.detach().cpu().contiguous()
+                batch.update(str((key, str(value.dtype), tuple(value.shape))).encode())
+                batch.update(value.view(torch.uint8).numpy().tobytes())
+            self.batch_hashes.append(batch.hexdigest())
+            loss = super().training_step(model, inputs, num_items_in_batch)
+            self.executed_losses.append(loss.detach().float().cpu().item())
+            return loss
 
     model_dir = work / "model"
     stage("model_download")
@@ -212,12 +343,31 @@ def run_control(device, work):
             self.grad_checks = 0
             self.optimizer_restored = False
             self.scheduler_restored = False
+            self.adapter_restored = None
 
         def on_train_begin(
-            self, args, state, control, optimizer=None, lr_scheduler=None, **kwargs
+            self,
+            args,
+            state,
+            control,
+            optimizer=None,
+            lr_scheduler=None,
+            model=None,
+            **kwargs,
         ):
             self.start = state.global_step
             if self.checkpoint is not None:
+                if self.phase.startswith("lora"):
+                    torch.testing.assert_close(
+                        get_peft_model_state_dict(model),
+                        load_file(
+                            self.checkpoint / "adapter_model.safetensors", device="cpu"
+                        ),
+                        rtol=0,
+                        atol=0,
+                        check_device=False,
+                    )
+                    self.adapter_restored = True
                 saved = torch.load(
                     self.checkpoint / "optimizer.pt",
                     map_location="cpu",
@@ -339,6 +489,8 @@ def run_control(device, work):
                 "8",
                 "--lora_alpha",
                 "16",
+                "--lora_dropout",
+                "0.05",
                 "--lora_target_modules",
                 "all-linear",
             ]
@@ -355,7 +507,7 @@ def run_control(device, work):
         checkpoint = work / name / "checkpoint-3"
         audit = Audit(phase, checkpoint if resume else None)
         stage(phase + "_init")
-        trainer = SFTTrainer(
+        trainer = CheckpointTrainer(
             model=model_args.model_name_or_path,
             args=args,
             train_dataset=dataset,
@@ -363,6 +515,8 @@ def run_control(device, work):
             peft_config=get_peft_config(model_args),
             callbacks=[audit],
         )
+        trainer.batch_hashes, trainer.executed_losses = [], []
+        trainer.device_rng_restored = False
         assert trainer.accelerator.device.type == device
         assert trainer.accelerator.num_processes == 1
         if resume:
@@ -396,8 +550,11 @@ def run_control(device, work):
         )
         logged = [e for e in trainer.state.log_history if "loss" in e]
         assert [e["step"] for e in logged] == list(range(1, 6))
-        losses = [e["loss"] for e in logged]
+        losses = trainer.executed_losses
+        assert len(losses) == len(audit.steps)
         assert all(math.isfinite(x) for x in losses)
+        audit.batch_hashes = trainer.batch_hashes
+        audit.device_rng_restored = trainer.device_rng_restored
         stage(phase + "_save")
         trainer.save_model(str(out))
         return losses, audit
@@ -425,10 +582,14 @@ def run_control(device, work):
         return max((left[n] - right[n]).abs().max().item() for n in left)
 
     receipt = dict(
-        model_revision=REVISION, data_sha256=DATA_SHA, device=device, dtype="float32"
+        model_revision=REVISION,
+        data_sha256=DATA_SHA,
+        device=device,
+        dtype="float32",
+        protocol=PROTOCOL,
     )
     for name in ("lora", "full"):
-        losses, _ = train(name)
+        losses, fresh = train(name)
         resumed_losses, audit = train(name, resume=True)
         stage(name + "_reload")
         continuous = load_model(name, work / name)
@@ -444,11 +605,29 @@ def run_control(device, work):
             initial = parameters(load_model(name, model_dir))
             assert delta(initial, a) > 0
         stage(name + "_parity")
+        batch_parity = fresh.batch_hashes[3:] == audit.batch_hashes
+        comparison = dict(
+            protocol=PROTOCOL,
+            phase=name,
+            device=device,
+            losses=losses[3:],
+            resumed_losses=resumed_losses,
+            max_parameter_delta=delta(a, b),
+            max_loss_delta=max(abs(a - b) for a, b in zip(losses[3:], resumed_losses)),
+            batch_parity=batch_parity,
+            device_rng_restored=audit.device_rng_restored,
+            adapter_restored=audit.adapter_restored,
+        )
+        print(
+            COMPARISON + json.dumps(comparison, sort_keys=True, allow_nan=False),
+            flush=True,
+        )
+        assert batch_parity and audit.device_rng_restored
         # Compare resumed and uninterrupted paths on the same device/dtype.
         for n in a:
             torch.testing.assert_close(a[n], b[n], rtol=1e-4, atol=1e-6)
         torch.testing.assert_close(
-            torch.tensor(losses), torch.tensor(resumed_losses), rtol=1e-4, atol=1e-6
+            torch.tensor(losses[3:]), torch.tensor(resumed_losses), rtol=1e-4, atol=1e-6
         )
         stage(name + "_inference")
         with torch.no_grad():
@@ -470,6 +649,9 @@ def run_control(device, work):
             checkpoint_reload=True,
             optimizer_restored=audit.optimizer_restored,
             scheduler_restored=audit.scheduler_restored,
+            adapter_restored=audit.adapter_restored,
+            device_rng_restored=audit.device_rng_restored,
+            batch_parity=batch_parity,
             weight_updates=True,
             resume_weight_updates=True,
             resume_max_abs_delta=delta(a, b),
@@ -500,6 +682,7 @@ def relay_training(python, script, work):
         r"LocalEntryNotFoundError|EntryNotFoundError|OutOfMemoryError|SafetensorError|Other)"
         r"|TINY_LFM3_ERROR_CATEGORY=(unsupported_operation|device_mismatch|out_of_memory|"
         r"dependency_import|download_or_network|assertion|adapter_device_unsupported|other)"
+        r"|TINY_LFM3_RNG=tpu_serialized_replay_passed"
         r"|TINY_LFM3_LINE=[1-9][0-9]{0,3}"
     )
     print("TINY_LFM3_CHILD=launch_started", flush=True)
@@ -518,6 +701,7 @@ def relay_training(python, script, work):
     print("TINY_LFM3_CHILD=launched", flush=True)
     receipt = None
     receipt_count = 0
+    diagnostic_lines = []
     with child:
         # Relay progress as it arrives. Unrecognised child output is discarded.
         for raw in child.stdout:
@@ -538,10 +722,22 @@ def relay_training(python, script, work):
                         RecursionError,
                     ):
                         receipt = None
+            elif line.startswith(COMPARISON):
+                if len(diagnostic_lines) < 3:
+                    diagnostic_lines.append(line if len(line) <= 4096 else "invalid")
             elif safe_marker.fullmatch(line):
                 print(line, flush=True)
         rc = child.wait()
     print(f"TINY_LFM3_CHILD_EXIT={rc}", flush=True)
+    validated = None
+    try:
+        validated = comparisons(diagnostic_lines)
+        if not rc and receipt is not None:
+            validate_receipt(receipt, "tpu", validated)
+    except Exception:  # Any parse/schema failure invalidates the success evidence.
+        receipt = None
+    for line in validated or []:
+        print(line, flush=True)
     if rc:
         # POSIX signals are negative subprocess return codes. Preserve the
         # raw code above, and use conventional 128+signal as the CLI status.
@@ -554,23 +750,32 @@ def relay_training(python, script, work):
 
 if __name__ == "__main__":
     mode, path = sys.argv[1:]
-    if mode == "receipt":
+    if mode in ("receipt", "diagnostics"):
         try:
-            lines = [
-                s[len(PREFIX) :]
-                for s in Path(path).read_text().splitlines()
-                if s.startswith(PREFIX)
-            ]
-            assert len(lines) == 1
-            print(
-                PREFIX
-                + json.dumps(
-                    validate_receipt(json.loads(lines[0]), "tpu"),
-                    sort_keys=True,
-                    allow_nan=False,
-                )
+            output = Path(path).read_text().splitlines()
+            diagnostic_lines = comparisons(
+                [s for s in output if s.startswith(COMPARISON)]
             )
-        except (AssertionError, ValueError, TypeError, KeyError, OSError):
+            if mode == "diagnostics":
+                for line in diagnostic_lines:
+                    print(line)
+            else:
+                lines = [s for s in output if s.startswith(PREFIX)]
+                assert len(lines) == 1 and len(lines[0]) <= 4096
+                assert [s for s in output if s.startswith("TINY_LFM3_CHILD_EXIT=")] == [
+                    "TINY_LFM3_CHILD_EXIT=0"
+                ]
+                print(
+                    PREFIX
+                    + json.dumps(
+                        validate_receipt(
+                            json.loads(lines[0][len(PREFIX) :]), "tpu", diagnostic_lines
+                        ),
+                        sort_keys=True,
+                        allow_nan=False,
+                    )
+                )
+        except Exception:  # Never publish unvalidated log content or exception text.
             raise SystemExit(
                 "Invalid or missing tiny LFM3 receipt; no raw output published."
             ) from None
