@@ -1,8 +1,10 @@
 # Human-review upstream contributions — concise publication candidates
 
-Updated 8 December 2026 (Australia/Brisbane). **DRAFTS — not submitted.**
-Human publication only, consistent with [AGENTS.md](AGENTS.md). No actual upstream
-issue, Discussion or PR opened. The initial Colab infrastructure is operational
+Updated 8 December 2026 (Australia/Brisbane). **Mixed publication state.**
+Liquid issue [#64](https://github.com/Liquid4All/liquid-finetune/issues/64) was
+published on explicit owner instruction, with AI-assistance disclosure. Colab
+Discussion remains a draft; no upstream PR opened. The one-off issue submission
+does not alter the standing publication rule in [AGENTS.md](AGENTS.md). The initial Colab infrastructure is operational
 in this fork, not a released CLI feature or qualified native Liquid TPU backend.
 Read the short proposed posts separately from the evidence and reviewer notes
 below. Recheck duplicate Discussions and policy immediately before publication.
@@ -49,9 +51,13 @@ publishing private response metadata.
 I would be happy to adapt the example to the maintained CLI and retire the
 temporary client, not maintain a competing lifecycle implementation.
 
-## B. Liquid Finetune issue — proposed post
+## B. Liquid Finetune issue — published
 
-Destination: https://github.com/Liquid4All/liquid-finetune/issues/new
+Published: [Liquid #64](https://github.com/Liquid4All/liquid-finetune/issues/64)
+(8 December 2026; maintainer scope response pending). The body below was posted
+with an additional disclosure: *Drafting and experimental tooling were
+AI-assisted; the linked evidence distinguishes native probes from qualified
+Liquid execution.*
 
 **Title:** Proposal: optional native single-chip TorchTPU support for text SFT and LoRA
 
@@ -104,7 +110,7 @@ only one boundary.
 Provisional PR body (complete the fields from the actual candidate, not
 from prior generic smoke tests):
 
-- **Related issue:** maintainer-agreed issue URL; not yet opened.
+- **Related issue:** [Liquid #64](https://github.com/Liquid4All/liquid-finetune/issues/64); maintainer agreement still pending.
 - **Problem:** smallest native Liquid reproducer at exact receiving SHA;
   observed error or numerical discrepancy; owning module and dependency.
 - **Change:** reuse existing runtime/trainer and supported dependency
@@ -136,13 +142,14 @@ an application-code PR.
 ## D. Independent Colab optional workflow — repository-standards
 
 The Colab recipe and optional workflow belong outside Liquid's upstream
-patch. [Repository-standards PR #389](https://github.com/edithatogo/repository-standards/pull/389) is a separate draft
-F04 increment: opt-in manual credential-free replay of the pinned existing
+patch. [Repository-standards PR #389](https://github.com/edithatogo/repository-standards/pull/389) is a separately merged
+F04 increment (receiving main `7c1d806b338d5b0e5dab5b4a1c06e6bf36471c51`): opt-in manual credential-free replay of the pinned existing
 qualification tests. It adds no active cloud credentials or runtime
 allocation, and modifies no existing CI. It references F04, standards
-#19/#21/#371 and the current fork evidence. Hosted PR validation and
-separate deliberate manual replay are still required; do not call this a
-portable live workflow. Live portability remains held until the maintained
+#19/#21/#371 and the current fork evidence. Exact-head PR validation and receiving security/privacy and reconciliation
+runs succeeded. Separate deliberate manual replay is still required; do not
+call this a portable live workflow. The pre-existing PR-target observer
+startup failures remain distinct from the successful receiving run. Live portability remains held until the maintained
 interface, dependency hashes, protected environment, explicit expenditure
 scope, recovery and consumer qualification are reviewed. Existing fork
 campaign remains untouched.
@@ -184,8 +191,8 @@ prerequisite to accepting a minimal qualified Liquid patch.
 Receiving upstream Liquid main observed `f773cb715c34320d587f6c456ec0c031330c87c4`; open
 #62 head `7af946c6b12cb30923d21f075094611da6b3010e`, #63 head
 `325c006e4ec09723d4506abf97595f982d6efb1b`. PEFT #4243 observed
-closed/unmerged (author-specific triage approval and reopening request, 8 December), head `e14760dba327f56d094e6404e8381fd1b67f01f1`. Earlier targeted author/issue/PR
-searches found no matching author submission. Public Discussion review
+closed/unmerged (author-specific triage approval and reopening request, 8 December), head `e14760dba327f56d094e6404e8381fd1b67f01f1`. Before the one-off submission of Liquid #64, targeted author/TPU issue/PR
+searches returned zero matches. Public Discussion review
 found #141 and #309 but is not exhaustive; recheck in signed-in UI.
 No maintainer consent or release of an open fix inferred.
 
@@ -230,8 +237,9 @@ suite. The recipe is not a supported released CLI feature.
   evidence, redaction/licences, relevant security findings, final scope,
   title, body, destination and base/head. Disclose AI-assisted drafting
   and code/test assistance accurately as required; human author reviews
-  and takes responsibility before sending. No upstream posts, issue or
-  PR created by agent. No publication approval inferred.
+  and takes responsibility before sending. Only Liquid #64 was submitted
+  on explicit owner instruction with disclosure; no broader publication
+  approval inferred. No Colab Discussion or upstream PR submitted.
 - No secret material, account balances, private identifiers or raw logs;
   no copied untrusted PR code or new permissions.
 
