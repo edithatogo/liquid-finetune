@@ -547,23 +547,23 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "28338fc4e287f3d1d461dde76a3d347d0d5ae51f",
+    "qualification_head_sha": "eef8bc4c90a0596bc71f0647d0cda85fff43766c",
     "request_mode": "auth",
     "latest_failed_attempt_id": "47915635693:1",
-    "read_only_inventory_attempt_id": "47916031454:1",
+    "read_only_inventory_attempt_id": "48027096648:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "verified_point_in_time",
     "native_peft_staging_result": "not_reached",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-07T20:51:28.3553518Z",
+    "inventory_observed_at_utc": "2026-12-08T09:14:05.0153427Z",
     "latest_cpu_attempt_id": "47845704741:1",
     "latest_failed_native_attempt_id": "47792930251:1",
     "qualified_source_sha": "43b8ae016f57a61779b6a6916c8625f49efa9f3c",
-    "cpu_source_reuse_preflight_attempt_id": "47809802980:1",
+    "cpu_source_reuse_preflight_attempt_id": "48026833918:1",
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "No further GPU availability sampling in this session. After explicit coordination/transfer, prioritize native V5E1 checkpoint resume with existing pinned PEFT CPU staging and exact matched FP32 control. Native RNG direct restoration and stochastic resume remain separate gates. GPU T4 smoke already passed; V6E1 remains unqualified. No speculative dependency change or hardware retry.",
+    "next_experiment": "Unchanged matched FP32 native checkpoint control at exact qualified source; implicit LoRA dropout 0.05 is retained and must be distinguished from direct native RNG restoration.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -574,7 +574,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Velma retains campaign ownership; no new allocation, request-file change, cleanup or qualification-source write by this session. No queued/pending/running workflows observed at inspection; this does not release ownership. V6E1 historical release unverified despite later empty inventories.",
+    "hardware_execution_hold": "Fresh public workflow source/account/inventory checks passed; existing bounded experiment controls still apply, with no automatic hardware retries.",
     "public_api_capability_attempt_id": "47801903384:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -850,15 +850,10 @@
       }
     },
     "latest_public_auth": {
-      "attempt_id": "47916031454:1",
+      "attempt_id": "48027096648:1",
       "public_inventory_status": "empty",
       "eligibility": {
-        "v5e1": "eligible",
-        "v6e1": "eligible",
-        "t4": "eligible",
-        "a100": "eligible",
-        "l4": "eligible",
-        "g4": "eligible"
+        "v5e1": "eligible"
       }
     },
     "new_smoke_authorization": {
@@ -13416,6 +13411,120 @@
           "marker": "Colab public inventory=empty"
         }
       ]
+    },
+    {
+      "attempt_id": "48026833918:1",
+      "run_id": 48026833918,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "c2ac941ca43d05dd022909b11a7c2a01c4dd4d23",
+      "checkout_sha": "c2ac941ca43d05dd022909b11a7c2a01c4dd4d23",
+      "run_created_at_utc": "2026-12-08T09:11:21Z",
+      "attempt_started_at_utc": "2026-12-08T09:11:21Z",
+      "attempt_updated_at_utc": "2026-12-08T09:12:13Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Verify unchanged source against existing successful CPU attempt",
+      "request_mode": "preflight",
+      "protocol": "request_cpu_evidence_v1",
+      "outcome": "exact_source_cpu_proof_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": null,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "orchestration_tests_passed": 45,
+        "public_lifecycle_tests_passed": 11,
+        "cpu_evidence_tests_passed": 8,
+        "cpu_source_proof": {
+          "run_id": 47845704741,
+          "run_attempt": 1,
+          "source_sha": "43b8ae016f57a61779b6a6916c8625f49efa9f3c"
+        }
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 48,
+          "colab": -1
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48026833918/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c2ac941ca43d05dd022909b11a7c2a01c4dd4d23",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48026833918/job/147341498982",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48026833918/job/147341992478"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "record_origin": "direct_public_GitHub_metadata_and_allowlisted_log_receipts"
+      },
+      "notes": "Source tree matches the successful trusted-push CPU source except request file. No native execution.",
+      "diagnostics": []
+    },
+    {
+      "attempt_id": "48027096648:1",
+      "run_id": 48027096648,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "eef8bc4c90a0596bc71f0647d0cda85fff43766c",
+      "checkout_sha": "eef8bc4c90a0596bc71f0647d0cda85fff43766c",
+      "run_created_at_utc": "2026-12-08T09:12:53Z",
+      "attempt_started_at_utc": "2026-12-08T09:12:53Z",
+      "attempt_updated_at_utc": "2026-12-08T09:14:09Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Fresh read-only account and inventory snapshot",
+      "request_mode": "auth",
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "public_inventory_status": "empty",
+        "v5e1_standard_eligibility": "eligible",
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "actual_billed_compute_units": null
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 48,
+          "colab": 22
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48027096648/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/eef8bc4c90a0596bc71f0647d0cda85fff43766c",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48027096648/job/147342388747",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48027096648/job/147342869896"
+        ],
+        "workflow_path": ".github/workflows/fork-colab-qualification.yml",
+        "record_origin": "direct_public_GitHub_metadata_and_allowlisted_log_receipts"
+      },
+      "notes": "Positive idle usage and empty public/legacy inventories at observation time; eligibility is not capacity or historical cleanup proof.",
+      "diagnostics": []
     }
   ],
   "local_observations": [
