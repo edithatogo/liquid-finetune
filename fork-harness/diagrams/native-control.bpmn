@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="urn:research-evidence:pipeline:v1">
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Start" />
+    <bpmn:task id="Inputs" name="Bind exact source, lock, tiny model and synthetic inputs" />
+    <bpmn:task id="CPU" name="Credential-free preflight and exact-source CPU proof" />
+    <bpmn:task id="Auth" name="Protected job: ADC, positive idle budget and empty inventory" />
+    <bpmn:task id="Allocate" name="One V5E1 request: 600s HTTP, zero retries, 15min wall" />
+    <bpmn:task id="NoAllocation" name="Stop before allocation, retain failed preflight or auth" />
+    <bpmn:task id="Device" name="Pinned remote setup, native device and backward assertions" />
+    <bpmn:task id="LoRA" name="TRL LoRA dropout 0.05: checkpoint 3, resume 4-5, reload and parity" />
+    <bpmn:task id="Full" name="Existing tiny full SFT control: matched resume and reload" />
+    <bpmn:task id="Receipt" name="Validate allowlisted numerical receipt, retain failure status" />
+    <bpmn:task id="Release" name="EXIT cleanup: stop only exact owned runtime, verify absence" />
+    <bpmn:task id="Fallback" name="Always-run cleanup: no-op if released, retry cleanup otherwise" />
+    <bpmn:task id="Released" name="Exact release verified, preserve training success or failure" />
+    <bpmn:task id="Held" name="Release unverified: hold further allocations and reconcile" />
+    <bpmn:task id="Ledger" name="Record attempt and safe receipts in existing experiments.json" />
+    <bpmn:endEvent id="Finish" name="Finish" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Inputs" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Inputs" targetRef="CPU" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Route_CPU" targetRef="Auth" name="preflight and CPU proof pass" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Route_CPU" targetRef="NoAllocation" name="preflight or CPU proof fails" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Route_Auth" targetRef="Allocate" name="protected checks pass" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Route_Auth" targetRef="NoAllocation" name="protected check fails" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Route_Allocate" targetRef="Device" name="remote session starts" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Route_Allocate" targetRef="Release" name="allocation or transport fails" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Route_Device" targetRef="LoRA" name="device and backward checks pass" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Route_Device" targetRef="Release" name="setup or device check fails" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Route_LoRA" targetRef="Full" name="LoRA assertions pass" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Route_LoRA" targetRef="Release" name="LoRA stage fails" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Route_Full" targetRef="Receipt" name="full control assertions pass" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Route_Full" targetRef="Release" name="full control stage fails" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Receipt" targetRef="Release" name="success or invalid receipt" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Release" targetRef="Fallback" name="existing always-run step" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Route_Fallback" targetRef="Released" name="release verified" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Route_Fallback" targetRef="Held" name="identity or release unverified" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Released" targetRef="Ledger" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Held" targetRef="Ledger" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="NoAllocation" targetRef="Ledger" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Ledger" targetRef="Finish" />
+    <bpmn:exclusiveGateway id="Route_Allocate" name="Outcome" gatewayDirection="Diverging" />
+    <bpmn:sequenceFlow id="Outcome_Allocate" sourceRef="Allocate" targetRef="Route_Allocate" />
+    <bpmn:exclusiveGateway id="Route_Auth" name="Outcome" gatewayDirection="Diverging" />
+    <bpmn:sequenceFlow id="Outcome_Auth" sourceRef="Auth" targetRef="Route_Auth" />
+    <bpmn:exclusiveGateway id="Route_CPU" name="Outcome" gatewayDirection="Diverging" />
+    <bpmn:sequenceFlow id="Outcome_CPU" sourceRef="CPU" targetRef="Route_CPU" />
+    <bpmn:exclusiveGateway id="Route_Device" name="Outcome" gatewayDirection="Diverging" />
+    <bpmn:sequenceFlow id="Outcome_Device" sourceRef="Device" targetRef="Route_Device" />
+    <bpmn:exclusiveGateway id="Route_Fallback" name="Outcome" gatewayDirection="Diverging" />
+    <bpmn:sequenceFlow id="Outcome_Fallback" sourceRef="Fallback" targetRef="Route_Fallback" />
+    <bpmn:exclusiveGateway id="Route_Full" name="Outcome" gatewayDirection="Diverging" />
+    <bpmn:sequenceFlow id="Outcome_Full" sourceRef="Full" targetRef="Route_Full" />
+    <bpmn:exclusiveGateway id="Route_LoRA" name="Outcome" gatewayDirection="Diverging" />
+    <bpmn:sequenceFlow id="Outcome_LoRA" sourceRef="LoRA" targetRef="Route_LoRA" />
+    <bpmn:textAnnotation id="NativeRNGNote">
+      <bpmn:text>UNQUALIFIED / SEPARATE: direct native RNG restoration and stochastic resume. Parameter/loss parity does not establish these. This TRL control is not Liquid launcher qualification.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="NativeRNGAssociation" sourceRef="Receipt" targetRef="NativeRNGNote" associationDirection="None" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="492" y="20" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Inputs" bpmnElement="Inputs">
+        <dc:Bounds x="390" y="90" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CPU" bpmnElement="CPU">
+        <dc:Bounds x="390" y="205" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Auth" bpmnElement="Auth">
+        <dc:Bounds x="390" y="320" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Allocate" bpmnElement="Allocate">
+        <dc:Bounds x="390" y="435" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_NoAllocation" bpmnElement="NoAllocation">
+        <dc:Bounds x="55" y="320" width="240" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Device" bpmnElement="Device">
+        <dc:Bounds x="390" y="550" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_LoRA" bpmnElement="LoRA">
+        <dc:Bounds x="390" y="665" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Full" bpmnElement="Full">
+        <dc:Bounds x="390" y="780" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Receipt" bpmnElement="Receipt">
+        <dc:Bounds x="390" y="895" width="240" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Release" bpmnElement="Release">
+        <dc:Bounds x="780" y="550" width="260" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Fallback" bpmnElement="Fallback">
+        <dc:Bounds x="780" y="695" width="260" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Released" bpmnElement="Released">
+        <dc:Bounds x="700" y="850" width="235" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Held" bpmnElement="Held">
+        <dc:Bounds x="980" y="850" width="235" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ledger" bpmnElement="Ledger">
+        <dc:Bounds x="680" y="1100" width="260" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Finish" bpmnElement="Finish">
+        <dc:Bounds x="792" y="1230" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="492" y="38.0" />
+        <di:waypoint x="561.0" y="38.0" />
+        <di:waypoint x="561.0" y="130.0" />
+        <di:waypoint x="630" y="130.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="510.0" y="170" />
+        <di:waypoint x="510.0" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="498.0" y="302.0" />
+        <di:waypoint x="564.0" y="302.0" />
+        <di:waypoint x="564.0" y="360.0" />
+        <di:waypoint x="630" y="360.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="498.0" y="302.0" />
+        <di:waypoint x="396.5" y="302.0" />
+        <di:waypoint x="396.5" y="365.0" />
+        <di:waypoint x="295" y="365.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="498.0" y="417.0" />
+        <di:waypoint x="564.0" y="417.0" />
+        <di:waypoint x="564.0" y="475.0" />
+        <di:waypoint x="630" y="475.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="498.0" y="417.0" />
+        <di:waypoint x="396.5" y="417.0" />
+        <di:waypoint x="396.5" y="365.0" />
+        <di:waypoint x="295" y="365.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="498.0" y="532.0" />
+        <di:waypoint x="564.0" y="532.0" />
+        <di:waypoint x="564.0" y="590.0" />
+        <di:waypoint x="630" y="590.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="522.0" y="532.0" />
+        <di:waypoint x="651.0" y="532.0" />
+        <di:waypoint x="651.0" y="590.0" />
+        <di:waypoint x="780" y="590.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9">
+        <di:waypoint x="498.0" y="647.0" />
+        <di:waypoint x="564.0" y="647.0" />
+        <di:waypoint x="564.0" y="705.0" />
+        <di:waypoint x="630" y="705.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="522.0" y="647.0" />
+        <di:waypoint x="651.0" y="647.0" />
+        <di:waypoint x="651.0" y="590.0" />
+        <di:waypoint x="780" y="590.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11">
+        <di:waypoint x="498.0" y="762.0" />
+        <di:waypoint x="564.0" y="762.0" />
+        <di:waypoint x="564.0" y="820.0" />
+        <di:waypoint x="630" y="820.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_12" bpmnElement="Flow_12">
+        <di:waypoint x="522.0" y="762.0" />
+        <di:waypoint x="651.0" y="762.0" />
+        <di:waypoint x="651.0" y="590.0" />
+        <di:waypoint x="780" y="590.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_13" bpmnElement="Flow_13">
+        <di:waypoint x="498.0" y="877.0" />
+        <di:waypoint x="564.0" y="877.0" />
+        <di:waypoint x="564.0" y="935.0" />
+        <di:waypoint x="630" y="935.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_14" bpmnElement="Flow_14">
+        <di:waypoint x="522.0" y="877.0" />
+        <di:waypoint x="651.0" y="877.0" />
+        <di:waypoint x="651.0" y="590.0" />
+        <di:waypoint x="780" y="590.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_15" bpmnElement="Flow_15">
+        <di:waypoint x="630" y="935.0" />
+        <di:waypoint x="705.0" y="935.0" />
+        <di:waypoint x="705.0" y="590.0" />
+        <di:waypoint x="780" y="590.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_16" bpmnElement="Flow_16">
+        <di:waypoint x="910.0" y="630" />
+        <di:waypoint x="910.0" y="695" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_17" bpmnElement="Flow_17">
+        <di:waypoint x="898.0" y="792.0" />
+        <di:waypoint x="916.5" y="792.0" />
+        <di:waypoint x="916.5" y="895.0" />
+        <di:waypoint x="935" y="895.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_18" bpmnElement="Flow_18">
+        <di:waypoint x="922.0" y="792.0" />
+        <di:waypoint x="951.0" y="792.0" />
+        <di:waypoint x="951.0" y="895.0" />
+        <di:waypoint x="980" y="895.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_19" bpmnElement="Flow_19">
+        <di:waypoint x="817.5" y="940" />
+        <di:waypoint x="810.0" y="1100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_20" bpmnElement="Flow_20">
+        <di:waypoint x="980" y="895.0" />
+        <di:waypoint x="960.0" y="895.0" />
+        <di:waypoint x="960.0" y="1140.0" />
+        <di:waypoint x="940" y="1140.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_21" bpmnElement="Flow_21">
+        <di:waypoint x="295" y="365.0" />
+        <di:waypoint x="487.5" y="365.0" />
+        <di:waypoint x="487.5" y="1140.0" />
+        <di:waypoint x="680" y="1140.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_22" bpmnElement="Flow_22">
+        <di:waypoint x="940" y="1140.0" />
+        <di:waypoint x="866.0" y="1140.0" />
+        <di:waypoint x="866.0" y="1248.0" />
+        <di:waypoint x="792" y="1248.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_NativeRNGNote" bpmnElement="NativeRNGNote">
+        <dc:Bounds x="390" y="1010" width="240" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Route_Allocate" bpmnElement="Route_Allocate" isMarkerVisible="true">
+        <dc:Bounds x="498.0" y="520" width="24" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Outcome_Allocate" bpmnElement="Outcome_Allocate">
+        <di:waypoint x="630" y="475.0" />
+        <di:waypoint x="564.0" y="475.0" />
+        <di:waypoint x="564.0" y="532.0" />
+        <di:waypoint x="498.0" y="532.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Route_Auth" bpmnElement="Route_Auth" isMarkerVisible="true">
+        <dc:Bounds x="498.0" y="405" width="24" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Outcome_Auth" bpmnElement="Outcome_Auth">
+        <di:waypoint x="630" y="360.0" />
+        <di:waypoint x="564.0" y="360.0" />
+        <di:waypoint x="564.0" y="417.0" />
+        <di:waypoint x="498.0" y="417.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Route_CPU" bpmnElement="Route_CPU" isMarkerVisible="true">
+        <dc:Bounds x="498.0" y="290" width="24" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Outcome_CPU" bpmnElement="Outcome_CPU">
+        <di:waypoint x="630" y="245.0" />
+        <di:waypoint x="564.0" y="245.0" />
+        <di:waypoint x="564.0" y="302.0" />
+        <di:waypoint x="498.0" y="302.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Route_Device" bpmnElement="Route_Device" isMarkerVisible="true">
+        <dc:Bounds x="498.0" y="635" width="24" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Outcome_Device" bpmnElement="Outcome_Device">
+        <di:waypoint x="630" y="590.0" />
+        <di:waypoint x="564.0" y="590.0" />
+        <di:waypoint x="564.0" y="647.0" />
+        <di:waypoint x="498.0" y="647.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Route_Fallback" bpmnElement="Route_Fallback" isMarkerVisible="true">
+        <dc:Bounds x="898.0" y="780" width="24" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Outcome_Fallback" bpmnElement="Outcome_Fallback">
+        <di:waypoint x="1040" y="735.0" />
+        <di:waypoint x="969.0" y="735.0" />
+        <di:waypoint x="969.0" y="792.0" />
+        <di:waypoint x="898.0" y="792.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Route_Full" bpmnElement="Route_Full" isMarkerVisible="true">
+        <dc:Bounds x="498.0" y="865" width="24" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Outcome_Full" bpmnElement="Outcome_Full">
+        <di:waypoint x="630" y="820.0" />
+        <di:waypoint x="564.0" y="820.0" />
+        <di:waypoint x="564.0" y="877.0" />
+        <di:waypoint x="498.0" y="877.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Route_LoRA" bpmnElement="Route_LoRA" isMarkerVisible="true">
+        <dc:Bounds x="498.0" y="750" width="24" height="24" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Outcome_LoRA" bpmnElement="Outcome_LoRA">
+        <di:waypoint x="630" y="705.0" />
+        <di:waypoint x="564.0" y="705.0" />
+        <di:waypoint x="564.0" y="762.0" />
+        <di:waypoint x="498.0" y="762.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_NativeRNGAssociation" bpmnElement="NativeRNGAssociation">
+        <di:waypoint x="510" y="975" />
+        <di:waypoint x="510" y="1010" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

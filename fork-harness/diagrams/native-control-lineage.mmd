@@ -1,0 +1,65 @@
+erDiagram
+    PROTOCOL ||--o{ ATTEMPT : protocol
+    PROTOCOL ||--o{ LOCAL_OBSERVATION : protocol
+    SOURCE_REVISION ||--o{ ATTEMPT : workflow_head_sha
+    SOURCE_REVISION ||--o{ LOCAL_OBSERVATION : source_sha
+    WORKFLOW_RUN ||--|{ ATTEMPT : run_id
+    ATTEMPT ||--o| NUMERICAL_RECEIPT : metrics
+    ATTEMPT ||--o| RESOURCE_RECEIPT : allocation
+    ATTEMPT ||--o{ EVIDENCE_REFERENCE : evidence
+    LOCAL_OBSERVATION ||--o| NUMERICAL_RECEIPT : observations
+    LOCAL_OBSERVATION ||--o{ EVIDENCE_REFERENCE : evidence
+    PROTOCOL }o--o{ INPUT_REVISION : binds
+    PROTOCOL ||--o{ DIAGRAM_SOURCE : documents
+    PROTOCOL {
+        string protocol_id PK
+    }
+    SOURCE_REVISION {
+        string commit_sha PK
+    }
+    WORKFLOW_RUN {
+        integer run_id PK
+    }
+    ATTEMPT {
+        string attempt_id PK "run_id:run_attempt"
+        integer run_id FK
+        integer run_attempt
+        string workflow_head_sha FK
+        string protocol FK
+        string status
+        string conclusion
+        string outcome
+    }
+    LOCAL_OBSERVATION {
+        string observation_id PK
+        string definition_id
+        string execution_status
+        string observed_at
+        string workflow_run_id "absent for local CPU work"
+    }
+    INPUT_REVISION {
+        string revision
+        string sha256
+        string role
+    }
+    NUMERICAL_RECEIPT {
+        string device
+        string dtype
+        int[] resumed_steps
+        float resume_max_abs_delta
+    }
+    RESOURCE_RECEIPT {
+        boolean request_sent
+        string release_status
+        float compute_units "nullable, not inferred billing"
+    }
+    EVIDENCE_REFERENCE {
+        string run_url
+        string commit_url
+        string record_origin
+    }
+    DIAGRAM_SOURCE {
+        string source_revision
+        string content_sha256
+        string format
+    }

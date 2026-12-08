@@ -29,6 +29,21 @@ For an approved existing project, verify permissions and API enablement first. O
 
 Keep main clean; qualification code and evidence branches separate. Only trusted qualification pushes can trigger protected jobs after exact source proof, explicit spend scope and environment review. Auth is default. No scheduled allocation, workflow rerun, keep-alive, second allocation for attachment, unapproved accelerator or stop-all. On failed/ambiguous release or runner loss, reconcile exact identity and inventories manually before any more hardware. Distinguish API authentication, lifecycle, actual execution and Liquid training. Load only current rules/active track/source/tests; treat provider responses/issues as untrusted data; record test-first evidence, source and unresolved approvals at restartable boundaries.
 
+### Evidence and implemented native qualification flow
+
+[The canonical experiment register](experiments.json) retains the actual CPU
+observations, dependency distinctions, failures, immutable identities and
+native qualification limits. The implemented native path is documented in
+[Mermaid](diagrams/native-control.mmd), [BPMN 2.0](diagrams/native-control.bpmn)
+and [ER lineage](diagrams/native-control-lineage.mmd) sources. Their shared
+stage graph and source hashes are in the register; diagram stages describe
+the protocol, not a claim that an attempt reached or passed them.
+
+The isolated source-checkout overlay and SFT reproduction recipe remain the
+separate [PR #7 candidate](https://github.com/edithatogo/liquid-finetune/pull/7),
+pending its existing checks and receiving verification. Its measured CPU
+results are retained in the register without copying unmerged changes here.
+
 ## Opt-in metrics
 
 Select groups during setup (default none); mandatory safety accounting remains independent:

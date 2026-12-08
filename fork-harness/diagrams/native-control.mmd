@@ -1,0 +1,40 @@
+flowchart TD
+    %% Existing implementation at 28338fc4; descriptive protocol, not run status.
+    Inputs["Bind exact source, lock, tiny model and synthetic inputs"]
+    CPU["Credential-free preflight and exact-source CPU proof"]
+    Auth["Protected job: ADC, positive idle budget and empty inventory"]
+    Allocate["One V5E1 request: 600s HTTP, zero retries, 15min wall"]
+    Device["Pinned remote setup, native device and backward assertions"]
+    LoRA["TRL LoRA dropout 0.05: checkpoint 3, resume 4-5, reload and parity"]
+    Full["Existing tiny full SFT control: matched resume and reload"]
+    Receipt["Validate allowlisted numerical receipt, retain failure status"]
+    Release["EXIT cleanup: stop only exact owned runtime, verify absence"]
+    Fallback["Always-run cleanup: no-op if released, retry cleanup otherwise"]
+    Released["Exact release verified, preserve training success or failure"]
+    Held["Release unverified: hold further allocations and reconcile"]
+    NoAllocation["Stop before allocation, retain failed preflight or auth"]
+    Ledger["Record attempt and safe receipts in existing experiments.json"]
+    Inputs --> CPU
+    CPU -->|"preflight and CPU proof pass"| Auth
+    CPU -->|"preflight or CPU proof fails"| NoAllocation
+    Auth -->|"protected checks pass"| Allocate
+    Auth -->|"protected check fails"| NoAllocation
+    Allocate -->|"remote session starts"| Device
+    Allocate -->|"allocation or transport fails"| Release
+    Device -->|"device and backward checks pass"| LoRA
+    Device -->|"setup or device check fails"| Release
+    LoRA -->|"LoRA assertions pass"| Full
+    LoRA -->|"LoRA stage fails"| Release
+    Full -->|"full control assertions pass"| Receipt
+    Full -->|"full control stage fails"| Release
+    Receipt -->|"success or invalid receipt"| Release
+    Release -->|"existing always-run step"| Fallback
+    Fallback -->|"release verified"| Released
+    Fallback -->|"identity or release unverified"| Held
+    Released --> Ledger
+    Held --> Ledger
+    NoAllocation --> Ledger
+    NativeRNG["UNQUALIFIED / separate: native RNG restoration and stochastic resume"]
+    LiquidLauncher["Separate qualification: actual Liquid launcher and trainer"]
+    Receipt -. "not established by parameter/loss parity" .-> NativeRNG
+    Receipt -. "control uses TRL SFTTrainer" .-> LiquidLauncher
