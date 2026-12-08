@@ -42,7 +42,7 @@ jobs:
       - name: Scan fork harness and reachable history
         env:
           UV_NO_CONFIG: '1'
-        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@32e2544bd6097713662168dd97ba19c784e5bde0
         with:
           mode: full
           profile: repository
