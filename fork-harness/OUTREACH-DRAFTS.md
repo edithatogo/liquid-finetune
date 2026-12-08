@@ -48,6 +48,12 @@ improvement could expose terminal structured ErrorInfo reasons without
 publishing private response metadata.
 
 [Pinned runbook and reproducer](https://github.com/edithatogo/liquid-finetune/blob/43b8ae016f57a61779b6a6916c8625f49efa9f3c/fork-qualification/README.md).
+A separate [optional credential-free preflight](https://github.com/edithatogo/repository-standards/pull/389)
+is now merged in our standards repository. It reuses the pinned contract
+checks; it is disabled by default and has not been independently replayed.
+It is not a claim of portable live Colab execution. The goal is a supported,
+bounded lifecycle with reliable ownership and teardown, not guaranteed capacity.
+
 I would be happy to adapt the example to the maintained CLI and retire the
 temporary client, not maintain a competing lifecycle implementation.
 

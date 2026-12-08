@@ -1,6 +1,6 @@
 # TPU qualification and contribution map (2026-12-07)
 
-Status: active fork-only qualification under the owner's 2026-12-07 continuation request. Native checkpoint resumption remains unqualified; the owner has granted standing cost authorization for necessary bounded v5e1-train experiments within the existing FP32 protocol, subject to all existing technical and protected-environment gates. No upstream publication is authorized. Use Ponytail ultra and Ponytail review; reuse the existing runtime architecture.
+Status: active fork-only qualification; Colab infrastructure implemented for the demonstrated scope, native checkpoint resumption and Liquid training remain unqualified. See the 8 December closeout and handover below. Liquid issue #64 was published on one-off owner instruction; no additional upstream publication is authorized by this plan. Prior bounded v5e1-train cost authorization remains subject to all technical/protected gates and existing campaign ownership. Reuse the existing runtime architecture.
 
 
 ## Current track state
@@ -10,7 +10,7 @@ Status: active fork-only qualification under the owner's 2026-12-07 continuation
 | TPU-00 — native control | Device/backward/release and fresh tiny LoRA evidenced; CPU LoRA/full resume exact | Owner-authorized native PEFT staging, resumed updates, full SFT and reload; native RNG remains distinct and unqualified |
 | TPU-01 — TPU profile | Existing native-control lock qualified; no complete Liquid TPU profile | Attempt unchanged Liquid on approved TPU before choosing minimum isolated profile changes |
 | TPU-02/03 — Liquid runtime and SFT | Reuse #62/#63 baseline; no new core code | Actual native Liquid execution and a minimal reproduced residual defect |
-| TPU-04 — Colab/Actions | Protected integration, exact-source CPU reuse, public V5E1 create/delete and same-runtime CPU execution passed; T4 refused before allocation | Independent device qualification after explicit renewed scope; read-only evidence and offline checks first |
+| TPU-04 — Colab/Actions | Implemented; hosted CPU/T4 computation and release passed; standards #389 merged and receiving checks passed; public V5E1 lifecycle-only, V6E1 timeout | No further infrastructure experiments by default; optional central manual replay, upstream Discussion and native training are separate. Preserve campaign ownership and existing controls |
 | TPU-05 — healthcare experiments | Existing research purpose retained | Native single-chip mechanics, model/data rights and evaluation contracts before research training |
 | Later | BF16, full-sized pretrained 1.7B and distributed/rollout work not qualified | Separate protocols, memory review and approvals after the single-chip FP32 gate |
 
@@ -567,3 +567,48 @@ Exact receiving base 9b80e2111a3f47f797e981aa052afd355625fdfa, auth; allowlist f
 - On explicit owner instruction, published [Liquid issue #64](https://github.com/Liquid4All/liquid-finetune/issues/64) using the reviewed outreach text plus an accurate AI-assistance disclosure. Verified open, no comments at readback. This is a one-off owner-directed submission, not a change to standing human-only publication controls or authorization for any automatic upstream activity.
 - Colab CLI CONTRIBUTING still directs external contributions to Discussions rather than PRs. The connected GitHub action set cannot create a Discussion; retained exact draft A for human posting. No external Discussion claimed. Prior duplicate review remains incomplete for Discussions.
 - Liquid receiving main remains `f773cb715c34320d587f6c456ec0c031330c87c4`, #62 and #63 open/unmerged, PEFT #4243 closed/unmerged. No contrib candidate branch or qualified residual Liquid runtime defect patch. Do not submit an empty, fork-harness, infrastructure or upstream-other-author patch as a TPU PR. Need maintainer scope/base guidance on #64 and native checkpoint/RNG/SFT qualification as applicable before exact-head minimal code/test submission. No allocation, request-file edit, qualification-branch change, dependency fork, or changes to upstream-aligned main.
+
+
+## TPU-04 closeout and native LFM handover — 2026-12-08
+
+This is the current execution order, not new authorization. Earlier observations remain historical. See [Colab Actions tracker / ready-to-file issue](COLAB-ACTIONS-TRACKER.md) for all five merged PRs, run receipts, standards #389, dependency and upstream references. Issue creation attempted on the fork; GitHub returned HTTP 410 because Issues is disabled. No repository settings changed. File once enabled; don't create duplicate issue or ledger. Discussion A updated with central merge and actual replay limitation; still unpublished. [Liquid #64](https://github.com/Liquid4All/liquid-finetune/issues/64) remains open, no comments at readback.
+
+### Reconciliation and continuously enforced convergence gate
+
+- Current observed upstream/fork main `f773cb715c34320d587f6c456ec0c031330c87c4`; upstream #62 open `7af946c6b12cb30923d21f075094611da6b3010e`, #63 open `325c006e4ec09723d4506abf97595f982d6efb1b`. Experimental reuse baseline `64db0c24160b417c47f4bdf2e74b4f6ced856c5e`; qualification head `28338fc4e287f3d1d461dde76a3d347d0d5ae51f`; request auth; no open fork PR or contrib branch. Fresh recheck required before acting.
+- Existing Liquid TPU upstream watch reactivated hourly, change-only, 8 December 2026. Use fork-harness/AGENTS.md and PLAN.md, exact upstream and fork refs, branches, open and closed PRs/issues/discussions, comments, release/pre-release versions, actual merged/replacement code, tests and locks for Liquid, Colab CLI, TorchTPU/libtpu, PyTorch, Accelerate, Transformers, TRL, PEFT, Safetensors, Ray and later optional optimization/rollout dependencies. Check before each implementation batch and review in addition to the hourly watch; retain provenance and update plan only if material. Classify reuse / qualify upstream fix / defer / remove / minimal measured residual patch. No duplicate watcher, autonomous code, dependency updates, allocations, settings or upstream publication; PLAN-only guarded edits.
+- Source review #62: `cli/main.py::_assert_local_cuda_available` (197ff, invoked 316ff), `distribution/plan.py::probe_runtime` (124ff, CUDA early return 152ff), `distribution/runtime.py::local_runtime` (115ff, CUDA/CPU), `distribution/local_trainer.py` (52ff accelerator reporting) are candidate seams. `training/sft.py` already passes resume_from_checkpoint (134ff, 279ff). Reproduce before changing; not an approved patch allowlist. PEFT #4243 closed/unmerged; #4242/Safetensors #988 open. Respect original contributor and existing fixes.
+- Keep exact native control lock: Python 3.12, torch 2.11.0+cpu, torchvision 0.26.0+cpu, torch-tpu 0.2.0, libtpu 0.0.54, accelerate 1.16.0, transformers 5.21.0, trl 1.9.0, peft 0.22.0, safetensors 0.8.0. CPU wheel is native extension host base, not execution fallback. These are existing pinned controls, not a complete Liquid TPU profile or instruction to ignore newer verified fixes.
+
+### Next implementation: qualify actual native LFM training
+
+| Gate | Required behavior and evidence |
+| --- | --- |
+| TPU-00a | Coordinate explicit campaign handover before hardware; verify current refs, auth-only empty inventories, positive idle budget, exact healthy CPU/source evidence and protected approval. Reuse existing bounded v5e1-train script, FP32 tiny random LFM3/six synthetic rows, seed 42, 64 tokens, batch 1, AdamW, SDPA, LoRA rank 8/alpha 16. Fresh five-step run and same schedule checkpoint at step 3; restore model/optimizer/scheduler, steps 4–5, finite gradients on actual TPU, changed weights, reload/inference, within-device resumed vs uninterrupted parity rtol 1e-4/atol 1e-6 and exact release. Full tiny SFT separately marked. CPU adapter staging only file I/O, not TPU qualification yet. Record partial results/failure boundary; do not retry or expand on capacity refusal. |
+| TPU-00b | Native device RNG get/set and repeated random draw in a fresh process, independent of CPU/Python/NumPy/data sampler; test stochastic nonzero-dropout resume vs uninterrupted with negative control for missing restore. Isolate actual Trainer/Accelerate boundary and reuse supported fix; no permanent global monkeypatch or claim from deterministic CPU parity. |
+| TPU-01 | Only when measured need, isolated envs/tpu profile with hash-resolved compatible platform dependencies; actual imports and runtime facts; unchanged root/CUDA/ROCm manifests and locks. No GPU-only extras by default; no broad updates. |
+| TPU-02/03 | Run unchanged existing Liquid local doctor/plan/SFT route on exact reuse baseline with pinned tiny model and explicit disjoint synthetic train/eval data. Reproduce first residual error at lowest boundary. If necessary, single narrowly scoped RED/GREEN patch for runtime admission/discovery/device or existing local Trainer; keep existing masks, collator, optimizer, checkpoint, target-profile and split behavior. Test native placement, actual steps, numerical parity and GPU/CPU regression; no new trainer/runtime or CI/CD. Upstream #62/#63 experimental only until receiving-base guidance. |
+| TPU-03b | After mechanics and separate model/precision/budget scope, choose smallest supported rights-cleared real pretrained LFM text checkpoint, pin weights/tokenizer/reviewed modeling code, fixed lengths 128/256, batch 1, standard AdamW/SDPA, LoRA then independently qualify full SFT. BF16 distinct matched numerical and memory gate. No claim of architecture-specific LFM3 support from a smaller different family. |
+| TPU-03c | Principal LFM3-1.7B target, exact model revision and license, real pretrained single-chip BF16 LoRA first, measured memory and token/step throughput (compile vs steady-state), short length and batch ladder, export and offline reload. Larger memory V6E1 only if available and separately approved. Full SFT, long context, distributed, multimodal, quantization and rollout independent later gates. |
+| TPU-05 | Rights-cleared public/synthetic research pilot; immutable data and split lineage, source-level dedup/leakage control, baseline vs tuned held-out tasks and safety/calibration/abstention as applicable; no patient-identifiable or institutional data on Colab, no clinical claims. |
+
+Preserve separate source tree, exact model/tokenizer revision, data hash/splits, lock, dtype, optimizer, seeds/device RNG, trainable count, actual accelerator, finite loss/gradient/weight changes, checkpoint and inference parity, phase wall/peak memory if supported, nonpadding tokens and optimizer steps, run/attempt, cleanup/ownership and attributable cost if known. Approved artifact export (checksum, metadata, reload before normal release), longer training, new model/precision/hardware require separate review and budget; tiny-control public receipts currently do not export weights. Never retain raw credentials, private account balance, private runtime identifiers, raw logs or clinical data in public artifacts. Record all attempts in existing experiments.json; unknown != zero/pass. Reuse repository-standards research evidence contract and editable Mermaid/BPMN/ER sources when appropriate. Actual code PRs one at a time with exact-head required checks and receiving validation; upstream only a clean contrib branch from agreed receiving main containing independently necessary product code and focused regression; no harness, CI, quality/security/dependency churn or speculative PR. Need maintainer scope response before upstream submission. No hardware/request-file/qualification-source change by this closeout.
+
+```mermaid
+flowchart TD
+    W[Hourly upstream watch and pre-batch exact-source review] --> A[Reuse qualified pinned native control]
+    A --> B{Campaign ownership and protected gates?}
+    B -->|No| H[Hold hardware and prepare credential-free evidence]
+    B -->|Yes| C[FP32 native resume and reload]
+    C --> D[Direct native RNG and stochastic resume]
+    D --> E[Actual unchanged Liquid local trainer on TPU]
+    E --> F{Residual defect reproduced?}
+    F -->|Yes| G[Reuse verified upstream fix or minimal RED/GREEN patch]
+    G --> E
+    F -->|No| I[Small pretrained LFM LoRA]
+    I --> J[Separate BF16 and LFM3 scale qualification]
+    J --> K[Rights-cleared research pilot]
+    W -. material upstream change .-> G
+```
+
+Closeout does not mark TPU-00/01/02/03 or research qualification complete. No speculative upstream product PR created.
