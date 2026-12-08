@@ -7,8 +7,8 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 194,
-      "recorded_attempts": 198
+      "visible_workflow_runs": 195,
+      "recorded_attempts": 199
     },
     "snapshot_date_local": "2026-12-09",
     "latest_run_metadata_updated_at_utc": "2026-12-08T23:29:52Z",
@@ -88,7 +88,7 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 198,
+      "attempts": 199,
       "executed_jobs": 350,
       "runner_wall_seconds": 21367.0,
       "by_job": {
@@ -1351,8 +1351,8 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
-    "request_mode": "auth",
+    "qualification_head_sha": "517fafeb48a776ddf1fc2edb84dcc5962d11bb41",
+    "request_mode": "v5e1-train",
     "latest_failed_attempt_id": "48060953293:1",
     "read_only_inventory_attempt_id": "48062068224:2",
     "inventory_observed_count": 0,
@@ -1378,7 +1378,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "PR8 exact-head and receiving CPU gates passed and fresh dual inventories/budget passed. The separate bounded RNG request is prepared; protected admission and fresh checks inside that request still apply. Historical provisioning campaign remains stopped.",
+    "hardware_execution_hold": "One native qualification is active. No further allocation until its result and endpoint-specific cleanup are reconciled.",
     "public_api_capability_attempt_id": "47801903384:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -2450,7 +2450,7 @@
       "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
     },
     "serialized_rng_native_request": {
-      "status": "prepared_not_armed",
+      "status": "armed_pending",
       "request_sha": "517fafeb48a776ddf1fc2edb84dcc5962d11bb41",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
       "parent_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
@@ -2458,14 +2458,15 @@
       "protocol": "serialized_rng_reconstructed_v1",
       "cpu_proof": "48186630017:1",
       "fresh_auth_attempt": "48062068224:2",
-      "native_attempt_id": null,
+      "native_attempt_id": "48188411104:1",
       "bounds": {
         "http_timeout_seconds": 600,
         "assignment_retries": 0,
         "execution_wall_seconds": 900
       },
       "hardware_result": "not_attempted",
-      "native_rng_result": "unqualified"
+      "native_rng_result": "unqualified",
+      "armed_at_utc": "2026-12-08T23:37:05Z"
     }
   },
   "attempts": [
@@ -20888,6 +20889,55 @@
         }
       ],
       "notes": "Only the existing auth job was deliberately rerun. The copied preflight retains its original12:40/12:41 timestamps and is excluded from executed-job accounting. This old captured auth source yields fresh account facts, not source qualification for PR8. No allocation or termination. Earlier historical release outcomes are unchanged."
+    },
+    {
+      "attempt_id": "48188411104:1",
+      "run_id": 48188411104,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "517fafeb48a776ddf1fc2edb84dcc5962d11bb41",
+      "checkout_sha": null,
+      "event": "push",
+      "run_created_at_utc": "2026-12-08T23:37:08Z",
+      "attempt_started_at_utc": "2026-12-08T23:37:08Z",
+      "attempt_updated_at_utc": "2026-12-08T23:37:11Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "One corrected native serialized-RNG and stochastic checkpoint qualification",
+      "request_mode": "v5e1-train",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "requested_accelerator": "V5E1",
+        "attempted": null,
+        "acquired": null,
+        "release_status": null
+      },
+      "metrics": {
+        "training_executed": null,
+        "hardware_tested": null,
+        "native_rng_qualified": null,
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48188411104/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/517fafeb48a776ddf1fc2edb84dcc5962d11bb41",
+        "job_urls": [],
+        "request_tree_sha": "db337260052c4ba21c4b489811ab870f92a6d5a8",
+        "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "receiving_cpu_attempt_id": "48186630017:1",
+        "fresh_auth_attempt_id": "48062068224:2"
+      },
+      "notes": "Request-only guarded branch update verified one changed path against receiving source. Pending observation only: no allocation, native result, numeric metric or release outcome inferred. Protected admission repeats current inventory/budget checks; single allocation request,600s HTTP,zero retries,900s execution. Record terminal evidence before any further allocation."
     }
   ],
   "local_observations": [
