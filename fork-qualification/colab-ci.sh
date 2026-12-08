@@ -147,7 +147,7 @@ report_probe() {
   else
     echo "Colab diagnostic=unclassified"
   fi
-  for stage in remote_started lock_verified venv_created dependencies_installed device_check_started device_check_passed training_started training_passed; do
+  for stage in remote_started lock_verified venv_created dependencies_installed device_check_started device_check_passed training_started; do
     if grep -Fxq "TPU_PROBE_STAGE=$stage" "$work/probe.log"; then
       echo "TPU_PROBE_STAGE=$stage"
     fi
@@ -159,6 +159,8 @@ report_probe() {
   grep -Ex 'TINY_LFM3_LINE=[1-9][0-9]{0,3}' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_CHILD=(script_written|script_write_failed|relay_setup_failed|launch_started|launched|launch_failed|receipt_invalid)' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_CHILD_EXIT=-?[0-9]{1,3}' "$work/probe.log" || true
+  grep -Fx 'TINY_LFM3_RNG=tpu_serialized_replay_passed' "$work/probe.log" || true
+  python fork-qualification/tiny-lfm3-control.py diagnostics "$work/probe.log" 2>/dev/null || true
 }
 
 # Recover only our allocation endpoint from the pinned CLI's existing receipt.
@@ -502,4 +504,5 @@ if [[ "$MODE" == v5e1-train ]]; then
     exit 1
   fi
   python fork-qualification/tiny-lfm3-control.py receipt "$work/probe.log"
+  echo 'TPU_PROBE_STAGE=training_passed'
 fi
