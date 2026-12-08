@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 188,
-      "recorded_attempts": 191
+      "visible_workflow_runs": 191,
+      "recorded_attempts": 194
     },
     "snapshot_date_local": "2026-12-08",
-    "latest_run_metadata_updated_at_utc": "2026-12-08T12:51:45Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-08T14:30:02Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "188 observed Liquid workflow runs and 191 attempts, retaining the stopped thirteen-request native campaign and nine separate local observations. External central-repository checks and local consumer-adoption replays are supporting evidence, not Liquid run/attempt/runner-wall totals; all historical release uncertainty remains unchanged.",
+    "coverage": "Prior191 retained attempts across188 Liquid runs plus the two actual final PR #7 runs and one actual receiving harness run. No receiving pre-commit run is expected on this branch. External central checks and local scanner replays are supporting evidence, not additional Liquid attempts. This append does not claim a new exhaustive Actions inventory.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -30,7 +30,7 @@
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
       "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=2"
     ],
-    "reconciled_at_utc": "2026-12-08T13:25:35.971399+00:00",
+    "reconciled_at_utc": "2026-12-08T14:34:56.231400+00:00",
     "inventory_pages": [
       {
         "page": 1,
@@ -88,9 +88,9 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 191,
-      "executed_jobs": 341,
-      "runner_wall_seconds": 20851.0,
+      "attempts": 194,
+      "executed_jobs": 344,
+      "runner_wall_seconds": 20933.0,
       "by_job": {
         "existing-regressions": {
           "jobs": 67,
@@ -113,15 +113,15 @@
           "seconds": 8604.0
         },
         "evidence-and-privacy": {
-          "jobs": 7,
-          "seconds": 182.0
+          "jobs": 9,
+          "seconds": 249.0
         },
         "pre-commit": {
-          "jobs": 16,
-          "seconds": 360.0
+          "jobs": 17,
+          "seconds": 375.0
         }
       },
-      "method": "Aggregate retained completed runner-job duration observations; not accelerator runtime, billed minutes or vCPU-hours. Local CPU observations excluded."
+      "method": "Aggregate retained executed runner-job durations; not accelerator runtime, billed minutes or vCPU-hours. External central checks and local observations excluded."
     },
     "local_cpu_evidence_20261208": {
       "record_mode": "retrospective",
@@ -1084,6 +1084,35 @@
         "acceptance": "Both exact-head check sets must pass before merge, then verify receiving results; no training or hardware execution in these checks."
       },
       "definition_id": "sha256:ad10279597e56419341b465c924e0d3db2e6f40b794595572f4b0db0fcc8c438"
+    },
+    "fork_liquid_source_overlay_checks_v3": {
+      "inherits": "fork_liquid_source_overlay_checks_v2",
+      "record_mode": "retrospective",
+      "definition": {
+        "source_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
+        "source_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "base_sha": "868fd7b746f0b4b05a88689b1013be737e968c80",
+        "scope": "Previously reviewed twelve-file import-overlay and formatter patch, plus one reviewed central privacy-action SHA replacement in the existing harness workflow; thirteen files total.",
+        "paths": [
+          ".github/workflows/fork-harness-verification.yml",
+          "fork-harness/AGENTS.md",
+          "fork-harness/COLAB-ACTIONS-TRACKER.md",
+          "fork-harness/COLAB-LOCAL-PERMISSIONS.md",
+          "fork-harness/ENVIRONMENT-SETUP.md",
+          "fork-harness/EXPERIMENTS.md",
+          "fork-harness/OUTREACH-DRAFTS.md",
+          "fork-harness/PLAN.md",
+          "fork-harness/check_patch.py",
+          "fork-harness/liquid-source-requirements.txt",
+          "fork-harness/resource-metrics.py",
+          "fork-harness/test_check_patch.py",
+          "fork-harness/test_resource_metrics.py"
+        ],
+        "privacy_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "privacy_source_tree_sha": "b4b48f65308b5f04a486d11886507cd3847f09e5",
+        "acceptance": "Both exact-head PR check sets pass, then actual receiving harness/privacy passes on the same complete tree. Existing pre-commit push trigger covers main only; no receiving pre-commit execution is claimed. No training or hardware execution."
+      },
+      "definition_id": "sha256:74a4f69659a937ded82984ab31c30cd90bfd680510fc402b822416dbf37e0495"
     }
   },
   "decision_heuristics": [
@@ -1182,7 +1211,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "verified",
-    "next_experiment": "Independent native RNG restoration and parameter-parity diagnosis using the existing pinned APIs and control; preserve the acquired-runtime evidence and separate stochastic resumption from built-in Trainer support. No further provisioning retry is selected.",
+    "next_experiment": "PR #7 is merged and receiving-verified. Next: independently serialize/replay native TPU RNG and diagnose matched stochastic checkpoint parity using the unchanged frozen FP32 tiny-LFM3 environment, with the reviewed minimal hooks, numeric failure evidence and fresh exact-source CPU qualification. Existing protected admission, inventory/budget checks, bounded execution and release verification remain required.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1256,10 +1285,10 @@
     },
     "privacy_scan": {
       "qualification_attempt_id": "47812535825:1",
-      "harness_attempt_id": "48063910053:1",
+      "harness_attempt_id": "48081981150:1",
       "profile": "repository",
-      "blocking_findings": 2,
-      "gitleaks_findings": 2,
+      "blocking_findings": 0,
+      "gitleaks_findings": 0,
       "qualification_advisories_reviewed": 70,
       "harness_advisories_reviewed": null,
       "coverage_complete": false,
@@ -1280,11 +1309,11 @@
         "online_audits": false
       },
       "harness_advisories_observed": 86,
-      "harness_scan_conclusion": "failure",
+      "harness_scan_conclusion": "success",
       "harness_presidio_blocking": 0,
-      "central_reviewed_nonsecret_count": 0,
-      "manual_nonsecret_classification": "Original two provenance identities admitted in central source e741, but the deployed consumer remains b30. Two additional public merge-coordinate identities still block the local e741 replay; their exact local follow-up candidate is not published or adopted.",
-      "consumer_action_sha": "b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4",
+      "central_reviewed_nonsecret_count": 4,
+      "manual_nonsecret_classification": "Four exact public provenance identities are admitted by the centrally reviewed registry and observed as reviewed in the deployed full-history PR and receiving scans. Historical old-pin failures and local-only observations remain unchanged.",
+      "consumer_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
       "prior_advisory_context_review": {
         "attempt_id": "48033639898:1",
         "source_sha": "0b4ce06be120a5fae31f66b4e4f22aeb82ae87d1",
@@ -1385,6 +1414,84 @@
         },
         "retention": "Raw scanner reports deleted after private processing; fixed safe aggregates and immutable identity coordinates retained. Local source/check receipts remain ephemeral. No hosted follow-up or consumer receiving result claimed.",
         "counting": "Central consumer-adoption validation support, not an additional Liquid workflow attempt or local training observation."
+      },
+      "central_review_followup_support": {
+        "repository": "edithatogo/repository-standards",
+        "pull_request": 391,
+        "pull_request_url": "https://github.com/edithatogo/repository-standards/pull/391",
+        "status": "merged_receiving_verified_and_harness_consumer_adopted",
+        "reviewed_local_sha": "72f5fa32b01e6e75aef61e5a613bf786f4b1bcd9",
+        "reviewed_head_sha": "8290203dd9fff09230492d555251a553581f9283",
+        "receiving_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "tree_sha": "b4b48f65308b5f04a486d11886507cd3847f09e5",
+        "changed_files": 3,
+        "insertions": 115,
+        "deletions": 6,
+        "existing_registry_entries_preserved": 139,
+        "reviewed_identities_added": 2,
+        "source_policy": {
+          "run_url": "https://github.com/edithatogo/repository-standards/actions/runs/48079430939",
+          "checkout_sha": "6d71842dfef68a18a87ad06182d30fd54241d386",
+          "tests": 2038,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 41,
+          "receiving_policy_suite_executed": false,
+          "scope": "Required exact-source policy passed on the identical receiving tree; policy workflow has no receiving push trigger."
+        },
+        "receiving_behavior": {
+          "run_url": "https://github.com/edithatogo/repository-standards/actions/runs/48079899759",
+          "job_url": "https://github.com/edithatogo/repository-standards/actions/runs/48079899759/job/147524785867",
+          "privacy_tests": 51,
+          "secrets_tests": 41,
+          "skipped": 0
+        },
+        "receiving_codeql": {
+          "run_url": "https://github.com/edithatogo/repository-standards/actions/runs/48079897979",
+          "conclusion": "success",
+          "languages": [
+            "actions",
+            "python",
+            "javascript-typescript",
+            "rust"
+          ]
+        },
+        "receiving_public_liquid_replay": {
+          "liquid_head": "72d08bee4c84aae626e85617c4d88c8ce3c4e364",
+          "canonical_harness_included": "868fd7b746f0b4b05a88689b1013be737e968c80",
+          "public_refs": 14,
+          "reachable_commits": 330,
+          "exit_code": 0,
+          "gitleaks_detected": 4,
+          "gitleaks_reviewed": 4,
+          "gitleaks_blocking": 0,
+          "presidio_blocking": 0,
+          "presidio_advisory": 86,
+          "files_scanned": 260,
+          "files_selected": 261,
+          "binary_skips": 1,
+          "coverage_complete": false,
+          "scope": "Direct receiving-central wrapper replay against fresh public-only history, before the later Liquid pin commit; actual new Liquid PR and receiving scans are separately recorded attempts."
+        },
+        "primary_receipt_sha256": "917ec8234eda7f5a54a8260cd44fbe793b4f444b3d94f1fe412446f696571778",
+        "receipt_retention": "Ephemeral sanitized source receipt; immutable public PR, receiving source and check URLs retained here. No raw scanner report or private coordination text published.",
+        "counting": "External supporting evidence, excluded from Liquid workflow-run, attempt, runner-wall and local-training-observation totals.",
+        "offline_image_hold": "Separate optional immutable-runtime image source-selection hold remains; no image pin or runtime qualification changed.",
+        "consumer_adopted": true,
+        "adopted_scope": ".github/workflows/fork-harness-verification.yml only; qualification workflow still has its historical old pin."
+      },
+      "qualification_old_pin_replay": {
+        "scope": "Local secrets-only check of the existing qualification privacy source against fresh public all-ref history; not a full wrapper or training observation.",
+        "tooling_source_sha": "b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4",
+        "qualification_checkout_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "public_reachable_commits": 330,
+        "gitleaks_version": "8.30.1",
+        "exit_code": 1,
+        "gitleaks_detected": 2,
+        "gitleaks_reviewed": 0,
+        "gitleaks_blocking": 2,
+        "result": "A fresh exact-source qualification check needs the same reviewed one-line consumer action update; historical CPU run48029766909 predates these findings and remains unchanged.",
+        "primary_receipt_sha256": "b976d9c560829d10b612a74a01406db61f845c591b16d10ca6c28913ea0392a4"
       }
     },
     "smoke_authorization": {
@@ -1500,29 +1607,87 @@
       }
     },
     "last_merged_pr": {
-      "number": 6,
-      "head_sha": "d9ab6f7518469f03b2ac97f774588e4040294369",
-      "base_sha": "4181f462992704bbd535f3bb59be7fa882514af5",
-      "merge_sha": "957cd625ef0934e0712141cd99bae1a0d9f017b1",
+      "number": 7,
+      "head_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
+      "base_sha": "868fd7b746f0b4b05a88689b1013be737e968c80",
+      "merge_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
+      "merge_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+      "merged_at_utc": "2026-12-08T14:29:16Z",
       "pr_checks": [
-        "48029211280:1",
-        "48029211345:1"
+        "48081631554:1",
+        "48081631568:1"
       ],
-      "receiving_run": "48029766909:1",
+      "receiving_run": "48081981150:1",
       "receiving_status": "completed",
-      "receiving_conclusion": "success"
+      "receiving_conclusion": "success",
+      "receiving_precommit_executed": false,
+      "receiving_precommit_scope": "Existing push trigger applies to main only; exact PR pre-commit passed on the identical receiving tree.",
+      "reviewed_local_sha": "88a0cbfc5bc55df579b1d97dddb4e461364a5de8",
+      "candidate_equivalence": {
+        "local_source_sha": "88a0cbfc5bc55df579b1d97dddb4e461364a5de8",
+        "published_source_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
+        "tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "changed_files": 13,
+        "additions": 514,
+        "deletions": 305,
+        "original_twelve_path_delta_unchanged": true,
+        "normalized_twelve_path_patch_sha256": "2c2c7c22d2773b1d377e26d252ba42d696f6689b835e45beeac5b8d761dfbb2a",
+        "experiments_json_equal_receiving_base": true,
+        "additional_path": ".github/workflows/fork-harness-verification.yml",
+        "additional_change": "One action SHA replacement only; byte-for-byte workflow equality after substituting the old SHA.",
+        "old_privacy_sha": "b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4",
+        "new_privacy_sha": "32e2544bd6097713662168dd97ba19c784e5bde0"
+      }
     },
     "harness_receiving_verification": {
-      "source_sha": "0b4ce06be120a5fae31f66b4e4f22aeb82ae87d1",
-      "attempt_id": "48033639898:1",
+      "source_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
+      "attempt_id": "48081981150:1",
       "status": "completed",
-      "conclusion": "failure",
+      "conclusion": "success",
       "tests_passed": 11,
       "incoming_pr_event_configured": true,
       "incoming_pr_event_executed": true,
-      "incoming_pr_evidence_attempt_id": "48032396434:1",
+      "incoming_pr_evidence_attempt_id": "48081631568:1",
       "ledger_only_trigger": false,
-      "blocker": "Two full-history Gitleaks provenance findings independently verified as nonsecret but not admitted by the pinned trusted registry."
+      "blocker": null,
+      "privacy_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
+      "privacy_result": {
+        "gitleaks": {
+          "detected_finding_count": 4,
+          "reviewed_nonsecret_count": 4,
+          "finding_count": 0,
+          "counts_by_rule": {},
+          "findings": [],
+          "mode": "full_history",
+          "scanner": "gitleaks",
+          "status": "reviewed_nonsecret"
+        },
+        "presidio": {
+          "blocking": 0,
+          "advisory": 86,
+          "files_scanned": 260,
+          "files_selected": 261,
+          "coverage_complete": false,
+          "skipped": [
+            {
+              "path": "banner.png",
+              "reason": "binary"
+            }
+          ],
+          "advisory_context_reviewed_count": null,
+          "review_scope": "Actual scanner result for this exact source; the historical 85-instance manual review is not extended to these 86 instances."
+        },
+        "zizmor": {
+          "version": "1.28.0",
+          "scope": [
+            "fork-harness-verification.yml"
+          ],
+          "reported_findings": 0,
+          "suppressed_count": 2,
+          "online_audits": false,
+          "credential_forwarded": false
+        }
+      }
     },
     "refusal_diagnostics": {
       "status": "PR5_merged_live_NO_RUNTIMES_confirmed",
@@ -1651,11 +1816,12 @@
     },
     "held_implementation_pr": {
       "number": 7,
-      "status": "open_unmerged_privacy_check_failed",
-      "base_sha_at_checks": "0f5d915f51a5d2d85131c9c3798ee71743990513",
-      "head_sha": "72d08bee4c84aae626e85617c4d88c8ce3c4e364",
-      "head_tree_sha": "4df36faf642d3f6e3c6bf8f40c7950821dd8a3eb",
+      "status": "closed_merged_receiving_verified",
+      "base_sha_at_checks": "868fd7b746f0b4b05a88689b1013be737e968c80",
+      "head_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
+      "head_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
       "scope_files": [
+        ".github/workflows/fork-harness-verification.yml",
         "fork-harness/AGENTS.md",
         "fork-harness/COLAB-ACTIONS-TRACKER.md",
         "fork-harness/COLAB-LOCAL-PERMISSIONS.md",
@@ -1669,19 +1835,19 @@
         "fork-harness/test_check_patch.py",
         "fork-harness/test_resource_metrics.py"
       ],
-      "latest_passing_harness_attempt": "48032396434:1",
+      "latest_passing_harness_attempt": "48081981150:1",
       "latest_failed_precommit_attempt": "48032396600:1",
-      "blocker": "Exact integrated pre-commit check passed; the old deployed central privacy pin still blocks two historical provenance findings. The merged e741 registry alone exposes two additional merge-coordinate identities under broader merge-history scanning; exact follow-up is local and unpublished.",
+      "blocker": null,
       "separate_review": {
         "reviewed_head_sha": "938d9e9c1678757763108a9d1e8b3268517a0e34",
         "result": "no findings at original exact head",
         "current_head_difference": "The 938d no-findings review is historical. Current head integrates the scoped formatter correction and receiving evidence; this record does not claim a new exact-head automated code review."
       },
-      "receiving_merge_verified": false,
-      "no_bypass": "No exclusions, rule broadening, workflow permission changes or consumer pin adoption; existing failed checks retained.",
-      "synthetic_checkout_sha": "62d30df9a30b4ec229c50cdaa69c7d15d3dca3ea",
-      "latest_passing_precommit_attempt": "48063910078:1",
-      "latest_harness_attempt": "48063910053:1",
+      "receiving_merge_verified": true,
+      "no_bypass": "Normal checked merge. Only the reviewed consumer SHA changed; no exclusions, rule broadening, workflow permission changes or runtime-image promotion. Historical failed checks retained.",
+      "synthetic_checkout_sha": "ca74e50f0b04eb763ca816693071c1a24dc486ac",
+      "latest_passing_precommit_attempt": "48081631554:1",
+      "latest_harness_attempt": "48081981150:1",
       "latest_failed_harness_attempt": "48063910053:1",
       "prior_formatting_hold": {
         "head_sha": "99a7ed6638cbcf01e2f7731dfe3b185c52239b15",
@@ -1700,8 +1866,18 @@
         ],
         "resolved_by_precommit_attempt": "48063910078:1"
       },
-      "latest_passing_harness_attempt_scope": "Historical 99a7 candidate; latest 72d harness result failed.",
-      "latest_failed_precommit_attempt_scope": "Historical 99a7 candidate; latest 72d pre-commit result passed."
+      "latest_passing_harness_attempt_scope": "Actual receiving a1ddfa source; incoming exact-head76bac harness also passed48081631568.",
+      "latest_failed_precommit_attempt_scope": "Historical 99a7 candidate; latest 72d pre-commit result passed.",
+      "merge_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
+      "receiving_attempt": "48081981150:1",
+      "independent_final_review": {
+        "head_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
+        "local_sha": "88a0cbfc5bc55df579b1d97dddb4e461364a5de8",
+        "tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "result": "No findings; previous twelve-file normalized patch identical, experiment register equals receiving base, only additional workflow change is the central action SHA.",
+        "new_exact_head_automated_codex_review": false,
+        "scope": "Historical bot no-findings summary remains at938d9; exact final tree had independent source/equivalence review."
+      }
     },
     "latest_failed_harness_attempt_id": "48063910053:1",
     "native_retry_campaign": {
@@ -1762,6 +1938,53 @@
       "release_verified": false,
       "account_net_debit_cu": 0.0,
       "actual_billed_compute_units": null
+    },
+    "upstream_watch_status": {
+      "updated_at_utc": "2026-12-08T14:29:07.894491+00:00",
+      "enabled": true,
+      "configuration_changed": false,
+      "scope": "Existing hourly plan-only upstream watch re-enabled; schedule and prompt unchanged. No new watcher or hardware scheduling.",
+      "next_scheduled_at_utc": "2026-12-08T14:50:46Z"
+    },
+    "next_implementation_batch": {
+      "record_mode": "prospective",
+      "status": "planned_not_started",
+      "definition": {
+        "source_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "reuse_branch": "fork/checkpoint-state-evidence",
+        "paths": [
+          "fork-qualification/tiny-lfm3-control.py",
+          "fork-qualification/colab-ci.sh",
+          "fork-qualification/test_colab_ci.py",
+          "fork-qualification/README.md",
+          ".github/workflows/fork-baseline-qualification.yml"
+        ],
+        "inputs": {
+          "model_and_tokenizer": "inputs.tiny_lfm3",
+          "dependency_lock": "inputs.native_control_lock",
+          "device": "single native V5E1, tpu:0",
+          "dtype": "float32",
+          "lora_dropout": 0.05,
+          "execution_wall_seconds": 900
+        },
+        "independent_rng_probe": "Opaque CPU state serialized to disk and reloaded with the pinned native get/set RNG APIs; nonzero stream advancement, no-restoration negative control, exact native uniform/dropout replay and post-draw state comparison, CPU RNG isolation, and entry-state restoration. Same-process serialization only.",
+        "trainer_extension": "One small SFTTrainer subclass with super-first RNG save/load hooks at the existing Trainer restore point after resumed skipped-batch handling; observe actual consumed training inputs and losses through the existing training_step extension.",
+        "checkpoint_checks": "Preserve live optimizer/scheduler assertions; compare live adapter values with the actual saved checkpoint and matched resumed/uninterrupted consumed inputs, losses and final parameters.",
+        "failure_evidence": "Emit bounded fixed-key numeric parity diagnostics before assertions; strict success receipts and child nonzero exit remain mandatory. No tolerance relaxation or global monkeypatch.",
+        "qualification_sequence": "Source review and focused tests; fresh exact-source trusted receiving CPU proof; then independently gated one native execution. Native13 remains the historical negative, the direct RNG probe has its own no-restoration negative, and one corrected matched resume is sufficient without an extra omitted-RNG training arm.",
+        "cpu_interpretation": "CPU-equivalent hook/probe checks are CPU evidence only; no TPU emulation claim.",
+        "consumer_pin": "Only replace the qualification workflow privacy-action reference with32e2544bd6097713662168dd97ba19c784e5bde0; existing workflows, permissions, admission and bounds unchanged.",
+        "causality_limit": "A passing corrected probe/resume does not establish exclusive causality for the earlier native parameter-parity failure.",
+        "separate_future_gates": [
+          "fresh-process RNG resumption",
+          "real pretrained checkpoint",
+          "BF16 LFM3-1.7B LoRA",
+          "larger models",
+          "full SFT",
+          "distributed execution"
+        ]
+      },
+      "definition_id": "sha256:411011d359432ea98815a2704f3c557c96a3e8662273ea94a714d53a4d5264b3"
     }
   },
   "attempts": [
@@ -19537,6 +19760,232 @@
         "record_origin": "Observed public workflow/run/job metadata, actual synthetic checkout and identical PR-head tree, plus allowlisted check summaries; no raw log retention."
       },
       "notes": "Harness tests and pinned offline workflow lint passed; the deployed old central pin still blocked the two original historical provenance identities. Central PR #390 was merged separately but was not adopted in this workflow. No receiving merge or hardware qualification."
+    },
+    {
+      "attempt_id": "48081631554:1",
+      "run_id": 48081631554,
+      "run_attempt": 1,
+      "workflow": "pre-commit",
+      "kind": "CPU",
+      "workflow_head_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
+      "checkout_sha": "ca74e50f0b04eb763ca816693071c1a24dc486ac",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-08T14:27:31Z",
+      "attempt_started_at_utc": "2026-12-08T14:27:31Z",
+      "attempt_updated_at_utc": "2026-12-08T14:28:01Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #7 exact final import-closure and reviewed privacy-action checks",
+      "request_mode": null,
+      "protocol": "fork_liquid_source_overlay_checks_v3",
+      "outcome": "workflow_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "training_executed": false,
+        "hardware_tested": false,
+        "precommit_hooks_passed": 7
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "pre-commit": 15
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48081631554/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/76bac3cb49cfded4a38495ef855fd921c787c027",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48081631554/job/147530950787"
+        ],
+        "checkout_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "head_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "base_sha": "868fd7b746f0b4b05a88689b1013be737e968c80",
+        "primary_metadata_sha256": "f03eb7e3990e5c3dcd50da7abe6ae4225fac66017ceadf7b8497c3d391d63d2f",
+        "record_origin": "Actual public run/job metadata and allowlisted logs, with actual checkout and whole-tree identity verified; no raw logs retained."
+      },
+      "notes": "Actual PR checkout was the recorded synthetic merge, which shares the reviewed final and receiving tree; no new training or native result."
+    },
+    {
+      "attempt_id": "48081631568:1",
+      "run_id": 48081631568,
+      "run_attempt": 1,
+      "workflow": "Fork harness evidence and privacy",
+      "kind": "Harness",
+      "workflow_head_sha": "76bac3cb49cfded4a38495ef855fd921c787c027",
+      "checkout_sha": "ca74e50f0b04eb763ca816693071c1a24dc486ac",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-08T14:27:31Z",
+      "attempt_started_at_utc": "2026-12-08T14:27:31Z",
+      "attempt_updated_at_utc": "2026-12-08T14:28:12Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #7 exact final import-closure and reviewed privacy-action checks",
+      "request_mode": null,
+      "protocol": "fork_liquid_source_overlay_checks_v3",
+      "outcome": "workflow_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "training_executed": false,
+        "hardware_tested": false,
+        "harness_tests_passed": 11,
+        "harness_test_seconds": 0.707,
+        "incoming_pr_event_executed": true,
+        "privacy_scan_executed": true,
+        "privacy_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "privacy_scan": {
+          "gitleaks": {
+            "detected_finding_count": 4,
+            "reviewed_nonsecret_count": 4,
+            "finding_count": 0,
+            "counts_by_rule": {},
+            "findings": [],
+            "mode": "full_history",
+            "scanner": "gitleaks",
+            "status": "reviewed_nonsecret"
+          },
+          "presidio": {
+            "blocking": 0,
+            "advisory": 86,
+            "files_scanned": 260,
+            "files_selected": 261,
+            "coverage_complete": false,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "advisory_context_reviewed_count": null,
+            "review_scope": "Actual scanner result for this exact source; the historical 85-instance manual review is not extended to these 86 instances."
+          },
+          "zizmor": {
+            "version": "1.28.0",
+            "scope": [
+              "fork-harness-verification.yml"
+            ],
+            "reported_findings": 0,
+            "suppressed_count": 2,
+            "online_audits": false,
+            "credential_forwarded": false
+          }
+        }
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "evidence-and-privacy": 29
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48081631568/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/76bac3cb49cfded4a38495ef855fd921c787c027",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48081631568/job/147530951102"
+        ],
+        "checkout_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "head_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "base_sha": "868fd7b746f0b4b05a88689b1013be737e968c80",
+        "primary_metadata_sha256": "f03eb7e3990e5c3dcd50da7abe6ae4225fac66017ceadf7b8497c3d391d63d2f",
+        "record_origin": "Actual public run/job metadata and allowlisted logs, with actual checkout and whole-tree identity verified; no raw logs retained."
+      },
+      "notes": "Actual PR checkout was the recorded synthetic merge, which shares the reviewed final and receiving tree; no new training or native result."
+    },
+    {
+      "attempt_id": "48081981150:1",
+      "run_id": 48081981150,
+      "run_attempt": 1,
+      "workflow": "Fork harness evidence and privacy",
+      "kind": "Harness",
+      "workflow_head_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
+      "checkout_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
+      "event": "push",
+      "run_created_at_utc": "2026-12-08T14:29:20Z",
+      "attempt_started_at_utc": "2026-12-08T14:29:20Z",
+      "attempt_updated_at_utc": "2026-12-08T14:30:02Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR #7 receiving verification after reviewed central privacy adoption",
+      "request_mode": null,
+      "protocol": "fork_liquid_source_overlay_checks_v3",
+      "outcome": "receiving_harness_and_privacy_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "training_executed": false,
+        "hardware_tested": false,
+        "harness_tests_passed": 11,
+        "harness_test_seconds": 0.436,
+        "incoming_pr_event_executed": false,
+        "privacy_scan_executed": true,
+        "privacy_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "privacy_scan": {
+          "gitleaks": {
+            "detected_finding_count": 4,
+            "reviewed_nonsecret_count": 4,
+            "finding_count": 0,
+            "counts_by_rule": {},
+            "findings": [],
+            "mode": "full_history",
+            "scanner": "gitleaks",
+            "status": "reviewed_nonsecret"
+          },
+          "presidio": {
+            "blocking": 0,
+            "advisory": 86,
+            "files_scanned": 260,
+            "files_selected": 261,
+            "coverage_complete": false,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "advisory_context_reviewed_count": null,
+            "review_scope": "Actual scanner result for this exact source; the historical 85-instance manual review is not extended to these 86 instances."
+          },
+          "zizmor": {
+            "version": "1.28.0",
+            "scope": [
+              "fork-harness-verification.yml"
+            ],
+            "reported_findings": 0,
+            "suppressed_count": 2,
+            "online_audits": false,
+            "credential_forwarded": false
+          }
+        }
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "evidence-and-privacy": 38
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48081981150/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48081981150/job/147532219558"
+        ],
+        "checkout_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "head_tree_sha": "e2097e7dc3e1eb36b643c2931705509490caf17f",
+        "base_sha": "868fd7b746f0b4b05a88689b1013be737e968c80",
+        "primary_metadata_sha256": "f03eb7e3990e5c3dcd50da7abe6ae4225fac66017ceadf7b8497c3d391d63d2f",
+        "record_origin": "Actual public run/job metadata and allowlisted logs, with actual checkout and whole-tree identity verified; no raw logs retained."
+      },
+      "notes": "Actual receiving scan passed after the normal PR merge; prior failures remain historical. No receiving pre-commit run exists because that workflow pushes only on main."
     }
   ],
   "local_observations": [
