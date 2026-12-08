@@ -1351,8 +1351,8 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "7ec37bef148d40a29cfe9abe9f5e419892dfaec6",
-    "request_mode": "auth",
+    "qualification_head_sha": "8bcee5a8891b6653cb5eb6f22bfcb72e6165805b",
+    "request_mode": "v5e1-train",
     "latest_failed_attempt_id": "48188411104:1",
     "read_only_inventory_attempt_id": "48189606625:1",
     "inventory_observed_count": 0,
@@ -1367,7 +1367,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Another separately deliberate unchanged V5E1 FP32 serialized-RNG and stochastic-checkpoint request after publishing this failure/auth reconciliation; reuse exact receiving CPU proof48186630017:1, preserve all limits and stop on nonempty/unknown inventory, uncertain ownership/recovery, failed budget/protected gate or acquired runtime.",
+    "next_experiment": "Observe unchanged corrected native RNG request48190800270:1 through its actual result and endpoint-specific cleanup.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1378,7 +1378,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Disarmed. Failed allocation reconciled with fresh read-only dual-empty inventory; historical endpoint-specific release remains unverified. Another unchanged request requires recorded deliberate selection and fresh protected admission, not a rerun or an unattended allocation loop.",
+    "hardware_execution_hold": "One deliberate native qualification is active. No further allocation until its result and cleanup are reconciled.",
     "public_api_capability_attempt_id": "48189606625:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -2452,15 +2452,15 @@
       "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
     },
     "serialized_rng_native_request": {
-      "status": "provisioning_failed_disarmed_inventory_reconciled",
-      "request_sha": "517fafeb48a776ddf1fc2edb84dcc5962d11bb41",
+      "status": "armed_pending",
+      "request_sha": "8bcee5a8891b6653cb5eb6f22bfcb72e6165805b",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
       "parent_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
       "mode": "v5e1-train",
       "protocol": "serialized_rng_reconstructed_v1",
       "cpu_proof": "48186630017:1",
       "fresh_auth_attempt": "48062068224:2",
-      "native_attempt_id": "48188411104:1",
+      "native_attempt_id": "48190800270:1",
       "bounds": {
         "http_timeout_seconds": 600,
         "assignment_retries": 0,
@@ -2468,7 +2468,7 @@
       },
       "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
       "native_rng_result": "unqualified",
-      "armed_at_utc": "2026-12-08T23:37:05Z",
+      "armed_at_utc": "2026-12-08T23:52:23Z",
       "allocation_acquired": null,
       "release_status": "unverified",
       "disarm_sha": "7ec37bef148d40a29cfe9abe9f5e419892dfaec6",
@@ -21229,6 +21229,57 @@
         }
       },
       "notes": "Both jobs executed in this new push attempt; no copied prior-attempt job time. No allocation or termination. Positive idle account usage and both inventories empty are current point-in-time facts. They do not rewrite the preceding allocation endpoint or historical release uncertainty. Auth is not native source/training qualification."
+    },
+    {
+      "attempt_id": "48190800270:1",
+      "run_id": 48190800270,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "8bcee5a8891b6653cb5eb6f22bfcb72e6165805b",
+      "checkout_sha": null,
+      "event": "push",
+      "run_created_at_utc": "2026-12-08T23:52:25Z",
+      "attempt_started_at_utc": "2026-12-08T23:52:25Z",
+      "attempt_updated_at_utc": "2026-12-08T23:52:28Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "Separately deliberate corrected native RNG provisioning continuation after fresh empty inventories",
+      "request_mode": "v5e1-train",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "requested_accelerator": "V5E1",
+        "attempted": null,
+        "acquired": null,
+        "release_status": null
+      },
+      "metrics": {
+        "training_executed": null,
+        "hardware_tested": null,
+        "native_rng_qualified": null,
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48190800270/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/8bcee5a8891b6653cb5eb6f22bfcb72e6165805b",
+        "job_urls": [],
+        "request_tree_sha": "db337260052c4ba21c4b489811ab870f92a6d5a8",
+        "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "receiving_cpu_attempt_id": "48186630017:1",
+        "fresh_auth_attempt_id": "48189606625:1",
+        "prior_attempt_id": "48188411104:1",
+        "reconciliation_commit": "a9b198b2e628dbf5ee54157ac3f180e3d4324b3e"
+      },
+      "notes": "One new explicit request, not a rerun. Same qualified source, inputs, dependency lock, tolerances and bounded allocation policy. Current dual-empty inventories resolved present recovery uncertainty; previous endpoint-specific release remains unverified. Pending only: no allocation, native numerical result or cleanup inferred. Stop provisioning after acquisition and reconcile actual outcome/release."
     }
   ],
   "local_observations": [
