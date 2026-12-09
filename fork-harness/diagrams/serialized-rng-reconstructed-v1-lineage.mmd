@@ -1,0 +1,37 @@
+erDiagram
+    %% Protocol: serialized_rng_reconstructed_v1
+    %% Definition: sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77
+    %% Code tree: 5d17cf01babd248068a17c74682f0289cc3f440f
+    %% Descriptive only; observed status lives in experiments.json.
+    %% Existing hosted-attempt projection, not a database. Local CPU observations retain separate lineage.
+    PROTOCOL ||--o{ ATTEMPT : protocol
+    ATTEMPT ||--o| RNG_PROOF : diagnostics
+    ATTEMPT ||--o{ PHASE_COMPARISON : comparison_records
+    ATTEMPT ||--o| TRAINING_RECEIPT : training_receipt
+    PROTOCOL {
+        string protocol_id PK
+        string definition_id
+        string source_tree
+    }
+    ATTEMPT {
+        string attempt_id PK "run_id:run_attempt"
+        string workflow_head_sha
+        string protocol FK
+    }
+    RNG_PROOF {
+        string marker "tpu_serialized_replay_passed only if observed"
+    }
+    PHASE_COMPARISON {
+        string phase "zero to two records; unique lora or full"
+        boolean device_rng_restored
+        boolean adapter_restored "true for lora; null for full"
+        boolean batch_parity
+        float max_parameter_delta
+        float max_loss_delta
+    }
+    TRAINING_RECEIPT {
+        string protocol "wire protocol serialized_rng_v1"
+        string device
+        boolean optimizer_restored "per phase"
+        boolean scheduler_restored "per phase"
+    }

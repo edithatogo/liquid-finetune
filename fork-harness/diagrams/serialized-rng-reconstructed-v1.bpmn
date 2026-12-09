@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="urn:research-evidence:pipeline:v1">
+<bpmn:process id="Process_1" isExecutable="false">
+<bpmn:documentation>Protocol serialized_rng_reconstructed_v1; definition sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77; code tree 5d17cf01babd248068a17c74682f0289cc3f440f. Descriptive only; observed status remains in experiments.json.</bpmn:documentation>
+<bpmn:documentation>Each phase: save superclass RNG then device_rng.pt; verify live adapter (LoRA only)/optimizer/scheduler before training; restore superclass then device RNG at the existing Trainer point after skipped batches; compare actual resumed batches, losses and parameters. No new training loop.</bpmn:documentation>
+<bpmn:startEvent id="Start" name="Start" />
+<bpmn:task id="Rng" name="Same-process device RNG: serialize, advance, omitted-restore negative, uniform/dropout replay" />
+<bpmn:task id="LoRA" name="LoRA dropout 0.05: fresh 1-5, checkpoint 3, live state checks, after-skip RNG restore, resumed 4-5 parity" />
+<bpmn:task id="Full" name="Tiny full SFT: fresh 1-5, checkpoint 3, live state checks, after-skip RNG restore, resumed 4-5 parity" />
+<bpmn:task id="Admission" name="Admit full success only with two consistent phase proofs, final receipt and child exit 0" />
+<bpmn:task id="Failed" name="Preserve failure and valid bounded partial proofs, never publish full success" />
+<bpmn:task id="Exit" name="Return to existing cleanup and canonical attempt recording, no allocation retry" />
+<bpmn:endEvent id="Finish" name="Finish" />
+<bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Rng" />
+<bpmn:sequenceFlow id="Flow_2" sourceRef="Route_Rng" targetRef="LoRA" name="direct replay passes" />
+<bpmn:sequenceFlow id="Flow_3" sourceRef="Route_Rng" targetRef="Failed" name="probe fails" />
+<bpmn:sequenceFlow id="Flow_4" sourceRef="Route_LoRA" targetRef="Full" name="LoRA assertions pass" />
+<bpmn:sequenceFlow id="Flow_5" sourceRef="Route_LoRA" targetRef="Failed" name="LoRA fails" />
+<bpmn:sequenceFlow id="Flow_6" sourceRef="Route_Full" targetRef="Admission" name="full control passes" />
+<bpmn:sequenceFlow id="Flow_7" sourceRef="Route_Full" targetRef="Failed" name="full control fails" />
+<bpmn:sequenceFlow id="Flow_8" sourceRef="Route_Admission" targetRef="Exit" name="proofs and exit agree" />
+<bpmn:sequenceFlow id="Flow_9" sourceRef="Route_Admission" targetRef="Failed" name="missing, malformed, contradictory or failed exit" />
+<bpmn:sequenceFlow id="Flow_10" sourceRef="Failed" targetRef="Exit" name="retain safe partials and failed status" />
+<bpmn:sequenceFlow id="Flow_11" sourceRef="Exit" targetRef="Finish" />
+<bpmn:exclusiveGateway id="Route_Admission" name="Observed outcome" />
+<bpmn:exclusiveGateway id="Route_Full" name="Observed outcome" />
+<bpmn:exclusiveGateway id="Route_LoRA" name="Observed outcome" />
+<bpmn:exclusiveGateway id="Route_Rng" name="Observed outcome" />
+<bpmn:sequenceFlow id="Check_Admission" sourceRef="Admission" targetRef="Route_Admission" />
+<bpmn:sequenceFlow id="Check_Full" sourceRef="Full" targetRef="Route_Full" />
+<bpmn:sequenceFlow id="Check_LoRA" sourceRef="LoRA" targetRef="Route_LoRA" />
+<bpmn:sequenceFlow id="Check_Rng" sourceRef="Rng" targetRef="Route_Rng" />
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram_1">
+<bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_1">
+<bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start"><dc:Bounds x="302" y="20" width="36" height="36" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Rng" bpmnElement="Rng"><dc:Bounds x="180" y="90" width="280" height="100" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Route_Rng" bpmnElement="Route_Rng"><dc:Bounds x="295" y="215" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_LoRA" bpmnElement="LoRA"><dc:Bounds x="180" y="300" width="280" height="110" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Route_LoRA" bpmnElement="Route_LoRA"><dc:Bounds x="295" y="435" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Full" bpmnElement="Full"><dc:Bounds x="180" y="520" width="280" height="110" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Route_Full" bpmnElement="Route_Full"><dc:Bounds x="295" y="655" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Admission" bpmnElement="Admission"><dc:Bounds x="180" y="740" width="280" height="90" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Route_Admission" bpmnElement="Route_Admission"><dc:Bounds x="295" y="855" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Failed" bpmnElement="Failed"><dc:Bounds x="600" y="740" width="280" height="90" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Exit" bpmnElement="Exit"><dc:Bounds x="180" y="975" width="280" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape_Finish" bpmnElement="Finish"><dc:Bounds x="302" y="1095" width="36" height="36" /></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1"><di:waypoint x="320.0" y="56" /><di:waypoint x="320.0" y="90" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2"><di:waypoint x="320.0" y="265" /><di:waypoint x="320.0" y="300" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3"><di:waypoint x="345" y="240.0" /><di:waypoint x="550" y="240.0" /><di:waypoint x="550" y="785.0" /><di:waypoint x="600" y="785.0" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4"><di:waypoint x="320.0" y="485" /><di:waypoint x="320.0" y="520" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5"><di:waypoint x="345" y="460.0" /><di:waypoint x="550" y="460.0" /><di:waypoint x="550" y="785.0" /><di:waypoint x="600" y="785.0" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6"><di:waypoint x="320.0" y="705" /><di:waypoint x="320.0" y="740" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7"><di:waypoint x="345" y="680.0" /><di:waypoint x="550" y="680.0" /><di:waypoint x="550" y="785.0" /><di:waypoint x="600" y="785.0" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8"><di:waypoint x="320.0" y="905" /><di:waypoint x="320.0" y="975" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9"><di:waypoint x="345" y="880.0" /><di:waypoint x="550" y="880.0" /><di:waypoint x="550" y="785.0" /><di:waypoint x="600" y="785.0" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10"><di:waypoint x="740.0" y="830" /><di:waypoint x="740.0" y="1015.0" /><di:waypoint x="460" y="1015.0" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11"><di:waypoint x="320.0" y="1055" /><di:waypoint x="320.0" y="1095" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Check_Admission" bpmnElement="Check_Admission"><di:waypoint x="320.0" y="830" /><di:waypoint x="320.0" y="855" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Check_Full" bpmnElement="Check_Full"><di:waypoint x="320.0" y="630" /><di:waypoint x="320.0" y="655" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Check_LoRA" bpmnElement="Check_LoRA"><di:waypoint x="320.0" y="410" /><di:waypoint x="320.0" y="435" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge_Check_Rng" bpmnElement="Check_Rng"><di:waypoint x="320.0" y="190" /><di:waypoint x="320.0" y="215" /></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane>
+</bpmndi:BPMNDiagram>
+</bpmn:definitions>

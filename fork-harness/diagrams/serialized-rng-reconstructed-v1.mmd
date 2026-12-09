@@ -1,0 +1,22 @@
+flowchart TD
+    %% Protocol: serialized_rng_reconstructed_v1
+    %% Definition: sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77
+    %% Code tree: 5d17cf01babd248068a17c74682f0289cc3f440f
+    %% Descriptive only; observed status lives in experiments.json.
+    %% Save: superclass RNG then device_rng.pt. Resume: live states before training; superclass/device RNG after skipped batches.
+    %% Both phase nodes use the existing Trainer loop; parity means actual batches, losses and final parameters.
+    Rng["Same-process device RNG: serialize, advance, omitted-restore negative, uniform/dropout replay"]
+    LoRA["LoRA dropout 0.05: fresh 1-5, checkpoint 3, live state checks, after-skip RNG restore, resumed 4-5 parity"]
+    Full["Tiny full SFT: fresh 1-5, checkpoint 3, live state checks, after-skip RNG restore, resumed 4-5 parity"]
+    Admission["Admit full success only with two consistent phase proofs, final receipt and child exit 0"]
+    Failed["Preserve failure and valid bounded partial proofs, never publish full success"]
+    Exit["Return to existing cleanup and canonical attempt recording, no allocation retry"]
+    Rng -->|"direct replay passes"| LoRA
+    Rng -->|"probe fails"| Failed
+    LoRA -->|"LoRA assertions pass"| Full
+    LoRA -->|"LoRA fails"| Failed
+    Full -->|"full control passes"| Admission
+    Full -->|"full control fails"| Failed
+    Admission -->|"proofs and exit agree"| Exit
+    Admission -->|"missing, malformed, contradictory or failed exit"| Failed
+    Failed -->|"retain safe partials and failed status"| Exit

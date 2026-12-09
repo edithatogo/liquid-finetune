@@ -1268,7 +1268,144 @@
           "disposition": "Existing historical Mermaid, BPMN and ER sources retained unchanged; no unexecuted new native stage marked passed."
         }
       },
-      "definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77"
+      "definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
+      "diagram_documentation": {
+        "record_mode": "Retrospective descriptive documentation of the implemented PR8 protocol; not execution evidence",
+        "definition": {
+          "documentation_version": "serialized_rng_reconstructed_diagrams_v1",
+          "protocol": "serialized_rng_reconstructed_v1",
+          "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
+          "code_tree": "5d17cf01babd248068a17c74682f0289cc3f440f",
+          "receiving_commit": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+          "standards_revision": "32e2544bd6097713662168dd97ba19c784e5bde0",
+          "steps": [
+            {
+              "id": "Rng",
+              "label": "Same-process device RNG: serialize, advance, omitted-restore negative, uniform/dropout replay"
+            },
+            {
+              "id": "LoRA",
+              "label": "LoRA dropout 0.05: fresh 1-5, checkpoint 3, live state checks, after-skip RNG restore, resumed 4-5 parity"
+            },
+            {
+              "id": "Full",
+              "label": "Tiny full SFT: fresh 1-5, checkpoint 3, live state checks, after-skip RNG restore, resumed 4-5 parity"
+            },
+            {
+              "id": "Admission",
+              "label": "Admit full success only with two consistent phase proofs, final receipt and child exit 0"
+            },
+            {
+              "id": "Failed",
+              "label": "Preserve failure and valid bounded partial proofs, never publish full success"
+            },
+            {
+              "id": "Exit",
+              "label": "Return to existing cleanup and canonical attempt recording, no allocation retry"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Rng",
+              "to": "LoRA",
+              "condition": "direct replay passes"
+            },
+            {
+              "from": "Rng",
+              "to": "Failed",
+              "condition": "probe fails"
+            },
+            {
+              "from": "LoRA",
+              "to": "Full",
+              "condition": "LoRA assertions pass"
+            },
+            {
+              "from": "LoRA",
+              "to": "Failed",
+              "condition": "LoRA fails"
+            },
+            {
+              "from": "Full",
+              "to": "Admission",
+              "condition": "full control passes"
+            },
+            {
+              "from": "Full",
+              "to": "Failed",
+              "condition": "full control fails"
+            },
+            {
+              "from": "Admission",
+              "to": "Exit",
+              "condition": "proofs and exit agree"
+            },
+            {
+              "from": "Admission",
+              "to": "Failed",
+              "condition": "missing, malformed, contradictory or failed exit"
+            },
+            {
+              "from": "Failed",
+              "to": "Exit",
+              "condition": "retain safe partials and failed status"
+            }
+          ],
+          "scope": "Implemented control after existing device admission; hardware authorization, allocation and cleanup remain in the unchanged historical native-control diagrams.",
+          "interpretation": [
+            "Descriptive implementation, not execution status; native proof requires an observed native attempt in experiments.json.",
+            "The independent RNG probe restores entry device and CPU state in finally, and deletes its temporary state file. It is a same-process proof.",
+            "Each phase uses the existing Trainer loop. Save calls superclass RNG save before writing device_rng.pt. Resume checks live adapter (LoRA only), optimizer and scheduler at train begin.",
+            "The existing Trainer restore point runs after skipped batches: superclass RNG load precedes loading, setting and verifying device_rng.pt. RNG restoration is not moved to on_train_begin.",
+            "Matched parity covers actual batch hashes, two actual resumed losses and final parameters; FP32, rtol 1e-4 and atol 1e-6 remain unchanged. Reload inference requires finite logits, not inference-logit parity.",
+            "Only validated allowlisted partial comparisons and RNG markers survive later failure. Invalid comparison sets are suppressed; nonzero or signalled children cannot publish full success.",
+            "Existing cleanup still distinguishes verified endpoint release from unknown release and a hold. No new allocation, retry, training loop or data schema is introduced."
+          ]
+        },
+        "definition_id": "sha256:da8901849812e9c130e9dff4f86053b8614965097e2c059cc84eabfa250f6d51",
+        "derivation": {
+          "standards_commit": "32e2544bd6097713662168dd97ba19c784e5bde0",
+          "renderer_path": "scripts/research_evidence.py",
+          "renderer_sha256": "2a086f3c33eb236a1fdcc402aa6b51d3fc0eccabd106b3edcbb8ea34ccf409cb",
+          "authored_adaptations": "Reuse central bounded DAG/BPMN helpers; descriptive outcome gateways, vertical DI geometry and the existing-register lineage projection are authored sources. No new runtime or database."
+        },
+        "sources": [
+          {
+            "path": "fork-harness/diagrams/serialized-rng-reconstructed-v1.mmd",
+            "format": "Mermaid process",
+            "sha256": "cd6c72d370e3ded9757f68f3eabfb30a358bb043fd2da05285fa712a5308cf18",
+            "bytes": 1576
+          },
+          {
+            "path": "fork-harness/diagrams/serialized-rng-reconstructed-v1.bpmn",
+            "format": "BPMN 2.0 XML with DI",
+            "sha256": "aee998c4341a3e1feabb5dff3f9290ffb5d64c6517535cd596d3f5349a7d83db",
+            "bytes": 7720
+          },
+          {
+            "path": "fork-harness/diagrams/serialized-rng-reconstructed-v1-lineage.mmd",
+            "format": "Mermaid ER lineage",
+            "sha256": "12bd382c8e34c65be4ffdcda0613755dccd19a3fd340723775a7845f059d0f91",
+            "bytes": 1395
+          }
+        ],
+        "checks": [
+          "Exact frozen protocol hash and five source hashes",
+          "Central bounded DAG validation",
+          "Deterministic central base regeneration",
+          "XML parse, unique ids, flow references, complete DI",
+          "Non-executable process",
+          "Historical diagram bytes preserved",
+          "All three authored diagram sources and graph regenerate byte-identically in a new empty directory"
+        ],
+        "limitations": [
+          "No full BPMN XSD validation or rendered visual certification",
+          "Diagram structure does not prove execution",
+          "No ML run or native allocation",
+          "Scientific definition and old diagram documentation remain unchanged"
+        ],
+        "review_receipt_sha256": "c97bb7bbc22b5665b5f4d974ada5023edd3cc8650a7599625fc607b04ba668bf"
+      }
     }
   },
   "decision_heuristics": [
@@ -1351,8 +1488,8 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "ea2bb89d59f2c691beb2856ed408ef5e9b62bd57",
-    "request_mode": "auth",
+    "qualification_head_sha": "b6703f35845db2c8e714fe9b23e339b03fc5a602",
+    "request_mode": "v5e1-train",
     "latest_failed_attempt_id": "48194432357:1",
     "read_only_inventory_attempt_id": "48195356197:1",
     "inventory_observed_count": 0,
@@ -1367,7 +1504,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Another separately deliberate unchanged V5E1 FP32 serialized-RNG and stochastic-checkpoint request after publishing this failure/auth reconciliation; reuse exact receiving CPU proof 48186630017:1, preserve all limits and stop on nonempty/unknown inventory, uncertain ownership/recovery, failed budget/protected gate or acquired runtime.",
+    "next_experiment": "Observe unchanged corrected native RNG request48196745507:1 through its actual result and endpoint-specific cleanup.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1378,7 +1515,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Disarmed. Failed allocation reconciled with fresh read-only dual-empty inventory; historical endpoint-specific release remains unverified. Another unchanged request requires recorded deliberate selection and fresh protected admission, not a rerun or an unattended allocation loop.",
+    "hardware_execution_hold": "One deliberate native qualification is active. No further allocation until its result and cleanup are reconciled.",
     "public_api_capability_attempt_id": "48195356197:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -2452,37 +2589,35 @@
       "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
     },
     "serialized_rng_native_request": {
-      "status": "provisioning_failed_disarmed_inventory_reconciled",
-      "request_sha": "19864425f8ebf4b16661df82739b8dc7c113f781",
+      "status": "armed_pending",
+      "request_sha": "b6703f35845db2c8e714fe9b23e339b03fc5a602",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
-      "parent_sha": "14cba99c00172b64d3c1427189cc0ca2c4ed5054",
+      "parent_sha": "ea2bb89d59f2c691beb2856ed408ef5e9b62bd57",
       "mode": "v5e1-train",
       "protocol": "serialized_rng_reconstructed_v1",
       "cpu_proof": "48186630017:1",
-      "fresh_auth_attempt": "48193700074:1",
-      "native_attempt_id": "48194432357:1",
+      "fresh_auth_attempt": "48195356197:1",
+      "native_attempt_id": "48196745507:1",
       "bounds": {
         "http_timeout_seconds": 600,
         "assignment_retries": 0,
         "execution_wall_seconds": 900
       },
-      "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
+      "hardware_result": null,
       "native_rng_result": "unqualified",
-      "armed_at_utc": "2026-12-09T00:15:52Z",
+      "armed_at_utc": "2026-12-09T00:31:12Z",
       "allocation_acquired": null,
-      "release_status": "unverified",
-      "next_request_armed": false,
-      "retry_disposition": "Separate deliberate unchanged request may follow current gate reconciliation; no automatic assignment retries or run rerun.",
+      "release_status": null,
+      "next_request_armed": true,
+      "retry_disposition": "One request is active; await actual outcome and cleanup before any further request.",
       "previous_provisioning_attempt": {
-        "attempt_id": "48192503871:1",
+        "attempt_id": "48194432357:1",
         "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
         "allocation_acquired": null,
         "release_status": "unverified",
-        "disarm_sha": "14cba99c00172b64d3c1427189cc0ca2c4ed5054",
-        "disarm_auth_attempt_id": "48193700074:1"
-      },
-      "disarm_sha": "ea2bb89d59f2c691beb2856ed408ef5e9b62bd57",
-      "disarm_auth_attempt_id": "48195356197:1"
+        "disarm_sha": "ea2bb89d59f2c691beb2856ed408ef5e9b62bd57",
+        "disarm_auth_attempt_id": "48195356197:1"
+      }
     },
     "upstream_convergence_20261208T2352": {
       "record_mode": "observed_read_only",
@@ -22311,6 +22446,57 @@
         }
       },
       "notes": "Both jobs executed in this new push attempt; no copied prior-attempt job time. No allocation or termination. Positive idle account usage and both inventories empty are current point-in-time facts. They do not rewrite the preceding allocation endpoint or historical release uncertainty. Auth is not native source/training qualification."
+    },
+    {
+      "attempt_id": "48196745507:1",
+      "run_id": 48196745507,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "b6703f35845db2c8e714fe9b23e339b03fc5a602",
+      "checkout_sha": null,
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T00:31:14Z",
+      "attempt_started_at_utc": "2026-12-09T00:31:14Z",
+      "attempt_updated_at_utc": "2026-12-09T00:31:18Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "Fifth separately deliberate corrected native RNG provisioning request after fresh empty inventories",
+      "request_mode": "v5e1-train",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "requested_accelerator": "V5E1",
+        "attempted": null,
+        "acquired": null,
+        "release_status": null
+      },
+      "metrics": {
+        "training_executed": null,
+        "hardware_tested": null,
+        "native_rng_qualified": null,
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48196745507/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/b6703f35845db2c8e714fe9b23e339b03fc5a602",
+        "job_urls": [],
+        "request_tree_sha": "db337260052c4ba21c4b489811ab870f92a6d5a8",
+        "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "receiving_cpu_attempt_id": "48186630017:1",
+        "fresh_auth_attempt_id": "48195356197:1",
+        "prior_attempt_id": "48194432357:1",
+        "reconciliation_commit": "f94f4ab07baacac17b7e6618c364af72862a59d4"
+      },
+      "notes": "One new explicit request, not a rerun. Same qualified source, inputs, dependency lock, tolerances and bounded allocation policy. Current dual-empty inventories resolved present recovery uncertainty; previous endpoint-specific release remains unverified. Pending only: no allocation, native numerical result or cleanup inferred. Stop provisioning after acquisition and reconcile actual outcome/release."
     }
   ],
   "local_observations": [
