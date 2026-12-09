@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -43,6 +44,120 @@ def _runtime(family="cuda", count=1, **features):
         "supported_dtypes": ["float32", "float16", "bfloat16"],
         "features": features,
     }
+
+
+def _native_tpu(monkeypatch, count=1):
+    import torch
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(
+        torch.accelerator,
+        "current_accelerator",
+        lambda check_available=False: SimpleNamespace(type="tpu"),
+    )
+    monkeypatch.setattr(torch.accelerator, "device_count", lambda: count)
+
+
+def test_native_tpu_discovery_without_cuda(monkeypatch):
+    _native_tpu(monkeypatch)
+
+    facts = probe_runtime()
+
+    assert facts["accelerator_family"] == "tpu"
+    assert facts["accelerator_count"] == 1
+
+
+def test_native_tpu_local_device_selection(monkeypatch):
+    import torch
+
+    _native_tpu(monkeypatch)
+    selected = []
+    monkeypatch.setattr(torch.accelerator, "set_device_index", selected.append)
+    device = torch.device
+    monkeypatch.setattr(
+        torch,
+        "device",
+        lambda value: SimpleNamespace(type="tpu", index=0)
+        if value == "tpu:0"
+        else device(value),
+    )
+
+    runtime = local_runtime()
+
+    assert runtime.device.type == "tpu"
+    assert runtime.device.index == 0
+    assert selected == [0]
+
+
+def test_native_tpu_plan_keeps_loader_dtype(monkeypatch):
+    _native_tpu(monkeypatch)
+    plan = resolve_execution(_job(training_config={"bf16": False}), probe_runtime())
+    assert (plan.device, plan.launcher, plan.world_size) == ("tpu", "local", 1)
+    assert (plan.dtype, plan.attention, plan.kernels) == ("bfloat16", "sdpa", ())
+
+
+@pytest.mark.parametrize(
+    "job,count",
+    [
+        (_job(), 0),
+        (_job(), 2),
+        (_job("grpo"), 1),
+        (_job("dpo"), 1),
+        (_job("vlm_sft"), 1),
+        (_job("moe_sft"), 1),
+        (_job(model_name="LFM2-8B-A1B"), 1),
+        (_job(ray_config={"num_workers": 2}), 1),
+        (_job(async_eval={"enabled": True}), 1),
+    ],
+)
+def test_native_tpu_rejects_unsupported_routes(job, count):
+    with pytest.raises(ValueError, match="Native TPU"):
+        resolve_execution(job, _runtime("tpu", count))
+
+
+def test_native_tpu_rejects_forced_ray(monkeypatch):
+    monkeypatch.setenv("LIQUID_LAUNCHER", "ray")
+    with pytest.raises(ValueError, match="Native TPU"):
+        resolve_execution(_job(), _runtime("tpu"))
+
+
+def test_no_accelerator_stays_cpu(monkeypatch):
+    import torch
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(torch.accelerator, "current_accelerator", lambda **kwargs: None)
+    facts = probe_runtime()
+    assert (facts["accelerator_family"], facts["accelerator_count"]) == ("cpu", 0)
+    assert local_runtime().device.type == "cpu"
+
+
+@pytest.mark.parametrize("hip,family", [(None, "cuda"), ("6.4", "rocm")])
+def test_gpu_discovery_and_selection_are_preserved(monkeypatch, hip, family):
+    import torch
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 2)
+    monkeypatch.setattr(torch.version, "hip", hip)
+    monkeypatch.setattr(
+        torch.cuda,
+        "get_device_properties",
+        lambda index: SimpleNamespace(
+            name="GPU", total_memory=1024, gcnArchName="gfx942"
+        ),
+    )
+    monkeypatch.setattr(torch.cuda, "get_device_capability", lambda index: (8, 0))
+    monkeypatch.setattr(
+        torch.accelerator,
+        "current_accelerator",
+        lambda **kwargs: pytest.fail("GPU discovery must retain its existing path"),
+    )
+    selected = []
+    monkeypatch.setattr(torch.cuda, "set_device", selected.append)
+    facts = probe_runtime()
+    assert (facts["accelerator_family"], facts["accelerator_count"]) == (family, 2)
+    assert facts["accelerators"][0]["name"] == "GPU"
+    assert local_runtime().device == torch.device("cuda:0")
+    assert selected == [torch.device("cuda:0")]
 
 
 def test_single_gpu_resolves_to_final_local_plan():

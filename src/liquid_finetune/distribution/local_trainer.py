@@ -7,6 +7,7 @@ from liquid_finetune.data_loading.local_data import create_local_datasets
 from liquid_finetune.distribution.distributed_configs import (
     strip_distributed_training_config,
 )
+from liquid_finetune.distribution.plan import probe_runtime
 from liquid_finetune.distribution.ray_runtime import normalize_visible_devices
 from liquid_finetune.distribution.runtime import (
     TrainContext,
@@ -20,7 +21,7 @@ from liquid_finetune.training import worker_main
 
 
 def local_trainer(job_config: dict, execution_plan=None):
-    """Run supported single-GPU trainers in the current process without Ray Train."""
+    """Run supported local trainers in the current process without Ray Train."""
     normalize_visible_devices()
     process_group_initialized_on_entry = torch.distributed.is_initialized()
     set_seed(42)
@@ -29,6 +30,14 @@ def local_trainer(job_config: dict, execution_plan=None):
     )
     dataset_config = job_config["dataset"]
     dataset_type = resolve_dataset_type(job_config)
+    plan = resolve_worker_plan(
+        job_config,
+        train_config,
+        world_size=1,
+        execution_plan=execution_plan,
+        runtime_info=probe_runtime(),
+    )
+    runtime = local_runtime()
     tokenizer = load_preprocessing_tokenizer(job_config, train_config, dataset_type)
     if isinstance(dataset_config, DatasetLoader):
         train_dataset, eval_dataset = create_local_datasets(
@@ -41,22 +50,7 @@ def local_trainer(job_config: dict, execution_plan=None):
     else:
         raise ValueError(f"Invalid dataset type: {type(dataset_config)}")
     loop_config = build_worker_config(job_config, train_config, dataset_type)
-    print("\nTraining locally on 1 GPU without Ray Train")
-    runtime = local_runtime()
-    plan = resolve_worker_plan(
-        job_config,
-        train_config,
-        world_size=1,
-        execution_plan=execution_plan,
-        runtime_info={
-            "accelerator_family": (
-                "rocm" if getattr(torch.version, "hip", None) else "cuda"
-            ),
-            "accelerator_count": 1,
-            "supported_dtypes": ["float32", "float16", "bfloat16"],
-            "features": {},
-        },
-    )
+    print(f"\nTraining locally on {runtime.device} without Ray Train")
     try:
         result = worker_main(
             TrainContext(
