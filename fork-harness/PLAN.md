@@ -1226,3 +1226,51 @@ now include auth3's already recorded single 24-second job and this pending row:
 217 attempts, 211 distinct runs, 383 actually executed jobs and 24,781 runner seconds.
 Historical cleanup uncertainty, failed runs, PR9 privacy evidence and prior
 source CPU qualification remain unchanged.
+
+
+## Eighth native RNG request: provisioning failure and fresh disarm — 9 December 2026
+
+[Attempt 48207926786:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48207926786)
+completed with allocation HTTP 502. Both jobs verified checkout `92a84e25`; the
+preflight admitted receiving CPU 48186630017:1/source `bca0f8df` at
+01:49:48.0937009 UTC, after 49/11/8 tests passed in 63.837/0.029/0.388 seconds.
+The request ran from 01:50:38.1007296 to 01:54:39.0965926 UTC, 240.996 seconds,
+then exited 1. No native stage, serialized RNG marker, comparison record or
+training receipt was observed. The unchanged protocol remains unqualified
+on native hardware; no numerical or model-quality result is inferred.
+
+Both cleanup attempts reported zero new runtimes but no owned allocation
+endpoint. Historical release therefore remains unverified. Account balance
+was positive with idle usage and empty assignments before and after; the
+reported 0.00 account-level net debit is not attributed billing. The 96-second
+preflight and 267-second protected job total 363 runner seconds, distinct from
+compilation or steady-state training throughput.
+
+A single guarded, non-force request-only disarm produced
+`6933b1e1f847c80be6094eae30cb198e3de9e28e`, preserving auth tree `5d17cf01`.
+[Fresh auth 48208994381:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48208994381)
+passed on that exact checkout in both jobs. At 01:58:25–27 UTC it observed
+positive idle balance, empty assignments, legacy runtime count 0, public
+inventory empty and V5E1 eligibility. Both jobs newly executed: 90-second
+preflight plus 19-second protected auth; 49/11/8 tests passed in
+64.904/0.028/0.404 seconds. No allocation or termination occurred in auth.
+This fresh inventory does not retroactively verify the failed endpoint's
+release. No next request is armed.
+
+Fresh paired convergence remains separately recorded: native/optimization
+receipt `084f4f96ab112134481b1a9279ac246a00078cbe25549ee5b5139da3325da9cc`
+reached its decision at 01:31:24 UTC; training receipt
+`8c22be024d877ca22c8620d3327149001e6ecc9bb617ae0bb086b59f82eaf2bd`
+records its review decision at 01:47:42 UTC, before arming, and later assembly
+at 01:50:12 UTC. The training review refreshed all advertised refs for eight
+repositories and 31 selected immutable manifest/source/test files, retaining
+explicit newest 100 PR/latest 10 release and Discussion-page limits. No observed
+supported fix supersedes this frozen control; no new pins or architecture
+are adopted. The watcher append at `beee42b9` remains intact.
+
+The register now has 218 attempts across 212 runs, 387 actually executed jobs and
+25,253 runner seconds. All 28 local observations, historical attempts, source
+proofs and PR9's unresolved shared-privacy gate remain. PR9 is still unmerged;
+the independently controlled TRL tiny-LFM3 experiment does not use the Liquid
+token-count mixin. Root retains any decision about another deliberate native
+request after the existing fresh protected gates; there is no automatic retry.
