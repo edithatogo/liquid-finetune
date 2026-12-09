@@ -1461,3 +1461,72 @@ The register has223 attempts across215 runs, with393 accounted executed jobs,
 25,753 runner seconds and29 local observations. All222 previous attempts,
 input/protocol definitions, local observations and prior failure/release
 unknowns remain unchanged.
+
+
+## Tenth native RNG request and disarm closeout — 9 December 2026
+
+[Native48216789042:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48216789042/attempts/1)
+completed at exact request source `10181990` in both jobs. Its preflight
+confirmed CPU48186630017:1 at `bca0f8df` at02:55:41.7032625UTC; the existing
+49/11/8 tests passed in47.994/0.017/0.227 seconds. Positive idle usage, empty
+assignments and zero active runtimes preceded its one bounded request.
+
+The request began02:56:31.7545982UTC and exited1 at03:00:32.7292931UTC,
+240.9746949 seconds later. Emitted markers reported
+`allocation_backend_unavailable` and HTTP502. No native stage, serialized-RNG
+replay, comparison or training receipt was observed. Both cleanup attempts
+reported zero new runtimes but an unknown owned endpoint, so endpoint-specific
+release remains unverified. Afterward the account remained positive/idle/empty
+with observed net debit0.00; actual attributed billing remains unknown. This
+request interval is not compilation, training time or steady-state throughput.
+
+Root performed one guarded request-only disarm at03:01:26UTC: `3d8cd83b`,
+parent `10181990`, auth tree `5d17cf01`.
+[Auth48217663541:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48217663541/attempts/1)
+passed with both actual checkouts matching. Its49/11/8 tests passed in
+71.595/0.032/0.467 seconds; the source CPU qualification step was skipped in
+auth mode. At03:03:44–47UTC, both inventories were empty, usage was
+positive/idle/empty and V5E1 was eligible. This current inventory observation
+does not establish release of the failed historical endpoint. No allocation,
+termination or native training occurred in auth mode.
+
+The same hourly watcher was observed paused at03:00:06UTC, with its
+02:34:09.311881–02:37:33.550774 run classified failed despite the substantive
+public PLAN append `feb511f`. No failure-message result or requested user action
+was reported. The same watcher was re-enabled at03:00:53UTC with its prompt
+and schedule unchanged. The failure cause and sustained health remain unknown;
+no competing watcher or private automation identifier is introduced. Its
+sanitized observation is retained with receipt hash in the register.
+
+This closeout resolves the pending row published at `734f00e5` and adds the
+new auth row. All222 earlier completed attempts,29 local observations, old
+input/protocol definitions, the prior PLAN bytes and watcher append remain.
+Native jobs used83+272=355 runner seconds; auth jobs used106+31=137. All four
+jobs executed anew. Totals are224 attempts across216 distinct runs,397 jobs
+and26,245 runner seconds. Sanitized source, markers and receipt hashes are
+retained; raw remote logs and sensitive runtime identifiers are not.
+
+Qualification is disarmed, with no next request armed. Native RNG restoration
+and stochastic checkpoint resumption remain unqualified. PR9 stays unmerged
+and shared-privacy-blocked; the independent TRL tiny control does not use the
+Liquid token-count mixin. Root owns any later deliberate selection under the
+existing fresh protected inventory, budget and exact-source admission gates.
+
+## Upstream continuation before the next unchanged request — 9 December 2026
+
+The bounded review observed 03:05:31–03:06:05 UTC, with receipt assembly at
+03:06:42. TorchTPU `404e289c0511844730de2cd4a4e51ef8844102ba` changes test
+handling of Dynamo recompilation limits; seeding and native RNG APIs are
+unchanged. PyTorch `62ef69e7c37377682ae0752601dc998968180de3` changes Dynamo
+helpers and generated-wrapper declarations. CLI remains
+`19e4fc21f1fa6b0cf6fc834e14ea7a88897e697f`. All 16 watched code heads and states
+remain unchanged; CLI #350 has a newer metadata timestamp without a source
+change. Recent releases and four full public package histories are unchanged.
+
+Receipt `7b0bcfdd87d1856e519e862cbb053c95ce8f30f11eb1e6e276049f88e1c8695c`
+records these immutable sources, observations and limits. This is continuation
+within the unchanged protocol, covering three default heads, direct watches,
+packages and recent releases; it does not replace the full paired convergence
+audits or authorize a new implementation batch. No supported provisioning or
+native RNG restoration fix supersedes the frozen control. Any later request
+still requires its existing protected current inventory, budget and source gates.
