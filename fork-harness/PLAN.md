@@ -1555,3 +1555,116 @@ control does not use the Liquid token-count mixin. All224 previous attempts,
 29 local observations and input/protocol definitions remain unchanged, as
 do the watcher and upstream-review limits. Pending totals are225 attempts
 across217 runs,397 accounted executed jobs and26,245 runner seconds.
+
+
+## Native11 passed the bounded tiny FP32 RNG/checkpoint gate — 9 December 2026
+
+[Native48218866595:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595/attempts/1)
+completed successfully at exact request source `05d6843f`, with both job
+checkouts verified. Preflight admitted CPU48186630017:1 at `bca0f8df` and
+passed49/11/8 tests in58.264/0.026/0.346 seconds. The existing hash-pinned
+installation, actual native device/backward probe and tiny FP32 control passed.
+No product code, model, dtype, dependency pin or tolerance was changed.
+
+The independent native RNG probe passed its serialized get/set-state roundtrip,
+uniform and dropout replay, consumed-state comparison, contrasting draw without
+restoration and CPU RNG isolation assertions. This proves the frozen supported
+API path within one process. The existing qualification Trainer hooks then
+restored device RNG at the checkpoint boundary, after the standard Trainer
+restore/skip handling. LoRA retained dropout0.05. Both LoRA and full-control
+phases completed five fresh updates, saved checkpoint3, resumed updates4–5,
+verified live optimizer/scheduler and batch identity, and reloaded saved state.
+Live adapter restoration passed for LoRA; it is inapplicable to the full phase.
+
+Both phases reported exactly zero maximum parameter and resumed-loss delta:
+
+| Phase | Uninterrupted steps4–5 / resumed losses | Maximum parameter delta |
+| --- | --- | --- |
+| LoRA |20.67775535583496,23.972213745117188|0|
+| Full control |20.522167205810547,24.103721618652344|0|
+
+The complete five-step loss lists, two actual resumed losses, proof flags and
+two comparison records are retained in the canonical attempt. Existing
+rtol0.0001/atol0.000001 tolerances remain unchanged. This is the tiny synthetic
+FP32 control, including its existing CPU adapter-staging compatibility path.
+It does not qualify the Liquid native launcher/trainer, real pretrained weights,
+BF16, distributed training, cross-process RNG or a general upstream Trainer fix.
+Checkpoint binary payloads and a full native package inventory were not exported.
+
+GitHub masked the JSON object delimiters in the public numerical lines. Exact
+original lines/digests, mask offsets, literal brace-only reconstruction and
+subsequent compact JSON serialization are retained. No numeric or string value
+was masked or inferred. Independent review of4/4/64 brace assignments found
+exactly one valid JSON structure per line; all72 candidates were checked. The
+existing source-bound validator and cross-record consistency checks passed.
+Compact serialization also changes whitespace and0.0 representation; it is not
+a byte-only brace substitution. The initial and final validation receipts and
+independent review remain distinct retained evidence.
+
+The request ran03:12:34.0231732–03:17:22.1098454UTC,288.0866722 seconds
+end to end. Native stage timestamps are relayed controller observations after
+execution, not remote phase boundaries. Compilation overhead and steady-state
+throughput were not separately measured. The existing owned-endpoint cleanup
+verified release at03:17:23.8047791UTC. Afterward usage was positive/idle/empty
+and account net debit0.00; attributed billing remains unknown.
+
+Root stopped provisioning on acquisition and disarmed at03:20:25UTC to
+`e5efd5ef`, auth tree `5d17cf01`.
+[Auth48220124280:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48220124280/attempts/1)
+passed at that exact source in both logs, with49/11/8 tests passing in
+67.066/0.029/0.405 seconds; auth skipped the source CPU qualification step.
+Fresh dual-empty inventories and positive/idle/empty usage were observed at
+03:22:26–28UTC. No further hardware request is armed. Earlier failed-endpoint
+release unknowns remain historical facts and are not overwritten by this result.
+
+This resolves the native11 pending row published at `8a94b823` and adds its
+fresh auth row. Native jobs used88+315=403 runner seconds; auth jobs used
+90+27=117, with no carried jobs. Totals are226 attempts across218 distinct
+runs,401 executed jobs,26,765 runner seconds and29 local observations. All224
+earlier completed attempts, old input/protocol/scientific definitions, prior
+PLAN/watch evidence and local observations remain unchanged. Raw remote logs
+and endpoint identifiers are not retained.
+
+PR9 remains unmerged and shared-privacy-blocked; the exact central provenance
+candidate still requires its existing approval/publication gate. Next work is
+actual native acceptance through the existing Liquid launcher/trainer, followed
+by separately scoped real230M and LFM3-1.7B BF16 gates. Those require fresh full
+upstream convergence, source review and exact-source CPU evidence. This result
+authorizes no additional scope or allocation and creates no new training loop.
+
+## Upstream review after native acquisition — 9 December 2026
+
+The native and optimization audit observed 03:21:31–03:28:42 UTC. Its receipt
+`11cb2c226be332c1189834008af65fd2048694a54b74af004f04fab3c6e95339`
+records ten repositories, all 18,944 advertised branches and 18,691 tag
+entries, 1,000 recent all-state PR rows, 397 updated-since activity records,
+41 direct watches and 25 exact native/pinned source and test snapshots.
+Release, discussion and historical coverage limits remain explicit. Selected
+manifests, release lists and four public package histories are unchanged;
+libtpu internals remain opaque. This review executed no dependency tests.
+
+[TorchTPU #7500](https://github.com/google-pytorch/torch_tpu/pull/7500) merged
+at 03:17:42 UTC as `26d0b01071e4760c36357858d0f08c3cb2c9cc08`. The actual
+source and tests add memory allowances for FP32 HIGH/HIGHEST multipass
+FlashAttention. This is a future remedy for a matching long-sequence memory
+failure, which the current control has not demonstrated. It does not replace
+RNG serialization, Trainer hooks or Liquid admission. No new published wheel
+was observed, so the qualified pins remain unchanged.
+
+The separate training continuation observed 03:26:24–03:29:48 UTC, receipt
+`033cf8acec1adbdbe3c7a7bb0fb9113920986af7d5c6921d031903071e5eba81`.
+Liquid #55/#62/#63/#64, PEFT #4242/#4243 and Safetensors #988 retain their
+observed states and source heads. Transformers advances only documentation;
+Ray changes Spark authentication, Parquet planning and TPU bundle docstrings.
+All 31 previously selected source, test and manifest identities remain
+unchanged through identical heads or complete changed-path exclusion. This
+bounded continuation is not a fresh full training implementation audit.
+
+Pinned TorchTPU and PyTorch already provide registered native discovery APIs;
+no new accelerator framework is justified. Existing Liquid source still has
+CUDA-oriented discovery/admission and downstream device/dtype decisions. The
+recorded CPU launcher rejection identifies a concrete boundary, while actual
+native Liquid execution remains unobserved. PR9's serial receiving gate and
+the exact central publication approval remain outstanding. A later product
+batch must refresh the complete training review and qualify the unchanged
+launcher before making the smallest demonstrated compatibility correction.

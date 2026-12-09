@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 217,
-      "recorded_attempts": 225
+      "visible_workflow_runs": 218,
+      "recorded_attempts": 226
     },
     "snapshot_date_local": "2026-12-09",
-    "latest_run_metadata_updated_at_utc": "2026-12-09T03:10:41Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-09T03:22:31Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "Preserves all224 prior attempts and29 local observations. Adds one pending eleventh native RNG request on unchanged qualified source; no new executed-job count or duration is added before actual terminal evidence. Previous provisioning failures, release unknowns and carried-preflight exclusions remain. No exhaustive new Actions inventory or native execution success is asserted.",
+    "coverage": "Preserves all224 completed prior attempts and29 local observations; resolves published native11 pending with independently reviewed tiny FP32 native RNG/checkpoint success and adds its new read-only disarm-auth run. Four newly executed jobs total520 seconds; no carried preflight. No full repository inventory, product-native launcher, real-pretrained, BF16, distributed or cross-process stochastic qualification is asserted.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,9 +88,9 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 225,
-      "executed_jobs": 397,
-      "runner_wall_seconds": 26245,
+      "attempts": 226,
+      "executed_jobs": 401,
+      "runner_wall_seconds": 26765,
       "by_job": {
         "existing-regressions": {
           "jobs": 70,
@@ -101,16 +101,16 @@
           "seconds": 9
         },
         "preflight": {
-          "jobs": 117,
-          "seconds": 5497.0
+          "jobs": 119,
+          "seconds": 5675.0
         },
         "native-control-install": {
           "jobs": 69,
           "seconds": 3227
         },
         "colab": {
-          "jobs": 112,
-          "seconds": 11626.0
+          "jobs": 114,
+          "seconds": 11968.0
         },
         "evidence-and-privacy": {
           "jobs": 9,
@@ -332,6 +332,25 @@
       "prior_attempts_preserved": 224,
       "local_observations_preserved": 29,
       "metadata_sha256": "f2f13651ea4346378cba3ec05a161174fc75ec113bf9551ce509ce85ba8bb63e"
+    },
+    "native11_actual_closeout": {
+      "native_attempt_id": "48218866595:1",
+      "disarm_auth_attempt_id": "48220124280:1",
+      "native_executed_jobs": 2,
+      "native_runner_seconds": 403,
+      "auth_executed_jobs": 2,
+      "auth_runner_seconds": 117,
+      "new_local_training_observations": 0,
+      "counts": {
+        "visible_workflow_runs": 218,
+        "recorded_attempts": 226
+      },
+      "aggregate_executed_jobs": 401,
+      "aggregate_runner_seconds": 26765,
+      "no_copied_job_time": true,
+      "pending_snapshot_commit": "8a94b8235a09db5dc74c0205f64f57f6f2fc20e2",
+      "bounded_native_success": true,
+      "campaign_stopped": true
     }
   },
   "inputs": {
@@ -1623,23 +1642,23 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
-    "request_mode": "v5e1-train",
+    "qualification_head_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+    "request_mode": "auth",
     "latest_failed_attempt_id": "48216789042:1",
-    "read_only_inventory_attempt_id": "48217663541:1",
+    "read_only_inventory_attempt_id": "48220124280:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "legacy_zero_and_public_empty",
-    "native_peft_staging_result": "native_LoRA_resume_and_model_reload_completed_parameter_parity_failed",
+    "native_peft_staging_result": "tiny_fp32_native_LoRA_resume_reload_and_parity_passed_with_existing_CPU_staging",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-09T03:03:47.1201886Z",
+    "inventory_observed_at_utc": "2026-12-09T03:22:28.8777819Z",
     "latest_cpu_attempt_id": "48186630017:1",
     "latest_failed_native_attempt_id": "48216789042:1",
     "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
-    "cpu_source_reuse_preflight_attempt_id": "48216789042:1",
-    "native_rng_restoration": "unqualified",
+    "cpu_source_reuse_preflight_attempt_id": "48218866595:1",
+    "native_rng_restoration": "qualified_only_in_serialized_rng_reconstructed_v1_tiny_fp32_same_process_control",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Observe native11 actual admission, native RNG/checkpoint diagnostics and cleanup; preserve failures and unknowns. Root owns terminal disarm and any later deliberate selection. PR9 and the central provenance-review candidate remain under their existing serial gates.",
+    "next_experiment": "Stop provisioning retries after native11 acquisition and bounded qualification. Preserve the existing PR9/shared-privacy serial gate and resolve its exact reviewed provenance candidate before dependent implementation. Then qualify actual native execution through the existing Liquid launcher/trainer and the separately scoped real230M/BF16-LFM3 gates using fresh full upstream convergence and exact-source CPU evidence. No new allocation is armed or authorized by this result.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1650,7 +1669,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Eleventh separately deliberate unchanged V5E1 request48218866595:1 is pending at05d6843f after native10 closeout2ffb8580. Prior auth48217663541:1 and receiving CPU proof were reconfirmed successful; this request must satisfy its own protected approval, fresh inventory/budget and exact-source preflight. PR9 stays unmerged and shared-privacy-blocked; the independent TRL tiny control does not use its Liquid token-count mixin. No automatic retry or later allocation is authorized by this pending entry.",
+    "hardware_execution_hold": "Campaign stopped on successful native11 acquisition. Requested TPU endpoint was released with exact server verification; disarmed ate5efd5ef and fresh auth48220124280:1 is dual-empty with positive idle usage. No next request is armed. The tiny FP32 qualification does not admit product-native launcher, real-pretrained, BF16, cross-process or distributed scope. PR9 remains unmerged and shared-privacy-blocked; next implementation/hardware requires its existing separate reviewed gates.",
     "public_api_capability_attempt_id": "48201646594:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -2243,20 +2262,20 @@
       }
     },
     "latest_public_auth": {
-      "attempt_id": "48217663541:1",
+      "attempt_id": "48220124280:1",
       "public_inventory_status": "empty",
-      "public_inventory_observed_at_utc": "2026-12-09T03:03:47.1201886Z",
+      "public_inventory_observed_at_utc": "2026-12-09T03:22:28.8777819Z",
       "legacy_inventory_count": 0,
-      "legacy_inventory_observed_at_utc": "2026-12-09T03:03:44.8518287Z",
+      "legacy_inventory_observed_at_utc": "2026-12-09T03:22:26.8212422Z",
       "eligibility": {
         "v5e1": "eligible"
       },
       "balance": "positive",
       "rate": "idle",
       "assignments": "empty",
-      "receipt_sha256": "36f172feafd815a34671927c4bb8669022f8f12ebae0a432abb1f0f197813287",
+      "receipt_sha256": "5e1aff6a5912ca8715f95cf47d99d16cf317c64db1592736f16a7c796ce0bdab",
       "new_executed_jobs": 2,
-      "runner_wall_seconds": 137,
+      "runner_wall_seconds": 117,
       "copied_preflight_present": false,
       "copied_preflight_excluded": false
     },
@@ -2476,7 +2495,7 @@
     },
     "next_implementation_batch": {
       "record_mode": "prospective",
-      "status": "pr8_receiving_verified_ready_for_bounded_native_qualification",
+      "status": "pr8_tiny_native_rng_checkpoint_gate_passed_scope_limited",
       "definition": {
         "source_base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
         "reuse_branch": "fork/checkpoint-state-evidence",
@@ -2512,7 +2531,8 @@
           "distributed execution"
         ]
       },
-      "definition_id": "sha256:411011d359432ea98815a2704f3c557c96a3e8662273ea94a714d53a4d5264b3"
+      "definition_id": "sha256:411011d359432ea98815a2704f3c557c96a3e8662273ea94a714d53a4d5264b3",
+      "native_result_attempt_id": "48218866595:1"
     },
     "local_rng_candidate": {
       "record_mode": "retrospective local implementation and CPU observations",
@@ -2648,7 +2668,7 @@
     },
     "local_rng_reconstruction": {
       "record_mode": "retrospective reconstruction, local and actual hosted qualification",
-      "status": "pr8_merged_receiving_verified_native_request_prepared",
+      "status": "pr8_receiving_and_bounded_tiny_native_rng_checkpoint_qualification_verified",
       "original_candidate_ref": "current_state.local_rng_candidate",
       "original_artifact_status": "unpublished complete candidate and raw evidence not recovered; original canonical evidence unchanged",
       "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
@@ -2832,11 +2852,23 @@
         "hardware_allocations_by_recovery_or_reconstruction": 0,
         "native_campaign": "STOPPED_RUNTIME_ACQUIRED; request 13 historical parameter-parity failure and verified release unchanged"
       },
-      "next_gate": "Verify the actual receiving push at bca0f8df0382b95d0f588bc04888ca92bc720f09 before selecting a deliberately authorized bounded native run. Fresh inventory, budget, protected environment and verified release still apply; this append makes no hardware request.",
-      "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
+      "next_gate": "No further provisioning retries. Actual Liquid native launcher/trainer and real pretrained/BF16 models remain separate scopes after the existing PR9 serial gate and fresh upstream/CPU qualification.",
+      "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised.",
+      "native_qualification": {
+        "attempt_id": "48218866595:1",
+        "source_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
+        "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
+        "same_process_only": true,
+        "lora_dropout": 0.05,
+        "independent_rng_replay": true,
+        "lora_and_full_parameter_and_loss_deltas": 0,
+        "release_verified": true,
+        "product_launcher_real_pretrained_bf16_distributed_cross_process_qualified": false
+      }
     },
     "serialized_rng_native_request": {
-      "status": "pending",
+      "status": "passed_scoped_native_rng_checkpoint_control_release_verified_campaign_stopped",
       "request_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
       "parent_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
@@ -2850,13 +2882,13 @@
         "assignment_retries": 0,
         "execution_wall_seconds": 900
       },
-      "hardware_result": "pending_no_native_stage_receipt",
-      "native_rng_result": "unqualified",
+      "hardware_result": "requested_native_TPU_acquired_device_backward_and_tiny_FP32_control_passed",
+      "native_rng_result": "same_process_serialized_device_replay_and_stochastic_LoRA_checkpoint_resume_passed",
       "armed_at_utc": "2026-12-09T03:10:36Z",
-      "allocation_acquired": null,
-      "release_status": "not_observed",
-      "next_request_armed": true,
-      "retry_disposition": "One separately selected request is active. No automatic allocation retry, concurrent hardware request or observer-owned disarm.",
+      "allocation_acquired": true,
+      "release_status": "verified",
+      "next_request_armed": false,
+      "retry_disposition": "Campaign stopped on acquisition and bounded native success; no further provisioning retry.",
       "previous_provisioning_attempt": {
         "attempt_id": "48216789042:1",
         "request_sha": "101819903e9283b35aa97950056fd850456bb188",
@@ -2866,6 +2898,20 @@
         "disarm_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
         "disarm_auth_attempt_id": "48217663541:1",
         "later_fresh_auth_attempts": []
+      },
+      "release_at_utc": "2026-12-09T03:17:23.8047791Z",
+      "disarm_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+      "disarm_auth_attempt_id": "48220124280:1",
+      "later_fresh_auth_attempts": [],
+      "numerical_validation_receipt": {
+        "path": "rng-native11-strict-numerical-validation.json",
+        "sha256": "0c5310833445514de7832c157f14c02ad248406cb0a005b00357054e143d205d",
+        "bytes": 6137
+      },
+      "independent_review_receipt": {
+        "path": "rng-native11-independent-receipt-review.json",
+        "sha256": "628477318e3cde4c2634058a54e860d31e235643b38925f4d22d0af6d0c02baa",
+        "bytes": 4733
       }
     },
     "upstream_convergence_20261208T2352": {
@@ -3725,7 +3771,9 @@
       },
       "public_plan_commit": "feb511f768d2ec598696d0dd500ea3c254939ba6",
       "interpretation": "Platform reported paused/failed despite substantive public PLAN output; no failure-message result or requested user action. Same existing watcher re-enabled with unchanged prompt/schedule. Cause and sustained recurrence remain unknown; no private automation identifiers retained."
-    }
+    },
+    "latest_successful_native_attempt_id": "48218866595:1",
+    "latest_successful_native_attempt_release": "verified"
   },
   "attempts": [
     {
@@ -26681,52 +26729,527 @@
       "workflow": "Fork-only Colab qualification",
       "kind": "Colab",
       "workflow_head_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
-      "checkout_sha": null,
+      "checkout_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
       "event": "push",
       "run_created_at_utc": "2026-12-09T03:10:38Z",
       "attempt_started_at_utc": "2026-12-09T03:10:38Z",
-      "attempt_updated_at_utc": "2026-12-09T03:10:41Z",
-      "status": "in_progress",
-      "conclusion": null,
+      "attempt_updated_at_utc": "2026-12-09T03:17:28Z",
+      "status": "completed",
+      "conclusion": "success",
       "purpose": "Eleventh separately deliberate unchanged corrected native RNG request after prior closeout and receiving CPU reconfirmation",
       "request_mode": "v5e1-train",
       "protocol": "serialized_rng_reconstructed_v1",
-      "outcome": "pending",
+      "outcome": "baseline_pass",
       "failure_stage": null,
       "decision_rule_id": "H06",
       "allocation": {
         "requested_accelerator": "V5E1",
-        "request_sent": null,
-        "acquired": null,
-        "initial_active_count": null,
-        "release_status": "not_observed",
+        "request_sent": true,
+        "attempted": true,
+        "acquired": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-09T03:12:34.0231732Z",
+        "probe_exit_at_utc": "2026-12-09T03:17:22.1098454Z",
+        "request_elapsed_seconds": 288.0866722,
+        "elapsed_precision": "Whole controller request-to-probe-exit interval, including provisioning/setup/compilation/training; not phase timing or steady-state throughput.",
+        "http_status": null,
+        "probe_exit_code": 0,
+        "diagnostic": "session_ready",
+        "owned_endpoint_recovered_by_existing_cleanup": true,
+        "endpoint_identifier_retained": false,
+        "active_count_after_release": null,
+        "release_status": "verified",
+        "release_at_utc": "2026-12-09T03:17:23.8047791Z",
         "compute_units": null
       },
       "metrics": {
-        "training_executed": null,
-        "native_execution_observed": false,
-        "native_rng_probe_observed": false,
-        "native_rng_qualified": false,
-        "training_steps": null,
-        "training_receipt": null,
-        "comparison_records": [],
+        "training_executed": true,
+        "native_execution_observed": true,
+        "native_rng_probe_observed": true,
+        "native_rng_qualified": true,
+        "training_steps": 14,
+        "training_receipt": {
+          "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+          "device": "tpu",
+          "dtype": "float32",
+          "full": {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.069400787353516,
+              19.870540618896484,
+              18.556873321533203,
+              20.522167205810547,
+              24.103721618652344
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.522167205810547,
+              24.103721618652344
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "lora": {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "checkpoint_reload": true,
+            "device_rng_restored": true,
+            "finite_gradients": true,
+            "losses": [
+              22.069400787353516,
+              19.79388427734375,
+              18.33766746520996,
+              20.67775535583496,
+              23.972213745117188
+            ],
+            "optimizer_restored": true,
+            "resume_max_abs_delta": 0,
+            "resume_start": 3,
+            "resume_weight_updates": true,
+            "resumed_losses": [
+              20.67775535583496,
+              23.972213745117188
+            ],
+            "resumed_steps": [
+              4,
+              5
+            ],
+            "scheduler_restored": true,
+            "steps": 5,
+            "weight_updates": true
+          },
+          "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+          "protocol": "serialized_rng_v1"
+        },
+        "comparison_records": [
+          {
+            "adapter_restored": true,
+            "batch_parity": true,
+            "device": "tpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.67775535583496,
+              23.972213745117188
+            ],
+            "max_loss_delta": 0,
+            "max_parameter_delta": 0,
+            "phase": "lora",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.67775535583496,
+              23.972213745117188
+            ]
+          },
+          {
+            "adapter_restored": null,
+            "batch_parity": true,
+            "device": "tpu",
+            "device_rng_restored": true,
+            "losses": [
+              20.522167205810547,
+              24.103721618652344
+            ],
+            "max_loss_delta": 0,
+            "max_parameter_delta": 0,
+            "phase": "full",
+            "protocol": "serialized_rng_v1",
+            "resumed_losses": [
+              20.522167205810547,
+              24.103721618652344
+            ]
+          }
+        ],
         "cpu_source_proof": {
           "run_id": 48186630017,
           "run_attempt": 1,
           "source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09"
         },
-        "actual_billed_compute_units": null
+        "actual_billed_compute_units": null,
+        "training_steps_scope": "LoRA and full-control phases each contain five fresh updates and two checkpoint-resumed updates; not fourteen consecutive steps.",
+        "hardware_tested": true,
+        "actual_tensor_device_type": "tpu",
+        "dtype": "float32",
+        "checkpoint_reload": true,
+        "optimizer_restored": true,
+        "scheduler_restored": true,
+        "batch_parity": true,
+        "live_lora_adapter_restored": true,
+        "full_adapter_restored": null,
+        "lora_dropout": 0.05,
+        "device_rng_qualification_scope": "Frozen tiny FP32 single-chip control only; direct serialized state replay and LoRA dropout0.05 checkpoint continuation in the same process.",
+        "independent_device_rng_scope": "Same-process native get/set state serialized via torch.save/load; uniform and dropout replay, consumed-state restoration, without-restore contrasting draw, CPU RNG unchanged and entry-state restoration are source-bound assertions behind the fixed marker.",
+        "cross_process_native_rng_qualified": false,
+        "product_liquid_launcher_qualified": false,
+        "real_pretrained_model_qualified": false,
+        "bf16_qualified": false,
+        "distributed_qualified": false,
+        "checkpoint_payload_hashes_retained": false,
+        "comparison_tolerances": {
+          "rtol": 0.0001,
+          "atol": 1e-06
+        },
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "usage_after": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "account_net_debit_cu": 0.0,
+        "compilation_seconds": null,
+        "steady_state_training_throughput": null,
+        "orchestration_tests": 49,
+        "orchestration_seconds": 58.264,
+        "lifecycle_tests": 11,
+        "lifecycle_seconds": 0.026,
+        "cpu_admission_tests": 8,
+        "cpu_admission_seconds": 0.346
       },
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-09T03:12:33.3838022Z",
+          "marker": "Colab compute units balance before=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:12:33.3838782Z",
+          "marker": "Colab usage rate before=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:12:33.3839180Z",
+          "marker": "Colab usage assignments before=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:12:33.3871686Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:12:33.9913473Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:12:34.0231732Z",
+          "marker": "Requesting v5e1-train (15-minute wall limit)."
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:12:34.0232169Z",
+          "marker": "Colab allocation policy: HTTP timeout=600s, assignment retries=0"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1098454Z",
+          "marker": "Colab probe exit=0"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1160766Z",
+          "marker": "Colab diagnostic=session_ready"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:24.6444942Z",
+          "marker": "Colab compute units balance after=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:24.6445441Z",
+          "marker": "Colab usage rate after=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:24.6445758Z",
+          "marker": "Colab usage assignments after=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:24.6446036Z",
+          "marker": "Colab account net debit=0.00"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.2109274Z",
+          "marker": "Native TorchTPU device and backward probe passed."
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:23.8047791Z",
+          "marker": "Colab allocation release verified."
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1171562Z",
+          "marker": "TPU_PROBE_STAGE=remote_started"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1182616Z",
+          "marker": "TPU_PROBE_STAGE=lock_verified"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1193533Z",
+          "marker": "TPU_PROBE_STAGE=venv_created"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1205123Z",
+          "marker": "TPU_PROBE_STAGE=dependencies_installed"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1216086Z",
+          "marker": "TPU_PROBE_STAGE=device_check_started"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1226896Z",
+          "marker": "TPU_PROBE_STAGE=device_check_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1237703Z",
+          "marker": "TPU_PROBE_STAGE=training_started"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1252275Z",
+          "marker": "TINY_LFM3_STAGE=setup"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1254001Z",
+          "marker": "TINY_LFM3_STAGE=imports"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1254428Z",
+          "marker": "TINY_LFM3_STAGE=device_check"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1254821Z",
+          "marker": "TINY_LFM3_STAGE=model_download"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1255202Z",
+          "marker": "TINY_LFM3_STAGE=data_load"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1255567Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_args"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1255962Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_init"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1256360Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_train"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1256772Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_gradient_check"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1257226Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1257631Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1258034Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1258472Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_gradient_check"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1258853Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1259141Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1259415Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_verify"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1259680Z",
+          "marker": "TINY_LFM3_STAGE=lora_fresh_save"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1259942Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_args"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1260203Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_init"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1260623Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_train"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1260933Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_adapter_cpu_staging"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1261255Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_gradient_check"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1261556Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1261831Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1262102Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_verify"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1262369Z",
+          "marker": "TINY_LFM3_STAGE=lora_resume_save"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1262628Z",
+          "marker": "TINY_LFM3_STAGE=lora_reload"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1262888Z",
+          "marker": "TINY_LFM3_STAGE=lora_parity"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1263541Z",
+          "marker": "TINY_LFM3_STAGE=lora_inference"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1263809Z",
+          "marker": "TINY_LFM3_STAGE=lora_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1264059Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_args"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1264318Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_init"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1264569Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_train"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1264846Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_gradient_check"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1265134Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1265402Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1265666Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1265937Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_gradient_check"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1266211Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1266472Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1266731Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_verify"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1266992Z",
+          "marker": "TINY_LFM3_STAGE=full_fresh_save"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1267252Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_args"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1267772Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_init"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1268157Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_train"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1268565Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_gradient_check"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1269017Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1269429Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_step_done"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1269839Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_verify"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1270180Z",
+          "marker": "TINY_LFM3_STAGE=full_resume_save"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1270434Z",
+          "marker": "TINY_LFM3_STAGE=full_reload"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1270888Z",
+          "marker": "TINY_LFM3_STAGE=full_parity"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1271132Z",
+          "marker": "TINY_LFM3_STAGE=full_inference"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1271381Z",
+          "marker": "TINY_LFM3_STAGE=full_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.1328752Z",
+          "marker": "TINY_LFM3_RNG=tpu_serialized_replay_passed"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:17:22.2902254Z",
+          "marker": "TPU_PROBE_STAGE=training_passed"
+        }
+      ],
       "timing": {
-        "job_wall_seconds": {},
+        "job_wall_seconds": {
+          "preflight": 88,
+          "colab": 315
+        },
         "billable_minutes": null,
-        "compute_units": null
+        "compute_units": null,
+        "stage_timestamp_semantics": "Native stage lines were relayed after the child/probe completed; timestamps are controller observation times, not remote phase start/end or compile timings."
       },
       "evidence": {
         "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595",
         "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/05d6843f9e6ef15527b19df34a5944fc5f609ac2",
-        "job_urls": [],
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595/job/148013588030",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595/job/148014247039"
+        ],
         "request_tree_sha": "db337260052c4ba21c4b489811ab870f92a6d5a8",
         "request_parent_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
         "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
@@ -26735,13 +27258,481 @@
         "fresh_auth_attempt_id": "48217663541:1",
         "prior_attempt_id": "48216789042:1",
         "reconciliation_commit": "2ffb85802989a454f1e88973a0d473c41907dcd9",
-        "actual_checkout_verified_in_job_logs": false,
+        "actual_checkout_verified_in_job_logs": true,
         "pending_metadata_sha256": "f2f13651ea4346378cba3ec05a161174fc75ec113bf9551ce509ce85ba8bb63e",
         "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
         "attempt_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595/attempts/1",
-        "pending_metadata_path": "rng-native-48218866595-pending.json"
+        "pending_metadata_path": "rng-native-48218866595-pending.json",
+        "actual_checkout_verified_in_both_job_logs": true,
+        "actual_checkout_markers": {
+          "preflight": [
+            {
+              "timestamp_utc": "2026-12-09T03:10:43.8405125Z",
+              "marker": "05d6843f9e6ef15527b19df34a5944fc5f609ac2"
+            },
+            {
+              "timestamp_utc": "2026-12-09T03:10:43.8856132Z",
+              "marker": "05d6843f9e6ef15527b19df34a5944fc5f609ac2"
+            }
+          ],
+          "colab": [
+            {
+              "timestamp_utc": "2026-12-09T03:12:15.0062576Z",
+              "marker": "05d6843f9e6ef15527b19df34a5944fc5f609ac2"
+            },
+            {
+              "timestamp_utc": "2026-12-09T03:12:15.0499607Z",
+              "marker": "05d6843f9e6ef15527b19df34a5944fc5f609ac2"
+            }
+          ]
+        },
+        "source_cpu_proof_at_utc": "2026-12-09T03:11:44.8051348Z",
+        "primary_metadata": {
+          "path": "rng-native-48218866595.json",
+          "sha256": "aa848dfd9f4583c87b0803abd1be735dcff0b90a418c7dd4819420a6096a72ce",
+          "bytes": 27874
+        },
+        "numerical_evidence": {
+          "strict_validation": {
+            "path": "rng-native11-strict-numerical-validation.json",
+            "sha256": "0c5310833445514de7832c157f14c02ad248406cb0a005b00357054e143d205d",
+            "bytes": 6137
+          },
+          "delimiter_normalization": {
+            "path": "rng-native11-delimiter-normalization.json",
+            "sha256": "7db89dd8864839c73e9eb2423caf2d20844899f065e545a87c5d3d88046b8fb2",
+            "bytes": 8522
+          },
+          "independent_review": {
+            "path": "rng-native11-independent-receipt-review.json",
+            "sha256": "628477318e3cde4c2634058a54e860d31e235643b38925f4d22d0af6d0c02baa",
+            "bytes": 4733
+          },
+          "initial_validation_version": {
+            "path": "rng-native11-strict-numerical-validation-initial.json",
+            "sha256": "dd6517eebd812884378cd7941f539535401584f826ef903c360072da9038d5c0",
+            "bytes": 5276
+          },
+          "masking_limit": "GHA masked only structural JSON braces. The unique brace-only reconstruction was independently checked across72 candidates; the executed local validator input also compacted JSON whitespace and0.0 representation. No masked numeric/string value was inferred."
+        },
+        "numerical_log_reconstruction": {
+          "records": [
+            {
+              "timestamp_utc": "2026-12-09T03:17:22.1980109Z",
+              "prefix": "TINY_LFM3_COMPARISON",
+              "masked_public_numerical_line": "TINY_LFM3_COMPARISON ***\"adapter_restored\": true, \"batch_parity\": true, \"device\": \"tpu\", \"device_rng_restored\": true, \"losses\": [20.67775535583496, 23.972213745117188], \"max_loss_delta\": 0.0, \"max_parameter_delta\": 0.0, \"phase\": \"lora\", \"protocol\": \"serialized_rng_v1\", \"resumed_losses\": [20.67775535583496, 23.972213745117188]***",
+              "normalization_offsets": [
+                {
+                  "offset": 0,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 306,
+                  "delimiter": "}"
+                }
+              ],
+              "normalized_public_numerical_line": "TINY_LFM3_COMPARISON {\"adapter_restored\":true,\"batch_parity\":true,\"device\":\"tpu\",\"device_rng_restored\":true,\"losses\":[20.67775535583496,23.972213745117188],\"max_loss_delta\":0,\"max_parameter_delta\":0,\"phase\":\"lora\",\"protocol\":\"serialized_rng_v1\",\"resumed_losses\":[20.67775535583496,23.972213745117188]}",
+              "literal_brace_only_public_line": "TINY_LFM3_COMPARISON {\"adapter_restored\": true, \"batch_parity\": true, \"device\": \"tpu\", \"device_rng_restored\": true, \"losses\": [20.67775535583496, 23.972213745117188], \"max_loss_delta\": 0.0, \"max_parameter_delta\": 0.0, \"phase\": \"lora\", \"protocol\": \"serialized_rng_v1\", \"resumed_losses\": [20.67775535583496, 23.972213745117188]}",
+              "literal_and_canonicalized_values_equal": true
+            },
+            {
+              "timestamp_utc": "2026-12-09T03:17:22.2107897Z",
+              "prefix": "TINY_LFM3_COMPARISON",
+              "masked_public_numerical_line": "TINY_LFM3_COMPARISON ***\"adapter_restored\": null, \"batch_parity\": true, \"device\": \"tpu\", \"device_rng_restored\": true, \"losses\": [20.522167205810547, 24.103721618652344], \"max_loss_delta\": 0.0, \"max_parameter_delta\": 0.0, \"phase\": \"full\", \"protocol\": \"serialized_rng_v1\", \"resumed_losses\": [20.522167205810547, 24.103721618652344]***",
+              "normalization_offsets": [
+                {
+                  "offset": 0,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 308,
+                  "delimiter": "}"
+                }
+              ],
+              "normalized_public_numerical_line": "TINY_LFM3_COMPARISON {\"adapter_restored\":null,\"batch_parity\":true,\"device\":\"tpu\",\"device_rng_restored\":true,\"losses\":[20.522167205810547,24.103721618652344],\"max_loss_delta\":0,\"max_parameter_delta\":0,\"phase\":\"full\",\"protocol\":\"serialized_rng_v1\",\"resumed_losses\":[20.522167205810547,24.103721618652344]}",
+              "literal_brace_only_public_line": "TINY_LFM3_COMPARISON {\"adapter_restored\": null, \"batch_parity\": true, \"device\": \"tpu\", \"device_rng_restored\": true, \"losses\": [20.522167205810547, 24.103721618652344], \"max_loss_delta\": 0.0, \"max_parameter_delta\": 0.0, \"phase\": \"full\", \"protocol\": \"serialized_rng_v1\", \"resumed_losses\": [20.522167205810547, 24.103721618652344]}",
+              "literal_and_canonicalized_values_equal": true
+            },
+            {
+              "timestamp_utc": "2026-12-09T03:17:22.2789588Z",
+              "prefix": "TINY_LFM3_RECEIPT",
+              "masked_public_numerical_line": "TINY_LFM3_RECEIPT ***\"data_sha256\": \"db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca\", \"device\": \"tpu\", \"dtype\": \"float32\", \"full\": ***\"adapter_restored\": null, \"batch_parity\": true, \"checkpoint_reload\": true, \"device_rng_restored\": true, \"finite_gradients\": true, \"losses\": [22.069400787353516, 19.870540618896484, 18.556873321533203, 20.522167205810547, 24.103721618652344], \"optimizer_restored\": true, \"resume_max_abs_delta\": 0.0, \"resume_start\": 3, \"resume_weight_updates\": true, \"resumed_losses\": [20.522167205810547, 24.103721618652344], \"resumed_steps\": [4, 5], \"scheduler_restored\": true, \"steps\": 5, \"weight_updates\": true***, \"lora\": ***\"adapter_restored\": true, \"batch_parity\": true, \"checkpoint_reload\": true, \"device_rng_restored\": true, \"finite_gradients\": true, \"losses\": [22.069400787353516, 19.79388427734375, 18.33766746520996, 20.67775535583496, 23.972213745117188], \"optimizer_restored\": true, \"resume_max_abs_delta\": 0.0, \"resume_start\": 3, \"resume_weight_updates\": true, \"resumed_losses\": [20.67775535583496, 23.972213745117188], \"resumed_steps\": [4, 5], \"scheduler_restored\": true, \"steps\": 5, \"weight_updates\": true***, \"model_revision\": \"ee037c801258b00ba28d9af237839e33443137f9\", \"protocol\": \"serialized_rng_v1\"***",
+              "normalization_offsets": [
+                {
+                  "offset": 0,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 131,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 630,
+                  "delimiter": "}"
+                },
+                {
+                  "offset": 643,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 1138,
+                  "delimiter": "}"
+                },
+                {
+                  "offset": 1236,
+                  "delimiter": "}"
+                }
+              ],
+              "normalized_public_numerical_line": "TINY_LFM3_RECEIPT {\"data_sha256\":\"db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca\",\"device\":\"tpu\",\"dtype\":\"float32\",\"full\":{\"adapter_restored\":null,\"batch_parity\":true,\"checkpoint_reload\":true,\"device_rng_restored\":true,\"finite_gradients\":true,\"losses\":[22.069400787353516,19.870540618896484,18.556873321533203,20.522167205810547,24.103721618652344],\"optimizer_restored\":true,\"resume_max_abs_delta\":0,\"resume_start\":3,\"resume_weight_updates\":true,\"resumed_losses\":[20.522167205810547,24.103721618652344],\"resumed_steps\":[4,5],\"scheduler_restored\":true,\"steps\":5,\"weight_updates\":true},\"lora\":{\"adapter_restored\":true,\"batch_parity\":true,\"checkpoint_reload\":true,\"device_rng_restored\":true,\"finite_gradients\":true,\"losses\":[22.069400787353516,19.79388427734375,18.33766746520996,20.67775535583496,23.972213745117188],\"optimizer_restored\":true,\"resume_max_abs_delta\":0,\"resume_start\":3,\"resume_weight_updates\":true,\"resumed_losses\":[20.67775535583496,23.972213745117188],\"resumed_steps\":[4,5],\"scheduler_restored\":true,\"steps\":5,\"weight_updates\":true},\"model_revision\":\"ee037c801258b00ba28d9af237839e33443137f9\",\"protocol\":\"serialized_rng_v1\"}",
+              "literal_brace_only_public_line": "TINY_LFM3_RECEIPT {\"data_sha256\": \"db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca\", \"device\": \"tpu\", \"dtype\": \"float32\", \"full\": {\"adapter_restored\": null, \"batch_parity\": true, \"checkpoint_reload\": true, \"device_rng_restored\": true, \"finite_gradients\": true, \"losses\": [22.069400787353516, 19.870540618896484, 18.556873321533203, 20.522167205810547, 24.103721618652344], \"optimizer_restored\": true, \"resume_max_abs_delta\": 0.0, \"resume_start\": 3, \"resume_weight_updates\": true, \"resumed_losses\": [20.522167205810547, 24.103721618652344], \"resumed_steps\": [4, 5], \"scheduler_restored\": true, \"steps\": 5, \"weight_updates\": true}, \"lora\": {\"adapter_restored\": true, \"batch_parity\": true, \"checkpoint_reload\": true, \"device_rng_restored\": true, \"finite_gradients\": true, \"losses\": [22.069400787353516, 19.79388427734375, 18.33766746520996, 20.67775535583496, 23.972213745117188], \"optimizer_restored\": true, \"resume_max_abs_delta\": 0.0, \"resume_start\": 3, \"resume_weight_updates\": true, \"resumed_losses\": [20.67775535583496, 23.972213745117188], \"resumed_steps\": [4, 5], \"scheduler_restored\": true, \"steps\": 5, \"weight_updates\": true}, \"model_revision\": \"ee037c801258b00ba28d9af237839e33443137f9\", \"protocol\": \"serialized_rng_v1\"}",
+              "literal_and_canonicalized_values_equal": true
+            }
+          ],
+          "output_serialization": "After the literal brace-only substitution, JSON.parse/JSON.stringify produced the executed compact normalized lines. This also normalizes whitespace and renders0.0 as0; JSON numeric and string values are unchanged. This is not a byte-only brace replacement.",
+          "no_masked_numeric_or_string_value_inferred": true,
+          "validator_source_sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+          "validator_source_commit": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+          "existing_validator_exit_code": 0,
+          "executed_validator_input_sha256": "b4a893d4539048363b1651b5c1775ae40b2aef9283dc69c97b110e6f358b2fee",
+          "masked_and_literal_line_digests": [
+            {
+              "prefix": "TINY_LFM3_COMPARISON",
+              "timestamp_utc": "2026-12-09T03:17:22.1980109Z",
+              "masked_line_sha256": "2a6b5ee37d1e7520a67b5ffb2f39f704746002c6d6a36960a99ab84d3dfe332a",
+              "normalized_line_sha256": "6166465c0bc8de275f05fbf89ca22ed339d62b7fcea05f91c733f4c065f4fe83",
+              "normalization_offsets": [
+                {
+                  "offset": 0,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 306,
+                  "delimiter": "}"
+                }
+              ],
+              "literal_brace_only_line_sha256": "a190bb67c1e9fc03ab5ff6edfb7af38ef5f9ce337643451e8459480724265d0d"
+            },
+            {
+              "prefix": "TINY_LFM3_COMPARISON",
+              "timestamp_utc": "2026-12-09T03:17:22.2107897Z",
+              "masked_line_sha256": "9e76b373e74cc690b415701b198ea09492a17177b0d83edbc092cd701cce6ae1",
+              "normalized_line_sha256": "1a993fbef7dec982d30f0e2e4394e484fb00fdd48a95e66df1a6bfeb587dca98",
+              "normalization_offsets": [
+                {
+                  "offset": 0,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 308,
+                  "delimiter": "}"
+                }
+              ],
+              "literal_brace_only_line_sha256": "a716569e5d95d4cf90fc838dbd33adf9dd383f4c5e009576ee0ac13d9191dafe"
+            },
+            {
+              "prefix": "TINY_LFM3_RECEIPT",
+              "timestamp_utc": "2026-12-09T03:17:22.2789588Z",
+              "masked_line_sha256": "94758cc27780adea24d82bc093f769f86b51b6a1e2a5e1bbbc34ca3ae1002991",
+              "normalized_line_sha256": "eaf2a07c967e2ee6bbb1078f1e421ce9fcaf5214592ce20273aa84cea35ea696",
+              "normalization_offsets": [
+                {
+                  "offset": 0,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 131,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 630,
+                  "delimiter": "}"
+                },
+                {
+                  "offset": 643,
+                  "delimiter": "{"
+                },
+                {
+                  "offset": 1138,
+                  "delimiter": "}"
+                },
+                {
+                  "offset": 1236,
+                  "delimiter": "}"
+                }
+              ],
+              "literal_brace_only_line_sha256": "10e82c0b4300ccccd673c8eb54fb60eed64a4c00b294f06b2d2ee183ec15fc6b"
+            }
+          ],
+          "independent_review": {
+            "schema": "native11_independent_receipt_review_v1",
+            "reviewed_at_utc": "2026-12-09T03:25:41.440355+00:00",
+            "primary_job_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595/job/148014247039",
+            "source_commit": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+            "source_sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+            "independently_fetched_three_public_lines_match": true,
+            "checks": [
+              {
+                "prefix": "TINY_LFM3_COMPARISON",
+                "mask_offsets": [
+                  0,
+                  306
+                ],
+                "mask_count": 2,
+                "brace_assignments_checked": 4,
+                "syntactically_valid_brace_assignments": 1,
+                "unique_delimiters": "{}",
+                "all_masks_outside_quoted_strings": true,
+                "values_match_prior_normalized_object": true,
+                "literal_repair_matches_python_sorted_json_emitter": true,
+                "masked_line_sha256": "2a6b5ee37d1e7520a67b5ffb2f39f704746002c6d6a36960a99ab84d3dfe332a",
+                "literal_repaired_line_sha256": "a190bb67c1e9fc03ab5ff6edfb7af38ef5f9ce337643451e8459480724265d0d",
+                "prior_canonicalized_line_sha256": "6166465c0bc8de275f05fbf89ca22ed339d62b7fcea05f91c733f4c065f4fe83",
+                "canonicalized_text_differs": true
+              },
+              {
+                "prefix": "TINY_LFM3_COMPARISON",
+                "mask_offsets": [
+                  0,
+                  308
+                ],
+                "mask_count": 2,
+                "brace_assignments_checked": 4,
+                "syntactically_valid_brace_assignments": 1,
+                "unique_delimiters": "{}",
+                "all_masks_outside_quoted_strings": true,
+                "values_match_prior_normalized_object": true,
+                "literal_repair_matches_python_sorted_json_emitter": true,
+                "masked_line_sha256": "9e76b373e74cc690b415701b198ea09492a17177b0d83edbc092cd701cce6ae1",
+                "literal_repaired_line_sha256": "a716569e5d95d4cf90fc838dbd33adf9dd383f4c5e009576ee0ac13d9191dafe",
+                "prior_canonicalized_line_sha256": "1a993fbef7dec982d30f0e2e4394e484fb00fdd48a95e66df1a6bfeb587dca98",
+                "canonicalized_text_differs": true
+              },
+              {
+                "prefix": "TINY_LFM3_RECEIPT",
+                "mask_offsets": [
+                  0,
+                  131,
+                  630,
+                  643,
+                  1138,
+                  1236
+                ],
+                "mask_count": 6,
+                "brace_assignments_checked": 64,
+                "syntactically_valid_brace_assignments": 1,
+                "unique_delimiters": "{{}{}}",
+                "all_masks_outside_quoted_strings": true,
+                "values_match_prior_normalized_object": true,
+                "literal_repair_matches_python_sorted_json_emitter": true,
+                "masked_line_sha256": "94758cc27780adea24d82bc093f769f86b51b6a1e2a5e1bbbc34ca3ae1002991",
+                "literal_repaired_line_sha256": "10e82c0b4300ccccd673c8eb54fb60eed64a4c00b294f06b2d2ee183ec15fc6b",
+                "prior_canonicalized_line_sha256": "eaf2a07c967e2ee6bbb1078f1e421ce9fcaf5214592ce20273aa84cea35ea696",
+                "canonicalized_text_differs": true
+              }
+            ],
+            "total_brace_assignments_checked": 72,
+            "existing_validate_receipt_passed": true,
+            "existing_comparison_consistency_passed": true,
+            "child_exit_zero_marker_verified": true,
+            "independent_native_rng_marker_verified": true,
+            "literal_repair_path": "rng-native11-independent-literal-numerical.txt",
+            "literal_repair_sha256": "8cc19b4e6529f0091a3d63abd4e0d8321e9ee5dfabca2084ef4cdc005d5c82b8",
+            "source_validation_order": "The child emits comparison before strict parity asserts, then inference and phase success; final receipt is validated before emission. Parent relay waits for child exit0 and validates both comparisons against receipt. Protected host validates the unmasked receipt again before GitHub log rendering.",
+            "admissibility": "Accept as source-bound reconstruction of structural JSON punctuation and visible typed numerical evidence. Each of the4/4/64 brace-only assignments has exactly one valid JSON form, matching the actual Python sorted-key emitter. No numeric/string field is concealed or invented.",
+            "lexical_precision": "The earlier JS normalized lines additionally compact whitespace and render0.0 as0; values are equal but those are not byte-only brace repairs. This independent literal version preserves all non-mask bytes.",
+            "limits": [
+              "Uniqueness is within the observed brace-only rendering corruption plus the exact executed emitter/schema; it is not a claim that arbitrary secret-mask text is generally invertible.",
+              "Successful protected workflow and pre-rendering validation are source-backed evidence, separate from offline normalized-input validation.",
+              "Same-process serialized native RNG and matched tiny FP32 stochastic training only; no fresh-process, real-pretrained, BF16 or existing Liquid launcher qualification.",
+              "No model/training rerun, source change, policy change, canonical edit, remote write or central candidate change performed."
+            ]
+          }
+        },
+        "later_read_only_auth_attempt_id": "48220124280:1",
+        "pending_snapshot_commit": "8a94b8235a09db5dc74c0205f64f57f6f2fc20e2",
+        "request_only_disarm": {
+          "commit_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+          "parent_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
+          "tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+          "request_mode": "auth",
+          "guarded_non_force_update_at_utc_reported_by_controller": "2026-12-09T03:20:25Z",
+          "triggered_read_only_auth_run_id": 48220124280,
+          "performed_by_observer": false
+        }
       },
-      "notes": "Pending run API observation only; no actual checkout or hardware-stage receipt has been admitted to this row. Request-only source preserves the qualified control and native hash lock. PR9 remains unmerged and the independent TRL tiny control does not call the Liquid token-count mixin. Do not infer allocation, training, RNG parity, cleanup or accounted job time. Existing protected approval, fresh server inventory/budget, exact-source CPU gate,600-second HTTP timeout,zero assignment retries and900-second execution bound remain."
+      "notes": "The unchanged tiny FP32 native control acquired the requested TPU, passed independent serialized device RNG replay and five-fresh/two-resumed LoRA and full-control comparisons with exactly zero parameter/loss deltas. LoRA retains dropout0.05; same-process checkpoint continuation uses the existing qualification Trainer RNG hooks and CPU adapter staging, not a product-native launcher. All live restore, batch, finite-gradient, update and reload proofs passed. The exact owned endpoint was released and absence verified by existing cleanup. GHA masked only JSON braces; unique syntax reconstruction and strict receipt consistency were independently reviewed. Phase markers are controller relay observations, not phase timing. No pretrained/BF16/distributed/cross-process claim, checkpoint binary archive or attributed-billing measurement. Campaign stopped on acquisition."
+    },
+    {
+      "attempt_id": "48220124280:1",
+      "run_id": 48220124280,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+      "checkout_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T03:20:27Z",
+      "attempt_started_at_utc": "2026-12-09T03:20:27Z",
+      "attempt_updated_at_utc": "2026-12-09T03:22:31Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Request-only disarm and fresh read-only inventory/budget reconciliation after successful native11 acquisition and verified endpoint release",
+      "request_mode": "auth",
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "public_inventory_status": "empty",
+        "v5e1_standard_eligibility": "eligible",
+        "granted_colab_scope": "full",
+        "quota_project": "present",
+        "runtime_specs_http_status": 200,
+        "runtime_specs_reason": "none",
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "orchestration_tests": 49,
+        "orchestration_seconds": 67.066,
+        "lifecycle_tests": 11,
+        "lifecycle_seconds": 0.029,
+        "cpu_admission_tests": 8,
+        "cpu_admission_seconds": 0.405,
+        "actual_billed_compute_units": null,
+        "source_cpu_qualification_performed_this_attempt": false
+      },
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-09T03:22:26.0654830Z",
+          "marker": "Colab compute units balance before=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:26.0656028Z",
+          "marker": "Colab usage rate before=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:26.0656586Z",
+          "marker": "Colab usage assignments before=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:26.0693476Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:26.8212422Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:27.9822744Z",
+          "marker": "Colab public API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:27.9823496Z",
+          "marker": "Colab tunnel API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8773749Z",
+          "marker": "Colab granted scope=full"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8774376Z",
+          "marker": "Colab quota project=present"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8774750Z",
+          "marker": "Colab runtime specs HTTP=200"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8775102Z",
+          "marker": "Colab runtime specs reason=none"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8775504Z",
+          "marker": "Colab v5e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8776183Z",
+          "marker": "Colab v6e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8776513Z",
+          "marker": "Colab t4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8776845Z",
+          "marker": "Colab a100 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8777187Z",
+          "marker": "Colab l4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8777505Z",
+          "marker": "Colab g4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T03:22:28.8777819Z",
+          "marker": "Colab public inventory=empty"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 90,
+          "colab": 27
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48220124280",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48220124280/job/148017857078",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48220124280/job/148018527213"
+        ],
+        "checkout_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "actual_checkout_verified_in_both_job_logs": true,
+        "primary_metadata": {
+          "path": "rng-disarm-auth-48220124280.json",
+          "sha256": "5e1aff6a5912ca8715f95cf47d99d16cf317c64db1592736f16a7c796ce0bdab",
+          "bytes": 12781
+        },
+        "request_only_disarm_parent": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
+        "attempt_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48220124280/attempts/1",
+        "actual_checkout_markers": {
+          "preflight": [
+            {
+              "timestamp_utc": "2026-12-09T03:20:34.1897863Z",
+              "marker": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf"
+            },
+            {
+              "timestamp_utc": "2026-12-09T03:20:34.2444092Z",
+              "marker": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf"
+            }
+          ],
+          "colab": [
+            {
+              "timestamp_utc": "2026-12-09T03:22:05.4683115Z",
+              "marker": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf"
+            },
+            {
+              "timestamp_utc": "2026-12-09T03:22:05.5216164Z",
+              "marker": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf"
+            }
+          ]
+        }
+      },
+      "notes": "Both jobs executed anew on the disarm push:90-second preflight and27-second protected auth. No copied job time. Fresh positive idle usage, empty assignments and both inventories empty at03:22:26–28UTC corroborate current inventory after native11 endpoint-specific release; historical failed-endpoint release results remain unchanged. Auth performed no new allocation, termination, source CPU qualification or native training."
     }
   ],
   "local_observations": [
