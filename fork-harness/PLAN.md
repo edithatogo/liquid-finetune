@@ -1435,3 +1435,29 @@ remains under its existing approval gate. The independent TRL tiny control does
 not call the Liquid token-count mixin. Native RNG and stochastic checkpoint
 resumption remain unqualified; root owns any subsequent deliberate selection
 after the existing fresh protected inventory, budget and exact-source gates.
+
+
+## Tenth unchanged native RNG request pending — 9 December 2026
+
+[Run48216789042:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48216789042/attempts/1)
+was deliberately armed at02:54:34UTC with request-only source `10181990`,
+parent `e6e10033`, unchanged request tree `db337260`. Native9's closeout and
+the concurrent watcher append are preserved in receiving harness `9219f803`.
+The qualified source remains `bca0f8df`, CPU attempt48186630017:1; prior
+auth48214410140:1 observed positive idle usage and both inventories empty.
+The new request must pass its own protected approval, fresh inventory/budget
+and exact-source CPU gate before allocation.
+
+The observed API state is preflight in progress. No actual checkout, hardware
+stage, native RNG, training, checkpoint or cleanup result is inferred. Unknown
+results remain null; no new executed-job count or duration is added pending
+terminal evidence. The same protocol, model, dependency lock,600-second HTTP
+timeout,zero assignment retries and900-second execution bound remain. Root
+owns terminal disarm and any later deliberate selection; no automatic retry
+is scheduled. PR9 remains unmerged and shared-privacy-blocked, and the
+independent TRL tiny control does not call the Liquid token-count mixin.
+
+The register has223 attempts across215 runs, with393 accounted executed jobs,
+25,753 runner seconds and29 local observations. All222 previous attempts,
+input/protocol definitions, local observations and prior failure/release
+unknowns remain unchanged.
