@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 236,
-      "recorded_attempts": 246
+      "visible_workflow_runs": 239,
+      "recorded_attempts": 249
     },
     "snapshot_date_local": "2026-12-09",
-    "latest_run_metadata_updated_at_utc": "2026-12-09T07:23:17Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-09T07:49:46Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All244 previous hosted attempts,30 local observations,8 inputs and40 protocols are byte-preserved. Adds the successful unchanged native launcher baseline diagnostic, its new read-only disarm/auth push, and one local CPU software-validation observation with each unsuccessful and final validation attempt retained. Product candidate native/training qualification remains outstanding.",
+    "coverage": "All246 prior hosted attempts,31 local observations,8 inputs and40 protocols are byte-preserved. Adds two actual PR11 incoming attempts and one trusted receiving CPU attempt. No new auth, native allocation or local scientific observation. Hosted316-test source coverage excludes tests/data and is distinct from local334-test coverage.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,13 +88,13 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 246,
-      "executed_jobs": 437,
-      "runner_wall_seconds": 30514,
+      "attempts": 249,
+      "executed_jobs": 442,
+      "runner_wall_seconds": 30924,
       "by_job": {
         "existing-regressions": {
-          "jobs": 74,
-          "seconds": 5877
+          "jobs": 76,
+          "seconds": 6172
         },
         "native-control-resolution": {
           "jobs": 1,
@@ -105,8 +105,8 @@
           "seconds": 6692.0
         },
         "native-control-install": {
-          "jobs": 73,
-          "seconds": 3424
+          "jobs": 75,
+          "seconds": 3521
         },
         "colab": {
           "jobs": 128,
@@ -117,8 +117,8 @@
           "seconds": 249.0
         },
         "pre-commit": {
-          "jobs": 21,
-          "seconds": 473.0
+          "jobs": 22,
+          "seconds": 491.0
         }
       },
       "method": "Aggregate retained actually executed runner-job durations, excluding copied earlier-attempt jobs; not accelerator runtime, billed minutes or vCPU-hours."
@@ -584,6 +584,27 @@
       "copied_job_time": 0,
       "local_validation_observation_id": "local-native-runtime-cpu-software-validation-2026-12-09",
       "top_level_protocols_unchanged": 40
+    },
+    "pr11_receiving_closeout": {
+      "incoming_attempt_ids": [
+        "48254218370:1",
+        "48254218261:1"
+      ],
+      "receiving_attempt_id": "48254991798:1",
+      "incoming_executed_jobs": 3,
+      "incoming_runner_seconds": 221,
+      "receiving_executed_jobs": 2,
+      "receiving_runner_seconds": 189,
+      "counts": {
+        "attempts": 249,
+        "distinct_runs": 239,
+        "executed_jobs": 442,
+        "runner_wall_seconds": 30924,
+        "local_observations": 31
+      },
+      "new_auth_attempts": 0,
+      "new_hardware_attempts": 0,
+      "new_local_observations": 0
     }
   },
   "inputs": {
@@ -2213,7 +2234,7 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+    "qualification_head_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
     "request_mode": "auth",
     "latest_failed_attempt_id": "48248010554:1",
     "read_only_inventory_attempt_id": "48251300030:1",
@@ -2222,14 +2243,14 @@
     "native_peft_staging_result": "tiny_fp32_native_LoRA_resume_reload_and_parity_passed_with_existing_CPU_staging",
     "additional_hardware_authorized": true,
     "inventory_observed_at_utc": "2026-12-09T07:23:13.7911471Z",
-    "latest_cpu_attempt_id": "48235786901:1",
+    "latest_cpu_attempt_id": "48254991798:1",
     "latest_failed_native_attempt_id": "48248010554:1",
-    "qualified_source_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+    "qualified_source_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
     "cpu_source_reuse_preflight_attempt_id": "48218866595:1",
     "native_rng_restoration": "qualified_only_in_serialized_rng_reconstructed_v1_tiny_fp32_same_process_control",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "The unchanged baseline diagnostic is complete; no further unchanged allocation request is selected. After the in-progress fresh convergence review, publish the six-file product candidate as a scoped fork PR, verify its actual head and receiving source, and define the next bounded native product-admission/trainer gate separately. No new hardware request is armed by this closeout.",
+    "next_experiment": "PR11 is merged and trusted receiving CPU-qualified. Define the next smallest real230M BF16-base/FP32-LoRA qualification through the existing CLI/Trainer, validate its exact source and evidence contract, then satisfy the existing fresh inventory/budget and protected environment gates before one separately bounded native experiment. The new product path has no native execution result yet.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -2240,7 +2261,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "The unchanged baseline launcher diagnostic completed on native V5E1 with exact release verified. The request is disarmed atc7707b31/auth, whose whole tree equals CPU-qualifieda276. Fresh auth48251300030:1 observes positive idle budget and empty legacy/public inventories. The unpublished six-file product candidate has CPU test evidence only; publication, actual head/receiving checks and a separate native product gate precede further hardware execution.",
+    "hardware_execution_hold": "Request mode remainsauth at receiving2a8c. PR11 is merged and CPU-qualified but no new native product execution occurred. The merge did not change colab-request.txt and emitted no fresh auth: actual last inventory remains48251300030:1 atc770,07:23:11/13UTC. Native6 baseline and earlier tiny RNG/control retain their original sources. A separate real-model protocol and exact-source admission must precede changed hardware execution.",
     "public_api_capability_attempt_id": "48251300030:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -3280,87 +3301,40 @@
       }
     },
     "last_merged_pr": {
-      "number": 10,
-      "url": "https://github.com/edithatogo/liquid-finetune/pull/10",
-      "head_sha": "b5be85c0294d62abb2d668aacca03aa373581240",
-      "base_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
-      "merge_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
-      "merge_tree_sha": "15b370765ab5a022fab8f65c3fe5d45ff6592487",
-      "merged_at_utc": "2026-12-09T05:24:31Z",
+      "number": 11,
+      "url": "https://github.com/edithatogo/liquid-finetune/pull/11",
+      "head_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+      "base_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+      "merge_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
+      "merge_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+      "merged_at_utc": "2026-12-09T07:47:22Z",
       "pr_checks": [
-        "48235116813:1",
-        "48235116746:1"
+        "48254218370:1",
+        "48254218261:1"
       ],
-      "receiving_run": "48235786901:1",
+      "receiving_run": "48254991798:1",
       "receiving_status": "completed",
       "receiving_conclusion": "success",
       "receiving_precommit_executed": false,
       "receiving_auth_executed": false,
       "receiving_receipt": {
-        "path": "liquid-native-evidence/launcher-admission-preparation/pr10-receiving.json",
-        "sha256": "115435b10cb8da645797352318af4ddd4b5b6bde6685e3ab3f23faad9117eafc",
-        "bytes": 19590,
+        "path": "liquid-native-evidence/native-runtime-cpu/pr11-receiving.json",
+        "sha256": "4d5e44f395507310d3817cafb6b0d2297784cdfc1af222910febb6d95eebd265",
+        "bytes": 36920,
         "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
       },
       "code_review": {
-        "comment_url": "https://github.com/edithatogo/liquid-finetune/pull/10#issuecomment-7541246201",
-        "updated_at_utc": "2026-12-09T05:24:49Z",
-        "completed_at_utc": "2026-12-09T05:24:48.535009Z",
-        "commit_sha": "b5be85c0294d62abb2d668aacca03aa373581240",
+        "commit_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
         "has_any_findings": false,
         "has_unresolved_findings": false,
-        "status": "completed",
-        "status_at_merge": "pending; completed after merge"
+        "status": "completed"
       },
-      "security_review": {
-        "commit_sha": null,
-        "has_any_findings": null,
-        "has_unresolved_findings": null,
-        "status": null
-      },
-      "qodo": {
-        "status": "unavailable; existing subscription/billing block",
-        "comment_url": "https://github.com/edithatogo/liquid-finetune/pull/10#issuecomment-7541243756",
-        "observation_source": "root independently read public comment; no billing action"
-      },
-      "previous_summary": {
-        "number": 9,
-        "head_sha": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
-        "base_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
-        "merge_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
-        "merge_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
-        "merged_at_utc": "2026-12-09T04:07:48Z",
-        "merge_observation_window_utc": [
-          "2026-12-09T04:07:00Z",
-          "2026-12-09T04:08:00Z"
-        ],
-        "pr_checks": [
-          "48225491730:1",
-          "48225491900:1"
-        ],
-        "receiving_run": "48226110223:1",
-        "receiving_status": "completed",
-        "receiving_conclusion": "success",
-        "receiving_precommit_executed": false,
-        "receiving_auth_executed": false,
-        "previous_summary": {
-          "number": 8,
-          "head_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
-          "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
-          "merge_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
-          "merge_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
-          "merged_at_utc": "2026-12-08T23:25:59Z",
-          "pr_checks": [
-            "48185932131:1",
-            "48185932160:1"
-          ],
-          "receiving_run": "48186630017:1",
-          "receiving_status": "completed",
-          "receiving_conclusion": "success",
-          "receiving_precommit_executed": false,
-          "receiving_precommit_scope": "Push trigger is main-only; successful PR pre-commit checked the identical receiving tree."
-        },
-        "receiving_receipt_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03"
+      "security_review_executed": false,
+      "qodo_subscription_inactive": true,
+      "previous_summary_ref": {
+        "canonical_commit_sha": "3a7fccdf0d2931b1587bce18df7c17a334b5a44e",
+        "path": "current_state.last_merged_pr",
+        "pr_number": 10
       }
     },
     "harness_receiving_verification": {
@@ -6322,7 +6296,7 @@
       "new_presidio_scan": false
     },
     "native_runtime_cpu_candidate": {
-      "status": "local_cpu_software_validation_passed_unpublished",
+      "status": "merged_receiving_cpu_verified_native_product_execution_pending",
       "observation_id": "local-native-runtime-cpu-software-validation-2026-12-09",
       "definition_id": "sha256:ee8cb96cb4480097f03216e600f1acd67a0adc06068b7fa847068d03426a75c7",
       "local_commit_sha": "17ea09fb3e3e06060baa6db3d79ed4b6c4bea665",
@@ -6339,7 +6313,7 @@
       "hooks_passed": 7,
       "test_environment_package_count": 97,
       "prior65_68_71_environments_unchanged": true,
-      "published": false,
+      "published": true,
       "native_execution_observed": false,
       "model_training_observed": false,
       "incremental_privacy_review": {
@@ -6359,10 +6333,78 @@
         "scope": "Exact six changed source/test files only; no historical or native qualification claim."
       },
       "baseline_native_boundary_attempt_id": "48250138468:1",
-      "next_gates": "The unchanged baseline diagnostic is complete; no further unchanged allocation request is selected. After the in-progress fresh convergence review, publish the six-file product candidate as a scoped fork PR, verify its actual head and receiving source, and define the next bounded native product-admission/trainer gate separately. No new hardware request is armed by this closeout.",
+      "next_gates": "PR11 is merged and trusted receiving CPU-qualified. Define the next smallest real230M BF16-base/FP32-LoRA qualification through the existing CLI/Trainer, validate its exact source and evidence contract, then satisfy the existing fresh inventory/budget and protected environment gates before one separately bounded native experiment. The new product path has no native execution result yet.",
       "prospective_fork_branch_reuse": "fork/liquid-native-admission",
-      "current_receiving_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
-      "current_receiving_tree_equals_local_base": true
+      "current_receiving_commit_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
+      "current_receiving_tree_equals_local_base": false,
+      "receiving_cpu_attempt_id": "48254991798:1",
+      "receiving_checks_complete": true,
+      "current_receiving_tree_equals_reviewed_candidate": true,
+      "publication": {
+        "pr_number": 11,
+        "url": "https://github.com/edithatogo/liquid-finetune/pull/11",
+        "published_head_commit_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+        "published_parent_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+        "local_reviewed_commit_sha": "17ea09fb3e3e06060baa6db3d79ed4b6c4bea665",
+        "identical_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "receiving_commit_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
+        "receiving_parent_commit_shas": [
+          "c7707b318f4b979ef8835c0933592f7a662e18dc",
+          "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071"
+        ],
+        "created_at_utc": "2026-12-09T07:42:01Z",
+        "merged_at_utc": "2026-12-09T07:47:22Z",
+        "incoming_attempt_ids": [
+          "48254218370:1",
+          "48254218261:1"
+        ],
+        "receiving_attempt_id": "48254991798:1",
+        "code_review": {
+          "commit_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+          "has_any_findings": false,
+          "has_unresolved_findings": false,
+          "status": "completed"
+        },
+        "security_review_executed": false,
+        "submitted_review_count": 0,
+        "inline_review_comment_count": 0,
+        "qodo_subscription_inactive": true,
+        "publication_review_evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/publication-review.json",
+          "sha256": "75ee5bb168c236b42182f0b073c1c084f0b84cc849ff310910dd6d8c803bc73e",
+          "bytes": 5642,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "incoming_evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/pr11-incoming-attempt1.json",
+          "sha256": "e624b9aff0a2e3d8b1358e7c17034b3d30564159fd9a6ce666dd9f3d0dc002f1",
+          "bytes": 29488,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "receiving_evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/pr11-receiving.json",
+          "sha256": "4d5e44f395507310d3817cafb6b0d2297784cdfc1af222910febb6d95eebd265",
+          "bytes": 36920,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "submitted_body_sha256": "87be130e258b4cbe72f0b96c2c5427954e7c2f95ac8a3aeec9ad7a2eb04bac25",
+        "metadata_limit": "Local tests actually ran on dirtya276 file hashes before local17ea. The connector-published b5f1 uses parentc770 and distinct Git metadata with the identical reviewed tree; actual hosted jobs executed the recorded synthetic/receiving commits."
+      },
+      "public_source_retention": {
+        "available": true,
+        "source_commit_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+        "source_url_prefix": "https://github.com/edithatogo/liquid-finetune/blob/b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071/",
+        "exact_paths": [
+          "src/liquid_finetune/distribution/local_trainer.py",
+          "src/liquid_finetune/distribution/plan.py",
+          "src/liquid_finetune/distribution/runtime.py",
+          "tests/config/test_config_parsing.py",
+          "tests/distribution/test_execution_plan.py",
+          "tests/distribution/test_local_trainer.py"
+        ],
+        "historical_cpu_definition_unchanged": true,
+        "meaning": "The six implementation/test files are now durably recoverable from immutable public Git objects. The earlier local observation accurately retains its unpublished status at execution; no local scientific definition was rewritten."
+      }
     },
     "public_history_verification_native6_request": {
       "receipt": {
@@ -6394,6 +6436,166 @@
         "Fixed explicitly fetched public branch history only; no private/deleted/all-PR-ref coverage is claimed.",
         "No new Presidio/advisory classification, source test outcome, native execution, resource state or endpoint release is inferred from this secret-only history extension."
       ],
+      "new_presidio_scan": false
+    },
+    "cpu_receiving_qualification_pr11": {
+      "source_commit_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
+      "tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+      "attempt_id": "48254991798:1",
+      "evidence": {
+        "path": "liquid-native-evidence/native-runtime-cpu/pr11-receiving.json",
+        "sha256": "4d5e44f395507310d3817cafb6b0d2297784cdfc1af222910febb6d95eebd265",
+        "bytes": 36920,
+        "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+      },
+      "trusted_tiny_training_executed": true,
+      "product_source_regressions_passed": 316,
+      "baseline621_weight_free_admission_executed": true,
+      "native_product_execution": false,
+      "new_auth": false,
+      "previous_qualified_source_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+      "historical_native_source_and_result_unchanged": true
+    },
+    "upstream_convergence_20261209T0740": {
+      "training": {
+        "evidence": {
+          "path": "upstream-training-refresh-20261209T0722Z/refresh.json",
+          "sha256": "26e55609264f8588f30a8683d9159d468bb217692dae3b601b775224c09caba9",
+          "bytes": 6977958,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "started_at_utc": "2026-12-09T07:22:41.770709+00:00",
+        "decision_at_utc": "2026-12-09T07:36:46.489655+00:00",
+        "default_heads": {
+          "huggingface/accelerate": "bcc1fe6c8a53945effd3987caf6ee2069148ae84",
+          "safetensors/safetensors": "5161af8342259dc61efc8d2f1d7c2161267b958a",
+          "Liquid4All/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "edithatogo/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "huggingface/peft": "173dca9bd48a9252f56030a3e0e8763608b93b86",
+          "huggingface/trl": "4d0e5631cd4b84c3395fc5a8c32110482eba112d",
+          "huggingface/transformers": "a1cb35ed6e4f49ff107f37a796857be3d49a94cc",
+          "ray-project/ray": "9ff2e22b2b572ba3ec8a67bda9002460539bf6e9"
+        },
+        "coverage_counts": {
+          "repositories": 8,
+          "advertised_refs": 96546,
+          "branches": 4828,
+          "tag_entries_including_peeled": 1233,
+          "pull_refs": 90405,
+          "latest_all_state_PR_rows": 672,
+          "latest_all_state_issue_or_PR_rows": 674,
+          "updated_since_rows": 46,
+          "fresh_source_snapshots": 51,
+          "unchanged_source_snapshots": 49,
+          "required_watches": 7,
+          "direct_detail_requests": 26,
+          "supplementary_requests": 6,
+          "fresh_contribution_policies": 2,
+          "pinned_and_candidate_source_rehashes": 16
+        },
+        "decision": "No supported upstream supersession within this fresh declared coverage. The exact six-file17ea candidate can proceed through the intended scoped fork PR and exact-head/receiving checks once the paired native audit clears. Native product and real-model qualification remain subsequent serial gates; no upstream publication or native success is claimed for this candidate.",
+        "coverage_limits": [
+          "All advertised Git refs, including every advertised branch/tag/pull ref, were fetched; unadvertised refs and every branch source tree are not exhaustively reviewed. Current defaults, selected immutable source/tests/manifests and relevant changed proposals were inspected.",
+          "PR and issue/PR inventories cover the latest100 all-state updated rows per repository. Liquid upstream62PRs/64issue-or-PR rows and fork10/10 fit complete short pages. All46 incremental issue/PR updates since06:10:00 fit one100-row page per repository. No repository-wide historical absence claim is made.",
+          "Latest10 release objects retain prerelease/draft flags and release bodies, with complete advertised tag inventories. Every historical release body and prerelease build is not separately audited.",
+          "TRL72 and Safetensors32 Discussions fit complete first index pages. PEFT100 has a next page; five repositories currently advertise Discussions disabled. Index snapshots are unchanged. Complete discussion histories and all comments are not reviewed; selected issue-comment pages and the Liquid62 review list are explicit separate reads.",
+          "The source snapshot is bounded at the captured heads rather than chasing subsequent unrelated commits. All51 source downloads,48 metadata calls,26 detail calls, six supplementary calls and two canonical-policy downloads succeeded. Large body inspection output was truncated in two local display calls; underlying complete public artifacts were retained and subsequent selected-field reads were used. A guessed model_setup.py read path was absent and immediately resolved to the existing worker_setup.py import; no product or execution failure is inferred.",
+          "Pinned source reads and candidate Git ancestry are immutable local evidence, with exact hashes retained. No model run, test run, dependency installation, workflow rerun, native hardware action, product/canonical edit or remote write occurred. Only scratch audit/review artifacts were written. The paired native agent owns TorchTPU/PyTorch/libtpu/Colab CLI and optimization convergence, including the unmerged generic RNG lead; their fresh receipt is a separate prerequisite for the next batch."
+        ]
+      },
+      "native": {
+        "evidence": {
+          "path": "upstream-tpu-refresh-20261209T0728Z/audit.json",
+          "sha256": "a7acb1f54c4591973cd730d61ee7fc45518a1943c3b1868f457204059b850e4d",
+          "bytes": 387439,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "started_at_utc": "2026-12-09T07:28:59.210672+00:00",
+        "decision_at_utc": "2026-12-09 07:38:14 UTC",
+        "assembled_at_utc": "2026-12-09T07:40:32.084832+00:00",
+        "default_heads": {
+          "google-pytorch/torch_tpu": "f2cb00e7075639faa73d3f2cd67181e8df374fc9",
+          "pytorch/pytorch": "51729ce2c0986365a2ae572ffa5cbe39bddf11a6",
+          "googlecolab/google-colab-cli": "19e4fc21f1fa6b0cf6fc834e14ea7a88897e697f",
+          "DeepSpeedAI/DeepSpeed": "28c6478de747faaffa28d42364f04610192505f0",
+          "bitsandbytes-foundation/bitsandbytes": "003a9ca6fd6f5b350aac40bd456f3a68d5cbd083",
+          "linkedin/Liger-Kernel": "48edc7003b9abffa75bae2fd1e595ac16971d1f0",
+          "vllm-project/vllm": "22a9260702e375f710f50821734934a5a1dcd3c0",
+          "vllm-project/vllm-torchtpu": "9a9157174113d0beda0359ef9a114df46831d845",
+          "Dao-AILab/flash-attention": "c3d14b2d2a112236824c13106848dbfb73d10087",
+          "triton-lang/triton": "a1afb13b3be67593717bad636d18d5ac70ecd857"
+        },
+        "coverage_counts": {
+          "repositories": 10,
+          "advertised_refs": 284276,
+          "branches": 19018,
+          "tag_entries_including_peeled": 18729,
+          "recent_all_state_pr_rows": 1000,
+          "updated_since_activity_unique_ids": 343,
+          "direct_watches": 51,
+          "discussion_indexes": 7,
+          "full_public_pypi_histories": 4,
+          "retained_source_test_byte_rechecks": 25,
+          "root_manifest_snapshots": 10,
+          "tests_executed": 0,
+          "hardware_allocations": 0,
+          "repository_mutations": 0,
+          "unresolved_surface_errors": [
+            {
+              "repo": "Dao-AILab/flash-attention",
+              "surface": "releases100",
+              "fallback": "10rows succeeded"
+            }
+          ],
+          "pagination_correction": "An initial per_page200&page1 duplicate request was excluded; explicit page2/page3 requests were subsequently captured. No duplicate rows counted."
+        },
+        "decision": "No observed upstream implementation supersedes the six-file Liquid native discovery/device CPU candidate or the frozen native TorchTPU0.2/PyTorch2.11 qualification.",
+        "coverage_limits": [
+          "All advertised Git refs were captured07:28:59–07:29:16UTC; default refs were independently resolved07:30:13–16UTC. This is a bounded non-atomic audit. TorchTPU merged between those surfaces; its exact new default/PR/source delta was reviewed without chasing subsequent defaults.",
+          "Recent all-state PR inventories are first100 per repository, not complete historical PR listings. Updated-since issues include PRs; PyTorch/vLLM explicit pages2 and3 reach an empty page at this read, but concurrent activity can shift pagination. Unique counts are reported rather than assuming atomic completeness.",
+          "Public discussion indexes are first100 only; disabled repository discussion surfaces are reported unavailable. No claim of exhaustive thread/comment review.",
+          "GitHub release inventories are first100; FlashAttention100 failed and the10-row fallback succeeded. Public package release histories include available prerelease metadata. No private/nightly artifact completeness claim.",
+          "libtpu public source repository was not established; audit covers official package metadata and retained dependency/source references, not libtpu implementation/tests.",
+          "Changed source is reviewed through immutable GitHub compare patches and Git blob identities; selected unchanged source/tests reuse rehashed retained bytes and the intervening reviewed delta chain. No upstream tests, compilation, native hardware or package installation was performed.",
+          "No model, precision, CUDA/ROCm profile, lock, workflow, watcher, billing or source mutation by this audit. Subsequent actual product/runtime changes require their own scoped exact-source qualification."
+        ]
+      },
+      "pins_changed": false,
+      "source_scope_changed": false,
+      "upstream_publication": false,
+      "native_model_gate_executed": false
+    },
+    "public_history_verification_pr11_source": {
+      "evidence": {
+        "path": "privacy-token-provenance-review/native-runtime-pr11-public-history-extension.json",
+        "sha256": "ebda36bc872a8a0c993cb383622e33a8d2387ea6ffdba69d36fb039d8f60de1f",
+        "bytes": 6738,
+        "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+      },
+      "target_commit_sha": "3a7fccdf0d2931b1587bce18df7c17a334b5a44e",
+      "qualification_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+      "product_commit_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+      "scanner_source_commit_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+      "reachable_commits": 419,
+      "actual_public_branch_tips": 14,
+      "ref_entries_including_symbolic_alias": 15,
+      "result": {
+        "counts_by_rule": {},
+        "detected_finding_count": 16,
+        "finding_count": 0,
+        "findings": [],
+        "mode": "full_history",
+        "reviewed_nonsecret_count": 16,
+        "scanner": "gitleaks",
+        "status": "reviewed_nonsecret",
+        "summary_truncated": false
+      },
+      "exit_code": 0,
+      "limits": [
+        "Fixed explicitly fetched public branch history only; no private/deleted/all-PR-ref coverage is claimed.",
+        "No new Presidio/advisory classification, source test outcome, native execution, resource state or endpoint release is inferred from this secret-only history extension."
+      ],
+      "receiving_merge_in_this_snapshot": false,
       "new_presidio_scan": false
     }
   },
@@ -34228,6 +34430,672 @@
         "native_execution_observed": false
       },
       "notes": "Both jobs are newly executed on this auth push; no earlier job duration is copied. Positive idle budget and separately empty inventories describe current state. The preceding native6 exact release was already verified independently; these inventory observations do not reclassify failures1–5. No allocation, termination, native execution or new source CPU qualification occurred. Account delta and attributed billing remain null."
+    },
+    {
+      "attempt_id": "48254218370:1",
+      "run_id": 48254218370,
+      "run_attempt": 1,
+      "workflow": "pre-commit",
+      "kind": "pre-commit",
+      "workflow_head_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+      "checkout_sha": "82f00f2ca5acc36e0bfedf4201d8c5e0cc344cd4",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-09T07:42:05Z",
+      "attempt_started_at_utc": "2026-12-09T07:42:05Z",
+      "attempt_updated_at_utc": "2026-12-09T07:42:27Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR11 six-file native runtime discovery/selection product change; exact incoming checks",
+      "request_mode": "auth",
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "precommit_passed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "passed_hooks": 7,
+        "training_executed": false
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "pre-commit": 18
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254218370",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+        "head_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "checkout_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "observed_at_utc": "2026-12-09 07:46:31 UTC",
+        "primary_metadata": {
+          "path": "liquid-native-evidence/native-runtime-cpu/pr11-incoming-attempt1.json",
+          "sha256": "e624b9aff0a2e3d8b1358e7c17034b3d30564159fd9a6ce666dd9f3d0dc002f1",
+          "bytes": 29488,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "actual_checkout_verified_in_every_executed_job": true,
+        "jobs": [
+          {
+            "id": 148131817340,
+            "name": "pre-commit",
+            "workflow_run_id": 48254218370,
+            "url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254218370/job/148131817340",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:42:08Z",
+            "completed_at": "2026-12-09T07:42:26Z",
+            "runner_wall_seconds": 18,
+            "checkout_sha": "82f00f2ca5acc36e0bfedf4201d8c5e0cc344cd4"
+          }
+        ],
+        "synthetic_parent_commit_shas": [
+          "c7707b318f4b979ef8835c0933592f7a662e18dc",
+          "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071"
+        ],
+        "reported_base_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc"
+      },
+      "notes": "All seven existing hooks passed on actual synthetic82f00f2c/tree17003. No model training, native execution or allocation."
+    },
+    {
+      "attempt_id": "48254218261:1",
+      "run_id": 48254218261,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+      "checkout_sha": "82f00f2ca5acc36e0bfedf4201d8c5e0cc344cd4",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-09T07:42:05Z",
+      "attempt_started_at_utc": "2026-12-09T07:42:05Z",
+      "attempt_updated_at_utc": "2026-12-09T07:44:47Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR11 six-file native runtime discovery/selection product change; exact incoming checks",
+      "request_mode": "auth",
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "source_checks_cpu_baseline_and_shared_privacy_passed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "source_suite": {
+          "command": "uv run --no-sync pytest tests/config tests/numerics tests/distribution -q",
+          "passed": 316,
+          "warnings": 16,
+          "seconds": 28.14,
+          "data_suite_included": false,
+          "distinct_from_local_334_required_regressions": true
+        },
+        "orchestration_suites": {
+          "colab_ci": {
+            "passed": 52,
+            "seconds": 68.356
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.029
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.397
+          }
+        },
+        "native_control_install": {
+          "hash_pinned_65_install_success": true,
+          "cpu_dynamo_meta_loss_check_success": true,
+          "generic_trainer_rng_dispatch": {
+            "accelerate_generic_rng_get_calls": 1,
+            "accelerate_generic_rng_set_calls": 1,
+            "backend": "mock_privateuseone",
+            "native_hardware_tested": false,
+            "scope": "cpu_checkpoint_dispatch",
+            "status": "characterized",
+            "trainer_cpu_rng_restored": true,
+            "trainer_generic_rng_get_calls": 0,
+            "trainer_generic_rng_set_calls": 0,
+            "training_executed": false,
+            "versions": {
+              "accelerate": "1.16.0",
+              "torch": "2.11.0+cpu",
+              "transformers": "5.21.0"
+            }
+          },
+          "generic_rng_marker_at_utc": "2026-12-09T07:42:38.3730302Z",
+          "trl_cli_validation_success": true,
+          "tiny_control_training_executed": false,
+          "trusted_push_training_step_conclusion": "skipped",
+          "overlay_installed_after_existing_control_steps": true,
+          "overlay_packages_added": 3,
+          "post_overlay_package_count": 68,
+          "pip_check_success": true
+        },
+        "weight_free_cpu_admission": {
+          "executed": true,
+          "step_conclusion": "success",
+          "step_started_at": "2026-12-09T07:42:43Z",
+          "step_completed_at": "2026-12-09T07:42:51Z",
+          "step_wall_seconds": 8,
+          "step_wall_scope": "Overlay install/check plus weight-free CPU diagnostic; not training throughput.",
+          "driver_sha256": "2bd327b770506f6b2f62201ebada55e4bc5932ac651d2bb76db01ca63fbb43ab",
+          "product_source": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+          "source_archive_sha256": "0ddff712262eb01fd1b1a17a9feeeeb3e7f3edea01c0a4e5253b9ca275a4159a",
+          "allowlisted_output": [
+            {
+              "time": "2026-12-09T07:42:44.3100402Z",
+              "text": "LIQUID_ADMISSION_STAGE=source"
+            },
+            {
+              "time": "2026-12-09T07:42:44.3608229Z",
+              "text": "LIQUID_ADMISSION_STAGE=environment"
+            },
+            {
+              "time": "2026-12-09T07:42:45.4830693Z",
+              "text": "LIQUID_ADMISSION_STAGE=device"
+            },
+            {
+              "time": "2026-12-09T07:42:45.5200976Z",
+              "text": "LIQUID_ADMISSION_STAGE=launcher"
+            },
+            {
+              "time": "2026-12-09T07:42:50.2725624Z",
+              "text": "LIQUID_ADMISSION=cpu_gpu_gate_reproduced"
+            }
+          ],
+          "expected_liquid_main_exit_code": 1,
+          "driver_exit_code": 0,
+          "dataset_schema_validations": 2,
+          "training_rows": 6,
+          "validation_rows": 2,
+          "disjoint_user_rows": true,
+          "model_directory_empty": true,
+          "output_files_absent": true,
+          "model_loaded": false,
+          "tokenizer_loaded": false,
+          "training_executed": false,
+          "native_hardware": false,
+          "claims_from_source_bound_assertions": true,
+          "candidate_product_code_executed_by_this_diagnostic": false
+        },
+        "privacy": {
+          "gitleaks": {
+            "counts_by_rule": {},
+            "detected_finding_count": 16,
+            "finding_count": 0,
+            "mode": "full_history",
+            "reviewed_nonsecret_count": 16,
+            "scanner": "gitleaks",
+            "status": "reviewed_nonsecret",
+            "summary_truncated": false
+          },
+          "presidio": {
+            "advisory_findings": 70,
+            "blocking_findings": 0,
+            "coverage_complete": false,
+            "engine": "presidio",
+            "files_scanned": 286,
+            "files_selected": 287,
+            "limitations": [
+              "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+              "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+              "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+              "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+            ],
+            "profile": "repository",
+            "reviewed_nonidentifier_count": 0,
+            "scope": "tracked",
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "skipped_count": 1,
+            "status": "incomplete"
+          },
+          "tool": {
+            "tool": "gitleaks",
+            "version": "8.30.1",
+            "checksum_verified": true
+          },
+          "action_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+          "actual_download_sha_verified": true,
+          "advisory_paths_in_changed_files": 0
+        },
+        "offline_workflow_lint": {
+          "blocking_findings": 0,
+          "suppressed": 6
+        },
+        "native_product_execution_observed": false
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 45,
+          "existing-regressions": 158
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254218261",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071",
+        "head_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "checkout_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "observed_at_utc": "2026-12-09 07:46:31 UTC",
+        "primary_metadata": {
+          "path": "liquid-native-evidence/native-runtime-cpu/pr11-incoming-attempt1.json",
+          "sha256": "e624b9aff0a2e3d8b1358e7c17034b3d30564159fd9a6ce666dd9f3d0dc002f1",
+          "bytes": 29488,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "actual_checkout_verified_in_every_executed_job": true,
+        "jobs": [
+          {
+            "id": 148131816904,
+            "name": "native-control-install",
+            "workflow_run_id": 48254218261,
+            "url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254218261/job/148131816904",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:42:08Z",
+            "completed_at": "2026-12-09T07:42:53Z",
+            "runner_wall_seconds": 45,
+            "checkout_sha": "82f00f2ca5acc36e0bfedf4201d8c5e0cc344cd4"
+          },
+          {
+            "id": 148131817484,
+            "name": "existing-regressions",
+            "workflow_run_id": 48254218261,
+            "url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254218261/job/148131817484",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:42:08Z",
+            "completed_at": "2026-12-09T07:44:46Z",
+            "runner_wall_seconds": 158,
+            "checkout_sha": "82f00f2ca5acc36e0bfedf4201d8c5e0cc344cd4"
+          }
+        ],
+        "synthetic_parent_commit_shas": [
+          "c7707b318f4b979ef8835c0933592f7a662e18dc",
+          "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071"
+        ],
+        "reported_base_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc"
+      },
+      "notes": "Actual incoming product regression suite passed316 tests; it excludes tests/data and is distinct from the local334-test suite. Tiny-model training was skipped by the trusted-push condition. The unchanged weight-free CPU driver executed the621 archive, not candidate product code. Actual privacy coverage and limits are retained; no native or receiving-training claim."
+    },
+    {
+      "attempt_id": "48254991798:1",
+      "run_id": 48254991798,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
+      "checkout_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T07:47:25Z",
+      "attempt_started_at_utc": "2026-12-09T07:47:25Z",
+      "attempt_updated_at_utc": "2026-12-09T07:49:46Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR11 six-file native runtime discovery/selection product change; trusted receiving qualification",
+      "request_mode": "auth",
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "receiving_cpu_controls_and_product_regressions_passed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "source_suite": {
+          "command": "uv run --no-sync pytest tests/config tests/numerics tests/distribution -q",
+          "passed": 316,
+          "warnings": 16,
+          "seconds": 23.67,
+          "data_suite_included": false,
+          "distinct_from_local_334_required_regressions": true
+        },
+        "orchestration_suites": {
+          "colab_ci": {
+            "passed": 52,
+            "seconds": 48.848
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.022
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.34
+          }
+        },
+        "native_control_install": {
+          "hash_pinned_65_install_success": true,
+          "cpu_dynamo_meta_loss_check_success": true,
+          "generic_trainer_rng_dispatch": {
+            "accelerate_generic_rng_get_calls": 1,
+            "accelerate_generic_rng_set_calls": 1,
+            "backend": "mock_privateuseone",
+            "native_hardware_tested": false,
+            "scope": "cpu_checkpoint_dispatch",
+            "status": "characterized",
+            "trainer_cpu_rng_restored": true,
+            "trainer_generic_rng_get_calls": 0,
+            "trainer_generic_rng_set_calls": 0,
+            "training_executed": false,
+            "versions": {
+              "accelerate": "1.16.0",
+              "torch": "2.11.0+cpu",
+              "transformers": "5.21.0"
+            }
+          },
+          "trl_cli_validation_success": true,
+          "tiny_control_training_executed": true,
+          "trusted_push_training_step_conclusion": "success",
+          "overlay_installed_after_existing_control_steps": true,
+          "overlay_packages_added": 3,
+          "post_overlay_package_count": 68,
+          "pip_check_success": true
+        },
+        "weight_free_cpu_admission": {
+          "executed": true,
+          "step_conclusion": "success",
+          "step_started_at": "2026-12-09T07:48:12Z",
+          "step_completed_at": "2026-12-09T07:48:18Z",
+          "step_wall_seconds": 6,
+          "step_wall_scope": "Overlay install/check plus weight-free CPU diagnostic; not training throughput.",
+          "driver_sha256": "2bd327b770506f6b2f62201ebada55e4bc5932ac651d2bb76db01ca63fbb43ab",
+          "product_source": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+          "source_archive_sha256": "0ddff712262eb01fd1b1a17a9feeeeb3e7f3edea01c0a4e5253b9ca275a4159a",
+          "allowlisted_output": [
+            {
+              "timestamp_utc": "2026-12-09T07:48:13.4383826Z",
+              "marker": "LIQUID_ADMISSION_STAGE=source"
+            },
+            {
+              "timestamp_utc": "2026-12-09T07:48:13.4755091Z",
+              "marker": "LIQUID_ADMISSION_STAGE=environment"
+            },
+            {
+              "timestamp_utc": "2026-12-09T07:48:14.3329815Z",
+              "marker": "LIQUID_ADMISSION_STAGE=device"
+            },
+            {
+              "timestamp_utc": "2026-12-09T07:48:14.3625919Z",
+              "marker": "LIQUID_ADMISSION_STAGE=launcher"
+            },
+            {
+              "timestamp_utc": "2026-12-09T07:48:17.5744380Z",
+              "marker": "LIQUID_ADMISSION=cpu_gpu_gate_reproduced"
+            }
+          ],
+          "expected_liquid_main_exit_code": 1,
+          "driver_exit_code": 0,
+          "dataset_schema_validations": 2,
+          "training_rows": 6,
+          "validation_rows": 2,
+          "disjoint_user_rows": true,
+          "model_directory_empty": true,
+          "output_files_absent": true,
+          "model_loaded": false,
+          "tokenizer_loaded": false,
+          "training_executed": false,
+          "native_hardware": false,
+          "claims_from_source_bound_assertions": true,
+          "candidate_product_code_executed_by_this_diagnostic": false
+        },
+        "privacy": {
+          "gitleaks": {
+            "counts_by_rule": {},
+            "detected_finding_count": 16,
+            "finding_count": 0,
+            "mode": "full_history",
+            "reviewed_nonsecret_count": 16,
+            "scanner": "gitleaks",
+            "status": "reviewed_nonsecret",
+            "summary_truncated": false
+          },
+          "presidio": {
+            "advisory_findings": 70,
+            "blocking_findings": 0,
+            "coverage_complete": false,
+            "engine": "presidio",
+            "files_scanned": 286,
+            "files_selected": 287,
+            "limitations": [
+              "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+              "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+              "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+              "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+            ],
+            "profile": "repository",
+            "reviewed_nonidentifier_count": 0,
+            "scope": "tracked",
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "skipped_count": 1,
+            "status": "incomplete"
+          },
+          "tool": {
+            "tool": "gitleaks",
+            "version": "8.30.1",
+            "checksum_verified": true
+          },
+          "action_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+          "actual_download_sha_verified": true,
+          "advisory_paths_in_changed_files": 0
+        },
+        "offline_workflow_lint": {
+          "blocking_findings": 0,
+          "suppressed": 6
+        },
+        "native_product_execution_observed": false,
+        "trusted_tiny_control": {
+          "executed": true,
+          "device": "cpu",
+          "dtype": "float32",
+          "source_path": "fork-qualification/tiny-lfm3-control.py",
+          "source_sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+          "protocol": "serialized_rng_v1",
+          "step_started_at": "2026-12-09T07:47:59Z",
+          "step_completed_at": "2026-12-09T07:48:12Z",
+          "step_wall_seconds": 13,
+          "step_wall_scope": "Hosted control step includes Python imports, pinned tiny model download/setup and both fresh/resume training phases; not attributed compilation or steady-state throughput.",
+          "receipt": {
+            "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+            "device": "cpu",
+            "dtype": "float32",
+            "full": {
+              "adapter_restored": null,
+              "batch_parity": true,
+              "checkpoint_reload": true,
+              "device_rng_restored": true,
+              "finite_gradients": true,
+              "losses": [
+                22.10414695739746,
+                19.811365127563477,
+                18.54109764099121,
+                20.503026962280273,
+                24.047056198120117
+              ],
+              "optimizer_restored": true,
+              "resume_max_abs_delta": 0,
+              "resume_start": 3,
+              "resume_weight_updates": true,
+              "resumed_losses": [
+                20.503026962280273,
+                24.047056198120117
+              ],
+              "resumed_steps": [
+                4,
+                5
+              ],
+              "scheduler_restored": true,
+              "steps": 5,
+              "weight_updates": true
+            },
+            "lora": {
+              "adapter_restored": true,
+              "batch_parity": true,
+              "checkpoint_reload": true,
+              "device_rng_restored": true,
+              "finite_gradients": true,
+              "losses": [
+                22.10414695739746,
+                19.755578994750977,
+                18.36970329284668,
+                20.700910568237305,
+                23.95769691467285
+              ],
+              "optimizer_restored": true,
+              "resume_max_abs_delta": 0,
+              "resume_start": 3,
+              "resume_weight_updates": true,
+              "resumed_losses": [
+                20.700910568237305,
+                23.95769691467285
+              ],
+              "resumed_steps": [
+                4,
+                5
+              ],
+              "scheduler_restored": true,
+              "steps": 5,
+              "weight_updates": true
+            },
+            "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+            "protocol": "serialized_rng_v1"
+          },
+          "comparisons": [
+            {
+              "timestamp_utc": "2026-12-09T07:48:08.1055682Z",
+              "record": {
+                "adapter_restored": true,
+                "batch_parity": true,
+                "device": "cpu",
+                "device_rng_restored": true,
+                "losses": [
+                  20.700910568237305,
+                  23.95769691467285
+                ],
+                "max_loss_delta": 0,
+                "max_parameter_delta": 0,
+                "phase": "lora",
+                "protocol": "serialized_rng_v1",
+                "resumed_losses": [
+                  20.700910568237305,
+                  23.95769691467285
+                ]
+              }
+            },
+            {
+              "timestamp_utc": "2026-12-09T07:48:11.9515436Z",
+              "record": {
+                "adapter_restored": null,
+                "batch_parity": true,
+                "device": "cpu",
+                "device_rng_restored": true,
+                "losses": [
+                  20.503026962280273,
+                  24.047056198120117
+                ],
+                "max_loss_delta": 0,
+                "max_parameter_delta": 0,
+                "phase": "full",
+                "protocol": "serialized_rng_v1",
+                "resumed_losses": [
+                  20.503026962280273,
+                  24.047056198120117
+                ]
+              }
+            }
+          ],
+          "rng_markers": [
+            {
+              "timestamp_utc": "2026-12-09T07:48:02.9687401Z",
+              "marker": "TINY_LFM3_RNG=cpu_serialized_replay_passed"
+            }
+          ],
+          "numeric_artifact": {
+            "path": "liquid-native-evidence/native-runtime-cpu/pr11-receiving-numeric.json",
+            "sha256": "2fed2eb304b4a72e66fb5eef7daa0aa76fe2950fa0c6097fd05f0ac0722be7ad"
+          },
+          "validation": {
+            "existing_validate_receipt_passed": true,
+            "validator_device_argument": "cpu",
+            "validator_source_sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+            "cpu_comparison_cross_agreement_passed": true,
+            "comparison_device_relabeling": false,
+            "lora_max_parameter_delta": 0,
+            "lora_max_loss_delta": 0,
+            "full_max_parameter_delta": 0,
+            "full_max_loss_delta": 0,
+            "additional_training_executed_for_receipt_validation": false
+          },
+          "peft_negative_control": "unsupported_device_reproduced_cpu_staging_passed",
+          "peft_mock_scope": "Only peft.peft_model.infer_device returns privateuseone during the CPU control; accelerator tensors, optimizer and trainer are not mocked. Separate load_peft_weights privateuseone rejection and CPU success remain checked.",
+          "native_hardware_tested": false,
+          "liquid_product_trainer_executed": false,
+          "compile_only_seconds": null,
+          "steady_state_training_throughput": null
+        }
+      },
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 52,
+          "existing-regressions": 137
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254991798",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/2a8c892d113954fbac2a349bb73552c1c619164c",
+        "head_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "checkout_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "observed_at_utc": "2026-12-09 07:50:57 UTC",
+        "primary_metadata": {
+          "path": "liquid-native-evidence/native-runtime-cpu/pr11-receiving.json",
+          "sha256": "4d5e44f395507310d3817cafb6b0d2297784cdfc1af222910febb6d95eebd265",
+          "bytes": 36920,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "actual_checkout_verified_in_every_executed_job": true,
+        "jobs": [
+          {
+            "id": 148134385755,
+            "name": "native-control-install",
+            "workflow_run_id": 48254991798,
+            "url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254991798/job/148134385755",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:47:28Z",
+            "completed_at": "2026-12-09T07:48:20Z",
+            "runner_wall_seconds": 52,
+            "checkout_sha": "2a8c892d113954fbac2a349bb73552c1c619164c"
+          },
+          {
+            "id": 148134386196,
+            "name": "existing-regressions",
+            "workflow_run_id": 48254991798,
+            "url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48254991798/job/148134386196",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:47:28Z",
+            "completed_at": "2026-12-09T07:49:45Z",
+            "runner_wall_seconds": 137,
+            "checkout_sha": "2a8c892d113954fbac2a349bb73552c1c619164c"
+          }
+        ],
+        "actual_parent_commit_shas": [
+          "c7707b318f4b979ef8835c0933592f7a662e18dc",
+          "b5f1dc0b14d18c9b70bcceac2ee9e9f092be1071"
+        ]
+      },
+      "notes": "Actual receiving product source2a8c passed316 config/numerics/distribution regressions and52/11/8 orchestration suites. The trusted tiny CPU LoRA/full checkpoint control actually executed at this checkout. The unchanged weight-free admission driver downloads621, so its expected CPU GPU-guard rejection is baseline evidence, not execution of the newly merged product path. No new native qualification, auth inventory, pre-commit push or allocation."
     }
   ],
   "local_observations": [
