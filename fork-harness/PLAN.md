@@ -1178,3 +1178,12 @@ RNG control at `bca0f8df` does not use Liquid's token-count mixin and retains
 receiving CPU proof 48186630017:1. A later deliberate native request still
 requires fresh ownership, inventory, budget and protected approval checks;
 no request is armed and no automatic allocation retry is authorized here.
+
+
+## Fresh protected auth-only observation — 9 December 2026, 01:42 UTC
+
+[Auth attempt48201646594:3](https://github.com/edithatogo/liquid-finetune/actions/runs/48201646594/attempts/3) completed successfully on unchanged source `019a550df657fc43c66172cd0b666a77eb9710d4`, with its actual checkout verified in the new job log and the immutable request still `auth`. Only job147973665157 executed anew: 01:42:34–01:42:58 UTC, 24 runner seconds. Its fresh observations at01:42:52–56 UTC show positive balance, idle rate, empty assignments, legacy runtime count0, public inventory empty, public/tunnel access OK and V5E1 eligibility.
+
+API preflight job147973666846 carries attempt1's identical step names and timestamps; exclude its58 seconds and tests despite its new API ID/attempt label. Append one attempt, zero new run IDs, one executed job and24 runner seconds. No allocation, termination or source CPU qualification occurred, and no prior native result or historical endpoint-specific cleanup uncertainty changes. Any later native request remains a separate deliberate protected action.
+
+Totals are **216 attempts, 210 workflow runs, 383 executed jobs and 24,781 aggregate runner seconds**, with all 28 local observations unchanged. The original failed provisioning attempts and their historical release uncertainty remain intact. The unchanged tiny-LFM3 TRL RNG control retains receiving CPU proof 48186630017:1; Liquid PR9 remains open behind its separate shared privacy gate.

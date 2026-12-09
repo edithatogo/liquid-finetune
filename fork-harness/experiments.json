@@ -1520,12 +1520,12 @@
     "qualification_head_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
     "request_mode": "auth",
     "latest_failed_attempt_id": "48204449698:1",
-    "read_only_inventory_attempt_id": "48201646594:2",
+    "read_only_inventory_attempt_id": "48201646594:3",
     "inventory_observed_count": 0,
     "inventory_observation_status": "legacy_zero_and_public_empty",
     "native_peft_staging_result": "native_LoRA_resume_and_model_reload_completed_parameter_parity_failed",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-09T01:30:53.0323062Z",
+    "inventory_observed_at_utc": "2026-12-09T01:42:56.2023746Z",
     "latest_cpu_attempt_id": "48186630017:1",
     "latest_failed_native_attempt_id": "48200678752:1",
     "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
@@ -2137,20 +2137,20 @@
       }
     },
     "latest_public_auth": {
-      "attempt_id": "48201646594:2",
+      "attempt_id": "48201646594:3",
       "public_inventory_status": "empty",
-      "public_inventory_observed_at_utc": "2026-12-09T01:30:53.0323062Z",
+      "public_inventory_observed_at_utc": "2026-12-09T01:42:56.2023746Z",
       "legacy_inventory_count": 0,
-      "legacy_inventory_observed_at_utc": "2026-12-09T01:30:51.0940798Z",
+      "legacy_inventory_observed_at_utc": "2026-12-09T01:42:53.4638262Z",
       "eligibility": {
         "v5e1": "eligible"
       },
       "balance": "positive",
       "rate": "idle",
       "assignments": "empty",
-      "receipt_sha256": "7c8f2681a38b1c29482836dbe624300d4600274dee9ac44c0fe726fd8a805a16",
+      "receipt_sha256": "c9d596d0401a829adc691542afea7f8e398b284f628d44bdbca36bbedeff32fd",
       "new_executed_jobs": 1,
-      "runner_wall_seconds": 18,
+      "runner_wall_seconds": 24,
       "copied_preflight_excluded": true
     },
     "new_smoke_authorization": {
@@ -24555,6 +24555,165 @@
         }
       },
       "notes": "Only protected colab job147967963487 executed anew (18 seconds). API preflight job147967965418 has a new ID/attempt label but its timestamps exactly reproduce attempt1; exclude its58 seconds and tests. Fresh positive balance, idle rate, empty assignments, legacy count0 and public empty inventory were observed01:30:50–53 UTC. No allocation, termination or source CPU qualification; historical endpoint-specific cleanup uncertainty and native outcomes remain unchanged."
+    },
+    {
+      "attempt_id": "48201646594:3",
+      "run_id": 48201646594,
+      "run_attempt": 3,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
+      "checkout_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T01:04:30Z",
+      "attempt_started_at_utc": "2026-12-09T01:42:29Z",
+      "attempt_updated_at_utc": "2026-12-09T01:42:59Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Deliberately refresh protected read-only inventory and budget immediately before assessing a separate unchanged native control request",
+      "request_mode": "auth",
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "fresh_inventory_observed_without_allocation",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "public_inventory_status": "empty",
+        "v5e1_standard_eligibility": "eligible",
+        "granted_colab_scope": "full",
+        "quota_project": "present",
+        "runtime_specs_http_status": 200,
+        "runtime_specs_reason": "none",
+        "usage_before": {
+          "balance_status": "positive",
+          "rate_status": "idle",
+          "assignments_status": "empty"
+        },
+        "actual_billed_compute_units": null,
+        "preflight_tests_executed_this_attempt": false,
+        "source_cpu_qualification_performed_this_attempt": false
+      },
+      "diagnostics": [
+        {
+          "timestamp_utc": "2026-12-09T01:42:52.7328342Z",
+          "marker": "Colab compute units balance before=positive"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:52.7328717Z",
+          "marker": "Colab usage rate before=idle"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:52.7328993Z",
+          "marker": "Colab usage assignments before=empty"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:52.7359302Z",
+          "marker": "Colab authentication passed (no allocation)."
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:53.4638262Z",
+          "marker": "Active Colab runtimes=0"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:55.4321456Z",
+          "marker": "Colab public API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:55.4322255Z",
+          "marker": "Colab tunnel API access=ok"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2020192Z",
+          "marker": "Colab granted scope=full"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2020585Z",
+          "marker": "Colab quota project=present"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2020904Z",
+          "marker": "Colab runtime specs HTTP=200"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2021230Z",
+          "marker": "Colab runtime specs reason=none"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2021591Z",
+          "marker": "Colab v5e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2021999Z",
+          "marker": "Colab v6e1 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2022358Z",
+          "marker": "Colab t4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2022716Z",
+          "marker": "Colab a100 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2023063Z",
+          "marker": "Colab l4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2023393Z",
+          "marker": "Colab g4 standard eligibility=eligible"
+        },
+        {
+          "timestamp_utc": "2026-12-09T01:42:56.2023746Z",
+          "marker": "Colab public inventory=empty"
+        }
+      ],
+      "timing": {
+        "job_wall_seconds": {
+          "colab": 24
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48201646594",
+        "attempt_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48201646594/attempts/3",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/019a550df657fc43c66172cd0b666a77eb9710d4",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48201646594/job/147973665157"
+        ],
+        "checkout_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "actual_checkout_verified_in_executed_job_log": true,
+        "primary_metadata": {
+          "sha256": "c9d596d0401a829adc691542afea7f8e398b284f628d44bdbca36bbedeff32fd",
+          "bytes": 11805
+        },
+        "copied_preflight": {
+          "api_job_id": 147973666846,
+          "api_run_attempt": 3,
+          "original_executed_job_id": 147955202725,
+          "original_attempt_id": "48201646594:1",
+          "original_receipt": "rng-disarm-auth-48201646594.json",
+          "original_receipt_sha256": "c2b7a9fcc49c46eb4b2d7a9aa4c0e284eae03c47bd9aaf8200b6aed651323527",
+          "reason": "Job and step timestamps precede attempt3 start and match the already recorded attempt1 preflight. API-assigned attempt3 job ID/run_attempt do not establish a new execution.",
+          "preflight_tests_executed_this_attempt": false,
+          "all_step_timestamps_and_names_verified_equal_prior_receipt": true
+        },
+        "immutable_request_source": {
+          "commit_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
+          "path": "fork-qualification/colab-request.txt",
+          "contents": "auth\n",
+          "sha256": "522aa606a7202d4fd4ff164b29a512f9e5e035a3c716e65e6cb04ff5435085c5",
+          "tree_sha_verified": "5d17cf01babd248068a17c74682f0289cc3f440f"
+        }
+      },
+      "notes": "Only protected colab job147973665157 executed anew (24 seconds). API preflight job147973666846 has a new ID/attempt label but identical attempt1 timestamps; exclude its58 seconds and tests. Fresh positive idle account balance, empty assignments, legacy count0 and public empty inventory were observed01:42:52–56UTC. No allocation, termination or source CPU qualification; historical endpoint-specific cleanup uncertainty and native outcomes remain unchanged."
     }
   ],
   "local_observations": [
