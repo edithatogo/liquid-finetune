@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 234,
-      "recorded_attempts": 244
+      "visible_workflow_runs": 236,
+      "recorded_attempts": 246
     },
     "snapshot_date_local": "2026-12-09",
-    "latest_run_metadata_updated_at_utc": "2026-12-09T07:07:59Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-09T07:23:17Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "All242 previous hosted attempts,30 local observations,8 inputs and40 protocols are byte-preserved. Adds one unchanged native diagnostic allocation failure and its new read-only disarm/auth push. No native launcher or training execution was observed; historical exact release remains unverified despite current empty inventories.",
+    "coverage": "All244 previous hosted attempts,30 local observations,8 inputs and40 protocols are byte-preserved. Adds the successful unchanged native launcher baseline diagnostic, its new read-only disarm/auth push, and one local CPU software-validation observation with each unsuccessful and final validation attempt retained. Product candidate native/training qualification remains outstanding.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,9 +88,9 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 244,
-      "executed_jobs": 433,
-      "runner_wall_seconds": 29995,
+      "attempts": 246,
+      "executed_jobs": 437,
+      "runner_wall_seconds": 30514,
       "by_job": {
         "existing-regressions": {
           "jobs": 74,
@@ -101,16 +101,16 @@
           "seconds": 9
         },
         "preflight": {
-          "jobs": 129,
-          "seconds": 6507.0
+          "jobs": 131,
+          "seconds": 6692.0
         },
         "native-control-install": {
           "jobs": 73,
           "seconds": 3424
         },
         "colab": {
-          "jobs": 126,
-          "seconds": 13456.0
+          "jobs": 128,
+          "seconds": 13790.0
         },
         "evidence-and-privacy": {
           "jobs": 9,
@@ -563,6 +563,27 @@
         "local_observations": 30
       },
       "copied_job_time": 0
+    },
+    "native_admission_sixth_actual_closeout": {
+      "native_attempt_id": "48250138468:1",
+      "disarm_auth_attempt_id": "48251300030:1",
+      "native_executed_jobs": 2,
+      "native_runner_seconds": 410,
+      "auth_executed_jobs": 2,
+      "auth_runner_seconds": 109,
+      "new_local_observations": 1,
+      "new_hardware_requests": 1,
+      "observed_native_executions": 1,
+      "counts": {
+        "attempts": 246,
+        "distinct_runs": 236,
+        "executed_jobs": 437,
+        "runner_wall_seconds": 30514,
+        "local_observations": 31
+      },
+      "copied_job_time": 0,
+      "local_validation_observation_id": "local-native-runtime-cpu-software-validation-2026-12-09",
+      "top_level_protocols_unchanged": 40
     }
   },
   "inputs": {
@@ -2192,15 +2213,15 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "b468f4ec1b8291bbfda280a46e3f763e384a2c40",
+    "qualification_head_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
     "request_mode": "auth",
     "latest_failed_attempt_id": "48248010554:1",
-    "read_only_inventory_attempt_id": "48249108457:1",
+    "read_only_inventory_attempt_id": "48251300030:1",
     "inventory_observed_count": 0,
     "inventory_observation_status": "legacy_zero_and_public_empty",
     "native_peft_staging_result": "tiny_fp32_native_LoRA_resume_reload_and_parity_passed_with_existing_CPU_staging",
     "additional_hardware_authorized": true,
-    "inventory_observed_at_utc": "2026-12-09T07:07:56.4837833Z",
+    "inventory_observed_at_utc": "2026-12-09T07:23:13.7911471Z",
     "latest_cpu_attempt_id": "48235786901:1",
     "latest_failed_native_attempt_id": "48248010554:1",
     "qualified_source_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
@@ -2208,7 +2229,7 @@
     "native_rng_restoration": "qualified_only_in_serialized_rng_reconstructed_v1_tiny_fp32_same_process_control",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "A sixth separately deliberate unchanged single-request diagnostic is selected after this closeout is published and current live admission/recovery gates pass. Each experiment retains one allocation request, zero automatic CLI retries and the existing source/device/precision/time bounds; no allocation workflow is rerun automatically.",
+    "next_experiment": "The unchanged baseline diagnostic is complete; no further unchanged allocation request is selected. After the in-progress fresh convergence review, publish the six-file product candidate as a scoped fork PR, verify its actual head and receiving source, and define the next bounded native product-admission/trainer gate separately. No new hardware request is armed by this closeout.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -2219,8 +2240,8 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "The fifth unchanged native launcher request failedHTTP502 before an observed native stage. Exact endpoint release remains unverified. The request is disarmed atb468f4ec/auth, whose tree equals CPU-qualifieda276. Fresh auth48249108457:1 observes current positive idle budget and empty legacy/public inventories only. The sixth separately deliberate unchanged request waits for canonical publication and live protected-environment/expenditure/source gates.",
-    "public_api_capability_attempt_id": "48249108457:1",
+    "hardware_execution_hold": "The unchanged baseline launcher diagnostic completed on native V5E1 with exact release verified. The request is disarmed atc7707b31/auth, whose whole tree equals CPU-qualifieda276. Fresh auth48251300030:1 observes positive idle budget and empty legacy/public inventories. The unpublished six-file product candidate has CPU test evidence only; publication, actual head/receiving checks and a separate native product gate precede further hardware execution.",
+    "public_api_capability_attempt_id": "48251300030:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
     "public_api_configuration": {
@@ -3449,23 +3470,23 @@
       }
     },
     "latest_public_auth": {
-      "attempt_id": "48249108457:1",
+      "attempt_id": "48251300030:1",
       "public_inventory_status": "empty",
-      "public_inventory_observed_at_utc": "2026-12-09T07:07:56.4837833Z",
+      "public_inventory_observed_at_utc": "2026-12-09T07:23:13.7911471Z",
       "legacy_inventory_count": 0,
-      "legacy_inventory_observed_at_utc": "2026-12-09T07:07:54.6840556Z",
+      "legacy_inventory_observed_at_utc": "2026-12-09T07:23:11.5531096Z",
       "eligibility": {
         "v5e1": "eligible"
       },
       "balance": "positive",
       "rate": "idle",
       "assignments": "empty",
-      "receipt_sha256": "e99c11f2b67b3e7eb0d72f1d96d5d54716f39deda656633b6d6a455e67d6e26c",
+      "receipt_sha256": "02fe5cf5f34ff81429c6b5c1c157a25ac98c49d1c14e0b8847db16d1b188f656",
       "new_executed_jobs": 2,
-      "runner_wall_seconds": 113,
+      "runner_wall_seconds": 109,
       "copied_preflight_present": false,
       "copied_preflight_excluded": false,
-      "source_commit_sha": "b468f4ec1b8291bbfda280a46e3f763e384a2c40",
+      "source_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
       "carried_preflight_seconds_excluded": 0
     },
     "new_smoke_authorization": {
@@ -5254,7 +5275,7 @@
       "public_plan_commit": "feb511f768d2ec598696d0dd500ea3c254939ba6",
       "interpretation": "Platform reported paused/failed despite substantive public PLAN output; no failure-message result or requested user action. Same existing watcher re-enabled with unchanged prompt/schedule. Cause and sustained recurrence remain unknown; no private automation identifiers retained."
     },
-    "latest_successful_native_attempt_id": "48218866595:1",
+    "latest_successful_native_attempt_id": "48250138468:1",
     "latest_successful_native_attempt_release": "verified",
     "cpu_receiving_qualification_20261209T0410": {
       "source_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
@@ -5270,7 +5291,7 @@
       "no_new_allocation": true
     },
     "weight_free_liquid_launcher_admission_candidate": {
-      "status": "receiving_cpu_verified_native_provisioning_failed_no_observed_native_execution",
+      "status": "native_unchanged_launcher_gpu_guard_reproduced_exact_release_verified",
       "candidate_commit_sha": "718197856cdeaa050a69cd9efb29db91d6e6c0d3",
       "candidate_tree_sha": "15b370765ab5a022fab8f65c3fe5d45ff6592487",
       "base_commit_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
@@ -5401,19 +5422,23 @@
       "hardware": {
         "request_mode": "auth",
         "armed": false,
-        "native_execution_observed": false,
+        "native_execution_observed": true,
         "scope_review_complete": true,
         "native_protocol": "weight_free_liquid_launcher_native_admission_v1",
         "native_definition_id": "sha256:b9e05fc96b7479ec2e44ad71db8a0368de264ec04453e4ff6c875ca540681d9c",
         "permitted_request_count": 1,
         "automatic_allocation_retries": 0,
-        "required_next_gates": "A sixth separately deliberate unchanged single-request diagnostic is selected after this closeout is published and current live admission/recovery gates pass. Each experiment retains one allocation request, zero automatic CLI retries and the existing source/device/precision/time bounds; no allocation workflow is rerun automatically.",
+        "required_next_gates": "The unchanged baseline diagnostic is complete; no further unchanged allocation request is selected. After the in-progress fresh convergence review, publish the six-file product candidate as a scoped fork PR, verify its actual head and receiving source, and define the next bounded native product-admission/trainer gate separately. No new hardware request is armed by this closeout.",
         "preceding_read_only_auth_attempt_id": "48220124280:3",
         "inventory_scope": "Public and legacy inventories were observed by the preceding e5/auth job; the new v5e1 command itself rechecks legacy inventory and budget. Neither observation guarantees capacity or grants protected-environment/expenditure admission.",
-        "latest_attempt_id": "48248010554:1",
-        "latest_outcome": "allocation_backend_unavailable",
+        "latest_attempt_id": "48250138468:1",
+        "latest_outcome": "native_liquid_gpu_gate_reproduced",
         "historical_release_status": "unverified",
-        "latest_read_only_auth_attempt_id": "48249108457:1"
+        "latest_read_only_auth_attempt_id": "48251300030:1",
+        "latest_release_status": "verified",
+        "unchanged_baseline_completed": true,
+        "successful_liquid_training_admission": false,
+        "product_candidate_executed": false
       },
       "qualified_source_limit": "Trusted receiving CPU proof is now a276/48235786901:1. Historical native11 remains bound to its original bca0/05d source and tiny control; it is not relabeled as this launcher diagnostic.",
       "public_source_retention": {
@@ -5669,7 +5694,7 @@
       "new_presidio_audit": false
     },
     "native_launcher_admission_provisioning": {
-      "status": "fifth_provisioning_failed_recovery_observed_sixth_deliberate_request_selected",
+      "status": "baseline_native_gpu_guard_reproduced_and_exact_release_verified",
       "protocol": "weight_free_liquid_launcher_native_admission_v1",
       "definition_id": "sha256:b9e05fc96b7479ec2e44ad71db8a0368de264ec04453e4ff6c875ca540681d9c",
       "attempt_ids": [
@@ -5677,24 +5702,32 @@
         "48241794530:1",
         "48243766506:1",
         "48245745829:1",
-        "48248010554:1"
+        "48248010554:1",
+        "48250138468:1"
       ],
-      "allocation_request_count": 5,
-      "observed_native_execution_count": 0,
-      "actual_acquisition": null,
-      "latest_attempt_id": "48248010554:1",
-      "latest_outcome": "allocation_backend_unavailable",
-      "latest_http_status": 502,
-      "latest_release_status": "unverified",
-      "disarm_commit_sha": "b468f4ec1b8291bbfda280a46e3f763e384a2c40",
-      "latest_read_only_auth_attempt_id": "48249108457:1",
+      "allocation_request_count": 6,
+      "observed_native_execution_count": 1,
+      "actual_acquisition": true,
+      "latest_attempt_id": "48250138468:1",
+      "latest_outcome": "native_liquid_gpu_gate_reproduced",
+      "latest_http_status": null,
+      "latest_release_status": "verified",
+      "disarm_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+      "latest_read_only_auth_attempt_id": "48251300030:1",
       "current_inventory_status": "legacy_zero_and_public_empty",
       "historical_release_not_reclassified": true,
-      "next_request_decision": "A sixth separately deliberate unchanged single-request diagnostic is selected after this closeout is published and current live admission/recovery gates pass. Each experiment retains one allocation request, zero automatic CLI retries and the existing source/device/precision/time bounds; no allocation workflow is rerun automatically."
+      "next_request_decision": "The unchanged baseline diagnostic is complete; no further unchanged allocation request is selected. After the in-progress fresh convergence review, publish the six-file product candidate as a scoped fork PR, verify its actual head and receiving source, and define the next bounded native product-admission/trainer gate separately. No new hardware request is armed by this closeout.",
+      "earlier_failed_attempt_ids_with_unverified_release": [
+        "48238093766:1",
+        "48241794530:1",
+        "48243766506:1",
+        "48245745829:1",
+        "48248010554:1"
+      ]
     },
     "latest_provisioning_usage_observation": {
-      "attempt_id": "48248010554:1",
-      "observed_at_utc": "2026-12-09T07:04:08.4145892Z",
+      "attempt_id": "48250138468:1",
+      "observed_at_utc": "2026-12-09T07:20:03.9090072Z",
       "before": {
         "balance": "positive",
         "rate": "idle",
@@ -6268,6 +6301,81 @@
       "preceding_disarm_commit_sha": "20d946bcb38cdcaffceeede16a11b2ab55e09b4b",
       "receiving_scanner_commit_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
       "reachable_commits": 413,
+      "actual_public_branch_tips": 14,
+      "ref_entries_including_symbolic_alias": 15,
+      "result": {
+        "counts_by_rule": {},
+        "detected_finding_count": 16,
+        "finding_count": 0,
+        "findings": [],
+        "mode": "full_history",
+        "reviewed_nonsecret_count": 16,
+        "scanner": "gitleaks",
+        "status": "reviewed_nonsecret",
+        "summary_truncated": false
+      },
+      "exit_code": 0,
+      "limits": [
+        "Fixed explicitly fetched public branch history only; no private/deleted/all-PR-ref coverage is claimed.",
+        "No new Presidio/advisory classification, source test outcome, native execution, resource state or endpoint release is inferred from this secret-only history extension."
+      ],
+      "new_presidio_scan": false
+    },
+    "native_runtime_cpu_candidate": {
+      "status": "local_cpu_software_validation_passed_unpublished",
+      "observation_id": "local-native-runtime-cpu-software-validation-2026-12-09",
+      "definition_id": "sha256:ee8cb96cb4480097f03216e600f1acd67a0adc06068b7fa847068d03426a75c7",
+      "local_commit_sha": "17ea09fb3e3e06060baa6db3d79ed4b6c4bea665",
+      "base_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+      "tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+      "source_files": 6,
+      "changed_lines": 289,
+      "non_test_changed_lines": 64,
+      "scope_commit_sha": "ef8ec2fe6c8b18eefe68591901ff7288901c8063",
+      "actual_tests_executed_on_dirty_base": true,
+      "later_commit_identical_to_tested_source": true,
+      "required_tests_passed": 334,
+      "focused_tests_passed": 73,
+      "hooks_passed": 7,
+      "test_environment_package_count": 97,
+      "prior65_68_71_environments_unchanged": true,
+      "published": false,
+      "native_execution_observed": false,
+      "model_training_observed": false,
+      "incremental_privacy_review": {
+        "evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/publication-incremental-privacy.json",
+          "sha256": "baff4601d84ddfb3747dfd660c8475ba26ad5f91c770ee7ebe117a3fca1fcfe7",
+          "bytes": 1973,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "scanner_source_commit_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+        "changed_files": 6,
+        "secrets_detected": 0,
+        "presidio_blocking": 0,
+        "presidio_advisory": 0,
+        "skipped_files": 0,
+        "exit_code": 0,
+        "scope": "Exact six changed source/test files only; no historical or native qualification claim."
+      },
+      "baseline_native_boundary_attempt_id": "48250138468:1",
+      "next_gates": "The unchanged baseline diagnostic is complete; no further unchanged allocation request is selected. After the in-progress fresh convergence review, publish the six-file product candidate as a scoped fork PR, verify its actual head and receiving source, and define the next bounded native product-admission/trainer gate separately. No new hardware request is armed by this closeout.",
+      "prospective_fork_branch_reuse": "fork/liquid-native-admission",
+      "current_receiving_commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+      "current_receiving_tree_equals_local_base": true
+    },
+    "public_history_verification_native6_request": {
+      "receipt": {
+        "path": "privacy-token-provenance-review/native-admission-fifth-closeout-public-history-extension.json",
+        "sha256": "e69b8bc219bf872baa82acec483502a3987a95af7539ddae995c35f74903e6f9",
+        "bytes": 6156,
+        "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+      },
+      "target_commit_sha": "a0683d4dbe6eb75223408aa4c29c5498177ff13d",
+      "request_commit_sha": "6b83d49bcf5e56b1be62730a254fdaf0f3ff3193",
+      "preceding_disarm_commit_sha": "b468f4ec1b8291bbfda280a46e3f763e384a2c40",
+      "receiving_scanner_commit_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+      "reachable_commits": 416,
       "actual_public_branch_tips": 14,
       "ref_entries_including_symbolic_alias": 15,
       "result": {
@@ -33617,6 +33725,509 @@
         "native_execution_observed": false
       },
       "notes": "Both jobs are newly executed on this auth push; no earlier job duration is copied. Current positive idle budget and separately empty inventories do not retroactively establish endpoint release. No allocation, termination, native execution or new source CPU qualification occurred. Account delta and actual billing remain null."
+    },
+    {
+      "attempt_id": "48250138468:1",
+      "run_id": 48250138468,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "6b83d49bcf5e56b1be62730a254fdaf0f3ff3193",
+      "checkout_sha": "6b83d49bcf5e56b1be62730a254fdaf0f3ff3193",
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T07:13:12Z",
+      "attempt_started_at_utc": "2026-12-09T07:13:12Z",
+      "attempt_updated_at_utc": "2026-12-09T07:20:07Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Sixth separately deliberate unchanged weight-free native Liquid launcher diagnostic; native device/backward passed and the existing GPU-admission rejection was reproduced.",
+      "request_mode": "v5e1",
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 102,
+          "colab": 308
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "observed_at_utc": "2026-12-09 07:25:01 UTC",
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48250138468",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/6b83d49bcf5e56b1be62730a254fdaf0f3ff3193",
+        "jobs": [
+          {
+            "id": 148118204732,
+            "name": "preflight",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:13:14Z",
+            "completed_at": "2026-12-09T07:14:56Z",
+            "runner_seconds": 102
+          },
+          {
+            "id": 148119014716,
+            "name": "colab",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:14:59Z",
+            "completed_at": "2026-12-09T07:20:07Z",
+            "runner_seconds": 308
+          }
+        ],
+        "actual_checkout_verified_in_both_job_logs": true,
+        "primary_metadata": {
+          "path": "liquid-native-evidence/launcher-admission-preparation/native-run-48250138468.json",
+          "sha256": "b0f3b8b82f2e0220594178f77ed04937e1d1c3dda149c928134d8bd50ec6b426",
+          "bytes": 24469,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "new_executed_jobs": 2,
+        "carried_jobs": 0,
+        "request_tree_sha": "f174a11a7b43650a82aa3217b48d38fe40525ecc",
+        "request_parent_commit_sha": "b468f4ec1b8291bbfda280a46e3f763e384a2c40",
+        "qualified_source_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+        "receiving_cpu_attempt_id": "48235786901:1",
+        "launcher_product_source": {
+          "commit_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+          "archive_sha256": "0ddff712262eb01fd1b1a17a9feeeeb3e7f3edea01c0a4e5253b9ca275a4159a",
+          "archive_bytes": 1979942,
+          "driver_sha256": "2bd327b770506f6b2f62201ebada55e4bc5932ac651d2bb76db01ca63fbb43ab",
+          "native_lock_sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3",
+          "overlay_sha256": "b9c5f56eee5c48ee710e9591cabdc3e71c49a6eb9454d993677064ba25fc6c36",
+          "configuration_sha256": "4eaa6761b80e548ab05b9c56c56f7a9877c76ca9d18180589aadad344ff12b5e",
+          "datasets": {
+            "train": {
+              "rows": 6,
+              "sha256": "b749b6b57f0336e9f5c7722e1f03476b6de239e1cbc2cedb4351104aba5a5173",
+              "bytes": 624
+            },
+            "validation": {
+              "rows": 2,
+              "sha256": "635db851eaae74f72e00beebfd915480138c447cac2d4513faf0c00d67e9b1cf",
+              "bytes": 208
+            }
+          },
+          "input_hash_basis": "Configuration and dataset bytes reconstructed from immutable driver literals and generation logic; not separate remote read-back hashes."
+        },
+        "preregistration_commit_sha": "5c8572483bbccb7970c613b8273cfa69ccd846ee",
+        "preceding_canonical_closeout_commit_sha": "a0683d4dbe6eb75223408aa4c29c5498177ff13d",
+        "preceding_read_only_inventory_attempt_id": "48249108457:1",
+        "protected_environment_declaration": "colab-tpu",
+        "administrative_protection_settings_inspected": false,
+        "legacy_inventory_observed_at_utc": "2026-12-09T07:15:18.1837239Z",
+        "public_inventory_rechecked_inside_v5e1": false,
+        "accepted_native_marker": "LIQUID_ADMISSION=tpu_gpu_gate_reproduced",
+        "allowlisted_native_markers": [
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4707871Z",
+            "marker": "TPU_PROBE_STAGE=remote_started"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4720188Z",
+            "marker": "TPU_PROBE_STAGE=lock_verified"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4732246Z",
+            "marker": "TPU_PROBE_STAGE=venv_created"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4747686Z",
+            "marker": "TPU_PROBE_STAGE=dependencies_installed"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4759811Z",
+            "marker": "TPU_PROBE_STAGE=device_check_started"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4771506Z",
+            "marker": "TPU_PROBE_STAGE=device_check_passed"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4887781Z",
+            "marker": "LIQUID_ADMISSION_STAGE=device"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4888289Z",
+            "marker": "LIQUID_ADMISSION_STAGE=environment"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4888716Z",
+            "marker": "LIQUID_ADMISSION_STAGE=launcher"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.4889220Z",
+            "marker": "LIQUID_ADMISSION_STAGE=source"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.5694218Z",
+            "marker": "Native TorchTPU device and backward probe passed."
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:01.5710196Z",
+            "marker": "LIQUID_ADMISSION=tpu_gpu_gate_reproduced"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:20:03.0566849Z",
+            "marker": "Colab allocation release verified."
+          }
+        ],
+        "stage_timestamps_are_buffered_parent_relay_emission_times": true,
+        "cleanup": {
+          "exact_release_verified": true,
+          "release_verified_at_utc": "2026-12-09T07:20:03.0566849Z",
+          "owned_endpoint_recovered": true,
+          "endpoint_identifier_retained": false,
+          "verification": "The unchanged cleanup recovered exactly one owned endpoint from its CLI receipt, attempted stop, then independently confirmed that exact endpoint absent through client.list_assignments, which propagates authentication failures. The endpoint value was not retained here. This verifies only this successful attempt; failures1–5 remain historically unverified."
+        },
+        "later_read_only_inventory_attempt_id": "48251300030:1",
+        "request_only_disarm": {
+          "commit_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+          "parent_commit_sha": "6b83d49bcf5e56b1be62730a254fdaf0f3ff3193",
+          "tree_sha": "15b370765ab5a022fab8f65c3fe5d45ff6592487",
+          "committed_at_utc": "2026-12-09T07:21:13Z",
+          "changed_path": "fork-qualification/colab-request.txt",
+          "before": "v5e1",
+          "after": "auth"
+        }
+      },
+      "protocol": "weight_free_liquid_launcher_native_admission_v1",
+      "definition_id": "sha256:b9e05fc96b7479ec2e44ad71db8a0368de264ec04453e4ff6c875ca540681d9c",
+      "outcome": "baseline_pass",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "requested_accelerator": "V5E1",
+        "request_sent": true,
+        "attempted": true,
+        "acquired": true,
+        "initial_active_count": 0,
+        "request_started_utc": "2026-12-09T07:15:18.2107503Z",
+        "probe_exit_at_utc": "2026-12-09T07:20:01.4632017Z",
+        "request_elapsed_seconds": 283.2524514,
+        "request_elapsed_seconds_decimal": "283.2524514",
+        "http_status": null,
+        "probe_exit_code": 0,
+        "runtime_endpoint_observed": true,
+        "endpoint_identifier_retained": false,
+        "release_status": "verified",
+        "release_at_utc": "2026-12-09T07:20:03.0566849Z",
+        "compute_units": null
+      },
+      "metrics": {
+        "diagnostic_category": "native_liquid_gpu_gate_reproduced",
+        "native_execution_observed": true,
+        "liquid_admission_execution_observed": true,
+        "successful_liquid_training_admission": false,
+        "actual_device_placement": {
+          "backend": "tpu",
+          "device_count": 1,
+          "device_properties_name_contains": "v5e",
+          "cuda_available": false,
+          "fp32_tensor_device_type": "tpu",
+          "fp32_tensor_readback_verified": true,
+          "native_device_and_backward_probe_passed": true,
+          "proof_basis": "Immutable native probe and admission-driver assertions completed before the single accepted success marker."
+        },
+        "actual_remote_package_inventory": {
+          "absl-py": "2.5.1",
+          "accelerate": "1.16.0",
+          "annotated-doc": "0.0.7",
+          "annotated-types": "0.8.0",
+          "anyio": "4.16.0",
+          "certifi": "2026.11.20",
+          "click": "8.5.1",
+          "datasets": "5.2.0",
+          "dill": "0.4.1",
+          "filelock": "4.3.3",
+          "frozendict": "2.5.1",
+          "fsspec": "2026.9.0",
+          "grpcio": "1.86.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.8.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.29.0",
+          "huggingface-hub": "1.33.0",
+          "idna": "3.21",
+          "immutabledict": "4.3.1",
+          "jinja2": "3.1.6",
+          "libtpu": "0.0.54",
+          "markdown": "3.11.4",
+          "markdown-it-py": "4.3.0",
+          "markupsafe": "3.0.4",
+          "mdurl": "0.1.2",
+          "mpmath": "1.3.0",
+          "multiprocess": "0.70.19",
+          "networkx": "3.7",
+          "numpy": "2.4.6",
+          "packaging": "26.4",
+          "pandas": "3.1.2",
+          "peft": "0.22.0",
+          "pillow": "13.0.0",
+          "portpicker": "1.6.0",
+          "protobuf": "7.36.2",
+          "psutil": "7.2.2",
+          "pyarrow": "26.0.1",
+          "pydantic": "2.14.4",
+          "pydantic-core": "2.50.5",
+          "pygments": "2.21.0",
+          "python-dateutil": "4.0.0",
+          "pyyaml": "6.0.4",
+          "pyzmq": "27.3.0",
+          "regex": "2026.12.2",
+          "rich": "15.0.0",
+          "safetensors": "0.8.0",
+          "setuptools": "81.0.0",
+          "shellingham": "1.5.4",
+          "sympy": "1.14.0",
+          "tensorboard": "2.22.0",
+          "tensorboard-data-server": "0.7.2",
+          "tokenizers": "0.23.3",
+          "torch": "2.11.0+cpu",
+          "torch-tpu": "0.2.0",
+          "torchvision": "0.26.0+cpu",
+          "tqdm": "4.70.1",
+          "transformers": "5.21.0",
+          "trl": "1.9.0",
+          "typer": "0.29.3",
+          "typing-extensions": "4.16.0",
+          "typing-inspection": "0.4.5",
+          "tzdata": "2026.6",
+          "werkzeug": "3.1.9",
+          "xxhash": "4.1.0",
+          "charset-normalizer": "3.4.7",
+          "requests": "2.33.1",
+          "urllib3": "2.6.3"
+        },
+        "package_inventory_proof": "The immutable driver asserted exactly68 installed distributions with exact name/version equality to the65-package lock plus3-package overlay; values are reconstructed from those verified inputs rather than a separate printed inventory.",
+        "actual_remote_python_version": null,
+        "launcher_boundary": {
+          "actual_unchanged_main_invoked": true,
+          "liquid_probe_runtime_family": "cpu",
+          "liquid_probe_runtime_count": 0,
+          "cli_exit_code": 1,
+          "expected_gpu_guard_message": "Local training requires a supported GPU accelerator.",
+          "expected_gpu_guard_message_count": 1,
+          "dataset_schema_validation_count": 2,
+          "empty_model_directory_verified": true,
+          "output_files_observed": 0,
+          "proof_basis": "These exact conditions are checked by the pinned driver before its accepted tpu_gpu_gate_reproduced marker. This proves the existing rejection on native TPU, not successful training admission."
+        },
+        "model_weights_loaded_observed": false,
+        "model_training_observed": false,
+        "training_receipt": null,
+        "compile_only_seconds": null,
+        "steady_state_training_throughput": null,
+        "orchestration_suites": {
+          "colab_ci": {
+            "passed": 52,
+            "seconds": 75.397
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.028
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.42
+          }
+        },
+        "usage_before": {
+          "balance": "positive",
+          "rate": "idle",
+          "assignments": "empty"
+        },
+        "usage_after": {
+          "balance": "positive",
+          "rate": "idle",
+          "assignments": "empty"
+        },
+        "account_net_debit_cu_text": "0.00",
+        "actual_attributed_billing": null
+      },
+      "notes": "This is a successful baseline defect reproduction: native TPU arithmetic/backward and the exact68-package closure passed, while the unchanged621 Liquid entrypoint reported CPU/count0 and rejected local admission before weights or training. The candidate17ea was not executed. The controller interval includes provisioning/setup/diagnostic work; buffered stage timestamps do not measure compilation or steady-state throughput. The account change0.00 is not attributed billing. Exact release is verified only for this request; failures1–5 retain unknown historical endpoint release."
+    },
+    {
+      "attempt_id": "48251300030:1",
+      "run_id": 48251300030,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+      "checkout_sha": "c7707b318f4b979ef8835c0933592f7a662e18dc",
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T07:21:22Z",
+      "attempt_started_at_utc": "2026-12-09T07:21:22Z",
+      "attempt_updated_at_utc": "2026-12-09T07:23:17Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Read-only disarm and fresh account reconciliation after the successful sixth baseline launcher diagnostic and verified exact release.",
+      "request_mode": "auth",
+      "timing": {
+        "job_wall_seconds": {
+          "preflight": 83,
+          "colab": 26
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "observed_at_utc": "2026-12-09 07:26:19 UTC",
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48251300030",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/c7707b318f4b979ef8835c0933592f7a662e18dc",
+        "jobs": [
+          {
+            "id": 148122071324,
+            "name": "preflight",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:21:24Z",
+            "completed_at": "2026-12-09T07:22:47Z",
+            "runner_seconds": 83
+          },
+          {
+            "id": 148122730586,
+            "name": "colab",
+            "conclusion": "success",
+            "started_at": "2026-12-09T07:22:51Z",
+            "completed_at": "2026-12-09T07:23:17Z",
+            "runner_seconds": 26
+          }
+        ],
+        "actual_checkout_verified_in_both_job_logs": true,
+        "primary_metadata": {
+          "path": "liquid-native-evidence/launcher-admission-preparation/auth-run-48251300030.json",
+          "sha256": "02fe5cf5f34ff81429c6b5c1c157a25ac98c49d1c14e0b8847db16d1b188f656",
+          "bytes": 17778,
+          "retention": "Local scratch receipt; safe selected values retained in the canonical register. Full local artifact is not independently archived."
+        },
+        "new_executed_jobs": 2,
+        "carried_jobs": 0,
+        "checkout_tree_sha": "15b370765ab5a022fab8f65c3fe5d45ff6592487",
+        "actual_parent_commit_sha": "6b83d49bcf5e56b1be62730a254fdaf0f3ff3193",
+        "whole_tree_equal_to_receiving_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+        "legacy_inventory_observed_at_utc": "2026-12-09T07:23:11.5531096Z",
+        "public_inventory_observed_at_utc": "2026-12-09T07:23:13.7911471Z",
+        "capability_and_inventory_markers": [
+          {
+            "timestamp_utc": "2026-12-09T07:23:10.7612635Z",
+            "marker": "Colab compute units balance before=positive"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:10.7613418Z",
+            "marker": "Colab usage rate before=idle"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:10.7614059Z",
+            "marker": "Colab usage assignments before=empty"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:10.7650667Z",
+            "marker": "Colab authentication passed (no allocation)."
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:11.5531096Z",
+            "marker": "Active Colab runtimes=0"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:12.6705218Z",
+            "marker": "Colab public API access=ok"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:12.6706405Z",
+            "marker": "Colab tunnel API access=ok"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7904949Z",
+            "marker": "Colab granted scope=full"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7906000Z",
+            "marker": "Colab quota project=present"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7906545Z",
+            "marker": "Colab runtime specs HTTP=200"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7907334Z",
+            "marker": "Colab runtime specs reason=none"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7907906Z",
+            "marker": "Colab v5e1 standard eligibility=eligible"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7908555Z",
+            "marker": "Colab v6e1 standard eligibility=eligible"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7909151Z",
+            "marker": "Colab t4 standard eligibility=eligible"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7909728Z",
+            "marker": "Colab a100 standard eligibility=eligible"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7910311Z",
+            "marker": "Colab l4 standard eligibility=eligible"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7910876Z",
+            "marker": "Colab g4 standard eligibility=eligible"
+          },
+          {
+            "timestamp_utc": "2026-12-09T07:23:13.7911471Z",
+            "marker": "Colab public inventory=empty"
+          }
+        ],
+        "source_cpu_proof_step": "skipped_for_auth",
+        "prior_native_attempt_id": "48250138468:1",
+        "prior_exact_resource_release_status": "verified",
+        "earlier_five_allocation_failure_release_status": "unverified_and_unchanged"
+      },
+      "protocol": "fork_auth_alternate_gpu_v1",
+      "outcome": "inventory_observed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "request_sent": false,
+        "initial_active_count": 0,
+        "release_status": "not_applicable",
+        "compute_units": null
+      },
+      "metrics": {
+        "public_api_access": "ok",
+        "tunnel_api_access": "ok",
+        "public_inventory_status": "empty",
+        "v5e1_standard_eligibility": "eligible",
+        "granted_colab_scope": "full",
+        "quota_project": "present",
+        "runtime_specs_http_status": 200,
+        "runtime_specs_reason": "none",
+        "orchestration_suites": {
+          "colab_ci": {
+            "passed": 52,
+            "seconds": 62.699
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.026
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.56
+          }
+        },
+        "source_cpu_qualification_performed_this_attempt": false,
+        "usage_before": {
+          "balance": "positive",
+          "rate": "idle",
+          "assignments": "empty"
+        },
+        "usage_after": null,
+        "account_net_debit_cu": null,
+        "actual_attributed_billing": null,
+        "native_execution_observed": false
+      },
+      "notes": "Both jobs are newly executed on this auth push; no earlier job duration is copied. Positive idle budget and separately empty inventories describe current state. The preceding native6 exact release was already verified independently; these inventory observations do not reclassify failures1–5. No allocation, termination, native execution or new source CPU qualification occurred. Account delta and attributed billing remain null."
     }
   ],
   "local_observations": [
@@ -40508,6 +41119,1021 @@
         "No model, tokenizer, training, checkpoint, BF16 or accelerator-throughput qualification is inferred.",
         "The immutable definition was assembled retrospectively; it is not a preregistration claim."
       ]
+    },
+    {
+      "observation_id": "local-native-runtime-cpu-software-validation-2026-12-09",
+      "record_mode": "observed_local_software_validation",
+      "workflow_run_id": null,
+      "definition": {
+        "schema": "local_native_runtime_cpu_software_validation_v1",
+        "question": "Do existing discovery, planning, local-device and CLI dispatch functions support controlled single-device native TPU facts while rejecting unsupported routes before tokenizer loading?",
+        "record_mode": "Retrospective definition assembled from completed local software-validation receipts.",
+        "executed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+        "executed_worktree_state": "dirty; source bound by six file digests",
+        "source_file_sha256": {
+          "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+          "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+          "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+          "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+          "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+          "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+        },
+        "later_identical_candidate_commit_sha": "17ea09fb3e3e06060baa6db3d79ed4b6c4bea665",
+        "later_identical_candidate_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "patch_sha256": "2b8f1c6d588853099d0a545b5830e0bdbb2aecc4c39d0925ed49837926111fb3",
+        "scope_record_commit_sha": "ef8ec2fe6c8b18eefe68591901ff7288901c8063",
+        "scope_document_sha256": "9487b807e41bed744444f97d865d87c1d3eba39b142694f2c679908190e91e43",
+        "final_validation_receipt": {
+          "path": "liquid-native-evidence/native-runtime-cpu/final-validation.json",
+          "sha256": "194dc1de4e7d72be89ceb77b317e5cb4e853af630808653e310e36bea17e387f",
+          "bytes": 54901,
+          "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+        },
+        "environment_receipt": {
+          "path": "liquid-native-evidence/native-runtime-cpu/test-overlay-install.json",
+          "sha256": "7f60cf6a55d02508fb6a437fb42370a8da3d5b034c57178aed1889c8add121c8",
+          "bytes": 128762,
+          "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+        },
+        "validation_receipts": [
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/baseline.json",
+            "sha256": "c19d7614658b7ad06cd4fce25f870209c4806775f812b35dc7818ccec08cf2de",
+            "bytes": 2159,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/focused-after-first.json",
+            "sha256": "ba8c9d90a0998765f7c663441ceb8f16060db8fed2dfdd724c41287b6909252d",
+            "bytes": 2645,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/precommit.json",
+            "sha256": "b5fd34b4b111119262d1d8ee3699b80f7b080d0d165998e438878b0418540fa1",
+            "bytes": 2186,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/focused-after.json",
+            "sha256": "5bf574e8a4afe3ee03bbc3e89242369dd51151bc6197d91a433b37fef35381f8",
+            "bytes": 2639,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/available-regressions.json",
+            "sha256": "3ff5f812109f4c465ec57f8c7021188ccb391208c4ede3b13147220f3fa2b8e8",
+            "bytes": 2727,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/review-regressions-before.json",
+            "sha256": "c8877b66bdba1c9079556a830afca6a7ceef384d9093d5d911f665c5491ea887",
+            "bytes": 2548,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/focused-after-review.json",
+            "sha256": "653a0f0f68a489380937faa44a9e9d409c66b516551d4d47536255c546ba8793",
+            "bytes": 2645,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/precommit-after-review.json",
+            "sha256": "6ba3e6d04c23f6f7a873f931cbca896386ea243f007f9f3a7bd811cbd1e583a5",
+            "bytes": 2600,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/required-regressions.json",
+            "sha256": "415c86792db1901763fcd3240318e0c734764afd795f3070ac182737346e3e03",
+            "bytes": 2699,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          }
+        ],
+        "scope_limit": "CPU software tests with backend observations supplied by test doubles; no TPU tensor execution, real-model training, weight-free hardware execution of the candidate, remote publication, merge or receiving qualification."
+      },
+      "definition_id": "sha256:ee8cb96cb4480097f03216e600f1acd67a0adc06068b7fa847068d03426a75c7",
+      "definition_canonicalization": "UTF-8 JSON,sort_keys=True,separators=(comma,colon),ensure_ascii=True,allow_nan=False; hash definition without identifier.",
+      "started_at_utc": "2026-12-09T06:46:41.454725+00:00",
+      "finished_at_utc": "2026-12-09T07:16:57.382636+00:00",
+      "execution_status": "local_structural_cpu_validation_passed_candidate_unpublished",
+      "source": {
+        "executed_base_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+        "executed_worktree_dirty": true,
+        "source_file_sha256": {
+          "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+          "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+          "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+          "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+          "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+          "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+        },
+        "later_identical_commit_sha": "17ea09fb3e3e06060baa6db3d79ed4b6c4bea665",
+        "later_identical_tree_sha": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+        "commit_created_at_utc": "2026-12-09T07:16:57.382636+00:00",
+        "commit_evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/local-commit.json",
+          "sha256": "567495c3cddb4af352adb5412a5a4b84a6f09d5a7390f211450c8c2b807ef322",
+          "bytes": 2314,
+          "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+        },
+        "remote_publication": false,
+        "candidate_source_retention": "Local committed source and patch are unpublished at observation time; durable recovery of full implementation bytes is not claimed.",
+        "changed_paths": [
+          "src/liquid_finetune/distribution/local_trainer.py",
+          "src/liquid_finetune/distribution/plan.py",
+          "src/liquid_finetune/distribution/runtime.py",
+          "tests/config/test_config_parsing.py",
+          "tests/distribution/test_execution_plan.py",
+          "tests/distribution/test_local_trainer.py"
+        ],
+        "changed_lines": 289,
+        "non_test_changed_lines": 64,
+        "only_six_paths_changed": true,
+        "root_cuda_rocm_manifests_locks_and_native_controls_unchanged": true
+      },
+      "outcome": {
+        "required_regressions_passed": 334,
+        "focused_regressions_passed": 73,
+        "existing_hooks_passed": 7,
+        "native_tensor_execution": false,
+        "model_training_invocations": 0,
+        "native_candidate_qualification": false,
+        "receiving_branch_qualification": false,
+        "actual_device_placement": null
+      },
+      "validation_attempts": [
+        {
+          "phase": "baseline",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/baseline.json",
+            "sha256": "c19d7614658b7ad06cd4fce25f870209c4806775f812b35dc7818ccec08cf2de",
+            "bytes": 2159,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T06:46:41.454725+00:00",
+          "completed_at_utc": "2026-12-09T06:46:54.172148+00:00",
+          "process_wall_seconds": 12.717430041000625,
+          "exit_code": 1,
+          "outcome": {
+            "failed": 2,
+            "passed": 0,
+            "pytest_seconds": 7.13
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-env/bin/python",
+            "-m",
+            "pytest",
+            "tests/distribution/test_execution_plan.py::test_native_tpu_discovery_without_cuda",
+            "tests/distribution/test_execution_plan.py::test_native_tpu_local_device_selection",
+            "-q"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu"
+          },
+          "parent_timeout_seconds": 180,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/plan.py": "36d98795566b9bbf68b0a541f87db2fa3479f763bd285e8ba499ddd8f2a00882",
+            "src/liquid_finetune/distribution/runtime.py": "4cda094dbd76136ef03ecf7ea1c857176e8e6197f433cda2110c74e5f12d49d5",
+            "src/liquid_finetune/distribution/local_trainer.py": "fdeb3b4f9a9370bc1b9f0161f27cc4c209f7d6f6bacf422cc0ff0b99a6e51e5c",
+            "tests/distribution/test_execution_plan.py": "1988179e94777da805c3e1501de158f4ff91eaa9f9ad3fedca73f2618df2fc82"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/plan.py": "36d98795566b9bbf68b0a541f87db2fa3479f763bd285e8ba499ddd8f2a00882",
+            "src/liquid_finetune/distribution/runtime.py": "4cda094dbd76136ef03ecf7ea1c857176e8e6197f433cda2110c74e5f12d49d5",
+            "src/liquid_finetune/distribution/local_trainer.py": "fdeb3b4f9a9370bc1b9f0161f27cc4c209f7d6f6bacf422cc0ff0b99a6e51e5c",
+            "tests/distribution/test_execution_plan.py": "1988179e94777da805c3e1501de158f4ff91eaa9f9ad3fedca73f2618df2fc82"
+          },
+          "matches_later_committed_source": false,
+          "package_count": 71,
+          "log_sha256": "876a63ec21ec96f02d9efcc5f3637587b68d805a2cee4468daf746033aa8fa29",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "Two new regressions failed on receiving product code: native observations still produced CPU discovery and CPU local device selection."
+        },
+        {
+          "phase": "focused-after-first",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/focused-after-first.json",
+            "sha256": "ba8c9d90a0998765f7c663441ceb8f16060db8fed2dfdd724c41287b6909252d",
+            "bytes": 2645,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T06:53:58.613082+00:00",
+          "completed_at_utc": "2026-12-09T06:54:11.376390+00:00",
+          "process_wall_seconds": 12.763313983003172,
+          "exit_code": 1,
+          "outcome": {
+            "failed": 1,
+            "passed": 72,
+            "pytest_seconds": 7.48
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-env/bin/python",
+            "-m",
+            "pytest",
+            "tests/distribution/test_execution_plan.py",
+            "tests/distribution/test_local_trainer.py",
+            "tests/config/test_config_parsing.py::test_native_tpu_run_dispatches_locally_without_cuda_guard",
+            "-q"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu"
+          },
+          "parent_timeout_seconds": 180,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "b59971aecd01093c030e7bd62870369b01cefa016370c907a8aa64d93b5e4617",
+            "src/liquid_finetune/distribution/runtime.py": "9f7f00db3250e12166e8ebf764a66c28ffedbd4a5a3d44a761c93628797b0ab5",
+            "tests/config/test_config_parsing.py": "6b23b68bb490f61faba1e1ae5577c998b3669122681421f74984ee2192f4a7d9",
+            "tests/distribution/test_execution_plan.py": "ac938ad7d8fa8bb7f2de643cedcb51c88005d174ff88b8fd67c79332b2f2157d",
+            "tests/distribution/test_local_trainer.py": "45ef9239002ab002ef692009b47bbf200fcdddce633c9c7693280602c5778fb9"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "b59971aecd01093c030e7bd62870369b01cefa016370c907a8aa64d93b5e4617",
+            "src/liquid_finetune/distribution/runtime.py": "9f7f00db3250e12166e8ebf764a66c28ffedbd4a5a3d44a761c93628797b0ab5",
+            "tests/config/test_config_parsing.py": "6b23b68bb490f61faba1e1ae5577c998b3669122681421f74984ee2192f4a7d9",
+            "tests/distribution/test_execution_plan.py": "ac938ad7d8fa8bb7f2de643cedcb51c88005d174ff88b8fd67c79332b2f2157d",
+            "tests/distribution/test_local_trainer.py": "45ef9239002ab002ef692009b47bbf200fcdddce633c9c7693280602c5778fb9"
+          },
+          "matches_later_committed_source": false,
+          "package_count": 71,
+          "log_sha256": "8f552e876967306acf981298ef53d0e825671932610173e22f91f746f97aff44",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "The realistic CLI fixture failed because the initial admission guard ran before the existing single-worker normalization. The valid fixture was preserved and the implementation corrected."
+        },
+        {
+          "phase": "precommit",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/precommit.json",
+            "sha256": "b5fd34b4b111119262d1d8ee3699b80f7b080d0d165998e438878b0418540fa1",
+            "bytes": 2186,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T06:57:50.998870+00:00",
+          "completed_at_utc": "2026-12-09T06:57:52.425017+00:00",
+          "process_wall_seconds": 1.4261516829974425,
+          "exit_code": 0,
+          "outcome": {
+            "hooks_passed": 7
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/uv-cache/archive-v0/60TPdkLp15bwiYgK/bin/python",
+            "-m",
+            "pre_commit",
+            "run",
+            "--all-files"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "PRE_COMMIT_HOME": "/workspace/scratch/c2fd669e3ce1/precommit-cache",
+            "UV_CACHE_DIR": "/workspace/scratch/c2fd669e3ce1/uv-cache"
+          },
+          "parent_timeout_seconds": 180,
+          "observed_checkout_commit_sha": null,
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "ab5bf302feddce2e5390f0b026f7f947bc15e061c01c95e15963ce6138bdf9d6"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "ab5bf302feddce2e5390f0b026f7f947bc15e061c01c95e15963ce6138bdf9d6"
+          },
+          "matches_later_committed_source": false,
+          "package_count": null,
+          "log_sha256": "ae6c100ac0e46061edb1c8a4a14a5fc15d91b0d5c2f509bbf25d893ca611c49b",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "Intermediate seven-hook pass before the independent admission edge review; not final-source evidence. This receipt did not export the checkout commit, which remains null here; its six actual file hashes are retained."
+        },
+        {
+          "phase": "focused-after",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/focused-after.json",
+            "sha256": "5bf574e8a4afe3ee03bbc3e89242369dd51151bc6197d91a433b37fef35381f8",
+            "bytes": 2639,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T06:58:52.111768+00:00",
+          "completed_at_utc": "2026-12-09T06:59:03.264792+00:00",
+          "process_wall_seconds": 11.153024582999933,
+          "exit_code": 0,
+          "outcome": {
+            "failed": 0,
+            "passed": 71,
+            "pytest_seconds": 6.84
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-env/bin/python",
+            "-m",
+            "pytest",
+            "tests/distribution/test_execution_plan.py",
+            "tests/distribution/test_local_trainer.py",
+            "tests/config/test_config_parsing.py::test_native_tpu_run_dispatches_locally_without_cuda_guard",
+            "-q"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu"
+          },
+          "parent_timeout_seconds": 180,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "ab5bf302feddce2e5390f0b026f7f947bc15e061c01c95e15963ce6138bdf9d6"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "ab5bf302feddce2e5390f0b026f7f947bc15e061c01c95e15963ce6138bdf9d6"
+          },
+          "matches_later_committed_source": false,
+          "package_count": 71,
+          "log_sha256": "00233afa80cf10ff36658706cb6a401611f2e7bf533db348922e5b2e69522e6e",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "Intermediate focused pass before the two independently identified admission edge cases were added; not final-source evidence."
+        },
+        {
+          "phase": "available-regressions",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/available-regressions.json",
+            "sha256": "3ff5f812109f4c465ec57f8c7021188ccb391208c4ede3b13147220f3fa2b8e8",
+            "bytes": 2727,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T07:00:33.301965+00:00",
+          "completed_at_utc": "2026-12-09T07:00:44.908308+00:00",
+          "process_wall_seconds": 11.606343981999089,
+          "exit_code": 1,
+          "outcome": {
+            "failed": 6,
+            "passed": 276,
+            "skipped": 1,
+            "collection_errors": 5,
+            "pytest_seconds": 7.12
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-env/bin/python",
+            "-m",
+            "pytest",
+            "tests/config",
+            "tests/numerics",
+            "tests/distribution",
+            "--continue-on-collection-errors",
+            "-q"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu"
+          },
+          "parent_timeout_seconds": 240,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "ab5bf302feddce2e5390f0b026f7f947bc15e061c01c95e15963ce6138bdf9d6"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "ab5bf302feddce2e5390f0b026f7f947bc15e061c01c95e15963ce6138bdf9d6"
+          },
+          "matches_later_committed_source": false,
+          "package_count": 71,
+          "log_sha256": "a927a7b0fef7574fec8209acad97ce20a7b9e89ec59f3232161bcd8a5b970269",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "Partial config/numerics/distribution suite in the existing71-package environment: six failures and five collection errors at missing Ray, sentence-transformers or Kubernetes boundaries. No complete-suite pass."
+        },
+        {
+          "phase": "review-regressions-before",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/review-regressions-before.json",
+            "sha256": "c8877b66bdba1c9079556a830afca6a7ceef384d9093d5d911f665c5491ea887",
+            "bytes": 2548,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T07:07:54.010519+00:00",
+          "completed_at_utc": "2026-12-09T07:08:03.471194+00:00",
+          "process_wall_seconds": 9.46067582500109,
+          "exit_code": 1,
+          "outcome": {
+            "failed": 2,
+            "passed": 2,
+            "pytest_seconds": 5.06
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-env/bin/python",
+            "-m",
+            "pytest",
+            "tests/distribution/test_local_trainer.py::test_local_tpu_revalidates_plan_before_tokenizer",
+            "-q"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu"
+          },
+          "parent_timeout_seconds": 180,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "4159e761d008b41eba88d7bca6c789e17c4c8ea84f2ac515b32499efc273a71f",
+            "src/liquid_finetune/distribution/runtime.py": "f261de1d3ce8fccbd462ff7537bec5aa9f83537dc5a22073105927f11412f67c",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "matches_later_committed_source": false,
+          "package_count": 71,
+          "log_sha256": "4f479d2b1dc6f5920fa499fea9fde866f13111615090fcb5c5f2dc99a86bd535",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "Two new cases failed before correction: stale TPU facts survived live CPU observations, and top-level vlm_sft dataset metadata bypassed the text-only restriction."
+        },
+        {
+          "phase": "focused-after-review",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/focused-after-review.json",
+            "sha256": "653a0f0f68a489380937faa44a9e9d409c66b516551d4d47536255c546ba8793",
+            "bytes": 2645,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T07:08:53.525249+00:00",
+          "completed_at_utc": "2026-12-09T07:09:03.031947+00:00",
+          "process_wall_seconds": 9.506703290000587,
+          "exit_code": 0,
+          "outcome": {
+            "failed": 0,
+            "passed": 73,
+            "pytest_seconds": 5.46
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-env/bin/python",
+            "-m",
+            "pytest",
+            "tests/distribution/test_execution_plan.py",
+            "tests/distribution/test_local_trainer.py",
+            "tests/config/test_config_parsing.py::test_native_tpu_run_dispatches_locally_without_cuda_guard",
+            "-q"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu"
+          },
+          "parent_timeout_seconds": 180,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+            "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+            "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "matches_later_committed_source": true,
+          "package_count": 71,
+          "log_sha256": "20378f850e5c6e8d452d936051ad92e7e60bad4a2f4965c5d682154d9a2ab841",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "Final73 focused cases passed on the exact six file hashes later committed as17ea; backend observations are controlled test doubles."
+        },
+        {
+          "phase": "precommit-after-review",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/precommit-after-review.json",
+            "sha256": "6ba3e6d04c23f6f7a873f931cbca896386ea243f007f9f3a7bd811cbd1e583a5",
+            "bytes": 2600,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T07:13:00.663015+00:00",
+          "completed_at_utc": "2026-12-09T07:13:02.204015+00:00",
+          "process_wall_seconds": 1.5410180130020308,
+          "exit_code": 0,
+          "outcome": {
+            "hooks_passed": 7
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/uv-cache/archive-v0/60TPdkLp15bwiYgK/bin/python",
+            "-m",
+            "pre_commit",
+            "run",
+            "--all-files"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+            "PRE_COMMIT_HOME": "/workspace/scratch/c2fd669e3ce1/precommit-cache",
+            "UV_CACHE_DIR": "/workspace/scratch/c2fd669e3ce1/uv-cache"
+          },
+          "parent_timeout_seconds": 180,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+            "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+            "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "matches_later_committed_source": true,
+          "package_count": null,
+          "log_sha256": "ae6c100ac0e46061edb1c8a4a14a5fc15d91b0d5c2f509bbf25d893ca611c49b",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "All seven existing hooks passed without changing the six source/test files."
+        },
+        {
+          "phase": "required-regressions",
+          "evidence": {
+            "path": "liquid-native-evidence/native-runtime-cpu/required-regressions.json",
+            "sha256": "415c86792db1901763fcd3240318e0c734764afd795f3070ac182737346e3e03",
+            "bytes": 2699,
+            "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+          },
+          "started_at_utc": "2026-12-09T07:13:17.668958+00:00",
+          "completed_at_utc": "2026-12-09T07:13:45.120028+00:00",
+          "process_wall_seconds": 27.45107376099986,
+          "exit_code": 0,
+          "outcome": {
+            "failed": 0,
+            "passed": 334,
+            "warnings": 2,
+            "pytest_seconds": 19.32
+          },
+          "command_argv": [
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-env/bin/python",
+            "-m",
+            "pytest",
+            "tests/config",
+            "tests/numerics",
+            "tests/distribution",
+            "tests/data",
+            "-q"
+          ],
+          "cwd": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu",
+          "environment_overrides": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2",
+            "PYTHONPATH": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/src",
+            "LIQUID_FINETUNE_DIR": "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu"
+          },
+          "parent_timeout_seconds": 300,
+          "observed_checkout_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+          "worktree_dirty_during_execution": true,
+          "source_sha256_before": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+            "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "source_sha256_after": {
+            "src/liquid_finetune/distribution/local_trainer.py": "195026f922f737bd9d1f18c215abd7acfc12d2bc50546a8b29172d25873c2926",
+            "src/liquid_finetune/distribution/plan.py": "c844767de30ef44ca8b7923235e3c05ffd9684221a020da37e33406e203bfab4",
+            "src/liquid_finetune/distribution/runtime.py": "c6932d84d9f90052748c9a1c589d6454340e3ebc6d7861f100bf4f3fa305211a",
+            "tests/config/test_config_parsing.py": "cd521a3036e990d10768c7e8712bf278fc9dd47b664c920df277dba4eb2d67d0",
+            "tests/distribution/test_execution_plan.py": "8afbc7717a9ce16528ebade972919b0cffc2c613887ad5a239474d800225d9c0",
+            "tests/distribution/test_local_trainer.py": "8fc1bb14c66d40f35ea7530418e9844c5db264138b62eb152e1cdf264875d9e7"
+          },
+          "matches_later_committed_source": true,
+          "package_count": 97,
+          "log_sha256": "530b959efb3e6fbb646c24e6e1eecd707e5323a758e9e5c247f807e8c0c3a31c",
+          "log_retention": "Ephemeral local log; no raw log retained in this register.",
+          "interpretation": "Complete requested config/numerics/distribution/data suite passed in the separate97-package environment; two existing Ray deprecation warnings."
+        }
+      ],
+      "unsuccessful_setup_attempt": {
+        "phase": "first metadata inspection",
+        "evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/test-overlay-download-inspection-failure.json",
+          "sha256": "3865dd5386ff36994278fcb673f5a2487e309a27a4825037332a5ece772c116e",
+          "bytes": 5559,
+          "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+        },
+        "started_at_utc": null,
+        "finished_at_utc": null,
+        "process_wall_seconds": null,
+        "exit_code": 1,
+        "exception": "AssertionError: len(all nested .dist-info/METADATA candidates) == 1",
+        "cause": "Ray wheel also vendors distribution metadata; only the root wheel dist-info identifies the installed Ray distribution. No metadata compatibility decision or environment install occurred.",
+        "network_retried": false,
+        "environment_install_performed": false,
+        "resolution": "Inspect only the root Ray wheel distribution metadata; exact wheel hashes retained and no pins relaxed."
+      },
+      "environment": {
+        "scope": "Separate local CPU regression-test environment; not a native TPU dependency profile.",
+        "evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/test-overlay-install.json",
+          "sha256": "7f60cf6a55d02508fb6a437fb42370a8da3d5b034c57178aed1889c8add121c8",
+          "bytes": 128762,
+          "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+        },
+        "installer_version": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+        "installer_sha256": "fda5e412160c585c039bea2c455e43e7d1897f9894a2a76e5f6530fd8be7f313",
+        "requirements": [
+          {
+            "path": "liquid-native-runtime-cpu/fork-qualification/native-control-requirements.txt",
+            "sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3",
+            "bytes": 124899,
+            "public_source_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+            "public_source_path": "fork-qualification/native-control-requirements.txt"
+          },
+          {
+            "path": "liquid-native-runtime-cpu/fork-qualification/liquid-source-requirements.txt",
+            "sha256": "b9c5f56eee5c48ee710e9591cabdc3e71c49a6eb9454d993677064ba25fc6c36",
+            "bytes": 529,
+            "public_source_commit_sha": "a276cf224cae0f0313a17767f230bf79b5ff347f",
+            "public_source_path": "fork-qualification/liquid-source-requirements.txt"
+          },
+          {
+            "path": "liquid-native-evidence/real-liquid-cpu-test-requirements.txt",
+            "sha256": "f2ee36bac8baa6e0593b55f93b87bac2e0adf555b7352f79d99788cc598145ff",
+            "bytes": 282,
+            "contents": "iniconfig==2.3.0 --hash=sha256:f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12\npluggy==1.6.0 --hash=sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746\npytest==9.0.3 --hash=sha256:2c5efc453d45394fdd706ade797c0a81091eccd1d6e4bccfcd476e2b8e0ab5d9\n"
+          },
+          {
+            "path": "liquid-native-evidence/native-runtime-cpu/test-overlay-requirements.txt",
+            "sha256": "424680ee9b3bee0ea89200b8700f1cbd12bab483e15409354f4a95162dd140b5",
+            "bytes": 2536,
+            "contents": "aiohappyeyeballs==2.6.1 --hash=sha256:f349ba8f4b75cb25c99c5c2d84e997e485204d2902a9597802b0371f09331fb8\naiohttp==3.13.5 --hash=sha256:b18f31b80d5a33661e08c89e202edabf1986e9b49c42b4504371daeaa11b47c1\naiosignal==1.4.0 --hash=sha256:053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e\nattrs==26.1.0 --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309\ndurationpy==0.10 --hash=sha256:3b41e1b601234296b4fb368338fdcd3e13e0b4fb5b67345948f4f2bf9868b286\nfrozenlist==1.8.0 --hash=sha256:494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383\njoblib==1.5.3 --hash=sha256:5fc3c5039fc5ca8c0276333a188bbd59d6b7ab37fe6632daa76bc7f9ec18e713\njsonschema==4.26.0 --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce\njsonschema-specifications==2025.9.1 --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe\nkubernetes==36.0.1 --hash=sha256:7631d11dd761f18658064a6ee91a36923cec3bef3cd92b99e08a53745b95f7d0\nmsgpack==1.1.2 --hash=sha256:372839311ccf6bdaf39b00b61288e0557916c3729529b301c52c2d88842add42\nmultidict==6.7.1 --hash=sha256:bfde23ef6ed9db7eaee6c37dcec08524cb43903c60b285b172b6c094711b3961\nnarwhals==2.24.0 --hash=sha256:42fdedf44e5b2ca7505630d45b4ac3058f38d8485cba9fe1652ca23152df7489\noauthlib==3.3.1 --hash=sha256:88119c938d2b8fb88561af5f6ee0eec8cc8d552b7bb1f712743136eb7523b7a1\npropcache==0.4.1 --hash=sha256:15932ab57837c3368b024473a525e25d316d8353016e7cc0e5ba9eb343fbb1cf\nray==2.51.1 --hash=sha256:4e786da7862cf73664977d0212a505d6d5a585beadf63e7dc1e1c129259bee20\nreferencing==0.37.0 --hash=sha256:381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231\nrequests-oauthlib==2.0.0 --hash=sha256:7dd8a5c40426b779b0868c404bdef9768deccf22749cde15852df527e6269b36\nrpds-py==0.30.0 --hash=sha256:47f236970bccb2233267d89173d3ad2703cd36a0e2a6e92d0560d333871a3d23\nscikit-learn==1.9.0 --hash=sha256:056c92bb67ad4c28463c2f2653d9701449201e7e7a9e94e321be0f71c4fef2b8\nscipy==1.18.0 --hash=sha256:1f55797419e16e7f30cf88ffb3113ce0467f00cfe3f70d5c281730b21769bfc2\nsentence-transformers==6.0.1 --hash=sha256:b8888d72c707ba33c63aa30845850702dd5acadf1dd0d051436380bcebe4fd0f\nsix==1.17.0 --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274\nthreadpoolctl==3.6.0 --hash=sha256:43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb\nwebsocket-client==1.9.0 --hash=sha256:af248a825037ef591efbf6ed20cc5faa03d3b47b9e5a2230a529eeee1c1fc3ef\nyarl==1.23.0 --hash=sha256:a3d2bff8f37f8d0f96c7ec554d16945050d54462d6e95414babaa18bfafc7f51\n"
+          }
+        ],
+        "installed_package_count": 97,
+        "installed_packages": {
+          "absl-py": "2.5.1",
+          "accelerate": "1.16.0",
+          "aiohappyeyeballs": "2.6.1",
+          "aiohttp": "3.13.5",
+          "aiosignal": "1.4.0",
+          "annotated-doc": "0.0.7",
+          "annotated-types": "0.8.0",
+          "anyio": "4.16.0",
+          "attrs": "26.1.0",
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.4.7",
+          "click": "8.5.1",
+          "datasets": "5.2.0",
+          "dill": "0.4.1",
+          "durationpy": "0.10",
+          "filelock": "4.3.3",
+          "frozendict": "2.5.1",
+          "frozenlist": "1.8.0",
+          "fsspec": "2026.9.0",
+          "grpcio": "1.86.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.8.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.29.0",
+          "huggingface-hub": "1.33.0",
+          "idna": "3.21",
+          "immutabledict": "4.3.1",
+          "iniconfig": "2.3.0",
+          "jinja2": "3.1.6",
+          "joblib": "1.5.3",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "kubernetes": "36.0.1",
+          "libtpu": "0.0.54",
+          "markdown": "3.11.4",
+          "markdown-it-py": "4.3.0",
+          "markupsafe": "3.0.4",
+          "mdurl": "0.1.2",
+          "mpmath": "1.3.0",
+          "msgpack": "1.1.2",
+          "multidict": "6.7.1",
+          "multiprocess": "0.70.19",
+          "narwhals": "2.24.0",
+          "networkx": "3.7",
+          "numpy": "2.4.6",
+          "oauthlib": "3.3.1",
+          "packaging": "26.4",
+          "pandas": "3.1.2",
+          "peft": "0.22.0",
+          "pillow": "13.0.0",
+          "pluggy": "1.6.0",
+          "portpicker": "1.6.0",
+          "propcache": "0.4.1",
+          "protobuf": "7.36.2",
+          "psutil": "7.2.2",
+          "pyarrow": "26.0.1",
+          "pydantic": "2.14.4",
+          "pydantic-core": "2.50.5",
+          "pygments": "2.21.0",
+          "pytest": "9.0.3",
+          "python-dateutil": "4.0.0",
+          "pyyaml": "6.0.4",
+          "pyzmq": "27.3.0",
+          "ray": "2.51.1",
+          "referencing": "0.37.0",
+          "regex": "2026.12.2",
+          "requests": "2.33.1",
+          "requests-oauthlib": "2.0.0",
+          "rich": "15.0.0",
+          "rpds-py": "0.30.0",
+          "safetensors": "0.8.0",
+          "scikit-learn": "1.9.0",
+          "scipy": "1.18.0",
+          "sentence-transformers": "6.0.1",
+          "setuptools": "81.0.0",
+          "shellingham": "1.5.4",
+          "six": "1.17.0",
+          "sympy": "1.14.0",
+          "tensorboard": "2.22.0",
+          "tensorboard-data-server": "0.7.2",
+          "threadpoolctl": "3.6.0",
+          "tokenizers": "0.23.3",
+          "torch": "2.11.0+cpu",
+          "torch-tpu": "0.2.0",
+          "torchvision": "0.26.0+cpu",
+          "tqdm": "4.70.1",
+          "transformers": "5.21.0",
+          "trl": "1.9.0",
+          "typer": "0.29.3",
+          "typing-extensions": "4.16.0",
+          "typing-inspection": "0.4.5",
+          "tzdata": "2026.6",
+          "urllib3": "2.6.3",
+          "websocket-client": "1.9.0",
+          "werkzeug": "3.1.9",
+          "xxhash": "4.1.0",
+          "yarl": "1.23.0"
+        },
+        "installed_inventory_fingerprint_sha256": "9184abff109d987b270d99d70e584a676d769dd7d6b6918c98336909c130afef",
+        "fingerprint_includes": "Exact distribution version plus package METADATA and RECORD SHA256.",
+        "prior_environments": {
+          "native65": {
+            "package_count": 65,
+            "fingerprint_sha256": "d10359a832a8e8101e52598d9ed3cf2a6bfe5ca67f146cee2ab209e28ada26c1",
+            "unchanged_after_install_and_tests": true
+          },
+          "liquid68": {
+            "package_count": 68,
+            "fingerprint_sha256": "41eca9c20b8397ea9a86142743915cd4af85e2438f3dabe1aa8ca0256622a79c",
+            "unchanged_after_install_and_tests": true
+          },
+          "test71": {
+            "package_count": 71,
+            "fingerprint_sha256": "47c80ba18bc643cc1635ef3c5a68c69208c6e0ee3d6aa305b5abd368247b8ade",
+            "unchanged_after_install_and_tests": true
+          }
+        },
+        "all71_original_versions_preserved": true,
+        "all71_original_metadata_hashes_preserved_in_new_environment": true,
+        "new_environment_record_hashes_differ_for_original_distributions": 20,
+        "fingerprint_scope": "The three original environments are byte-fingerprint unchanged. The new environment preserves all71 versions and METADATA hashes;20 RECORD hashes differ and are not asserted identical across environments.",
+        "setup_started_at_utc": "2026-12-09T07:12:26.301977+00:00",
+        "setup_completed_at_utc": "2026-12-09T07:12:29.587696+00:00",
+        "setup_commands": [
+          {
+            "label": "test-overlay-venv",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+              "venv",
+              "--python",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-env/bin/python",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-env"
+            ],
+            "started_at_utc": "2026-12-09T07:12:27.284768+00:00",
+            "completed_at_utc": "2026-12-09T07:12:27.294716+00:00",
+            "elapsed_seconds": 0.009960677998606116,
+            "exit_code": 0,
+            "log_sha256": "a9b857925dec31b3fcdc40d7de60ba4f52ccb17bf6ecdc2528546d5344a0e854"
+          },
+          {
+            "label": "test-overlay-dry-run",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+              "pip",
+              "sync",
+              "--python",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-env/bin/python",
+              "--require-hashes",
+              "--torch-backend",
+              "cpu",
+              "--only-binary",
+              ":all:",
+              "--link-mode",
+              "hardlink",
+              "--offline",
+              "--find-links",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-overlay-wheels",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/fork-qualification/native-control-requirements.txt",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/fork-qualification/liquid-source-requirements.txt",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-requirements.txt",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-overlay-requirements.txt",
+              "--dry-run"
+            ],
+            "started_at_utc": "2026-12-09T07:12:27.295802+00:00",
+            "completed_at_utc": "2026-12-09T07:12:27.453613+00:00",
+            "elapsed_seconds": 0.1578294780010765,
+            "exit_code": 0,
+            "log_sha256": "86fd392d31af55f54ae64ba36110d141c3e8c8cdecbebe0c7e62dbd91cb5f65a"
+          },
+          {
+            "label": "test-overlay-sync",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+              "pip",
+              "sync",
+              "--python",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-env/bin/python",
+              "--require-hashes",
+              "--torch-backend",
+              "cpu",
+              "--only-binary",
+              ":all:",
+              "--link-mode",
+              "hardlink",
+              "--offline",
+              "--find-links",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-overlay-wheels",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/fork-qualification/native-control-requirements.txt",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-runtime-cpu/fork-qualification/liquid-source-requirements.txt",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-test-requirements.txt",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-overlay-requirements.txt"
+            ],
+            "started_at_utc": "2026-12-09T07:12:27.454978+00:00",
+            "completed_at_utc": "2026-12-09T07:12:28.929265+00:00",
+            "elapsed_seconds": 1.4743027700023958,
+            "exit_code": 0,
+            "log_sha256": "d39abfb758deb37597b05ac8b881345387ba8c1a0b611d8883176ac59c10eaba"
+          },
+          {
+            "label": "test-overlay-pip-check",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+              "pip",
+              "check",
+              "--python",
+              "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/native-runtime-cpu/test-env/bin/python",
+              "--offline"
+            ],
+            "started_at_utc": "2026-12-09T07:12:28.930478+00:00",
+            "completed_at_utc": "2026-12-09T07:12:28.945848+00:00",
+            "elapsed_seconds": 0.015383087000373052,
+            "exit_code": 0,
+            "log_sha256": "30af03e84f1b4d64fe30eb31a8927c54706ac006beeb0a2150e8a5e82550e6c8"
+          }
+        ],
+        "wheel_metadata_review": {
+          "path": "liquid-native-evidence/native-runtime-cpu/test-overlay-metadata-review.json",
+          "sha256": "0c1ff00c8e3fc6a06e3510652f4cd123308c6e807f31b87377170f702da8c0ee",
+          "bytes": 49169,
+          "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+        },
+        "metadata_conflicts": [],
+        "additional_wheels": 26,
+        "compressed_wheel_bytes": 125836705,
+        "expanded_wheel_bytes": 378871046,
+        "conservative_incremental_allowance_bytes": 571816615,
+        "allowance_ceiling_bytes": 1073741824,
+        "required_free_reserve_bytes": 3221225472,
+        "shared_filesystem_free_before_install_bytes": 4960706560,
+        "shared_filesystem_free_after_install_bytes": 4542959616,
+        "shared_filesystem_free_after_tests_bytes": 4393181184,
+        "disk_attribution_limit": "Shared filesystem headroom; changes are not attributed solely to installation.",
+        "new_requirement_declarations_committed": false
+      },
+      "handoff_evidence": {
+        "path": "liquid-native-evidence/native-runtime-cpu/HANDOFF.json",
+        "sha256": "d255f99b26d2551be545277804cbc949f514a499a95663cbbae6586ecc6da2b5",
+        "bytes": 2576,
+        "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+      },
+      "incremental_privacy_review": {
+        "evidence": {
+          "path": "liquid-native-evidence/native-runtime-cpu/publication-incremental-privacy.json",
+          "sha256": "baff4601d84ddfb3747dfd660c8475ba26ad5f91c770ee7ebe117a3fca1fcfe7",
+          "bytes": 1973,
+          "retention": "Local scratch artifact; selected safe metadata is retained here. Full artifact is not independently archived."
+        },
+        "scanner_source_commit_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+        "files_selected": 6,
+        "files_scanned": 6,
+        "secret_findings": 0,
+        "presidio_blocking": 0,
+        "presidio_advisory": 0,
+        "skipped_files": 0,
+        "exit_code": 0,
+        "scope": "Exact six changed source/test files; no new historical or native qualification claim."
+      },
+      "resources": {
+        "hardware_allocation": "none",
+        "model_training_invocations": 0,
+        "peak_rss_kib": null,
+        "github_runner_seconds": null,
+        "attributed_billing": null,
+        "process_wall_seconds": "Per invocation above; no aggregate CPU or accelerator-runtime attribution."
+      },
+      "limitations": [
+        "CPU structural and unit tests only: native backend observations are test doubles; no TPU tensor execution in candidate.",
+        "No real pretrained model training or weight-free native launcher diagnostic has executed this candidate.",
+        "BF16 loading, Transformers native checkpoint RNG integration and PEFT/Safetensors restore limitations remain separate gates.",
+        "No remote publication, merge or receiving-branch checks.",
+        "The existing product loader remains BF16; native Trainer RNG persistence and PEFT/Safetensors restore remain independent gates.",
+        "Metadata-inspection failure timestamps were not retained and remain null.",
+        "Final tests executed before the later local commit; identical tree verification does not change their actual execution identity."
+      ],
+      "retention": "Selected commands, exact package versions, source and input digests, and each validation outcome retained inline. Full scratch receipts, raw logs, wheel payloads and unpublished candidate source are not independently archived."
     }
   ]
 }
