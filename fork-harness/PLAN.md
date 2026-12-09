@@ -1201,3 +1201,28 @@ TorchTPU manifest blob `05758ee9d85ce327b101d395a83c8be895711a67` is unchanged. 
 Both Liquid mains remain `f773cb715c34320d587f6c456ec0c031330c87c4`, #62/#63 unmerged at `7af946c6b12cb30923d21f075094611da6b3010e` and `325c006e4ec09723d4506abf97595f982d6efb1b`, and #64 remains open with zero comments and no new scope/base guidance. #34/#41/#23/#30/#54/#57 merged, #59 closed unmerged, #28/#50/#55/#60/#61 open. PEFT #4242 approved, #4243 open/unmerged at `1727d6c0397a86d305796d7f7cdc674a2ed5fd4d`; Safetensors #988 open. CLI #260/#352 open/unmerged; #273's historical TOS/503 reports do not diagnose this campaign's 502. Colabtools #6377's latest comment remains a GPU availability report. No new upstream publication or alternate framework recommended. PyTorch `e9243aeda6af8f869aea5ee68c62085eabf11c3e` (XPU arch/HOP metadata) and vLLM `650396c3f6a5680ebe20f9eee1a154050ea76f19` (decode/weight transfer/CI/CPU logits) were compared with the prior recorded heads; neither comparison establishes a replacement native checkpoint fix. Accelerate, Transformers, TRL, PEFT, Safetensors and CLI heads matched the prior audit. Preserve the independently controlled campaign and PR9's separate receiving/privacy gates as recorded in the ledger; this append neither changes nor adjudicates their outcomes.
 
 Observed harness parent `14501fdc07f3c38ebca6dda7df43c2445118e581`, PLAN blob `c00a9a51113dfdf8e9223d582796d59cf94ecb05`, canonical register blob `416a4be3d341446707b42b8cdf813b17b190520d` (216 attempts, 28 local observations). Coverage is partial: direct issue/PR and key immutable source/diff checks, selected dependency heads and public release metadata, not a complete new branch/tag, release/prerelease, roadmap, model revision or dependency lock audit. CLI Discussions #141/#309 could not be freshly read via web; Ray/DeepSpeed/vLLM-TorchTPU default-ref verification incomplete in this pass; private libtpu compiler/nightly lineage unverified. Separate Ponytail plugin unavailable; applied the fork AGENTS reuse-first rules. No upstream tests executed, no negative claim for the unverified areas. No change to any file other than this PLAN append.
+
+
+## Eighth unchanged native RNG request — pending, 9 December 2026
+
+[Attempt 48207926786:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48207926786)
+was armed at 01:48:32 UTC and created at 01:48:34 UTC on request-only commit
+`92a84e25f74a8128f75a6dce3e597b53730e344a`, parent `019a550d`, tree
+`db337260052c4ba21c4b489811ab870f92a6d5a8`. It uses the unchanged
+`serialized_rng_reconstructed_v1` definition `5bf31bfa` and qualified source
+`bca0f8df`, whose receiving CPU proof 48186630017:1 was reconfirmed before arming.
+Fresh auth 48201646594:3 observed dual-empty inventory and positive idle balance
+at 01:42:52–56 UTC. PR #9 remains unmerged and privacy-blocked; this independent
+TRL tiny-LFM3 control does not execute Liquid's token-count mixin.
+
+The workflow is pending: no allocation, native execution, RNG replay, numerical
+parity or release result is inferred. No native8 job time is added. The existing
+protected admission, 600-second HTTP timeout, zero assignment retries and
+900-second execution bound remain. Root owns disarm and any subsequent
+selection; no concurrent allocation or automatic retry is introduced.
+
+All 216 previous attempts and 28 local observations are preserved. The counters
+now include auth3's already recorded single 24-second job and this pending row:
+217 attempts, 211 distinct runs, 383 actually executed jobs and 24,781 runner seconds.
+Historical cleanup uncertainty, failed runs, PR9 privacy evidence and prior
+source CPU qualification remain unchanged.

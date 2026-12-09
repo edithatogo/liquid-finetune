@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 210,
-      "recorded_attempts": 215
+      "visible_workflow_runs": 211,
+      "recorded_attempts": 217
     },
     "snapshot_date_local": "2026-12-09",
-    "latest_run_metadata_updated_at_utc": "2026-12-09T01:30:55Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-09T01:48:38Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "Retains all historical workflow attempts and 28 local observations. This append adds two PR #9 workflow attempts and one auth-only retry: two new run IDs, four actually executed jobs and241 runner seconds. Copied attempt1 preflight metadata is excluded. This is targeted evidence collection, not an assertion of an exhaustive fresh Actions inventory.",
+    "coverage": "Retains all historical attempts and28 local observations. This incremental snapshot reconciles the already recorded auth3 job24 seconds and appends one pending native request; no native8 executed job or duration is counted before actual evidence. Targeted collection is not an exhaustive fresh Actions inventory.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,9 +88,9 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 215,
-      "executed_jobs": 382,
-      "runner_wall_seconds": 24757.0,
+      "attempts": 217,
+      "executed_jobs": 383,
+      "runner_wall_seconds": 24781.0,
       "by_job": {
         "existing-regressions": {
           "jobs": 70,
@@ -109,8 +109,8 @@
           "seconds": 3227
         },
         "colab": {
-          "jobs": 103,
-          "seconds": 10671.0
+          "jobs": 104,
+          "seconds": 10695.0
         },
         "evidence-and-privacy": {
           "jobs": 9,
@@ -226,6 +226,19 @@
       "whole_cpu_workflow_conclusion": "failure",
       "blocker": "shared_privacy",
       "receipt_sha256": "00be646d91ed16f248947ab19a8a42bf287172458bfec9b2d09af190425aae48"
+    },
+    "native8_pending_checkpoint": {
+      "attempt_id": "48207926786:1",
+      "counts": {
+        "attempts": 217,
+        "distinct_runs": 211,
+        "executed_jobs": 383,
+        "runner_wall_seconds": 24781
+      },
+      "new_native_job_seconds_counted": 0,
+      "prior_auth3_accounting_reconciled": true,
+      "prior_auth3_added_executed_jobs": 1,
+      "prior_auth3_added_runner_seconds": 24
     }
   },
   "inputs": {
@@ -1517,8 +1530,8 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
-    "request_mode": "auth",
+    "qualification_head_sha": "92a84e25f74a8128f75a6dce3e597b53730e344a",
+    "request_mode": "v5e1-train",
     "latest_failed_attempt_id": "48204449698:1",
     "read_only_inventory_attempt_id": "48201646594:3",
     "inventory_observed_count": 0,
@@ -1533,7 +1546,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Resolve PR #9 exact historical provenance findings through the existing reviewed process, verify current-head checks before merge and receiving checks afterward. Independently, the unchanged TRL tiny-LFM3 native RNG control retains its prior CPU qualification because it does not execute the Liquid token-count mixin; any deliberate next native request remains separately gated and is not armed.",
+    "next_experiment": "Observe native8 admission, independent RNG replay, stochastic resume comparisons and verified cleanup without changing the fixed source/protocol. Preserve partial or unsuccessful evidence. Separately resolve PR9 exact historical provenance findings through the existing reviewed process, then obtain current-head and receiving checks before proceeding with its product fix.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1544,7 +1557,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Disarmed; no request is armed. Fresh auth2 observes both inventories empty and a positive idle balance, without rewriting historical endpoint-specific cleanup uncertainty. PR #9 remains blocked at its shared privacy check and has no receiving CPU proof. The unchanged independently qualified TRL tiny-LFM3 serialized-RNG control at bca0f8df0382b95d0f588bc04888ca92bc720f09 does not use the Liquid token-count mixin and can be separately deliberately selected using receiving CPU48186630017:1, only after fresh ownership, inventory, budget and protected approval checks. No automatic allocation retry.",
+    "hardware_execution_hold": "One separately deliberate unchanged native request48207926786:1 is active; do not arm another or automatically retry. Its TRL tiny control retains exact receiving CPU proof48186630017:1 and does not use the Liquid token-count mixin. PR9 remains unmerged and blocked at shared privacy. Root owns disarm/next selection; protected admission and current inventory/budget checks remain required within this request.",
     "public_api_capability_attempt_id": "48201646594:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -2729,37 +2742,40 @@
       "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
     },
     "serialized_rng_native_request": {
-      "status": "provisioning_failed_disarmed_inventory_reconciled",
-      "request_sha": "a37e2436e68dc07b814a29fcc15b231566f38ae7",
+      "status": "armed_workflow_in_progress",
+      "request_sha": "92a84e25f74a8128f75a6dce3e597b53730e344a",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
-      "parent_sha": "4e68c28f02f427de2b97b69a271f739bb7f8d818",
+      "parent_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
       "mode": "v5e1-train",
       "protocol": "serialized_rng_reconstructed_v1",
       "cpu_proof": "48186630017:1",
-      "fresh_auth_attempt": "48199587749:1",
-      "native_attempt_id": "48200678752:1",
+      "fresh_auth_attempt": "48201646594:3",
+      "native_attempt_id": "48207926786:1",
       "bounds": {
         "http_timeout_seconds": 600,
         "assignment_retries": 0,
         "execution_wall_seconds": 900
       },
-      "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
-      "native_rng_result": "unqualified",
-      "armed_at_utc": "2026-12-09T00:57:48Z",
+      "hardware_result": "pending",
+      "native_rng_result": "unqualified_pending_native_evidence",
+      "armed_at_utc": "2026-12-09T01:48:32Z",
       "allocation_acquired": null,
-      "release_status": "unverified",
-      "next_request_armed": false,
-      "retry_disposition": "No next request armed; allocation briefly deferred for upstream token-count fix qualification. Any later request needs fresh protected admission; no automatic assignment retries or run rerun.",
+      "release_status": "not_observed",
+      "next_request_armed": true,
+      "retry_disposition": "One separately deliberate bounded request is active. No concurrent allocation or automatic retry; root owns disarm and any later request.",
       "previous_provisioning_attempt": {
+        "attempt_id": "48200678752:1",
+        "request_sha": "a37e2436e68dc07b814a29fcc15b231566f38ae7",
         "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
         "allocation_acquired": null,
         "release_status": "unverified",
-        "disarm_sha": "4e68c28f02f427de2b97b69a271f739bb7f8d818",
-        "disarm_auth_attempt_id": "48199587749:1",
-        "attempt_id": "48198584006:1"
-      },
-      "disarm_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
-      "disarm_auth_attempt_id": "48201646594:1"
+        "disarm_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
+        "disarm_auth_attempt_id": "48201646594:1",
+        "later_fresh_auth_attempts": [
+          "48201646594:2",
+          "48201646594:3"
+        ]
+      }
     },
     "upstream_convergence_20261208T2352": {
       "record_mode": "observed_read_only",
@@ -24714,6 +24730,73 @@
         }
       },
       "notes": "Only protected colab job147973665157 executed anew (24 seconds). API preflight job147973666846 has a new ID/attempt label but identical attempt1 timestamps; exclude its58 seconds and tests. Fresh positive idle account balance, empty assignments, legacy count0 and public empty inventory were observed01:42:52–56UTC. No allocation, termination or source CPU qualification; historical endpoint-specific cleanup uncertainty and native outcomes remain unchanged."
+    },
+    {
+      "attempt_id": "48207926786:1",
+      "run_id": 48207926786,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "92a84e25f74a8128f75a6dce3e597b53730e344a",
+      "checkout_sha": null,
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T01:48:34Z",
+      "attempt_started_at_utc": "2026-12-09T01:48:34Z",
+      "attempt_updated_at_utc": "2026-12-09T01:48:38Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "Eighth separately deliberate unchanged corrected native RNG request after fresh auth and exact receiving CPU reconfirmation",
+      "request_mode": "v5e1-train",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "requested_accelerator": "V5E1",
+        "request_sent": null,
+        "acquired": null,
+        "initial_active_count": null,
+        "release_status": "not_observed",
+        "compute_units": null
+      },
+      "metrics": {
+        "training_executed": null,
+        "native_execution_observed": false,
+        "native_rng_probe_observed": false,
+        "native_rng_qualified": false,
+        "training_steps": null,
+        "training_receipt": null,
+        "comparison_records": [],
+        "cpu_source_proof": {
+          "run_id": 48186630017,
+          "run_attempt": 1,
+          "source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09"
+        },
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48207926786",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/92a84e25f74a8128f75a6dce3e597b53730e344a",
+        "job_urls": [],
+        "request_tree_sha": "db337260052c4ba21c4b489811ab870f92a6d5a8",
+        "request_parent_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
+        "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "receiving_cpu_attempt_id": "48186630017:1",
+        "receiving_cpu_status_reconfirmed_by_controller_before_arming": true,
+        "fresh_auth_attempt_id": "48201646594:3",
+        "prior_attempt_id": "48200678752:1",
+        "reconciliation_commit": "14501fdc07f3c38ebca6dda7df43c2445118e581",
+        "actual_checkout_verified_in_job_logs": false,
+        "pending_metadata_sha256": "ca344436ca445ef1d1ee6b8294ed125bb05fa539c3109c4c18a090f59b641ad4",
+        "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77"
+      },
+      "notes": "Pending API observation only. Request-only source change preserves the qualified control and native hash lock; PR9 remains unmerged and this TRL tiny control does not call the Liquid token-count mixin. Do not infer allocation, training, RNG parity, cleanup or job time from the armed request. Existing protected gates,600-second HTTP timeout,zero assignment retries and900-second execution limit remain."
     }
   ],
   "local_observations": [
