@@ -2122,3 +2122,72 @@ correction is not a new central finding admission.
 Both Liquid mains remain `f773cb715c34320d587f6c456ec0c031330c87c4`; #62/#63 are open/unmerged at `7af946c6b12cb30923d21f075094611da6b3010e` / `325c006e4ec09723d4506abf97595f982d6efb1b`; #64 has zero comments and no maintainer scope/base guidance. PEFT #4243 still open/unmerged at `1727d6c0397a86d305796d7f7cdc674a2ed5fd4d`, and Safetensors #988 open: retain CPU staging. Current Transformers Trainer blob `03e0d7aca88a0d0e4998325dd73b37bdcb67ed11` still has enumerated RNG paths; Accelerate checkpointing blob `b1096175655b3ca39c5293d0020e0c1b21064234` already supplies device-module support. CLI #260 remains open/unmerged; #273 and colabtools #6377 remain open; #352 closed unmerged. No new allocation remedy established. [TorchTPU #6579](https://github.com/google-pytorch/torch_tpu/pull/6579) graph capture/COW guards remain unmerged; defer, not a current LFM admission fix. [Ray #68392](https://github.com/ray-project/ray/pull/68392) host metadata alpha API is unmerged and for later multi-host work. vLLM-TorchTPU `45c15f3bc061c61af0dee4cb90e229663d3d1434` adds a serving roofline export, not measured training support. FlashAttention `c3d14b2d2a112236824c13106848dbfb73d10087` adds a CUDA cross-entropy all-negative-infinity block fix and CUDA tests; no demonstrated need to introduce that package. No change to the MVP stack.
 
 Observed harness parent `5c8572483bbccb7970c613b8273cfa69ccd846ee`, PLAN blob `c56db02d46674ca25f58886d05f234bb3dafcc81`, canonical register blob `b9e6dee532c54bbf44e163391b362b8e4b701d14` (234 attempts and 30 local observations at that immutable revision). The independent qualification ref was observed at `b1a20c1d9cdce53ddccd672e8b1a0bcc863eca54`; this watch does not adjudicate its live campaign status. Reviewed all 26 Liquid upstream and 14 fork branches, 64 upstream issue/PR records and 62 upstream/10 fork PR records, selected exact source/patches, recent dependency activity (PyTorch first page full), latest five GitHub release entries per repository where available, and public libtpu/TorchTPU metadata. Liquid root manifest and lock, native-control lock, PEFT/Transformers/CLI contribution rules were re-read; existing restrictions remain. Incremental coverage only: complete dependency branch/tag, historical PR, roadmap, model revision, all lock/test and release-wheel ancestry checks were not repeated. CLI Discussions #141/#309 could not be freshly retrieved via web; private libtpu lineage remains unverified. Separate Ponytail skill unavailable; applied fork AGENTS reuse-first rules. No upstream tests, code, pins, register, qualification branch, runtime operations, credentials or publication changed.
+
+
+### First native launcher diagnostic: provisioning failure and fresh recovery inventory
+
+The prospectively registered request`b1a20c1d` followed canonical`5c857248`
+and changed only auth to v5e1 over CPU-qualified a276. Actual
+[`48238093766:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48238093766)
+failed during provisioning. Both jobs checked out b1a20c1d. The preflight
+passed52/11/8 tests and explicitly verified trusted CPU proof48235786901:1
+at a276. After positive/idle/empty usage and zero legacy runtimes, the request
+marker appeared at05:44:16.5972603UTC and the CLI exited1 at05:48:17.3106491:
+240.7133888seconds, with HTTP502/allocation_backend_unavailable. This is the
+controller request-to-exit interval, not compilation or TPU training time.
+
+No native probe or Liquid admission stage/receipt was observed. Actual runtime
+acquisition, device placement, remote Python/packages and native execution
+remain unestablished. Both cleanup paths observed zero new active runtimes
+but failed with an unknown endpoint. **Exact historical release remains
+unverified.** Account net debit0.00 is an account-level observation, not
+attributed billing. Native jobs used68+260=328runnerseconds. Receipt:
+`f1d017c7bfdae96463f027099008473eb71e37de94becdfea337be8c88adc477`.
+No native launcher admission, model loading or training qualification is added.
+
+A single request-only disarm at05:51:48UTC produced`f7764dbf`, parentb1a20c1d,
+with the full15b tree identical to receiving a276. Actual read-only auth
+[`48239256077:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48239256077)
+then passed with both jobs checking out f776/auth. Its79-second preflight and
+27-second protected job were both new execution; no copied job is counted.
+The preflight ran52/11/8 tests while the source CPU proof step was correctly
+skipped for auth. This does not replace trusted receiving CPU qualification.
+
+Fresh observations show positive balance/idle usage/empty assignments at
+05:53:38.551UTC, zero legacy inventory at05:53:39.3002110 and empty public
+inventory at05:53:41.9362037, with both APIs accessible and standard V5E1
+eligibility observed. These are current inventory observations and do not
+prove backend noncreation or historical endpoint release. Auth observed no
+account delta; that value remains null. No allocation, termination or release
+occurred during auth.
+
+Evidence artifact SHA256:
+`d7a9d520873a2fa3fb1f63a6036903343b5cad443f4ad3d035d0084f35d594f1`.
+
+One further deliberate request using the unchanged source/protocol/bounds is
+selected after this failed attempt/recovery closeout is published and current
+admission/coordination checks are reconciled. The continuing provisioning
+direction applies per experiment; one allocation request remains the bound
+for each experiment. No automatic CLI or Actions retry, changed code, model,
+precision or hardware scope is introduced. Request remains auth. Totals are
+236 attempts,226 distinct Liquid runs,417 actual jobs and28,163 aggregate
+runnerseconds, with all30 local observations and40 definitions unchanged.
+The two new attempts add four jobs/434seconds and one allocation request;
+they add no observed native diagnostic execution or local model experiment.
+
+The existing hourly watch was again observed paused after its04:45:56–04:48:02
+run was classified failed, without a failure-message result or requested
+action. The same enabled flag was restored at05:47:44.254501UTC and an active
+readback observed at05:48:02. Prompt and schedule were unchanged. Cause and
+sustained healthy recurrence remain unknown; the old last-run-time metadata
+is retained separately from the recent run record. No competing watcher,
+configuration, immediate run or hardware authority was added. Safe receipt:
+`4f6a0311582a088f465daaa7399ea2de48e978266cb0b5f0e4a20f9571534da7`.
+
+
+Publication review represented the new preceding-inventory artifact as the
+standard path/SHA256 evidence object and explicitly labeled the narrative
+artifact digest. Both exact values, original receipts and source context
+remain unchanged. The initial generic-key matches were independently verified
+as sanitized evidence-artifact digests; all old rows/definitions and scanner
+rules remain unchanged. This metadata normalization is not central admission.
