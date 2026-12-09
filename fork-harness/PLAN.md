@@ -2231,3 +2231,54 @@ Evidence artifact: `upstream-tpu-refresh-20261209T0610Z/audit.json`. SHA256: `54
 The unchanged CCD public-history scan through`7986887e` and request`9a1a722c` covered406 reachable commits,14 actual public branch tips plus the symbolic origin/HEAD alias. It retained16 exact reviewed findings and zero blockers,exit0; this is not a new Presidio/advisory or private/deleted/all-PR-ref coverage claim. Evidence artifact: `privacy-token-provenance-review/native-admission-second-closeout-public-history-extension.json`, SHA256`36df53479390398468ae86cced88d677be5ba754cbfaff167baabef6541e388f`.
 
 Input preparation for **LiquidAI/LFM3-1.7B** is complete independently of this diagnostic:12 public,ungated files,total3,475,682,471bytes,all bound to publisher revision`f382538cba9c99c6706a608e91c567c7b530b751`. Both LFS payloads were checked against publisher digests during streaming and from stored bytes; ten smaller retained source files were also verified. Download elapsed100.164144seconds with no retries or partial files remaining; final free space was5,106,487,296bytes. The initial conservative10GiB reserve prevented a download before a measured3GiB reserve was adopted. These are staged inputs only: no tokenizer/model code,deserialization,training or native qualification occurred, and no workflow/training observation or protocol count is added. Small-real-model native qualification still precedes the1.7B BF16 LoRA gate. Evidence artifact:`liquid-native-evidence/lfm3-1.7b-staging-20261209/verified-manifest.json`, SHA256`c3589e62cd67327eb75f88a82199d20c59ea00bf1a8beffffca6e30133aa7db8`.
+
+
+### TPU-02/03: isolated local native runtime preparation
+
+The three native launcher requests have not observed native execution. Their
+unchanged diagnostic and the native admission gate remain outstanding. We now
+prepare an unpublished CPU-only compatibility candidate in parallel with the
+existing bounded requests. This explicitly revises the earlier preparation
+sequence; it does not treat a CPU dispatch test as native qualification or
+extend PR10's diagnostic file scope.
+
+The comparison base is receiving commit
+`a276cf224cae0f0313a17767f230bf79b5ff347f`, full tree
+`15b370765ab5a022fab8f65c3fe5d45ff6592487`, with trusted CPU evidence
+`48235786901:1`. Work uses a separate local worktree. The native11 control's
+source-bound assertions establish generic accelerator type TPU, count one and
+real TPU computation. CUDA unavailability is a pinned CPU-wheel/source
+condition, not a separately emitted native11 inventory observation.
+
+The single behavior is truthful discovery and local device selection for
+single-chip native TPU text SFT, with runtime and execution-plan facts that
+agree. Unsupported TPU objectives, multiple devices or distributed routes
+must fail before model loading. Existing CLI dispatch already uses the
+accelerator count and needs no separate rewrite. The six permitted paths are:
+
+- `src/liquid_finetune/distribution/plan.py`
+- `src/liquid_finetune/distribution/runtime.py`
+- `src/liquid_finetune/distribution/local_trainer.py`
+- `tests/distribution/test_execution_plan.py`
+- `tests/distribution/test_local_trainer.py`
+- `tests/config/test_config_parsing.py`
+
+Before product edits, execute a failing CPU contract test against the actual
+existing discovery and runtime functions, replacing only backend API
+observations. Then qualify the smallest change with focused dispatch,
+CPU/no-device and CUDA/ROCm regressions, existing relevant suites and hooks.
+Keep the normal eight-file, 200 non-test and 400 total non-lock line ceilings.
+The paired training and native convergence receipts are respectively
+`19d837f2de524dc867f86ca484dae4d5aaa2fb1441e83d1e892ed5aecbe6555e`
+and `54217e776fdb5a9a602b7f01e451f1d38a7c973a07085d2eaa6e3b81adf64405`.
+They preserve their actual observation windows and bounded coverage; no
+supported upstream replacement was identified for these source branches.
+
+Preparation leaves the qualification branch, approved diagnostic, dependency
+profiles/locks, hardware protocol, loader dtype and checkpoint mechanisms
+unchanged. The existing loader remains BF16. Native launcher execution,
+real-model training, native Trainer RNG persistence and adapter checkpoint
+restoration require their own evidence. This local preparation record grants
+no publication, merge, upstream contribution or expanded hardware authority.
+The compatible existing review branch can be reused only by a future reviewed
+fast-forward; its historical evidence is retained.
