@@ -1,0 +1,6 @@
+# Missing source-checkout import closure, copied from existing Liquid uv.lock.
+# Source: 28338fc4e287f3d1d461dde76a3d347d0d5ae51f; root/ROCm locks remain unchanged.
+# Install with the existing hash-pinned native-control requirements.
+charset-normalizer==3.4.7 --hash=sha256:3dce51d0f5e7951f8bb4900c257dad282f49190fdbebecd4ba99bcc41fef404d
+requests==2.33.1 --hash=sha256:4e6d1ef462f3626a1f0a0a9c42dd93c63bad33f9f1c1937509b8c5c8718ab56a
+urllib3==2.6.3 --hash=sha256:bf272323e553dfb2e87d9bfd225ca7b0f467b919d7bbd355436d3fd37cb0acd4

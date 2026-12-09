@@ -160,3 +160,10 @@ jobs:
           assert load_peft_weights(str(checkpoint), device="cpu")
           print("PEFT_RESTORE_CONTROL=unsupported_device_reproduced_cpu_staging_passed", flush=True)
           PY
+      - name: Reproduce unchanged Liquid launcher admission without model weights (CPU)
+        env:
+          UV_NO_CONFIG: '1'
+        run: |
+          uv pip install --python .native-control/bin/python --no-deps --require-hashes --only-binary :all: -r fork-qualification/liquid-source-requirements.txt
+          uv pip check --python .native-control/bin/python
+          timeout --kill-after=5s 180s .native-control/bin/python fork-qualification/liquid-launcher-admission.py cpu "$RUNNER_TEMP/liquid-admission"
