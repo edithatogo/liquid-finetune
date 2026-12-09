@@ -1966,3 +1966,150 @@ aggregate runner seconds; all30 local observations remain unchanged.
 All229 earlier attempts, including auth attempt1, and every scientific
 definition remain unchanged. Qualification stays621/auth, trusted CPU proof
 stays48226110223:1, and local718's scope/hosted/receiving gates remain pending.
+
+
+### PR10 published, merged and receiving CPU-qualified — 9 December 2026
+
+The five-file admission diagnostic was published as PR10 at
+`b5be85c0294d62abb2d668aacca03aa373581240`, preserving the exact reviewed
+`15b370765ab5a022fab8f65c3fe5d45ff6592487` tree of local718. Its326 added
+lines comprise224 non-test and102 test lines; the concrete24-line exception
+was reviewed. The product source, native tiny control, dependency/profile
+locks and request file are unchanged. The five source files are now publicly
+recoverable at immutable b5be refs. Actual local CPU execution remains718;
+its earlier retrospective definition and unpublished-retention observation
+are preserved, with this later publication recorded separately.
+
+Incoming CPU[`48235116813:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48235116813)
+and pre-commit[`48235116746:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48235116746)
+passed. All three actual job checkouts were synthetic`a462c1a9`, with
+parents621+b5be and the same15b tree. Runner time was191+45+22=258seconds.
+The source suite passed295 tests with16 warnings in27.30seconds; existing
+orchestration suites passed52/11/8 in61.262/1.065/1.089seconds and all seven
+hooks passed. The actual weight-free CPU diagnostic executed after the
+65-package control plus three-package overlay; the trusted-push tiny training
+step was correctly skipped on the PR. The earlier local product-suite
+collection failure remains recorded and is not relabeled as that hosted pass.
+
+Normal merge at05:24:31UTC received
+`a276cf224cae0f0313a17767f230bf79b5ff347f`, parents621+b5be, tree15b.
+Codex code review completed with no findings at05:24:48.535009UTC, after the
+merge; its earlier pending state is retained. No separate security-review
+completion is claimed. The existing Qodo subscription block remains unchanged.
+Actual receiving CPU[`48235786901:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48235786901)
+passed at the exact a276 checkout in both jobs,61+165=226runnerseconds.
+The receiving source suite passed295 tests with16 warnings in29.67seconds;
+orchestration suites passed52/11/8 in71.677/0.030/0.432seconds.
+
+The trusted receiving tiny CPU control actually ran five fresh and two resumed
+updates for both LoRA and full phases. Its validated receipt and comparisons
+show zero loss/parameter deltas, identical consumed batches and live
+optimizer/scheduler/RNG restoration; LoRA adapter restoration also passed.
+These are actual a276 CPU results, not copied earlier results or new native
+qualification. The separate weight-free CPU diagnostic then reproduced the
+unchanged Liquid GPU admission boundary with the strict68-package closure,
+two schema validations and no tokenizer, model or training. Main exit1 is
+the asserted expected rejection; diagnostic exit0 does not mean TPU training
+was admitted. Its seven-second workflow step includes overlay installation,
+source download/imports and validation, not isolated process or training time.
+
+Both incoming and receiving CCD scans reported16 detected/16 exactly reviewed/
+zero blocking findings. Presidio retained70 advisories, zero blocking findings
+and one binary skip across286/287 selected files; coverage remains incomplete.
+Offline workflow lint had zero blocking findings and six existing suppressions.
+Incoming receipt:`26fffcf4699b083d7307b6adac46913256c258fdccfa9983ed48b051147c31d6`;
+receiving receipt:`115435b10cb8da645797352318af4ddd4b5b6bde6685e3ab3f23faad9117eafc`.
+The actual numerical validation is`2ad800b9fe4c29953af48858e5bcf226e197222001b2dec699e93175beb79428`;
+no structural mask repair or model rerun was needed.
+
+The latest trusted CPU source is a276. The unchanged auth request emitted no
+new Colab/auth or pre-commit push. Last actual inventory remains auth48220124280:2
+at e5,05:00:21/23UTC; it is not a fresh resource observation for this merge.
+Historical native11 and unsuccessful allocation/release outcomes retain their
+original source and scope. Totals are233 attempts,224 distinct Liquid runs,
+412 executed jobs and27,699 aggregate runnerseconds, with all30 local
+observations unchanged. The three new attempts add five jobs/484seconds;
+there is no new local training observation or hardware allocation.
+
+### Pre-publication convergence and bounded native diagnostic preregistration
+
+Training convergence ran05:14:06–05:17:26UTC
+(`31a9346c194677fbfa15cc8759d1192ccde30c5808b548b70caaf660cf558c53`);
+Seven defaults were unchanged; Ray advanced344ae1b4 to18891e51 through four
+Iceberg-only commits/12files. All51 selected source/test/manifest snapshots
+were unchanged.
+Native/optimization review ran05:13:44–05:16:54UTC
+(`335d8bb7e5e7e312a2682361839685866449360d65e05690c40d1cf964041b88`);
+all ten manifest/release surfaces and four package histories were unchanged.
+Neither audit found a supported replacement for the admission diagnostic.
+They retain all advertised refs and explicit historical PR, release and
+Discussion coverage limits; no new upstream runtime test or pin upgrade occurred.
+
+Later public evidence changes the earlier CLI270 assessment: its reporter
+[confirmed unpatched0.8.1 resolves the reported HTTP411 proxy boundary](https://github.com/googlecolab/google-colab-cli/issues/270#issuecomment-7541079862)
+and closed the issue at05:10:38UTC, including a T4 create/list/stop result.
+The earlier unverified snapshot remains accurate for its observation time.
+The separate L4 capacity503 observation is not a V5E1/HTTP502 remedy or a new
+campaign experiment. CLI260 remains open and352 remains closed without merge.
+
+The canonical register now prospectively binds the one native weight-free
+diagnostic to receiving a276/tree15b and trusted CPU proof48235786901:1.
+It reuses driver2bd327b7, the verified621 product archive0ddff712, identical
+configuration/disjoint6+2 synthetic rows and the frozen65+3 package closure.
+The request-only descendant must preserve all tracked source except changing
+auth to v5e1. One V5E1 request is bounded by600-second HTTP/CLI execution,
+zero assignment/automatic retries, the existing900-second outer bound and
+180-second driver timeout, plus fresh inventory/budget and existing expenditure/
+protected-environment admission. No request is armed by this bookkeeping.
+
+Acceptance requires the unchanged native FP32 arithmetic/backward probe,
+explicit TPU placement in the admission driver, and exactly one
+`LIQUID_ADMISSION=tpu_gpu_gate_reproduced` marker with successful driver/outer
+exit and verified endpoint release. That result would establish the unchanged
+launcher's GPU-only rejection on actual TPU, not successful TPU training.
+No tokenizer, weights, model, optimizer or checkpoint is loaded by this new
+diagnostic. Actual native Python patch version and a raw68-package export are
+unknown unless separately observed; a success marker supports the exact
+hash-bound package assertions. Compilation, steady-state throughput and
+attributed billing remain unmeasured. Real pretrained TPU, BF16, full real-model
+SFT, cross-process restart, larger models and distributed execution remain
+separate gates. The historical diagram sources and scientific definitions
+are unchanged; the new protocol is prospective and not a native result.
+
+
+### Preceding read-only auth refresh for the scoped native diagnostic
+
+Actual auth48220124280 attempt3 completed at the immutable e5/auth source.
+Only protected job148073596609 executed anew,05:32:10–05:32:40UTC (30seconds).
+The carried preflight retains original attempt1's03:20:29–03:21:59 timing and
+every step; its90seconds and CPU/orchestration tests are excluded. Current
+a276's command file differs from e5 and both hashes are retained. This is
+current account inventory from the preceding auth command, not a276 runtime
+execution or a claim of identical command files.
+
+Positive balance, idle usage and empty assignments were observed at05:32:35.256;
+legacy inventory was zero at05:32:35.9528000 and public inventory empty at
+05:32:37.8569040UTC. Public/tunnel API access, full scope, quota-project presence
+and standard V5E1 eligibility were explicitly observed. Receipt:
+`8385b414cb3bd1f0d65af3aea2a304d7ac541ad64f12508a2c09795fc5efd2a6`.
+The later v5e1 command separately rechecks legacy inventory and budget;
+public inventory is supplied by this preceding auth observation. No allocation,
+termination, endpoint release, source CPU qualification or native execution
+occurred in auth3. Protected-environment and expenditure gates still apply.
+
+Final totals are234 attempts,224 distinct runs,413 executed jobs and27,729
+aggregate runnerseconds; all30 local observations are unchanged. The PR10
+and auth3 closeout adds four attempts, three distinct runs, six actual jobs
+and514seconds. Qualification remains a276/auth and no hardware request is
+armed. The prospective native definition remains bound to the verified
+receiving source and one bounded request; historical native/source/release
+results remain unchanged.
+
+
+Publication review normalized two new, unpublished source-comparison keys to
+`observed_checkout_tree_sha` and `observed_command_file_sha256`. Their exact
+public Git tree and command-file digest values, source context and original
+receipt are retained. The prior generic-key matches were independently
+classified as those public provenance values; no old record, scientific
+definition, scanner rule or reviewed registry changed. This lossless metadata
+correction is not a new central finding admission.
