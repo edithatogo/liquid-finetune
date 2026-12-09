@@ -2152,6 +2152,475 @@
       "receiving_cpu_proof_attempt_id": "48235786901:1",
       "gate_status": "Incoming and trusted receiving CPU checks verified. Native execution remains unperformed; fresh inventory, budget, expenditure and protected-environment gates must be satisfied before the separately bounded request.",
       "preceding_read_only_auth_attempt_id": "48220124280:3"
+    },
+    "lfm25_product_cpu_checkpoint_v1": {
+      "record_mode": "prospective before first execution of this new CPU control",
+      "registered_at_utc": "2026-12-09T09:01:15.745980+00:00",
+      "description": "Real LFM2.5-230M direct Liquid CPU SFT checkpoint control; native CLI is a separate pending gate.",
+      "definition": {
+        "schema": "lfm25_checkpoint_cpu_definition_v1",
+        "protocol": "lfm25_native_cli_checkpoint_v1",
+        "mode": "cpu",
+        "objective": "One real LFM2.5-230M BF16-base/FP32-LoRA five-step Liquid direct SFT control, independent two-update checkpoint continuation and final-adapter reload. Native actual CLI execution remains a separate pending gate.",
+        "source": {
+          "local_commit": "ca86c008460912d6618bac5d1d23e9bc10a39c5c",
+          "local_tree": "cacefb609e144547c0697d40c152473df41a3ba8",
+          "parent": "655909d11e50fcc2de0d585b5ed9dffce74177f3",
+          "product_archive_commit": "2a8c892d113954fbac2a349bb73552c1c619164c",
+          "product_archive_tree": "17003a35b6462d107fedebdb70af96fa8e91c9a1",
+          "product_archive_bytes": 1987142,
+          "product_archive_sha256": "9072b8010ed226ca0327ac444d039092c2bdfeb2162908bce43445bb6195c538",
+          "candidate_file_sha256s": {
+            "fork-qualification/lfm25-native-control.py": "4e7d26099056df023e92bd2373213a500a3dfdd0523eecf41ce94c5f4e6d6e4f",
+            "fork-qualification/test_colab_ci.py": "8c765d12b855e66b8c48a7ddfa887ee371d7fc3df4446d4194e5f4e35093b0d6",
+            "fork-qualification/colab-ci.sh": "c7fc43161a047832109d4a4936561d7e04eb9888b6302723dee6159090d6a4c1",
+            ".github/workflows/fork-baseline-qualification.yml": "ffdf8831a1b5d228a8334fbf3802a88dd1e893c7f457537bf320f20e038a27a0",
+            "fork-qualification/README.md": "cfd4cbfcb82865825dbedcbfb62bb713c5d01207fece3591f3c8d5bfd023a470"
+          },
+          "original_test_checkout": "dirty 2a8c892d113954fbac2a349bb73552c1c619164c",
+          "source_retention": "Complete final local Git tree and local lfm25-tests/candidate-v2.patch retained; no new control source bytes are embedded in the public definition before publication review.",
+          "final_correction_test_checkout": {
+            "retention_schema_and_initial_export_verification": "dirty248cf25033a9d7a9bda3e57d6ca4a6164753ac36 with exact recorded driver/test hashes",
+            "final_28_byte_fixture_correction": "dirty655909d11e50fcc2de0d585b5ed9dffce74177f3; driver4e7d26099056df023e92bd2373213a500a3dfdd0523eecf41ce94c5f4e6d6e4f and test8c765d12b855e66b8c48a7ddfa887ee371d7fc3df4446d4194e5f4e35093b0d6; later identical committed blobs atca86c008460912d6618bac5d1d23e9bc10a39c5c"
+          },
+          "unexecuted_predecessors": [
+            "248cf25033a9d7a9bda3e57d6ca4a6164753ac36",
+            "655909d11e50fcc2de0d585b5ed9dffce74177f3"
+          ]
+        },
+        "command": {
+          "cwd": "/workspace/scratch/c2fd669e3ce1",
+          "environment": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2"
+          },
+          "argv": [
+            "timeout",
+            "--kill-after=10s",
+            "300s",
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-env/bin/python",
+            "/workspace/scratch/c2fd669e3ce1/liquid-lfm25-native-cli/fork-qualification/lfm25-native-control.py",
+            "cpu",
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/lfm25-cpu-attempt1",
+            "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/model-lfm25-230m"
+          ]
+        },
+        "configuration": {
+          "fresh": {
+            "job_name": "lfm25-control-fresh",
+            "model_name": "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/model-lfm25-230m",
+            "training_type": "sft",
+            "dataset": {
+              "type": "sft",
+              "train_path": "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/lfm25-cpu-attempt1/train.jsonl",
+              "val_path": "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/lfm25-cpu-attempt1/validation.jsonl"
+            },
+            "training_config": {
+              "max_steps": 5,
+              "per_device_train_batch_size": 1,
+              "per_device_eval_batch_size": 1,
+              "gradient_accumulation_steps": 1,
+              "max_length": 64,
+              "learning_rate": 0.0002,
+              "lr_scheduler_type": "linear",
+              "warmup_steps": 0,
+              "warmup_ratio": 0,
+              "save_total_limit": 3,
+              "seed": 42,
+              "data_seed": 42,
+              "bf16": false,
+              "fp16": false,
+              "packing": false,
+              "padding_free": false,
+              "gradient_checkpointing": false,
+              "torch_compile": false,
+              "use_liger_kernel": false,
+              "dataloader_pin_memory": false,
+              "dataloader_num_workers": 0,
+              "group_by_length": false,
+              "save_strategy": "steps",
+              "save_steps": 3,
+              "eval_strategy": "no",
+              "logging_steps": 1,
+              "logging_first_step": true,
+              "logging_nan_inf_filter": false,
+              "disable_tqdm": true,
+              "tracker": "none",
+              "trust_remote_code": false,
+              "optim": "adamw_torch",
+              "weight_decay": 0,
+              "adam_beta1": 0.9,
+              "adam_beta2": 0.999,
+              "adam_epsilon": 1e-08,
+              "max_grad_norm": 1,
+              "assistant_only_loss": false,
+              "completion_only_loss": false,
+              "use_cpu": true,
+              "chat_template_path": "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/model-lfm25-230m/chat_template.jinja"
+            },
+            "peft_config": {
+              "use_peft": true,
+              "r": 8,
+              "lora_alpha": 16,
+              "target_modules": "all-linear",
+              "lora_dropout": 0,
+              "task_type": "CAUSAL_LM"
+            }
+          },
+          "fresh_json_sha256": "c5551f9efd5286583b146480eaff8f09e3c8c762c319c3f1bb8773cdf836a760",
+          "resume_rule": "Same fixed control configuration with job_name lfm25-control-resume and resume_from_checkpoint equal to the complete manifest-verified step3 directory copied into WORK/resume. The real product helper supplies the run-template/epoch/step checkpoint basename; explicit resume parent supplies its output directory.",
+          "actual_resolved_arguments": "Retain actual Trainer arguments and template in phase-details.json; assert save_total_limit=3 and warmup_ratio=0, with compile/checkpointing/Liger off."
+        },
+        "inputs": {
+          "model": {
+            "local_path": "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/model-lfm25-230m",
+            "repository": "LiquidAI/LFM2.5-230M",
+            "revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+            "manifest_path": "liquid-native-evidence/model-input-review-20261208T2355Z/lfm25-230m-selected-manifest.json",
+            "manifest_sha256": "3a62f135ce06a3a8e9f2589f484b87659c4a6fd1548343a34b80c8d1927727b6",
+            "files": [
+              {
+                "filename": "LICENSE",
+                "expected_bytes": 10574,
+                "expected_git_blob_sha1": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+                "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b",
+                "publisher_identity_verified": "Git blob and actual payload SHA256"
+              },
+              {
+                "filename": "README.md",
+                "expected_bytes": 14095,
+                "expected_git_blob_sha1": "4e9e621f8a3f80e6e4564619cc7161791b24b700",
+                "sha256": "f614b46c1e8328d38af7ae88d020dc0b7871b27e6addfa528821bee823d47270",
+                "publisher_identity_verified": "Git blob and actual payload SHA256"
+              },
+              {
+                "filename": "chat_template.jinja",
+                "expected_bytes": 4762,
+                "expected_git_blob_sha1": "7f1fcf6bdf7270b515346a77df526191098b1bae",
+                "sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+                "publisher_identity_verified": "Git blob and actual payload SHA256"
+              },
+              {
+                "filename": "config.json",
+                "expected_bytes": 1568,
+                "expected_git_blob_sha1": "7889b3e0cc33c91ded72d818112705b075b73ae8",
+                "sha256": "f7d0bcc454b7a30fa471b1e7b9e359e11fb25b56f5b4ffd59bb18248e3c2ea3d",
+                "publisher_identity_verified": "Git blob and actual payload SHA256"
+              },
+              {
+                "filename": "generation_config.json",
+                "expected_bytes": 303,
+                "expected_git_blob_sha1": "323dd874121de0ec6ada96a3282404cfd537b70e",
+                "sha256": "4f88574c47c3215f7f952e1f520d1df7387422dde0345655228fb7b3fde6858c",
+                "publisher_identity_verified": "Git blob and actual payload SHA256"
+              },
+              {
+                "filename": "model.safetensors",
+                "expected_bytes": 459401112,
+                "expected_git_blob_sha1": "ad98ed0f847c71ac37bd77f7d9f4c052f20a1cb7",
+                "sha256": "f630da86651136c9aee893b04b7542007e90fdd718355358e57e7ecc31517cfd",
+                "publisher_identity_verified": "LFS pointer Git blob and actual payload SHA256"
+              },
+              {
+                "filename": "tokenizer.json",
+                "expected_bytes": 4733389,
+                "expected_git_blob_sha1": "2e27bba0b0505b2b2124fa9225c9b5dda7531474",
+                "sha256": "df1d8d5ec5d091b460562ffd545e4a5e91d17d4a0db7ebe733be34ed374377bd",
+                "publisher_identity_verified": "Git blob and actual payload SHA256"
+              },
+              {
+                "filename": "tokenizer_config.json",
+                "expected_bytes": 489,
+                "expected_git_blob_sha1": "a693291ba42b073cf2d964ef702355004707e92a",
+                "sha256": "75c287923e252b08b0a0f1c367bbe557ab23a681d0b71c5a34e0932ddbe2f5ee",
+                "publisher_identity_verified": "Git blob and actual payload SHA256"
+              }
+            ],
+            "total_bytes": 464166292,
+            "contents_deserialized": false
+          },
+          "data": {
+            "train": {
+              "rows": 6,
+              "bytes": 642,
+              "sha256": "e38bc29b18dccbd865f931fcc6ff48613ecd868993488fff8752f6d9b4db31d1"
+            },
+            "validation": {
+              "rows": 2,
+              "bytes": 214,
+              "sha256": "9ddd9d9d75c8e08692845807479eb99016a6087a5e30608f3b5cd49edeb7eb80"
+            }
+          },
+          "model_tokenizer_license_roles": "All eight selected assets use the same immutable public model revision; no remote code or license-acceptance action."
+        },
+        "dependencies": {
+          "package_count": 68,
+          "inventory": {
+            "interpreter": "/workspace/scratch/c2fd669e3ce1/liquid-native-evidence/real-liquid-cpu-env/bin/python",
+            "metadata_only_observation": {
+              "count": 68,
+              "python": "3.12.16",
+              "versions": {
+                "absl-py": "2.5.1",
+                "accelerate": "1.16.0",
+                "annotated-doc": "0.0.7",
+                "annotated-types": "0.8.0",
+                "anyio": "4.16.0",
+                "certifi": "2026.11.20",
+                "charset-normalizer": "3.4.7",
+                "click": "8.5.1",
+                "datasets": "5.2.0",
+                "dill": "0.4.1",
+                "filelock": "4.3.3",
+                "frozendict": "2.5.1",
+                "fsspec": "2026.9.0",
+                "grpcio": "1.86.0",
+                "h11": "0.16.0",
+                "hf-xet": "1.8.0",
+                "httpcore": "1.0.9",
+                "httpx": "0.29.0",
+                "huggingface-hub": "1.33.0",
+                "idna": "3.21",
+                "immutabledict": "4.3.1",
+                "jinja2": "3.1.6",
+                "libtpu": "0.0.54",
+                "markdown": "3.11.4",
+                "markdown-it-py": "4.3.0",
+                "markupsafe": "3.0.4",
+                "mdurl": "0.1.2",
+                "mpmath": "1.3.0",
+                "multiprocess": "0.70.19",
+                "networkx": "3.7",
+                "numpy": "2.4.6",
+                "packaging": "26.4",
+                "pandas": "3.1.2",
+                "peft": "0.22.0",
+                "pillow": "13.0.0",
+                "portpicker": "1.6.0",
+                "protobuf": "7.36.2",
+                "psutil": "7.2.2",
+                "pyarrow": "26.0.1",
+                "pydantic": "2.14.4",
+                "pydantic-core": "2.50.5",
+                "pygments": "2.21.0",
+                "python-dateutil": "4.0.0",
+                "pyyaml": "6.0.4",
+                "pyzmq": "27.3.0",
+                "regex": "2026.12.2",
+                "requests": "2.33.1",
+                "rich": "15.0.0",
+                "safetensors": "0.8.0",
+                "setuptools": "81.0.0",
+                "shellingham": "1.5.4",
+                "sympy": "1.14.0",
+                "tensorboard": "2.22.0",
+                "tensorboard-data-server": "0.7.2",
+                "tokenizers": "0.23.3",
+                "torch": "2.11.0+cpu",
+                "torch-tpu": "0.2.0",
+                "torchvision": "0.26.0+cpu",
+                "tqdm": "4.70.1",
+                "transformers": "5.21.0",
+                "trl": "1.9.0",
+                "typer": "0.29.3",
+                "typing-extensions": "4.16.0",
+                "typing-inspection": "0.4.5",
+                "tzdata": "2026.6",
+                "urllib3": "2.6.3",
+                "werkzeug": "3.1.9",
+                "xxhash": "4.1.0"
+              }
+            },
+            "expected_count": 68,
+            "native_lock_sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3",
+            "overlay_sha256": "b9c5f56eee5c48ee710e9591cabdc3e71c49a6eb9454d993677064ba25fc6c36",
+            "matches_prior_68_inventory": true
+          },
+          "lock_sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3",
+          "overlay_sha256": "b9c5f56eee5c48ee710e9591cabdc3e71c49a6eb9454d993677064ba25fc6c36",
+          "environment_mutation": false
+        },
+        "procedure": [
+          "Stream/hash-check the immutable source archive; verify exact68 installed versions and eight reused local input assets.",
+          "Build fixed disjoint6 training/2 validation rows; materialize supported parser configuration, then call actual existing sft_run and LFMSFTTrainer in a fresh CPU child.",
+          "Observe every actual batch/loss/denominator/finite164-gradient set and5 optimizer updates; retain named step3 and5 checkpoints, plus live checkpoint/adapter/state equality at on_train_end before ordinary merge/export.",
+          "If required by measured reserve, persist full successful fresh-export manifest, verify its unique newly generated merged weight and remove only that derived model.safetensors. Preserve all configs, tokenizer assets and checkpoints.",
+          "Copy and hash the complete actual step3 directory into an isolated resume parent; remeasure remaining storage; run a separate CPU child through actual SFT resume for steps4 and5, asserting live adapter/optimizer/scheduler restoration before the first update.",
+          "Compare actual last-two batch/loss records, final adapter tensors and exact optimizer/scheduler states; independently reload final adapter through existing product APIs and require finite eight-token inference."
+        ],
+        "acceptance": {
+          "fresh_steps": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "resume_steps": [
+            4,
+            5
+          ],
+          "saved_steps": [
+            3,
+            5
+          ],
+          "device": "cpu",
+          "parameter_dtypes": [
+            "bfloat16",
+            "float32"
+          ],
+          "parameters": [
+            231634688,
+            1941504
+          ],
+          "trainable_gradient_tensors_per_update": 164,
+          "loss_and_adapter_tolerances": {
+            "rtol": 0.0001,
+            "atol": 1e-06
+          },
+          "optimizer_scheduler_tolerance": 0,
+          "batch_parity": "exact SHA256 equality",
+          "expected_reload_shape": [
+            1,
+            8,
+            65536
+          ],
+          "public_evidence": "Bounded canonical base64 of schema-validated allowlisted JSON; two distinct phase proofs and one cross-consistent receipt. Actual nonzero/signal/timeout cannot publish overall success.",
+          "retained_measurements": {
+            "checkpoint_boundary": "Observed UTC, elapsed process time through checkpoint, peak RSS through checkpoint, requested/resolved configuration hashes, tokenized6/2 dataset hashes and native run-manifest hash when applicable. Includes import, preprocessing, audit and synchronization overhead; not pure training or compilation timing.",
+            "completed_child": "After child exit, independently verify/hash the new merged export before enriching the same phase proof with bytes/hash, actual child exit, phase-body completion UTC, parent-observed whole-child wall time and child peak RSS sampled at phase finish.",
+            "failure": "Missing/malformed export metadata or failed hash/size verification always publishes the original valid checkpoint proof with export=null before propagation; it cannot satisfy full success.",
+            "deletion": "Emit the verified new fresh export digest/bytes with planned retention before optional unlink. Emit fixed LFM25_FRESH_EXPORT=removed only after removal; strict overall receipt requires exactly that marker when removal was planned, and rejects it otherwise.",
+            "encoding": "Canonical finite JSON in bounded base64, strict bool/integer types, fixed fields; no arbitrary logs, account identifiers or raw resolved arguments are encoded."
+          }
+        },
+        "bounds": {
+          "aggregate_seconds": 300,
+          "each_child_maximum_seconds": 135,
+          "child_bound": "minimum of135 and remaining aggregate time",
+          "termination_grace_seconds": 10,
+          "training_attempts": 1,
+          "automatic_retries": 0,
+          "fresh_processes": 2
+        },
+        "storage": {
+          "reserve_bytes": 3221225472,
+          "full_output_and_checkpoint_copy_estimate_bytes": 1041167609,
+          "compact_peak_estimate_bytes": 581766497,
+          "explicit_headroom_bytes": 67108864,
+          "local_model_reuse_required": true,
+          "permitted_removal": "Only the one uniquely identified newly produced fresh merged model.safetensors after complete manifest persistence and hash/size verification; no previous model/input/checkpoint/environment/evidence deletion.",
+          "fresh_check_required_before_execution": true,
+          "peak_is_projected_not_measured": true
+        },
+        "evidence_outputs": [
+          "result.json",
+          "fresh-config.json",
+          "resume-config.json",
+          "train.jsonl",
+          "validation.jsonl",
+          "fresh-proof.json",
+          "resume-proof.json",
+          "fresh-details.json",
+          "resume-details.json",
+          "retained checkpoint/config/tokenizer/export files and complete manifests",
+          "fresh-delivered-proof.json",
+          "resume-delivered-proof.json"
+        ],
+        "limits": {
+          "native_execution": false,
+          "launcher_execution": false,
+          "native_rng_qualified": false,
+          "stochastic_resume": false,
+          "dropout": 0,
+          "initial_loader_device_measurement": null,
+          "pure_model_load_seconds": null,
+          "compilation_seconds": null,
+          "steady_state_throughput": null,
+          "quality_evaluation": null,
+          "paid_resource_allocation": false,
+          "attributed_billing": null,
+          "source_publication": false,
+          "size_exception_approval": false
+        },
+        "references": {
+          "readiness_review": {
+            "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-cpu-readiness-review.json",
+            "sha256": "b98402236873a1baa53524611e8457f90fa26d1855bc41862d704e9f8e0015d8"
+          },
+          "scope": {
+            "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-native-cli-scope.md",
+            "sha256": "2cd2c3feea44836c9e034030b28ecd59ed9e72a017301f9b13f82eb9446206a5"
+          },
+          "local_commit_receipt": {
+            "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-local-commit-v3.json",
+            "sha256": "58bff0a646622bc81e0142297f684f2468b510bdf00dc53d4297958fd801876c"
+          },
+          "upstream_audits": [
+            {
+              "path": "upstream-training-refresh-20261209T0757Z/refresh.json",
+              "sha256": "7cf37da43a1af58d6a2b48bc3e248aae5a680664345aee52bd1b85044f83060e"
+            },
+            {
+              "path": "upstream-tpu-refresh-20261209T0754Z/audit.json",
+              "sha256": "095e1d3fa7be6bb0ec7eb17001caa8817fae567958db3488f7005012946529d2"
+            },
+            {
+              "path": "upstream-training-refresh-20261209T0832Z/refresh.json",
+              "sha256": "bcf0f9abd935d0d3831b2c14975600462fe6cb1b3892e1e6ce0cdff77a9681ba"
+            },
+            {
+              "path": "upstream-tpu-refresh-20261209T0835Z/audit.json",
+              "sha256": "7fc9928770e75e00359aadcb3a6a79fd0e9dec08285f747c182f9c09f9d72b2f"
+            }
+          ],
+          "unexecuted_definition": {
+            "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-cpu-attempt1-definition.json",
+            "sha256": "48a5c5b30db1786622bc3dcf45ab4e022b02a58a26f91ffb4ad2a99ae759afb6",
+            "definition_id": "sha256:d7f0686853892aa8a1baaf9297e5f16c960f3c4ee6addc8b4ea93b567e4e72bd"
+          },
+          "retention_validation": [
+            {
+              "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-tests/retention-attempt1.json",
+              "sha256": "96a0180987921087e664ee5f0600ca459a4ffe3a4a7d18ebcaa9dd61b5c020d8"
+            },
+            {
+              "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-tests/export-verification-failure-corrected.json",
+              "sha256": "4cd9455052663f98180c426de847c4ec28df2a9e8623dca6ef854d1609f08e45"
+            },
+            {
+              "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-tests/precommit-retention.json",
+              "sha256": "ffa00750238f00b7a0e14138ff863b868e5b12905f846def5e88ed1fb99b1adb"
+            }
+          ],
+          "final_local_patch": {
+            "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-tests/candidate-v2.patch",
+            "sha256": "686029ee1f45e2eca8ef95e07b5ae30421c2a5993751a93a553ba49345fe667e"
+          },
+          "independent_final_source_review": {
+            "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-final-source-review.json",
+            "sha256": "8d7614c6f78cbf4127d3d65d81acf078faab86181bd0bcb7a8e26fb148abe9a9"
+          },
+          "superseded_unexecuted_v2_metadata": {
+            "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-cpu-attempt1-definition-v2.json",
+            "sha256": "5b0b4c7a3145d53f2c04b6c61412e98b229d8f668a92af1d4de2320c1150e38a",
+            "definition_id": "sha256:41d3904cdf5d2e70787ed21f204291e178629fc9756839008de64978dd46ee85"
+          }
+        }
+      },
+      "definition_id": "sha256:6b22e911a29e7b921fc523bf09285a44bc246682a348f0e3541a394d9bd0cac3",
+      "definition_canonicalization": "SHA256 of sorted compact ensure_ascii JSON, allow_nan=False; repository-standards convention.",
+      "definition_artifact": {
+        "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-cpu-attempt1-definition-v3.json",
+        "sha256": "d76d7961c493171abdc941f3886ded5484ae63e8cf68f01a219c376031dcdd23",
+        "bytes": 22733,
+        "retention": "Local scratch artifact; safe selected facts retained here. Full local file is not independently archived."
+      },
+      "candidate_source_publication_approved": false,
+      "native_allocation_approved": false
     }
   },
   "decision_heuristics": [
@@ -6597,6 +7066,256 @@
       ],
       "receiving_merge_in_this_snapshot": false,
       "new_presidio_scan": false
+    },
+    "real_lfm25_cpu_control": {
+      "status": "prospective_cpu_definition_registered_not_executed",
+      "protocol": "lfm25_product_cpu_checkpoint_v1",
+      "definition_id": "sha256:6b22e911a29e7b921fc523bf09285a44bc246682a348f0e3541a394d9bd0cac3",
+      "local_candidate_commit_sha": "ca86c008460912d6618bac5d1d23e9bc10a39c5c",
+      "local_candidate_tree_sha": "cacefb609e144547c0697d40c152473df41a3ba8",
+      "receiving_qualification_commit_sha": "2a8c892d113954fbac2a349bb73552c1c619164c",
+      "driver_sha256": "4e7d26099056df023e92bd2373213a500a3dfdd0523eecf41ce94c5f4e6d6e4f",
+      "source_retention": "Candidate source is local and unpublished. Only identities and public scientific inputs are retained here; durable recovery of unapproved implementation bytes is not claimed.",
+      "earlier_unexecuted_candidate": {
+        "local_commit": "248cf25033a9d7a9bda3e57d6ca4a6164753ac36",
+        "definition_id": "sha256:d7f0686853892aa8a1baaf9297e5f16c960f3c4ee6addc8b4ea93b567e4e72bd",
+        "definition_was_published_as_protocol": false,
+        "model_execution": false,
+        "review_correction": "Retain measured resource/config/data/export facts across remote cleanup and enforce exact boolean/integer types. Existing scientific acceptance, product APIs and dependency pins are preserved."
+      },
+      "intermediate_unexecuted_candidate": {
+        "local_commit": "655909d11e50fcc2de0d585b5ed9dffce74177f3",
+        "model_execution": false,
+        "review_correction": "Final test-only fixture correction isolates the digest-failure and size-failure subcases. Driver and integration bytes are unchanged."
+      },
+      "hardware": {
+        "request_mode": "auth",
+        "armed": false,
+        "native_model_execution": false,
+        "new_scope_approved": false
+      },
+      "next_gates": "Execute the one preregistered local CPU control and retain all outcomes. Complete the concrete size-exception and changed native model/precision/deadline review before publication or hardware; required exact incoming and receiving checks and fresh inventory/budget/protected approval remain."
+    },
+    "upstream_convergence_20261209T0838": {
+      "training": {
+        "evidence": {
+          "path": "upstream-training-refresh-20261209T0832Z/refresh.json",
+          "sha256": "bcf0f9abd935d0d3831b2c14975600462fe6cb1b3892e1e6ce0cdff77a9681ba",
+          "bytes": 9840,
+          "retention": "Local scratch artifact; safe selected facts retained here. Full local file is not independently archived."
+        },
+        "decision_at_utc": "2026-12-09T08:35:34.471514+00:00",
+        "default_heads": {
+          "Liquid4All/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "edithatogo/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "huggingface/accelerate": "bcc1fe6c8a53945effd3987caf6ee2069148ae84",
+          "huggingface/transformers": "2ee140de2a64a4fcfc9a31a1f8d81422c9343ba7",
+          "huggingface/trl": "6740cb075b01ecff256fc01ea4cac94b7e764e89",
+          "huggingface/peft": "173dca9bd48a9252f56030a3e0e8763608b93b86",
+          "safetensors/safetensors": "5161af8342259dc61efc8d2f1d7c2161267b958a",
+          "ray-project/ray": "34cb7453c46df3f6eb81106afb82c9ce913b2973"
+        },
+        "coverage": {
+          "repositories": 8,
+          "advertised_refs": 96546,
+          "branches": 4825,
+          "latest_all_state_PR_rows": 673,
+          "latest_all_state_issue_or_PR_rows": 675,
+          "updated_since_rows": 15,
+          "source_test_manifest_snapshots": 51,
+          "unchanged_source_snapshots": 51,
+          "fresh_policies": 2,
+          "pinned_source_rehashes": 16,
+          "discussion_indexes": 3,
+          "direct_detail_calls": 29,
+          "incremental_patch_calls": 4
+        },
+        "findings": [
+          "All eight default heads and the latest ten release/prerelease records per dependency are unchanged from the 07:57 snapshot; all 51 freshly downloaded source/test/manifest snapshots match the preceding hashes.",
+          "Liquid #55/#62/#63/#64, PEFT #4242/#4243/#4311/#4316, Safetensors #988 and the selected training-stack watches retain their prior heads/status and checked comments. Liquid #64 still has zero comments; no maintainer approval or upstream TPU support is inferred.",
+          "Transformers #51907/#51908/#51909 remain open and unmerged. Exact old-to-new head patches were read: QuantizationOp relocation, matching corrections and legacy PEFT WeightTransform attribute/add_tensor compatibility are changes to that proposed loading/quantization stack, not a released fix for native TPU adapter-device deserialization or Trainer RNG persistence.",
+          "Transformers #51816 remains open at bb90c9b2ed9907b82e932ed4928b89213c18dde9. Its 35-file patch adds packed convolution routing including LFM2/LFM3. The actual supports_packed_eval guard requires cu_seq_lens_q and gradients disabled. This control uses unpacked dense SFT and independent unpacked inference, so the proposal supplies no demonstrated requirement or supported replacement for the pinned path.",
+          "Other incremental activity concerns LLaVA, Mamba TorchAO documentation, Seq2Seq generation defaults, context-parallel prediction, MetalLinear, gated-delta/GGUF/Kimi padding and existing-variant save behavior, PEFT GraLoRA documentation and Ray Data lineage scheduling. Their observed scope does not replace single-device dense LoRA admission/checkpoint controls; this is a source/scope inference, not execution qualification.",
+          "Retain immutable receiving product 2a8c892d113954fbac2a349bb73552c1c619164c and existing 65+3 environment. No product/dependency change or second watcher is justified by this refresh. The fork still has Issues disabled."
+        ],
+        "limits": [
+          "Non-atomic observations from the stated timestamps.",
+          "All advertised Git refs; first 100 updated all-state PR and issue rows per repo plus incremental rows since 07:57 UTC, selected direct watches/comments and first 100 discussion index entries. Not exhaustive historical content or all thread replies.",
+          "PEFT discussion index has another page. Repositories without an available discussion index are not described as having no relevant external discussions.",
+          "Pending PR code was inspected but not installed or executed; current released source/test snapshots and exact local pinned files were rehashed.",
+          "Native TPU/libtpu/PyTorch/Colab and optimization dependencies are covered by the separately paired native audit. No execution, API credentials, hardware, source mutation or remote publication in this refresh."
+        ]
+      },
+      "native": {
+        "evidence": {
+          "path": "upstream-tpu-refresh-20261209T0835Z/audit.json",
+          "sha256": "7fc9928770e75e00359aadcb3a6a79fd0e9dec08285f747c182f9c09f9d72b2f",
+          "bytes": 386903,
+          "retention": "Local scratch artifact; safe selected facts retained here. Full local file is not independently archived."
+        },
+        "decision_at_utc": "2026-12-09T08:38:05.306418+00:00",
+        "decision": "No observed upstream change supersedes the exact qualified pins or the proposed bounded real LFM2.5-230M dense SFT/LoRA CLI checkpoint control.",
+        "coverage": {
+          "repositories": 10,
+          "advertised_refs": 284315,
+          "branches": 19022,
+          "tag_entries_including_peeled": 18721,
+          "recent_all_state_pr_rows": 1000,
+          "updated_since_activity_unique_ids": 241,
+          "direct_watches": 51,
+          "discussion_indexes": 7,
+          "full_public_pypi_histories": 4,
+          "retained_source_test_byte_rechecks": 25,
+          "root_manifest_snapshots": 10,
+          "tests_executed": 0,
+          "hardware_allocations": 0,
+          "repository_mutations": 0,
+          "unresolved_surface_errors": [
+            {
+              "repo": "Dao-AILab/flash-attention",
+              "surface": "releases100",
+              "fallback": "10rows succeeded"
+            }
+          ],
+          "pagination_correction": "Explicit page2 captured for PyTorch and vLLM after100-row page1; both additional pages are shorter than100. Unique IDs counted; no page3 was required."
+        },
+        "limits": [
+          "Default snapshot08:34:12–15UTC; refs/discussion reads08:34:40–55UTC, direct watches08:34:42–44UTC. Non-atomic observations, frozen once without a moving-head loop.",
+          "All advertised refs captured for10 repositories. Recent all-state PR inventory first100 per repository; updated-since activity since07:54:42UTC uses page2 where page1 reaches100. This is not full historical PR/comment review.",
+          "Seven public discussion indexes first100; some advertise further pages. Disabled surfaces unavailable. No exhaustive thread/comment history claim.",
+          "GitHub releases first100 except FlashAttention100-row endpoint unavailable with successful10-row fallback. Full public PyPI release histories fetched; no private/nightly inventory claim.",
+          "libtpu public implementation repository/tests remain unestablished. Official package metadata and retained manifests are the available boundary.",
+          "Unchanged source/tests reused by immutable source/Git identities and rehashed retained artifacts. New default patches/tests and selected new proposals retained; optional GPU/MoE inference changes not executed or ported.",
+          "COW applicability remains conditional source inference, not BF16 native qualification. Zero-dropout product continuation does not establish native stochastic RNG restoration.",
+          "No hardware, request, canonical/source repository, watcher, billing, permission, dependency or remote mutation. Scratch audit files only."
+        ]
+      },
+      "dependency_changes": false,
+      "new_watcher": false,
+      "native_execution": false
+    },
+    "upstream_watch_observation_20261209T0844": {
+      "evidence": {
+        "path": "liquid-native-evidence/watcher-readback-20261209T0844Z.json",
+        "sha256": "0dd83da64279364a1b6936673375549b5a8b7c23cb8b4f6e23bca823d6c39275",
+        "bytes": 4042,
+        "retention": "Local scratch artifact; safe selected facts retained here. Full local file is not independently archived."
+      },
+      "observation": {
+        "schema_version": 1,
+        "scope": "Read-only health check of the existing Liquid TPU upstream watch",
+        "observed_at_utc": "2026-12-09T08:44:06.985Z",
+        "is_enabled": false,
+        "schedule_status": "paused",
+        "updated_at": "2026-12-09T05:54:14.703813+00:00",
+        "last_run": {
+          "recorded_status": "failed",
+          "started_at": "2026-12-09T05:48:05.516552Z",
+          "completed_at": "2026-12-09T05:53:12.261812Z"
+        },
+        "latest_result": {
+          "created_at": "2026-12-09T05:53:11.029861Z",
+          "completed_at": "2026-12-09T05:53:12.261812Z",
+          "is_failure_message": false,
+          "requires_user_action": false,
+          "content_truncated": false,
+          "reported_plan_commit": "1d4c91de293b54941cc55c184d6a78dfb9934d86"
+        },
+        "history": {
+          "has_more": false,
+          "records": [
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-09T05:48:05.516552Z",
+              "completed_at": "2026-12-09T05:53:12.261812Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-09T04:45:56.539804Z",
+              "completed_at": "2026-12-09T04:48:02.983091Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-09T03:45:56.216763Z",
+              "completed_at": "2026-12-09T03:49:23.078303Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-09T02:34:09.311881Z",
+              "completed_at": "2026-12-09T02:37:33.550774Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-09T01:45:57.184085Z",
+              "completed_at": "2026-12-09T01:49:32.703376Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-09T00:45:56.325780Z",
+              "completed_at": "2026-12-09T00:50:19.349317Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-09T00:17:22.906031Z",
+              "completed_at": "2026-12-09T00:21:24.187356Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-08T16:19:57.309817Z",
+              "completed_at": "2026-12-08T16:22:10.770539Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-08T14:35:53.407745Z",
+              "completed_at": "2026-12-08T14:40:49.029804Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-08T13:47:31.342598Z",
+              "completed_at": "2026-12-08T13:49:37.991067Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-08T12:43:55.474335Z",
+              "completed_at": "2026-12-08T12:46:57.735579Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-08T12:14:17.363630Z",
+              "completed_at": "2026-12-08T12:17:22.194073Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-08T09:07:22.804774Z",
+              "completed_at": "2026-12-08T09:13:58.894229Z"
+            },
+            {
+              "recorded_status": "failed",
+              "started_at": "2026-12-07T11:08:25.464849Z",
+              "completed_at": "2026-12-07T11:13:38.323582Z"
+            },
+            {
+              "recorded_status": "completed",
+              "started_at": "2026-12-06T11:35:13.673475Z",
+              "completed_at": "2026-12-06T11:39:23.772823Z"
+            }
+          ]
+        },
+        "interpretation": "The saved task remains paused after repeated runs recorded failed. Its latest narrative reports a PLAN update and is not flagged as a failure message or request for action; the API exposes no causal failure diagnosis. Task health is not established, and no further blind re-enable was attempted.",
+        "action": {
+          "prompt_changed": false,
+          "schedule_changed": false,
+          "enabled_changed": false,
+          "run_now": false,
+          "new_watcher_created": false,
+          "manual_upstream_audits_continued": true
+        },
+        "limitations": [
+          "Private task identifiers, prompt, unrelated automations and account data omitted.",
+          "A narrative report of a PLAN commit does not independently prove which automation run caused that commit.",
+          "Read-only status observation is not scheduled execution or hardware/CPU qualification."
+        ]
+      }
     }
   },
   "attempts": [
