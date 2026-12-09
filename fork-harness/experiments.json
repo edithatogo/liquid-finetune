@@ -7068,7 +7068,7 @@
       "new_presidio_scan": false
     },
     "real_lfm25_cpu_control": {
-      "status": "prospective_cpu_definition_registered_not_executed",
+      "status": "cpu_attempt1_failed_in_candidate_observer_before_training",
       "protocol": "lfm25_product_cpu_checkpoint_v1",
       "definition_id": "sha256:6b22e911a29e7b921fc523bf09285a44bc246682a348f0e3541a394d9bd0cac3",
       "local_candidate_commit_sha": "ca86c008460912d6618bac5d1d23e9bc10a39c5c",
@@ -7094,7 +7094,15 @@
         "native_model_execution": false,
         "new_scope_approved": false
       },
-      "next_gates": "Execute the one preregistered local CPU control and retain all outcomes. Complete the concrete size-exception and changed native model/precision/deadline review before publication or hardware; required exact incoming and receiving checks and fresh inventory/budget/protected approval remain."
+      "next_gates": "Refresh upstream and reproduce the missing Trainer attribute without model execution; correct only the observer using the supported API, review and register a new source/definition before a deliberate second CPU attempt. Publication and native gates remain separate.",
+      "latest_observation": "local-lfm25-product-cpu-checkpoint-attempt1-2026-12-09",
+      "failure": {
+        "error_type": "AttributeError",
+        "driver_line": 952,
+        "expression": "trainer.args.warmup_ratio",
+        "training_updates": 0,
+        "checkpoint_evidence": false
+      }
     },
     "upstream_convergence_20261209T0838": {
       "training": {
@@ -7316,6 +7324,18 @@
           "Read-only status observation is not scheduled execution or hardware/CPU qualification."
         ]
       }
+    },
+    "lfm25_cpu_attempt1_accounting": {
+      "hosted_attempts": 249,
+      "distinct_runs": 239,
+      "executed_jobs": 442,
+      "runner_wall_seconds": 30924,
+      "local_observations": 32,
+      "protocols": 41,
+      "hosted_attempts_added": 0,
+      "hardware_attempts_added": 0,
+      "new_cpu_model_attempts": 1,
+      "qualified_new_cpu_controls": 0
     }
   },
   "attempts": [
@@ -43721,6 +43741,272 @@
         "Final tests executed before the later local commit; identical tree verification does not change their actual execution identity."
       ],
       "retention": "Selected commands, exact package versions, source and input digests, and each validation outcome retained inline. Full scratch receipts, raw logs, wheel payloads and unpublished candidate source are not independently archived."
+    },
+    {
+      "observation_id": "local-lfm25-product-cpu-checkpoint-attempt1-2026-12-09",
+      "schema": "lfm25_cpu_checkpoint_observation_v1",
+      "record_mode": "Observed outcome of an immutable prospective CPU definition.",
+      "recorded_at_utc": "2026-12-09T09:08:39.874532+00:00",
+      "workflow_run_id": null,
+      "protocol": "lfm25_product_cpu_checkpoint_v1",
+      "definition_id": "sha256:6b22e911a29e7b921fc523bf09285a44bc246682a348f0e3541a394d9bd0cac3",
+      "definition_ref": "protocols.lfm25_product_cpu_checkpoint_v1.definition",
+      "preregistration_commit": "bbdf73abd8bfe90bb916fb69a6b205a12f09a785",
+      "status": "failed_before_first_training_step",
+      "source": {
+        "candidate_commit": "ca86c008460912d6618bac5d1d23e9bc10a39c5c",
+        "candidate_tree": "cacefb609e144547c0697d40c152473df41a3ba8",
+        "product_archive_commit": "2a8c892d113954fbac2a349bb73552c1c619164c",
+        "file_hashes_before": {
+          "fork-qualification/lfm25-native-control.py": "4e7d26099056df023e92bd2373213a500a3dfdd0523eecf41ce94c5f4e6d6e4f",
+          "fork-qualification/test_colab_ci.py": "8c765d12b855e66b8c48a7ddfa887ee371d7fc3df4446d4194e5f4e35093b0d6",
+          "fork-qualification/colab-ci.sh": "c7fc43161a047832109d4a4936561d7e04eb9888b6302723dee6159090d6a4c1",
+          ".github/workflows/fork-baseline-qualification.yml": "ffdf8831a1b5d228a8334fbf3802a88dd1e893c7f457537bf320f20e038a27a0",
+          "fork-qualification/README.md": "cfd4cbfcb82865825dbedcbfb62bb713c5d01207fece3591f3c8d5bfd023a470"
+        },
+        "file_hashes_after": {
+          "fork-qualification/lfm25-native-control.py": "4e7d26099056df023e92bd2373213a500a3dfdd0523eecf41ce94c5f4e6d6e4f",
+          "fork-qualification/test_colab_ci.py": "8c765d12b855e66b8c48a7ddfa887ee371d7fc3df4446d4194e5f4e35093b0d6",
+          "fork-qualification/colab-ci.sh": "c7fc43161a047832109d4a4936561d7e04eb9888b6302723dee6159090d6a4c1",
+          ".github/workflows/fork-baseline-qualification.yml": "ffdf8831a1b5d228a8334fbf3802a88dd1e893c7f457537bf320f20e038a27a0",
+          "fork-qualification/README.md": "cfd4cbfcb82865825dbedcbfb62bb713c5d01207fece3591f3c8d5bfd023a470"
+        },
+        "candidate_published": false
+      },
+      "execution": {
+        "started_at_utc": "2026-12-09T09:04:47.096891+00:00",
+        "completed_at_utc": "2026-12-09T09:05:07.356739+00:00",
+        "outer_exit_code": 1,
+        "outer_elapsed_seconds": 20.259453145998123,
+        "driver_elapsed_seconds": 20.108304280001903,
+        "children": [
+          {
+            "exit_code": 1,
+            "phase": "fresh",
+            "timed_out": false,
+            "wall_seconds": 12.191864169995824
+          }
+        ],
+        "attempt_number": 1,
+        "automatic_retries": 0,
+        "training_steps_completed": 0,
+        "resume_process_started": false,
+        "hardware_allocation": false
+      },
+      "failure": {
+        "boundary": "Qualification observer during prepare_trainer, before trainer.train.",
+        "phase_error_type": "AttributeError",
+        "phase_driver_line": 952,
+        "expression": "trainer.args.warmup_ratio",
+        "outer_error_type": "AssertionError",
+        "outer_driver_line": 1301,
+        "resolved_warmup_steps": 0,
+        "resolved_warmup_ratio_attribute_present": false,
+        "interpretation": "The candidate observer requires an attribute absent from the pinned Trainer API. A narrow no-model API reproducer and supported get_warmup_steps check are required before correction. No Liquid training or native backend failure is established by this outcome."
+      },
+      "observed_inputs": {
+        "installed_package_count": 68,
+        "installed_versions": {
+          "absl-py": "2.5.1",
+          "accelerate": "1.16.0",
+          "annotated-doc": "0.0.7",
+          "annotated-types": "0.8.0",
+          "anyio": "4.16.0",
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.4.7",
+          "click": "8.5.1",
+          "datasets": "5.2.0",
+          "dill": "0.4.1",
+          "filelock": "4.3.3",
+          "frozendict": "2.5.1",
+          "fsspec": "2026.9.0",
+          "grpcio": "1.86.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.8.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.29.0",
+          "huggingface-hub": "1.33.0",
+          "idna": "3.21",
+          "immutabledict": "4.3.1",
+          "jinja2": "3.1.6",
+          "libtpu": "0.0.54",
+          "markdown": "3.11.4",
+          "markdown-it-py": "4.3.0",
+          "markupsafe": "3.0.4",
+          "mdurl": "0.1.2",
+          "mpmath": "1.3.0",
+          "multiprocess": "0.70.19",
+          "networkx": "3.7",
+          "numpy": "2.4.6",
+          "packaging": "26.4",
+          "pandas": "3.1.2",
+          "peft": "0.22.0",
+          "pillow": "13.0.0",
+          "portpicker": "1.6.0",
+          "protobuf": "7.36.2",
+          "psutil": "7.2.2",
+          "pyarrow": "26.0.1",
+          "pydantic": "2.14.4",
+          "pydantic-core": "2.50.5",
+          "pygments": "2.21.0",
+          "python-dateutil": "4.0.0",
+          "pyyaml": "6.0.4",
+          "pyzmq": "27.3.0",
+          "regex": "2026.12.2",
+          "requests": "2.33.1",
+          "rich": "15.0.0",
+          "safetensors": "0.8.0",
+          "setuptools": "81.0.0",
+          "shellingham": "1.5.4",
+          "sympy": "1.14.0",
+          "tensorboard": "2.22.0",
+          "tensorboard-data-server": "0.7.2",
+          "tokenizers": "0.23.3",
+          "torch": "2.11.0+cpu",
+          "torch-tpu": "0.2.0",
+          "torchvision": "0.26.0+cpu",
+          "tqdm": "4.70.1",
+          "transformers": "5.21.0",
+          "trl": "1.9.0",
+          "typer": "0.29.3",
+          "typing-extensions": "4.16.0",
+          "typing-inspection": "0.4.5",
+          "tzdata": "2026.6",
+          "urllib3": "2.6.3",
+          "werkzeug": "3.1.9",
+          "xxhash": "4.1.0"
+        },
+        "tokenized_data_sha256": [
+          "2426cf6fd1db68df3c4bea460f00d8e507c258d8d4da443ddba03742ea3e7b4f",
+          "6a805f6a9b3bc7e03b9268c6414467122bc9383432bb61ed06ba27e8aab15e71"
+        ],
+        "fresh_config_sha256": "c5551f9efd5286583b146480eaff8f09e3c8c762c319c3f1bb8773cdf836a760",
+        "resolved_training_arguments_sha256": "5cb32d2405e05a37b651c3890c9e80d78a590293c9fe1e803e7542e46ed92c3d",
+        "model_revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+        "actual_parameter_placement_receipt": null,
+        "placement_limit": "CPU mode reached its trainer observer but no complete validated phase proof was emitted; no native placement is established."
+      },
+      "checkpoint_evidence": {
+        "validated_phase_proofs": 0,
+        "checkpoint_directories": [],
+        "model_output_files": [],
+        "optimizer_restoration": null,
+        "scheduler_restoration": null,
+        "adapter_reload": null,
+        "parity": null,
+        "new_merged_weight_removed": false
+      },
+      "resources": {
+        "process_tree_peak_rss_kib": 744188,
+        "fresh_phase_self_peak_rss_kib": 744188,
+        "pre_execution_storage": {
+          "free_bytes": 4244942848,
+          "compact_projection_and_overhead_bytes": 648875361,
+          "projected_remaining_bytes": 3596067487,
+          "reserve_bytes": 3221225472
+        },
+        "driver_storage": {
+          "free_bytes": 4237709312,
+          "minimum_remaining_bytes": 3221225472,
+          "remove_new_fresh_merged_weight": true,
+          "reserved_output_and_input_bytes": 648875361
+        },
+        "free_after_bytes": 4237561856,
+        "disk_observation_limit": "Filesystem free-space samples are point-in-time shared observations, not an attributed peak disk measurement.",
+        "compilation_only_seconds": null,
+        "steady_state_training_throughput": null,
+        "account_compute_unit_change": null,
+        "attributed_billing": null,
+        "hardware_allocations": 0,
+        "remote_release": "not applicable; no remote resource requested",
+        "local_retention": "Failed work directory, source extraction, dataset caches, configs and controller/phase receipts remain retained; existing model and prior experiments were not removed."
+      },
+      "safe_output": [
+        "LFM25_STAGE=source",
+        "LFM25_STAGE=environment",
+        "LFM25_STAGE=inputs",
+        "LFM25_STAGE=fresh",
+        "LFM25_STAGE=device",
+        "LFM25_ERROR=failed",
+        "LFM25_ERROR_SOURCE=lfm25-native-control.py",
+        "LFM25_LINE=952",
+        "LFM25_ERROR=AssertionError",
+        "LFM25_ERROR_SOURCE=lfm25-native-control.py",
+        "LFM25_LINE=1301"
+      ],
+      "artifacts": [
+        {
+          "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-cpu-attempt1-controller.json",
+          "sha256": "dc8e79de953c8a013f68f3073dbb230ec331d400e983d4da3e7af699f2057209",
+          "bytes": 3296,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/lfm25-cpu-attempt1/result.json",
+          "sha256": "f58c34dd7c16db12fe4ecf5aba1d1804dd45be4067787b77c9f14c23a16af569",
+          "bytes": 2186,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/lfm25-cpu-attempt1/fresh-details.json",
+          "sha256": "1aa7941b1bc0909d9d9fe1abb442b369e823efd5a803dd9328d4e26f2ae7da28",
+          "bytes": 5631,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/lfm25-cpu-attempt1/fresh-config.json",
+          "sha256": "c5551f9efd5286583b146480eaff8f09e3c8c762c319c3f1bb8773cdf836a760",
+          "bytes": 1605,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/lfm25-cpu-attempt1/train.jsonl",
+          "sha256": "e38bc29b18dccbd865f931fcc6ff48613ecd868993488fff8752f6d9b4db31d1",
+          "bytes": 642,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/lfm25-cpu-attempt1/validation.jsonl",
+          "sha256": "9ddd9d9d75c8e08692845807479eb99016a6087a5e30608f3b5cd49edeb7eb80",
+          "bytes": 214,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-cpu-attempt1.log",
+          "sha256": "65ded8bdbe0983ed61d549a949dd578f074e9bc478c83ca38bdeb0fba0ea9ff3",
+          "bytes": 262,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-cpu-preregistration-published.json",
+          "sha256": "70659a314a51f0f976710f55f489208c53716eef9452a7d904b6fe364ddafcc4",
+          "bytes": 1256,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-final-source-review.json",
+          "sha256": "8d7614c6f78cbf4127d3d65d81acf078faab86181bd0bcb7a8e26fb148abe9a9",
+          "bytes": 10796,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-tests/precommit-final.json",
+          "sha256": "4a7d9b098d44066e3eab0889655425c3a1c311215faa4edd6f9a3d87636bcbb4",
+          "bytes": 2497,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        },
+        {
+          "path": "liquid-native-evidence/launcher-admission-preparation/lfm25-incremental-privacy-v3.json",
+          "sha256": "5ba0ee574926d2c6656bcf258064f253a065d23f4f2a09ef228236d611fc7f3a",
+          "bytes": 1943,
+          "retention": "Local scratch artifact; selected safe facts retained here. Full local artifact is not independently archived."
+        }
+      ],
+      "limitations": [
+        "No first update, checkpoint, resume, adapter reload or real native training passed.",
+        "Earlier real230M CPU and tiny native controls retain their distinct sources/protocols and do not qualify this new candidate.",
+        "Candidate publication and changed native model/precision/deadline scope still require exact review; no hardware request is armed."
+      ]
     }
   ]
 }
