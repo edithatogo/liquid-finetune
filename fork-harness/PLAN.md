@@ -1380,3 +1380,58 @@ The TorchTPU manifest blob remains `05758ee9d85ce327b101d395a83c8be895711a67` (0
 Observed harness parent `53028127c4fad31262a470efcf4ba407dcc0b030`, previous PLAN blob `56e75b9cb962a767a3c6f9d4ca5fcb1ef34090c3`, canonical register blob `0e80ff738a5fed12fd6274ada00f23462390e23f` (220 attempts, 29 local observations). The canonical state records the failed native8 provisioning attempt, unverified endpoint-specific release, fresh read-only auth and unqualified native RNG; retain those distinctions. Qualification branch was observed at `edbb169cd11a85d44cb0e36abf95872d32bd3d9d` while register's observed qualification head was `6933b1e1f847c80be6094eae30cb198e3de9e28e`; no inference about intervening campaign activity, no ledger edits or campaign adjudication.
 
 Coverage: full first-page Liquid branch/all-state issue and PR lists (13 fork branches, 26 upstream branches, 64 upstream issues/PRs); targeted immutable diffs and lock reads as above; upstream AGENTS/README/test README/manifest/pre-commit fetched, CONTRIBUTING.md absent at Liquid main (templates not fully re-audited). PEFT approval policy, Transformers evidence/anti-noise policy, TorchTPU contribution policy and CLI no-external-PR policy freshly read. Latest five GitHub release entries checked per dependency (including FlashAttention 4 beta42, bitsandbytes continuous preview and Safetensors 0.9.0-rc.1; no inference of native LFM support); direct heads also observed for Accelerate `bcc1fe6c`, PEFT `173dca9b`, TRL `9336d81b`, Safetensors `5161af83`, Ray `75a3d59a`, uv `bb710c9b`, vLLM `3e8d2867`, vLLM-TorchTPU `2c225de5`, DeepSpeed `28c6478d`, Liger `48edc700`, bitsandbytes `003a9ca6` and FlashAttention `d4b58416`. This is incremental coverage, not an exhaustive new dependency branch/tag/roadmap/PR diff or exact model revision audit; #62 files listing was limited to first 100, no claim of complete new review of unchanged candidates. CLI Discussions #141/#309 inaccessible via web, no fresh content verification; libtpu private lineage and all prerelease build provenance remain incomplete. No upstream test execution. Separate Ponytail plugin not available; applied explicit fork AGENTS reuse-first rules. No change outside PLAN.
+
+
+## Ninth native RNG request and disarm closeout — 9 December 2026
+
+[Native48213512998:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48213512998/attempts/1)
+ran the unchanged request source `edbb169c`, parent `6933b1e1`, request tree
+`db337260`. Both actual job checkouts matched. At02:30:31.812125UTC the preflight
+confirmed receiving CPU48186630017:1 at `bca0f8df`; the existing49/11/8 tests
+passed in46.129/0.022/0.331 seconds. Positive idle usage, empty assignments and
+zero active runtimes preceded the single allocation request.
+
+The request began02:31:24.0888064UTC and exited1 at02:35:24.8197373UTC,
+240.7309309 seconds later. Fixed emitted diagnostics reported
+`allocation_backend_unavailable` and HTTP502. No native-stage, serialized-RNG
+replay, comparison or training receipt was observed. This is a provisioning
+failure; training steps, actual placement and checkpoint parity remain unknown.
+Both cleanup attempts reported zero new runtimes but no owned endpoint, so
+endpoint-specific release remains unverified. Subsequent positive/idle/empty
+account state and net debit0.00 do not establish attributed billing. Neither
+request duration nor runner time measures compilation or steady-state throughput.
+
+Root performed one guarded request-only disarm at02:36:10UTC, producing
+`e6e10033`, auth tree `5d17cf01`.
+[Auth48214410140:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48214410140/attempts/1)
+passed with both actual checkouts matching that source. Its49/11/8 tests passed
+in70.930/0.028/0.426 seconds; the source CPU qualification step was skipped in
+auth mode. Both inventories were empty and usage positive/idle/empty at
+02:38:02–04UTC, with API access and V5E1 eligibility verified. This is current
+inventory evidence, not retroactive proof of release for the failed endpoint.
+No allocation, termination or native training occurred in the auth run.
+
+The bounded upstream delta reviewed02:37:38–02:38:53UTC retains the frozen
+pins and protocol. TorchTPU's reshape and compile-gap test changes include an
+expected-failure test about repeated compilation of varying normal-distribution
+arguments, not a native RNG restoration remedy. PyTorch changes do not touch
+random/checkpoint persistence; watched CLI provisioning items are unchanged.
+Receipt `f30a600c29fb5212f6797dc291014f786e1cc4f827e636297ece84b909478f83`
+records its exact sources and limits. This bounded check does not replace the
+full paired training/native audits or authorize a new implementation batch.
+
+The pending API snapshot was retained locally but was not separately published;
+this single closeout preserves all220 prior attempts,29 local observations and
+old input/protocol definitions. Native jobs used66+280=346 runner seconds;
+auth jobs used92+18=110. All four jobs actually executed on their respective
+new pushes, with no carried preflight. Totals are222 attempts across214 distinct
+runs,393 executed jobs and25,753 runner seconds. The canonical native/auth rows
+retain sanitized markers, exact source and receipt hashes. Raw remote logs and
+sensitive runtime identifiers are not retained.
+
+Qualification is disarmed; no next hardware request is armed. PR9 remains
+unmerged and shared-privacy-blocked, while the central provenance candidate
+remains under its existing approval gate. The independent TRL tiny control does
+not call the Liquid token-count mixin. Native RNG and stochastic checkpoint
+resumption remain unqualified; root owns any subsequent deliberate selection
+after the existing fresh protected inventory, budget and exact-source gates.
