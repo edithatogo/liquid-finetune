@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 204,
-      "recorded_attempts": 208
+      "visible_workflow_runs": 205,
+      "recorded_attempts": 209
     },
     "snapshot_date_local": "2026-12-09",
-    "latest_run_metadata_updated_at_utc": "2026-12-09T00:40:17Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-09T00:43:40Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "Prior206 completed attempts preserved; existing207th pending native attempt reconciled and one new disarm/auth attempt appended. Targeted actual run/job/checkout/log evidence, not a new exhaustive historical inventory. All19 local observations and immutable inputs/protocols remain unchanged.",
+    "coverage": "All 208 completed attempts preserved; one pending explicit native request appended. No runner time or hardware result inferred for the pending attempt. All 19 local observations, immutable inputs/protocols and diagram documentation unchanged.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,7 +88,7 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 208,
+      "attempts": 209,
       "executed_jobs": 370,
       "runner_wall_seconds": 23610.0,
       "by_job": {
@@ -1488,8 +1488,8 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "470ef69211a1de4e90a2ed698c5eb41498a9ccf2",
-    "request_mode": "auth",
+    "qualification_head_sha": "f3dadd185caf533d5d6e54afeaba2ebb39091233",
+    "request_mode": "v5e1-train",
     "latest_failed_attempt_id": "48196745507:1",
     "read_only_inventory_attempt_id": "48197841383:1",
     "inventory_observed_count": 0,
@@ -1504,7 +1504,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Another separately deliberate unchanged V5E1 FP32 serialized-RNG and stochastic-checkpoint request after publishing this failure/auth reconciliation; reuse exact receiving CPU proof 48186630017:1, preserve all limits and stop on nonempty/unknown inventory, uncertain ownership/recovery, failed budget/protected gate or acquired runtime.",
+    "next_experiment": "Observe active serialized-RNG native attempt 48198584006:1; stop provisioning on acquisition for result/cleanup assessment. No native result is inferred while pending.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1515,7 +1515,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Disarmed. Failed allocation reconciled with fresh read-only dual-empty inventory; historical endpoint-specific release remains unverified. Another unchanged request requires recorded deliberate selection and fresh protected admission, not a rerun or an unattended allocation loop.",
+    "hardware_execution_hold": "One unchanged bounded request is active; await observed outcome and cleanup. No subsequent allocation is selected.",
     "public_api_capability_attempt_id": "48197841383:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -2225,7 +2225,7 @@
       "configuration_changed": false,
       "scope": "Existing hourly plan-only upstream watch re-enabled; schedule and prompt unchanged. No competing watcher or hardware scheduling.",
       "next_scheduled_at_utc": null,
-      "health": "At00:39:51UTC the watch was paused, updated00:22:28.316228. Its00:17:22.906031\u201300:21:24.187356UTC run was classified failed despite a substantive PLAN update at8431642b50ebdf69fd1e337d4f768afa83673a06, with no failure message or requested user action. Same watch was re-enabled unchanged at00:40:22.997686UTC. Cause and sustained healthy recurrence remain unestablished.",
+      "health": "At00:39:51UTC the watch was paused, updated00:22:28.316228. Its00:17:22.906031–00:21:24.187356UTC run was classified failed despite a substantive PLAN update at8431642b50ebdf69fd1e337d4f768afa83673a06, with no failure message or requested user action. Same watch was re-enabled unchanged at00:40:22.997686UTC. Cause and sustained healthy recurrence remain unestablished.",
       "latest_observation_before_resume": {
         "observed_at_utc": "2026-12-09T00:39:51Z",
         "enabled": false,
@@ -2606,37 +2606,35 @@
       "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
     },
     "serialized_rng_native_request": {
-      "status": "provisioning_failed_disarmed_inventory_reconciled",
-      "request_sha": "b6703f35845db2c8e714fe9b23e339b03fc5a602",
+      "status": "armed_pending",
+      "request_sha": "f3dadd185caf533d5d6e54afeaba2ebb39091233",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
-      "parent_sha": "ea2bb89d59f2c691beb2856ed408ef5e9b62bd57",
+      "parent_sha": "470ef69211a1de4e90a2ed698c5eb41498a9ccf2",
       "mode": "v5e1-train",
       "protocol": "serialized_rng_reconstructed_v1",
       "cpu_proof": "48186630017:1",
-      "fresh_auth_attempt": "48195356197:1",
-      "native_attempt_id": "48196745507:1",
+      "fresh_auth_attempt": "48197841383:1",
+      "native_attempt_id": "48198584006:1",
       "bounds": {
         "http_timeout_seconds": 600,
         "assignment_retries": 0,
         "execution_wall_seconds": 900
       },
-      "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
-      "native_rng_result": "unqualified",
-      "armed_at_utc": "2026-12-09T00:31:12Z",
+      "hardware_result": null,
+      "native_rng_result": null,
+      "armed_at_utc": "2026-12-09T00:43:35Z",
       "allocation_acquired": null,
-      "release_status": "unverified",
-      "next_request_armed": false,
-      "retry_disposition": "Separate deliberate unchanged request may follow current gate reconciliation; no automatic assignment retries or run rerun.",
+      "release_status": null,
+      "next_request_armed": true,
+      "retry_disposition": "One request is active; await actual outcome and cleanup before any further request.",
       "previous_provisioning_attempt": {
-        "attempt_id": "48194432357:1",
+        "attempt_id": "48196745507:1",
         "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
         "allocation_acquired": null,
         "release_status": "unverified",
-        "disarm_sha": "ea2bb89d59f2c691beb2856ed408ef5e9b62bd57",
-        "disarm_auth_attempt_id": "48195356197:1"
-      },
-      "disarm_sha": "470ef69211a1de4e90a2ed698c5eb41498a9ccf2",
-      "disarm_auth_attempt_id": "48197841383:1"
+        "disarm_sha": "470ef69211a1de4e90a2ed698c5eb41498a9ccf2",
+        "disarm_auth_attempt_id": "48197841383:1"
+      }
     },
     "upstream_convergence_20261208T2352": {
       "record_mode": "observed_read_only",
@@ -2747,6 +2745,54 @@
       "product_implementation_changed": false,
       "native_outcome_inferred": false,
       "receipt_retention": "Full audits remain ephemeral. Canonical record retains hashes, exact heads, immutable comparison/source links and limitations."
+    },
+    "existing_native_runtime_path_review_20261209T0044": {
+      "record_mode": "observed_read_only",
+      "observed_utc": {
+        "start": "2026-12-09T00:39:35Z",
+        "completed": "2026-12-09T00:44:02Z"
+      },
+      "receipt_sha256": "3870f0a1028671248be264d35acd63694c1176ab00f55613ffe1a8d29b5f0bc6",
+      "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "pinned_cli_sha": "e8c602a92302388b72ee2af14549ece191826757",
+      "decision": "Only existing v5e1-train executes the corrected tiny-LFM3 RNG control on V5E1. No existing request-only selection switches the training payload to the public allocator.",
+      "source_files": [
+        {
+          "path": "fork-qualification/colab-ci.sh",
+          "blob": "f15a2a9c7bc152b48608ddabfa6ebf82081a9d06",
+          "sha256": "3275a6c7f5c6696e50d9e8b8c16574b5d811e4b86720981b1aebcadc9da29483",
+          "url": "https://github.com/edithatogo/liquid-finetune/blob/bca0f8df0382b95d0f588bc04888ca92bc720f09/fork-qualification/colab-ci.sh"
+        },
+        {
+          "path": "fork-qualification/public-v5e1-lifecycle.py",
+          "blob": "bc96ff4f2520f48f7ccd0cb5bee3d7d22191ade0",
+          "sha256": "de3cc8f4951780bd0e98cc0cec24cbd66071e229468db886471329c7a4d9b869",
+          "url": "https://github.com/edithatogo/liquid-finetune/blob/bca0f8df0382b95d0f588bc04888ca92bc720f09/fork-qualification/public-v5e1-lifecycle.py"
+        },
+        {
+          "path": "fork-qualification/colab-native-probe.py",
+          "blob": "2d4b6c4bc4778ca8337b6e1a659bfe22dff41bb2",
+          "sha256": "c51f08e92e79c129ffe450a5c70d624f6d418faa6a7be307bb5e0e02937cb419",
+          "url": "https://github.com/edithatogo/liquid-finetune/blob/bca0f8df0382b95d0f588bc04888ca92bc720f09/fork-qualification/colab-native-probe.py"
+        },
+        {
+          "path": "fork-qualification/tiny-lfm3-control.py",
+          "blob": "9a9e7144c3194838509adf23f2da70c9ecb8b2f2",
+          "sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+          "url": "https://github.com/edithatogo/liquid-finetune/blob/bca0f8df0382b95d0f588bc04888ca92bc720f09/fork-qualification/tiny-lfm3-control.py"
+        },
+        {
+          "path": ".github/workflows/fork-colab-qualification.yml",
+          "blob": "aa8aa70888ab57f224957ffcc36a1ad9e6466175",
+          "sha256": "bfdccebb631f867e1efde93eb6150872c1db788ebb8f6b2f112338a5a5df0365",
+          "url": "https://github.com/edithatogo/liquid-finetune/blob/bca0f8df0382b95d0f588bc04888ca92bc720f09/.github/workflows/fork-colab-qualification.yml"
+        }
+      ],
+      "historical_acquisition_attempt_id": "48060953293:1",
+      "historical_source_sha": "ec3f009e9e3d184a3bf35b3a3dda48305a704df3",
+      "allocation_route_byte_identical": true,
+      "allocation_route_sha256": "d187dd15e0e2f31e390f06d492906dae739c8b6096496aadf3b57751c42fbc8d",
+      "limits": "Historical same-route native acquisition and fresh/resumed execution ended in old parameter-parity failure, with exact release; it is not corrected RNG qualification. Public modes stop at lifecycle or fixed device smoke and expose no request-only training selection. No supported alternate V5E1 shape exists in pinned CLI. No allocator/payload/retry/timeout change was made."
     }
   },
   "attempts": [
@@ -22886,6 +22932,57 @@
         }
       },
       "notes": "Both jobs executed in this new push attempt; no copied prior-attempt job time. No allocation or termination. Positive idle account usage and both inventories empty are current point-in-time facts. They do not rewrite the preceding allocation endpoint or historical release uncertainty. Auth is not native source/training qualification."
+    },
+    {
+      "attempt_id": "48198584006:1",
+      "run_id": 48198584006,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "f3dadd185caf533d5d6e54afeaba2ebb39091233",
+      "checkout_sha": null,
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T00:43:37Z",
+      "attempt_started_at_utc": "2026-12-09T00:43:37Z",
+      "attempt_updated_at_utc": "2026-12-09T00:43:40Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "Sixth separately deliberate corrected native RNG provisioning request after fresh empty inventories",
+      "request_mode": "v5e1-train",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "requested_accelerator": "V5E1",
+        "attempted": null,
+        "acquired": null,
+        "release_status": null
+      },
+      "metrics": {
+        "training_executed": null,
+        "hardware_tested": null,
+        "native_rng_qualified": null,
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48198584006/attempts/1",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/f3dadd185caf533d5d6e54afeaba2ebb39091233",
+        "job_urls": [],
+        "request_tree_sha": "db337260052c4ba21c4b489811ab870f92a6d5a8",
+        "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "receiving_cpu_attempt_id": "48186630017:1",
+        "fresh_auth_attempt_id": "48197841383:1",
+        "prior_attempt_id": "48196745507:1",
+        "reconciliation_commit": "017f3c9b62da4672ed0243ec8ab2ba8e442d0406"
+      },
+      "notes": "One new explicit request, not a rerun. Same qualified source, inputs, dependency lock, tolerances and bounded allocation policy. Current dual-empty inventories resolved present recovery uncertainty; previous endpoint-specific release remains unverified. Pending only: no allocation, native numerical result or cleanup inferred. Stop provisioning after acquisition and reconcile actual outcome/release."
     }
   ],
   "local_observations": [
