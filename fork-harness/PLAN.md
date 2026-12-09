@@ -1274,3 +1274,92 @@ proofs and PR9's unresolved shared-privacy gate remain. PR9 is still unmerged;
 the independently controlled TRL tiny-LFM3 experiment does not use the Liquid
 token-count mixin. Root retains any decision about another deliberate native
 request after the existing fresh protected gates; there is no automatic retry.
+
+
+## Existing launcher CPU admission and fresh read-only auth — 9 December 2026
+
+The existing Liquid CLI was executed once on the same clean local upstream
+backport source `c3a6d88b`, tree `fce9f4dd`, using the already verified isolated
+68-package environment and unchanged six/two synthetic SFT inputs. It accepted
+both dataset schemas, then exited1 at the existing supported-GPU admission guard
+despite the explicit CPU configuration. The process ran from02:11:52.830028 to
+02:12:06.844986UTC, with14.014825 seconds measured by a monotonic clock, within
+the60-second limit; the child was reaped and the source remained clean. The
+02:14:29 postcheck observed CPU/zero accelerators, confirmed all68 installed
+versions and no model/checkpoint output. It is a later inventory measurement,
+not a pre-invocation hardware observation or model-device placement claim.
+
+The new `local-existing-liquid-launcher-cpu-admission-2026-12-09` record retains
+the exact driver/configuration/child command, safe markers and postcheck,
+referencing the existing hash-bound corrected CPU definition for model,
+tokenizer, data and environment. Its definition is retrospective. No trainer,
+native TPU, RNG or checkpoint execution occurred; this entrypoint observation
+does not extend the earlier direct-trainer CPU result into native qualification.
+The14 remaining files are dataset caches/locks, with no model/checkpoint output.
+No compilation, steady-state throughput or attributed-billing result is claimed.
+
+[Auth48208994381:2](https://github.com/edithatogo/liquid-finetune/actions/runs/48208994381/attempts/2)
+passed on unchanged disarmed source `6933b1e1`, tree `5d17cf01`. Only protected
+job147986506662 newly executed,02:10:29–02:10:53UTC,24 seconds. The API's carried
+preflight has exactly attempt1's01:56:37–01:58:07 timestamps; its90 seconds and
+tests are excluded. At02:10:48–50UTC, current legacy/public inventories were
+empty, balance positive, usage idle, assignments empty and V5E1 eligible; public
+and tunnel API access passed. Auth mode performed no allocation or new source
+CPU qualification. The receiving CPU proof remains48186630017:1 at `bca0f8df`;
+a future hardware request must pass its own existing exact-source admission.
+Fresh inventory does not change any historical failed-endpoint release uncertainty.
+
+[Auth48208994381:3](https://github.com/edithatogo/liquid-finetune/actions/runs/48208994381/attempts/3)
+then refreshed the same disarmed checkout. Protected job147992466874 ran
+02:23:14–02:23:34UTC,20 seconds. Both inventories were empty and account state
+positive/idle/empty at02:23:28–31, with API access and V5E1 eligibility observed.
+Its carried90-second preflight again matches attempt1's actual step timestamps
+and is excluded. No new CPU tests, allocation, termination or native execution
+occurred. This latest read-only observation supersedes only current inventory
+freshness; historical outcomes remain unchanged.
+
+The paired upstream review retains the current frozen pins and existing
+count-fix reuse. The training review ran from02:10:11 through its02:15:47UTC
+decision, with receipt assembly at02:18:38. It refreshed all advertised refs
+for eight repositories and verified all31 selected source/manifest/test blobs
+unchanged. Transformers `acb57b0d` changes two cache-documentation files; Ray
+`75a3d59a` changes one Dockerfile's order. Unmerged Ray rank-environment and
+TPU_SYNC proposals do not replace this single-chip RNG/checkpoint control.
+Liquid55/62/63/64, PEFT4242/4243 and Safetensors988 remain unchanged; fork Issues
+is disabled. Larger PR lists remain newest100, releases latest10, and PEFT
+Discussions first100 with another page; this is bounded incremental coverage.
+No fresh full-text duplicate search or exhaustive historical absence is claimed.
+The canonical current-state review retains immutable heads and receipt identity.
+
+The native/optimization review independently ran02:10:00–02:21:55UTC, with
+receipt assembly at02:23:31. TorchTPU `4ffca9c2` extracts unchanged scalar-overflow
+validation; PyTorch `aee41cf8` adds a Dynamo diagnostic. CLI `19e4fc21` and
+unmerged260/352 remain unchanged; new355 addresses local directory/lock ordering,
+which the successful auth path already passed. vLLM's changed build manifest
+concerns optional HIP extensions. The review retained18,943 advertised branches,
+18,691 tag entries,1,000 newest all-state PR rows and554 unique incremental
+activity rows; release and Discussion limits remain explicit in the canonical
+summary. No supported fix for allocation502/RPC4 or native RNG restoration was
+observed. Frozen package pins and the existing native replay/restore protocol
+remain unchanged; source review establishes neither capacity nor native parity.
+
+PR9 remains unmerged with its shared-privacy failure. The exact central
+reviewed-findings candidate remains local/unpublished; no central admission or
+consumer pin change is claimed here. The qualified native control, request
+mode and existing protection/budget/source gates are unchanged; no next
+hardware request is armed by this evidence update.
+
+The existing hourly watcher was observed paused at02:16:23UTC after a platform
+failed run spanning01:45:57–01:49:32, despite the substantive public PLAN append
+`beee42b9`, no failure-message result and no requested action. Its old
+`last_run_time` metadata is inconsistent with that observed run. The same watch
+was re-enabled at02:16:46, with prompt and schedule unchanged. The cause remains
+unknown; the repository note does not prove sustained watcher health. No private
+automation identifiers, new watcher or hardware authority are introduced.
+
+The register now has220 attempts across212 distinct runs,389 actually executed
+runner jobs and25,297 runner seconds. All218 old attempts,28 old local observations,
+eight input definitions and38 protocol definitions remain unchanged. The new
+CLI diagnostic brings local observations to29 and adds no scientific training
+control or hardware attempt. The hosted increment is two auth jobs totaling44 seconds; both carried
+90-second preflights remain excluded.
