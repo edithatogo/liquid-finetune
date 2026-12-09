@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 216,
-      "recorded_attempts": 224
+      "visible_workflow_runs": 217,
+      "recorded_attempts": 225
     },
     "snapshot_date_local": "2026-12-09",
-    "latest_run_metadata_updated_at_utc": "2026-12-09T03:03:51Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-09T03:10:41Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "Preserves all222 completed prior attempts and29 local observations; resolves the published native10 pending row and adds one new read-only disarm-auth run. Four newly executed jobs total492 seconds. No carried preflight occurs in these new pushes. Pending metadata remains in734f00e5 and a local snapshot. No exhaustive new Actions inventory or native execution success is asserted.",
+    "coverage": "Preserves all224 prior attempts and29 local observations. Adds one pending eleventh native RNG request on unchanged qualified source; no new executed-job count or duration is added before actual terminal evidence. Previous provisioning failures, release unknowns and carried-preflight exclusions remain. No exhaustive new Actions inventory or native execution success is asserted.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,7 +88,7 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 224,
+      "attempts": 225,
       "executed_jobs": 397,
       "runner_wall_seconds": 26245,
       "by_job": {
@@ -318,6 +318,20 @@
       "no_copied_job_time": true,
       "pending_snapshot_commit": "734f00e5fe2233f4288f62db1644bf8d7921e027",
       "pending_metadata_sha256": "670a4c9e94a3e2a809cdab63adfc6582564ffc65d187cfc4692a49cc749442ce"
+    },
+    "native11_pending_checkpoint": {
+      "attempt_id": "48218866595:1",
+      "counts": {
+        "attempts": 225,
+        "distinct_runs": 217,
+        "executed_jobs": 397,
+        "runner_wall_seconds": 26245
+      },
+      "new_native_job_seconds_counted": 0,
+      "new_native_executed_jobs_counted": 0,
+      "prior_attempts_preserved": 224,
+      "local_observations_preserved": 29,
+      "metadata_sha256": "f2f13651ea4346378cba3ec05a161174fc75ec113bf9551ce509ce85ba8bb63e"
     }
   },
   "inputs": {
@@ -1609,8 +1623,8 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
-    "request_mode": "auth",
+    "qualification_head_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
+    "request_mode": "v5e1-train",
     "latest_failed_attempt_id": "48216789042:1",
     "read_only_inventory_attempt_id": "48217663541:1",
     "inventory_observed_count": 0,
@@ -1625,7 +1639,7 @@
     "native_rng_restoration": "unqualified",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Retain native10 provisioning failure and fresh auth evidence; native stochastic checkpoint resumption remains unqualified. Resolve PR9 historical provenance identities through the existing exact reviewed process, then verify current-head and receiving checks. Root owns any later unchanged native request under fresh protected gates; no automatic allocation retry is scheduled.",
+    "next_experiment": "Observe native11 actual admission, native RNG/checkpoint diagnostics and cleanup; preserve failures and unknowns. Root owns terminal disarm and any later deliberate selection. PR9 and the central provenance-review candidate remain under their existing serial gates.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1636,7 +1650,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Disarmed at3d8cd83b after native10 allocationHTTP502. Fresh auth48217663541:1 observes dual-empty inventory and positive idle balance, while historical endpoint-specific release remains unverified. No request is armed. PR9 remains unmerged and shared-privacy-blocked; this independent TRL tiny control does not call its Liquid token-count mixin and retains receiving CPU proof. Any later selection belongs to root and requires existing fresh protected admission.",
+    "hardware_execution_hold": "Eleventh separately deliberate unchanged V5E1 request48218866595:1 is pending at05d6843f after native10 closeout2ffb8580. Prior auth48217663541:1 and receiving CPU proof were reconfirmed successful; this request must satisfy its own protected approval, fresh inventory/budget and exact-source preflight. PR9 stays unmerged and shared-privacy-blocked; the independent TRL tiny control does not use its Liquid token-count mixin. No automatic retry or later allocation is authorized by this pending entry.",
     "public_api_capability_attempt_id": "48201646594:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -2822,40 +2836,37 @@
       "retention": "Safe definitions, full fresh environment inventory, results and checkpoint manifests retained in the canonical register. Git source and pinned Hub input remain external; original local logs, driver, model copies and checkpoints are ephemeral. No new output archive or upload authorised."
     },
     "serialized_rng_native_request": {
-      "status": "provisioning_failed_disarmed_inventory_reconciled",
-      "request_sha": "101819903e9283b35aa97950056fd850456bb188",
+      "status": "pending",
+      "request_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
       "request_tree": "db337260052c4ba21c4b489811ab870f92a6d5a8",
-      "parent_sha": "e6e10033cdb590e3840cf91de176acc541c2df16",
+      "parent_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
       "mode": "v5e1-train",
       "protocol": "serialized_rng_reconstructed_v1",
       "cpu_proof": "48186630017:1",
-      "fresh_auth_attempt": "48214410140:1",
-      "native_attempt_id": "48216789042:1",
+      "fresh_auth_attempt": "48217663541:1",
+      "native_attempt_id": "48218866595:1",
       "bounds": {
         "http_timeout_seconds": 600,
         "assignment_retries": 0,
         "execution_wall_seconds": 900
       },
-      "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
+      "hardware_result": "pending_no_native_stage_receipt",
       "native_rng_result": "unqualified",
-      "armed_at_utc": "2026-12-09T02:54:34Z",
+      "armed_at_utc": "2026-12-09T03:10:36Z",
       "allocation_acquired": null,
-      "release_status": "unverified",
-      "next_request_armed": false,
-      "retry_disposition": "No next request is armed. One root-owned request-only disarm followed terminal failure; no automatic allocation retry.",
+      "release_status": "not_observed",
+      "next_request_armed": true,
+      "retry_disposition": "One separately selected request is active. No automatic allocation retry, concurrent hardware request or observer-owned disarm.",
       "previous_provisioning_attempt": {
-        "attempt_id": "48213512998:1",
-        "request_sha": "edbb169cd11a85d44cb0e36abf95872d32bd3d9d",
+        "attempt_id": "48216789042:1",
+        "request_sha": "101819903e9283b35aa97950056fd850456bb188",
         "hardware_result": "allocation_HTTP502_no_verified_runtime_or_native_execution",
         "allocation_acquired": null,
         "release_status": "unverified",
-        "disarm_sha": "e6e10033cdb590e3840cf91de176acc541c2df16",
-        "disarm_auth_attempt_id": "48214410140:1",
+        "disarm_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
+        "disarm_auth_attempt_id": "48217663541:1",
         "later_fresh_auth_attempts": []
-      },
-      "disarm_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
-      "disarm_auth_attempt_id": "48217663541:1",
-      "later_fresh_auth_attempts": []
+      }
     },
     "upstream_convergence_20261208T2352": {
       "record_mode": "observed_read_only",
@@ -26662,6 +26673,75 @@
         }
       },
       "notes": "Both jobs executed anew on this disarm push:106-second preflight and31-second protected auth. No copied jobs or tests. Fresh positive idle account usage and both inventories empty are point-in-time facts at03:03:44–47UTC; they do not rewrite the preceding unknown allocation endpoint or historical release uncertainty. No allocation, termination, source CPU qualification or native training occurred."
+    },
+    {
+      "attempt_id": "48218866595:1",
+      "run_id": 48218866595,
+      "run_attempt": 1,
+      "workflow": "Fork-only Colab qualification",
+      "kind": "Colab",
+      "workflow_head_sha": "05d6843f9e6ef15527b19df34a5944fc5f609ac2",
+      "checkout_sha": null,
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T03:10:38Z",
+      "attempt_started_at_utc": "2026-12-09T03:10:38Z",
+      "attempt_updated_at_utc": "2026-12-09T03:10:41Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "purpose": "Eleventh separately deliberate unchanged corrected native RNG request after prior closeout and receiving CPU reconfirmation",
+      "request_mode": "v5e1-train",
+      "protocol": "serialized_rng_reconstructed_v1",
+      "outcome": "pending",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": {
+        "requested_accelerator": "V5E1",
+        "request_sent": null,
+        "acquired": null,
+        "initial_active_count": null,
+        "release_status": "not_observed",
+        "compute_units": null
+      },
+      "metrics": {
+        "training_executed": null,
+        "native_execution_observed": false,
+        "native_rng_probe_observed": false,
+        "native_rng_qualified": false,
+        "training_steps": null,
+        "training_receipt": null,
+        "comparison_records": [],
+        "cpu_source_proof": {
+          "run_id": 48186630017,
+          "run_attempt": 1,
+          "source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09"
+        },
+        "actual_billed_compute_units": null
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {},
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/05d6843f9e6ef15527b19df34a5944fc5f609ac2",
+        "job_urls": [],
+        "request_tree_sha": "db337260052c4ba21c4b489811ab870f92a6d5a8",
+        "request_parent_sha": "3d8cd83b5f20dab44e0786e8233392f407ab01eb",
+        "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "receiving_cpu_attempt_id": "48186630017:1",
+        "receiving_cpu_status_reconfirmed_by_controller_before_arming": true,
+        "fresh_auth_attempt_id": "48217663541:1",
+        "prior_attempt_id": "48216789042:1",
+        "reconciliation_commit": "2ffb85802989a454f1e88973a0d473c41907dcd9",
+        "actual_checkout_verified_in_job_logs": false,
+        "pending_metadata_sha256": "f2f13651ea4346378cba3ec05a161174fc75ec113bf9551ce509ce85ba8bb63e",
+        "protocol_definition_id": "sha256:5bf31bfa94c45003c6b3cc1c691b95954e0962fec78393d5eb02d40ff997da77",
+        "attempt_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48218866595/attempts/1",
+        "pending_metadata_path": "rng-native-48218866595-pending.json"
+      },
+      "notes": "Pending run API observation only; no actual checkout or hardware-stage receipt has been admitted to this row. Request-only source preserves the qualified control and native hash lock. PR9 remains unmerged and the independent TRL tiny control does not call the Liquid token-count mixin. Do not infer allocation, training, RNG parity, cleanup or accounted job time. Existing protected approval, fresh server inventory/budget, exact-source CPU gate,600-second HTTP timeout,zero assignment retries and900-second execution bound remain."
     }
   ],
   "local_observations": [
