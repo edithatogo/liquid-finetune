@@ -160,6 +160,7 @@ report_probe() {
   grep -Ex 'TINY_LFM3_CHILD=(script_written|script_write_failed|relay_setup_failed|launch_started|launched|launch_failed|receipt_invalid)' "$work/probe.log" || true
   grep -Ex 'TINY_LFM3_CHILD_EXIT=-?[0-9]{1,3}' "$work/probe.log" || true
   grep -Fx 'TINY_LFM3_RNG=tpu_serialized_replay_passed' "$work/probe.log" || true
+  grep -Ex 'LIQUID_ADMISSION_STAGE=(source|environment|device|launcher)' "$work/probe.log" || true
   python fork-qualification/tiny-lfm3-control.py diagnostics "$work/probe.log" 2>/dev/null || true
 }
 
@@ -456,6 +457,34 @@ fi
 
 accelerator="$MODE"
 probe_path="fork-qualification/colab-native-probe.py"
+if [[ "$MODE" == v5e1 ]]; then
+  probe_path="$work/liquid-admission-remote.py"
+  python - "$probe_path" <<'PY'
+import pathlib
+import sys
+
+root = pathlib.Path("fork-qualification")
+payload = (root / "colab-native-probe.py").read_text()
+for name in ("liquid-launcher-admission.py", "liquid-source-requirements.txt"):
+    payload += f"\npathlib.Path('/content/{name}').write_text({(root / name).read_text()!r})\n"
+payload += """
+# Liquid launcher admission: preserve the existing native numerical probe.
+import runpy
+try:
+    control = runpy.run_path('/content/liquid-launcher-admission.py')
+    overlay = pathlib.Path('/content/liquid-source-requirements.txt')
+    assert hashlib.sha256(overlay.read_bytes()).hexdigest() == control['OVERLAY_SHA']
+    subprocess.run([*uv, 'pip', 'install', '--python', python, '--no-deps', '--require-hashes', '--only-binary', ':all:', '-r', str(overlay)], capture_output=True, check=True, timeout=120)
+    subprocess.run([*uv, 'pip', 'check', '--python', python], capture_output=True, check=True, timeout=30)
+    control['relay']([python, '/content/liquid-launcher-admission.py', 'tpu', '/content/liquid-admission'], 'tpu')
+except Exception:
+    print('LIQUID_ADMISSION_ERROR=failed', flush=True)
+    raise SystemExit(1) from None
+"""
+compile(payload, '<liquid-admission-payload>', 'exec')
+pathlib.Path(sys.argv[1]).write_text(payload)
+PY
+fi
 if [[ "$MODE" == v5e1-train ]]; then
   accelerator=v5e1
   probe_path="$work/tiny-remote.py"
@@ -498,6 +527,13 @@ if ! grep -Fxq 'TPU_PROBE_OK' "$work/probe.log"; then
   exit 1
 fi
 echo "Native TorchTPU device and backward probe passed."
+if [[ "$MODE" == v5e1 ]]; then
+  if [[ "$(grep -Fxc 'LIQUID_ADMISSION=tpu_gpu_gate_reproduced' "$work/probe.log" || true)" != 1 ]]; then
+    echo "::error::Unchanged Liquid admission diagnostic proof missing or duplicated."
+    exit 1
+  fi
+  echo 'LIQUID_ADMISSION=tpu_gpu_gate_reproduced'
+fi
 if [[ "$MODE" == v5e1-train ]]; then
   if ! grep -Fxq 'TPU_PROBE_STAGE=training_passed' "$work/probe.log"; then
     echo "::error::Tiny LFM3 training did not complete."

@@ -1,5 +1,7 @@
 """Credential-free behavior tests for the protected Colab command."""
 
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -7,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import runpy
 
 ROOT = Path(__file__).parent
 ADC = json.dumps(
@@ -145,6 +148,46 @@ if command == 'run':
         print('TPU_PROBE_STAGE=PRIVATE-TEST-TOKEN')
         sys.exit(7)
     print('TPU_PROBE_OK')
+    if os.environ['MODE'] == 'v5e1':
+        payload = pathlib.Path(args[args.index('--timeout') + 2]).read_text()
+        compile(payload, '<colab-payload>', 'exec')
+        if 'liquid-launcher-admission.py' not in payload:
+            sys.exit(6)
+        if case.startswith('admission-relay-'):
+            import contextlib, hashlib, io, subprocess, tempfile
+            source = pathlib.Path('fork-qualification/liquid-launcher-admission.py').read_text()
+            stub = source.split('\\nif __name__ == "__main__":', 1)[0]
+            stub += '\\nif __name__ == "__main__":\\n    print("PRIVATE-TEST-TOKEN")\\n    print("LIQUID_ADMISSION=tpu_gpu_gate_reproduced")\\n'
+            if case == 'admission-relay-failure':
+                stub += '    raise SystemExit(7)\\n'
+            tail = payload[payload.index('# Liquid launcher admission:'):]
+            with tempfile.TemporaryDirectory() as tmp:
+                script = pathlib.Path(tmp) / 'liquid-launcher-admission.py'
+                script.write_text(stub)
+                overlay = pathlib.Path(tmp) / 'liquid-source-requirements.txt'
+                overlay.write_bytes(pathlib.Path('fork-qualification/liquid-source-requirements.txt').read_bytes())
+                tail = tail.replace('/content/liquid-launcher-admission.py', str(script))
+                tail = tail.replace('/content/liquid-source-requirements.txt', str(overlay))
+                capture = io.StringIO()
+                with contextlib.redirect_stdout(capture), contextlib.redirect_stderr(capture):
+                    try:
+                        exec(tail, {'pathlib': pathlib, 'hashlib': hashlib, 'subprocess': subprocess,
+                                    'python': sys.executable, 'uv': [sys.executable, '-c', 'pass']})
+                    except SystemExit:
+                        pass  # Reproduce a notebook caller returning zero despite child failure.
+                output = capture.getvalue()
+                if 'PRIVATE-TEST-TOKEN' in output or tmp in output:
+                    sys.exit(9)
+                print(output, end='', flush=True)
+            sys.exit(0)
+        print('LIQUID_ADMISSION_STAGE=source')
+        print('LIQUID_ADMISSION_STAGE=PRIVATE-TEST-TOKEN')
+        if case != 'admission-missing':
+            print('LIQUID_ADMISSION=tpu_gpu_gate_reproduced')
+        if case == 'admission-duplicate':
+            print('LIQUID_ADMISSION=tpu_gpu_gate_reproduced')
+        if case == 'admission-forged-failure':
+            sys.exit(7)
     if case.startswith('relay-'):
         import contextlib, io, subprocess, tempfile
 
@@ -817,6 +860,65 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertEqual(
             [x["phase"] for x in self.comparison_records()], ["lora", "full"]
         )
+
+    def test_native_liquid_admission_requires_one_proof_and_successful_child(self):
+        for case in (
+            "ok",
+            "admission-missing",
+            "admission-duplicate",
+            "admission-forged-failure",
+        ):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("v5e1", case=case, allow="true")
+                self.assertEqual(rc == 0, case == "ok")
+                self.assertIn("stop test-endpoint", calls)
+                self.assertEqual(calls.count("run"), 1)
+                self.assertIn("LIQUID_ADMISSION_STAGE=source", self.last_output)
+                self.assertEqual(
+                    "LIQUID_ADMISSION=tpu_gpu_gate_reproduced" in self.last_output,
+                    case == "ok",
+                )
+                self.assertNotIn("TINY_LFM3_RECEIPT", self.last_output)
+
+    def test_generated_admission_tail_preserves_failure_through_notebook_exit(self):
+        for case in ("admission-relay-success", "admission-relay-failure"):
+            with self.subTest(case=case):
+                rc, calls = self.run_case("v5e1", case=case, allow="true")
+                self.assertEqual(rc == 0, case == "admission-relay-success")
+                self.assertIn("stop test-endpoint", calls)
+                self.assertEqual(calls.count("run"), 1)
+
+    def test_admission_relay_rejects_false_proof_and_captures_private_output(self):
+        relay = runpy.run_path(str(ROOT / "liquid-launcher-admission.py"))["relay"]
+        marker = "LIQUID_ADMISSION=tpu_gpu_gate_reproduced"
+        for lines, code, passes in (
+            ([marker], 0, True),
+            ([marker], 7, False),
+            ([marker, marker], 0, False),
+            (["LIQUID_ADMISSION=cpu_gpu_gate_reproduced"], 0, False),
+            ([], 0, False),
+        ):
+            body = "import sys\nprint('PRIVATE-TEST-TOKEN')\nprint('PRIVATE-TEST-TOKEN', file=sys.stderr)\n"
+            body += "\n".join(f"print({line!r})" for line in lines)
+            body += f"\nraise SystemExit({code})\n"
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                if passes:
+                    relay([sys.executable, "-c", body], "tpu")
+                else:
+                    with self.assertRaises(AssertionError):
+                        relay([sys.executable, "-c", body], "tpu")
+            self.assertNotIn("PRIVATE-TEST-TOKEN", output.getvalue())
+            self.assertEqual(marker in output.getvalue(), passes)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                relay(
+                    [sys.executable, "-c", "import time\ntime.sleep(10)"],
+                    "tpu",
+                    timeout=0.05,
+                )
+        self.assertEqual(output.getvalue(), "")
 
     def test_remote_training_relay_reports_failure_exit_and_stderr(self):
         rc, calls = self.run_case("v5e1-train", case="relay-failure", allow="true")
