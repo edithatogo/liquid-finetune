@@ -1818,3 +1818,151 @@ metadata observation separately from the final receipt observation at
 six known nonsecret values, with zero findings on added lines and zero new
 values. Its exit 1 is retained; this is not an exact-registry or clean-scan
 claim. Public-history verification follows the actual published commit.
+
+## TPU-02/03: unchanged native launcher admission — 9 December 2026
+
+PR9 receiving qualification and the completed central provenance review are
+published at `a43f3442`. The next serial fork batch targets qualification
+`6217b3cc75dafa44228b5cac2ce5daa296d08b24`, tree `f43a94ca`.
+Fresh training review ran from 04:16:52 through decision 04:26:08 UTC,
+receipt `a651c7fdcd28e357d9de45a9af2093976b13dbd5dde6a0bc28d39ea14d12856e`.
+Fresh native/optimization review ran 04:18:44–04:21:41 UTC,
+receipt `53f799bc764e06520111894c18c1876b222094ac8031f88f93596fa6680424e1`.
+Required watches, advertised refs, bounded issue/PR/discussion inventories,
+releases/prereleases and selected immutable source/tests/manifests were
+refreshed with their recorded coverage limits. No supported upstream change
+supersedes this admission measurement. CLI #352 closed without merge.
+Pinned CLI 0.8.1 already includes #316; coverage of the reported HTTP411
+environment remains unverified. It provides no verified new remedy for
+historical HTTP502 provisioning failures.
+
+The single acceptance behavior is to execute the unchanged Liquid `run`
+entrypoint on verified native TPU, with six/two disjoint synthetic text rows,
+then identify the first real admission boundary before model loading.
+Source inspection predicts the existing CUDA-only discovery/guard; native
+execution has not yet observed it. Doctor/plan success is not admission.
+Reuse the existing `v5e1` numerical probe and protected lifecycle, the exact
+65-package control lock and its existing three-package import overlay.
+The receiving archive is independently hash-verified, and all 127 source
+files match the clean receiving checkout. Use only that archive's `src` on
+PYTHONPATH; do not install the root project or change GPU profiles.
+
+Permitted paths for this batch are `fork-qualification/colab-ci.sh`,
+`fork-qualification/liquid-launcher-admission.py`,
+`fork-qualification/liquid-source-requirements.txt`,
+`fork-qualification/test_colab_ci.py`, and
+`.github/workflows/fork-baseline-qualification.yml`. The fixed diagnostic
+builds its configuration and synthetic rows directly; a separate config
+framework is unnecessary. Keep the existing `v5e1-train` control untouched.
+Use an empty local `lfm3-no-weights` directory, isolated offline Hub caches,
+explicit native import/device checks and no inherited Ray/target dispatch.
+Unexpected admission, a different error, missing native proof or timeout
+fails the diagnostic. No tokenizer, weights, training, optimizer or checkpoint
+execution is part of this gate; product BF16 loading is not FP32 merely
+because a trainer's bf16 flag is false.
+
+Acceptance before hardware is exact-source CPU execution of the same
+archive/closure/config, focused failure/receipt regressions, existing source
+suites and pre-commit, reviewed scope, hosted exact-head checks, normal merge
+and verified receiving CPU. The request remains auth; no allocation is
+armed. The prior frozen native-control authorization is not extended by
+this scope record. A concrete hardware request must separately satisfy the
+current authorization, inventory, budget and protected-environment gates.
+No product accelerator abstraction, profile/lock upgrade, new CI framework,
+upstream publication or real pretrained/BF16 qualification is included.
+
+
+### Local CPU admission evidence and pre-review convergence — 9 December 2026
+
+The frozen local candidate is `718197856cdeaa050a69cd9efb29db91d6e6c0d3`,
+tree `15b370765ab5a022fab8f65c3fe5d45ff6592487`, over receiving `6217b3cc`.
+Its five files add326 lines:224 non-test and102 test. The concrete24-line
+non-test exception remains under review; the candidate is unpublished and
+qualification remains `6217b3cc`/`auth`. No native request is armed. Product
+sources, root/ROCm manifests and locks, native-control lock, tiny-LFM3 control
+and request file are unchanged. The existing three-package overlay is reused.
+
+The actual CPU diagnostic ran04:47:51.273013–04:48:12.305708 UTC,21.031851
+seconds under a180-second process bound. It used the hash-verified public
+receiving archive, exact68 installed packages and two disjoint synthetic
+JSONL files containing six training and two validation rows. The unchanged
+Liquid main/run entrypoint validated both schemas and reached its existing
+supported-GPU admission rejection (main exit1); the diagnostic returned0
+only after strict assertions. The model directory remained empty and no
+tokenizer, weights, training, optimizer or checkpoint execution occurred.
+Receipt `7c75c1b1c149e64c356bb1e6433a71deaa1cea06fdd3360a9e2efadf63c3ea44`
+and the new retrospective canonical protocol retain exact source/file/patch,
+archive, configuration, synthetic-input and68-package identities. The full
+unapproved candidate implementation is not embedded in this evidence record;
+durable public recovery of those local source bytes is not yet claimed.
+Elapsed time includes download, imports, validation and concurrent tests;
+it is not training or steady-state throughput. CPU success does not prove
+native admission or replace trusted receiving CPU proof48226110223:1 at621.
+
+The existing orchestration suites passed52/11/8 tests in63.514/0.014/0.407
+seconds. The initial pre-commit attempt returned1 when ruff-format corrected
+one test file; the final exact candidate passed all seven hooks. The local
+product-suite attempt exited2 after13.08 seconds with five collection errors
+for missing Ray/sentence_transformers (264 items collected before abort);
+no product test executed in that attempt and no295-pass result is claimed.
+The required full product suite remains for the existing hosted job. These
+validation attempts are candidate evidence, not additional training runs.
+Independent source/scope reviews found no blocking issue. Unchanged CCD
+privacy checks found zero secret/Presidio findings over all five candidate
+files with no skips; publica43 history remained16 detected/16 exact reviewed/
+zero blockers. The earlier receiving-history receipt is `cc927d2e…`; no new
+whole-baseline Presidio scan or registry admission is claimed.
+
+Pre-review training convergence ran04:46:49–04:50:05 UTC
+(`d1026f4c8b003c6b6dad3fde946619aef44d8696106a77e5b579117cd6addb70`):
+all eight defaults and51 selected source/test/manifests were unchanged.
+Required Liquid55/62/63/64, PEFT4242/4243 and Safetensors988 watches remain
+unchanged; unrelated distributed proposals do not supersede this gate.
+The paired native/optimization review ran04:47:39–04:51:46 UTC
+(`a54eddee8ccd5168b3ea0a0616f2f9c4043639746a243b011776bd7a6f79c9df`).
+All ten manifests/release rows were unchanged. CUDA allocator/FlashAttention
+combine changes, unmerged TorchTPU7522 cache work and newly uploaded lower
+libtpu0.0.53.3 do not justify changing the retained pins. Both audits retain
+all advertised refs and explicit limits on historical PRs, releases and
+Discussions; they are not exhaustive absence claims or hardware approval.
+
+The same hourly watch was re-enabled with unchanged prompt/schedule.
+Receipt `232082a5…` preserves the reported04:34:30 update and subsequent
+04:34:51 readback separately. It was active at that observation, but its last
+recorded run remained failed; the cause and sustained recurrence remain
+unknown. No new watcher, immediate run or hardware authority was added.
+
+Canonical totals remain229 attempts,221 distinct Liquid workflow runs,
+406 executed jobs and27,191 aggregate runner seconds. Exactly one local
+CPU engineering observation is added (30 total); all229 previous attempts,
+29 local observations and existing scientific definitions remain unchanged.
+No new allocation, inventory, attributed billing or native qualification is
+inferred from this local bookkeeping.
+
+
+### Read-only auth refresh while the local candidate remains unpublished
+
+Existing auth run48220124280 attempt2 completed successfully at the immutable
+`e5efd5ef` auth source. Only protected job148059988475 executed anew,
+05:00:01–05:00:25 UTC (24seconds). The API-returned preflight copy retains
+attempt1's03:20:29–03:21:59 timestamps and every step; its90seconds and
+source/orchestration tests are excluded from this rerun's accounting.
+The actual protected-job checkout and `auth` mode were verified. Auth
+workflow, command, public lifecycle and request bytes are unchanged between
+e5 and current receiving621; no whole-tree identity is claimed.
+
+Allowlisted observations show positive balance, idle usage and empty
+assignments at05:00:21.272 UTC, zero legacy runtimes at05:00:21.8465531,
+public/tunnel API access OK at05:00:23.110, and V5E1 eligibility plus an empty
+public inventory at05:00:23.9588/05:00:23.9589766 UTC. No account amount,
+credential, project identifier or endpoint identifier is retained. Receipt:
+`9334206d8e3ccae6c1be14c007e73216400f4ff84d6820effcd80098f3173f83`.
+This was read-only: no allocation, termination, endpoint release, new CPU
+qualification or native execution. The inventory is a point-in-time result,
+not future availability or admission of the unpublished diagnostic scope.
+
+Totals are now230 attempts,221 distinct runs,407 executed jobs and27,215
+aggregate runner seconds; all30 local observations remain unchanged.
+All229 earlier attempts, including auth attempt1, and every scientific
+definition remain unchanged. Qualification stays621/auth, trusted CPU proof
+stays48226110223:1, and local718's scope/hosted/receiving gates remain pending.
