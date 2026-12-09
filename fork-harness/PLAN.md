@@ -2282,3 +2282,20 @@ restoration require their own evidence. This local preparation record grants
 no publication, merge, upstream contribution or expanded hardware authority.
 The compatible existing review branch can be reused only by a future reviewed
 fast-forward; its historical evidence is retained.
+
+
+### 2026-12-09 — fourth unchanged native launcher diagnostic: allocation failure and recovery
+
+[Request48245745829:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48245745829) checked out`b08edf2fa89bfef00f7274eb9d94896f655b821a`, the request-only descendant of`61b023f8`. The exact receiving CPU proof remains`a276cf224cae0f0313a17767f230bf79b5ff347f`/`48235786901:1`;52/11/8 preflight tests passed. Allocation returnedHTTP502 after **240.7977734seconds** from the request marker to probe exit. No native arithmetic or Liquid admission stage was observed. Two cleanup paths observed zero new runtimes but could not identify an owned endpoint, so actual acquisition remains unknown and **historical exact release remains unverified**. Account-level net change0.00 is not attributed billing; compilation, steady-state throughput and remote package/device observations remain unknown. Actual jobs94+263 contributed357runnerseconds.
+
+The request-only disarm`20d946bcb38cdcaffceeede16a11b2ab55e09b4b` restores the complete receiving`a276` tree and `auth` mode. [Read-only recovery48246631189:1](https://github.com/edithatogo/liquid-finetune/actions/runs/48246631189) passed with two newly executed jobs totaling121seconds; no copied earlier job is counted. Positive idle budget, no assignments, legacyzero at`2026-12-09T06:50:09.9287719Z` and publicempty at`2026-12-09T06:50:11.9121175Z` describe present inventory, not the failed request's endpoint release. The auth source CPU-proof step was skipped by the existing workflow; no new native or CPU model qualification occurred.
+
+Evidence artifacts: `liquid-native-evidence/launcher-admission-preparation/native-run-48245745829.json` and `auth-run-48246631189.json`.
+
+Evidence artifact SHA256: `6925698eac430c6f23fa687dec00c83e165bfe311a7a346a787e7381ce395d8b` and `09af69ac8aa4591e62d682e91c62ea669e8f0a29446de93ca248217b252d793d` respectively. Compact safe results and primary public run/job/source references are retained in the sole canonical register; full local artifacts remain scratch receipts.
+
+All240 earlier attempts,30 local observations and40 protocol definitions are preserved. Totals are **242attempts /232distinct runs /429executed jobs /29537runnerseconds /30local observations**. A fifth separately deliberate unchanged single-request diagnostic is selected after this closeout is published and current live admission/recovery gates pass. Each experiment retains one allocation request, zero automatic CLI retries and the existing source/device/precision/time bounds; no allocation workflow is rerun automatically. This bookkeeping does not arm that request or change source, locks, device, precision, model scope or the one-request-per-experiment bounds.
+
+The one deferred CCD public-history extension now covers scope`ef8ec2fe`, third closeout`94ec11a0`, request`b08edf2f` and disarm`20d946bc`:411 reachable commits,14 actual public branch tips plus symbolic origin/HEAD. All16 detected findings match existing reviewed identities; zero blockers,exit0. This is bounded public-ref secret-history coverage, not a new Presidio/advisory,private/deleted-ref or native-resource claim. Evidence artifact:`privacy-token-provenance-review/native-runtime-cpu-scope-public-history-extension.json`, SHA256`8fe8fb936e41d33d2068c9ebf3f52fdbee0a7c39bbbacd96b610b8cf43427466`.
+
+The published isolated local CPU-preparation scope remains unchanged. No unfinished candidate result is inferred from this allocation failure, and no product or dependency change is applied to the running diagnostic. The previously finalized convergence and input-staging records remain unchanged.
