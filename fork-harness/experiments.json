@@ -7,13 +7,13 @@
     "description": "Fork-only qualification workflow attempt ledger; not a set of independent scientific replicates.",
     "null_semantics": "Null means not observed or not applicable according to context; never infer zero, release, or success from missing evidence.",
     "counts": {
-      "visible_workflow_runs": 218,
-      "recorded_attempts": 226
+      "visible_workflow_runs": 221,
+      "recorded_attempts": 229
     },
     "snapshot_date_local": "2026-12-09",
-    "latest_run_metadata_updated_at_utc": "2026-12-09T03:22:31Z",
+    "latest_run_metadata_updated_at_utc": "2026-12-09T04:10:21Z",
     "inventory_source": "https://api.github.com/repos/edithatogo/liquid-finetune/actions/runs?per_page=100&page=1",
-    "coverage": "Preserves all224 completed prior attempts and29 local observations; resolves published native11 pending with independently reviewed tiny FP32 native RNG/checkpoint success and adds its new read-only disarm-auth run. Four newly executed jobs total520 seconds; no carried preflight. No full repository inventory, product-native launcher, real-pretrained, BF16, distributed or cross-process stochastic qualification is asserted.",
+    "coverage": "Preserves all 226 prior attempts and 29 local observations. Adds two completed exact-head PR9 attempts and one completed receiving CPU push: five executed jobs and 426 aggregate runner seconds. External standards398 CI is retained separately and contributes no Liquid workflow totals. Receiving CPU training and privacy passed; no new auth, inventory, allocation or native qualification is inferred.",
     "sources": {
       "plan": {
         "path": "fork-harness/PLAN.md",
@@ -88,13 +88,13 @@
       "actual_billed_compute_units": null
     },
     "latest_job_wall_summary": {
-      "attempts": 226,
-      "executed_jobs": 401,
-      "runner_wall_seconds": 26765,
+      "attempts": 229,
+      "executed_jobs": 406,
+      "runner_wall_seconds": 27191,
       "by_job": {
         "existing-regressions": {
-          "jobs": 70,
-          "seconds": 5210
+          "jobs": 72,
+          "seconds": 5521
         },
         "native-control-resolution": {
           "jobs": 1,
@@ -105,8 +105,8 @@
           "seconds": 5675.0
         },
         "native-control-install": {
-          "jobs": 69,
-          "seconds": 3227
+          "jobs": 71,
+          "seconds": 3318
         },
         "colab": {
           "jobs": 114,
@@ -117,8 +117,8 @@
           "seconds": 249.0
         },
         "pre-commit": {
-          "jobs": 19,
-          "seconds": 427.0
+          "jobs": 20,
+          "seconds": 451.0
         }
       },
       "method": "Aggregate retained actually executed runner-job durations, excluding copied earlier-attempt jobs; not accelerator runtime, billed minutes or vCPU-hours."
@@ -351,6 +351,60 @@
       "pending_snapshot_commit": "8a94b8235a09db5dc74c0205f64f57f6f2fc20e2",
       "bounded_native_success": true,
       "campaign_stopped": true
+    },
+    "pr9_consumer_adoption_pending": {
+      "attempt_ids": [
+        "48225491730:1",
+        "48225491900:1"
+      ],
+      "head_sha": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+      "tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+      "metadata_observed_at_utc": "2026-12-09T04:04:30Z",
+      "counts": {
+        "attempts": 228,
+        "distinct_runs": 220,
+        "executed_jobs": 401,
+        "runner_seconds": 26765,
+        "local_observations": 29
+      },
+      "new_job_timing_reconciliation": "pending independent terminal job receipt; zero newly attributed seconds in this interim snapshot"
+    },
+    "pr9_consumer_adoption_head_closeout": {
+      "actual_head": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+      "receipt_sha256": "06b3b9f9c32612dd116eddf639c4406b0719058952f59c87e96dc43f15959261",
+      "attempt_ids": [
+        "48225491730:1",
+        "48225491900:1"
+      ],
+      "executed_jobs": 3,
+      "runner_seconds": 225,
+      "receiving_pending_attempt": "48226110223:1",
+      "counts": {
+        "attempts": 229,
+        "runs": 221,
+        "jobs": 404,
+        "runner_seconds": 26990,
+        "local_observations": 29
+      }
+    },
+    "pr9_receiving_closeout": {
+      "attempt_id": "48226110223:1",
+      "source_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+      "tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+      "receipt_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03",
+      "executed_jobs": 2,
+      "runner_wall_seconds": 201,
+      "trusted_tiny_CPU_training_executed": true,
+      "new_local_training_observations": 0,
+      "new_auth_attempts": 0,
+      "new_hardware_allocations": 0,
+      "counts": {
+        "attempts": 229,
+        "runs": 221,
+        "jobs": 406,
+        "runner_seconds": 27191,
+        "local_observations": 29
+      }
     }
   },
   "inputs": {
@@ -1642,7 +1696,7 @@
     }
   ],
   "current_state": {
-    "qualification_head_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+    "qualification_head_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
     "request_mode": "auth",
     "latest_failed_attempt_id": "48216789042:1",
     "read_only_inventory_attempt_id": "48220124280:1",
@@ -1651,14 +1705,14 @@
     "native_peft_staging_result": "tiny_fp32_native_LoRA_resume_reload_and_parity_passed_with_existing_CPU_staging",
     "additional_hardware_authorized": true,
     "inventory_observed_at_utc": "2026-12-09T03:22:28.8777819Z",
-    "latest_cpu_attempt_id": "48186630017:1",
+    "latest_cpu_attempt_id": "48226110223:1",
     "latest_failed_native_attempt_id": "48216789042:1",
-    "qualified_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+    "qualified_source_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
     "cpu_source_reuse_preflight_attempt_id": "48218866595:1",
     "native_rng_restoration": "qualified_only_in_serialized_rng_reconstructed_v1_tiny_fp32_same_process_control",
     "trainer_generic_rng_dispatch": "omission_reproduced_on_pinned_CPU_packages",
     "latest_failed_native_attempt_release": "unverified",
-    "next_experiment": "Stop provisioning retries after native11 acquisition and bounded qualification. Preserve the existing PR9/shared-privacy serial gate and resolve its exact reviewed provenance candidate before dependent implementation. Then qualify actual native execution through the existing Liquid launcher/trainer and the separately scoped real230M/BF16-LFM3 gates using fresh full upstream convergence and exact-source CPU evidence. No new allocation is armed or authorized by this result.",
+    "next_experiment": "Publish this verified PR9 receiving closeout before the next dependent functional batch. The next evidence-backed gate is actual unchanged Liquid native launcher admission using the existing isolated dependency environment and protected runner; reproduce any failure at the lowest existing boundary before a minimal product change. The earlier tiny native RNG/checkpoint success remains scope-limited, and the provisioning campaign stays stopped.",
     "standing_authorization": {
       "recorded_date_local": "2026-12-07",
       "owner_statement": "I approve you doing this whenever you need.",
@@ -1669,7 +1723,7 @@
       "upstream_publication": false,
       "expanded_scope_requires_fresh_approval": true
     },
-    "hardware_execution_hold": "Campaign stopped on successful native11 acquisition. Requested TPU endpoint was released with exact server verification; disarmed ate5efd5ef and fresh auth48220124280:1 is dual-empty with positive idle usage. No next request is armed. The tiny FP32 qualification does not admit product-native launcher, real-pretrained, BF16, cross-process or distributed scope. PR9 remains unmerged and shared-privacy-blocked; next implementation/hardware requires its existing separate reviewed gates.",
+    "hardware_execution_hold": "The native provisioning campaign remains stopped after native11 success and verified endpoint release. Qualification is disarmed: the current 621 merge leaves the request file auth, with no new auth workflow or inventory observation. Last actual auth remains 48220124280:1 at e5efd5ef. PR9 is merged and receiving CPU-qualified; native Liquid launcher, real pretrained TPU, BF16, cross-process and distributed execution remain separate qualification scopes. No next hardware request is armed.",
     "public_api_capability_attempt_id": "48201646594:1",
     "public_api_access": "ok",
     "tunnel_api_access": "ok",
@@ -1732,11 +1786,11 @@
       "training_executed": false
     },
     "privacy_scan": {
-      "qualification_attempt_id": "48204449698:1",
+      "qualification_attempt_id": "48226110223:1",
       "harness_attempt_id": "48081981150:1",
       "profile": "repository",
-      "blocking_findings": 4,
-      "gitleaks_findings": 4,
+      "blocking_findings": 0,
+      "gitleaks_findings": 0,
       "qualification_advisories_reviewed": null,
       "harness_advisories_reviewed": null,
       "coverage_complete": false,
@@ -1759,9 +1813,9 @@
       "harness_advisories_observed": 86,
       "harness_scan_conclusion": "success",
       "harness_presidio_blocking": 0,
-      "central_reviewed_nonsecret_count": 4,
-      "manual_nonsecret_classification": "Four exact public provenance identities are admitted by the centrally reviewed registry and observed as reviewed in the deployed full-history PR and receiving scans. Historical old-pin failures and local-only observations remain unchanged.",
-      "consumer_action_sha": "32e2544bd6097713662168dd97ba19c784e5bde0",
+      "central_reviewed_nonsecret_count": 16,
+      "manual_nonsecret_classification": "Incoming PR9 and exact receiving 621 both executed the verified CCD action and admitted all 16 exact public-provenance history identities, with zero blocking secret findings. Prior old-pin failures and their original classification limits remain unchanged. The 70 Presidio advisories and binary skip are retained; no complete coverage claim.",
+      "consumer_action_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
       "prior_advisory_context_review": {
         "attempt_id": "48033639898:1",
         "source_sha": "0b4ce06be120a5fae31f66b4e4f22aeb82ae87d1",
@@ -1928,6 +1982,538 @@
         "consumer_adopted": true,
         "adopted_scope": ".github/workflows/fork-harness-verification.yml only; qualification workflow still has its historical old pin."
       },
+      "central_pretrained_provenance_review_support": {
+        "record_mode": "verified_external_contribution_receipt_not_a_Liquid_experiment",
+        "repository": "edithatogo/repository-standards",
+        "pull_request": 398,
+        "pull_request_url": "https://github.com/edithatogo/repository-standards/pull/398",
+        "status": "merged_exact_tree_receiving_source_and_public_history_verified",
+        "authorization": {
+          "user_instruction": "Proceed with the remaining priorities.",
+          "context": "Direct response to exact candidate/base/title/body publication and checked-merge request; same candidate and scope.",
+          "candidate": "d271d6d0ad239ddade9376b52ecb772884ba77a8",
+          "base": "32e2544bd6097713662168dd97ba19c784e5bde0",
+          "title": "Review exact Liquid pretrained provenance findings",
+          "body_sha256": "2ad60a7390b45ec91e683cb6c965195cd6fc767d96f29785745328961cfbd3ac"
+        },
+        "published": {
+          "repository": "edithatogo/repository-standards",
+          "pr_number": 398,
+          "url": "https://github.com/edithatogo/repository-standards/pull/398",
+          "branch": "fix/liquid-pretrained-provenance-review",
+          "head": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+          "parent": "32e2544bd6097713662168dd97ba19c784e5bde0",
+          "tree": "a34c30910a12e54e4bc37ebf5173b042c684e563",
+          "local_candidate_tree_identical": true,
+          "git_metadata_note": "Connector publication preserves the reviewed full tree and parent; remote commit metadata and SHA differ from the locally reviewed commit. Local candidate identity is retained in the commit and PR body."
+        },
+        "receiving_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+        "receiving_tree_sha": "a34c30910a12e54e4bc37ebf5173b042c684e563",
+        "merged_at_utc": "2026-12-09T03:50:47Z",
+        "scope": {
+          "files": 3,
+          "additions": 215,
+          "deletions": 10,
+          "changed_lines": 225,
+          "non_test_changed_lines": 199,
+          "paths": [
+            "conductor/tracks/privacy_secrets_rollout_20261110/reviewed-findings.md",
+            "privacy/reviewed-findings.json",
+            "tests/test_secrets_scan.py"
+          ],
+          "reviewed_exact_identities_added": 12,
+          "scanner_logic_exclusions_permissions_profiles_images_or_consumer_pins_changed": false
+        },
+        "incoming_checks": {
+          "reviewed_at_utc": "2026-12-09 03:50:41 UTC",
+          "actual_synthetic_checkout_sha": "3f7dedabb14f3638f0b1520f3529250d7cdfa779",
+          "actual_synthetic_tree_sha": "a34c30910a12e54e4bc37ebf5173b042c684e563",
+          "required_contexts_passed": [
+            "policy-gate",
+            "Analyze (actions)",
+            "Analyze (python)"
+          ],
+          "workflow_runs": [
+            {
+              "id": 48223357252,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223357252",
+              "name": "Merge conflict reconciliation",
+              "event": "pull_request_target",
+              "head_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "startup_failure",
+              "created_at": "2026-12-09T03:46:01Z",
+              "updated_at": "2026-12-09T03:46:01Z"
+            },
+            {
+              "id": 48223357273,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223357273",
+              "name": "Privacy and secrets",
+              "event": "pull_request",
+              "head_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:46:01Z",
+              "updated_at": "2026-12-09T03:46:23Z"
+            },
+            {
+              "id": 48223357372,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223357372",
+              "name": "Offline image qualification",
+              "event": "pull_request",
+              "head_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "failure",
+              "created_at": "2026-12-09T03:46:01Z",
+              "updated_at": "2026-12-09T03:46:21Z"
+            },
+            {
+              "id": 48223357264,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223357264",
+              "name": "GitHub Actions security lint",
+              "event": "pull_request",
+              "head_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:46:01Z",
+              "updated_at": "2026-12-09T03:46:38Z"
+            },
+            {
+              "id": 48223357320,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223357320",
+              "name": "Privacy guard tests",
+              "event": "pull_request",
+              "head_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:46:01Z",
+              "updated_at": "2026-12-09T03:46:55Z"
+            },
+            {
+              "id": 48223357296,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223357296",
+              "name": "Policy gate",
+              "event": "pull_request",
+              "head_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:46:01Z",
+              "updated_at": "2026-12-09T03:48:07Z"
+            },
+            {
+              "id": 48223354288,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223354288",
+              "name": "PR #398",
+              "event": "dynamic",
+              "head_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:46:00Z",
+              "updated_at": "2026-12-09T03:48:08Z"
+            }
+          ],
+          "policy": {
+            "job_id": 148028832982,
+            "checkout_sha": "3f7dedabb14f3638f0b1520f3529250d7cdfa779",
+            "tests": 2038,
+            "seconds": 84.729,
+            "result": "OK",
+            "skips": 41,
+            "source_of_counts": "actual completed job log",
+            "local_AF_UNIX_hold_resolved_by_hosted_suite": true,
+            "policy_skips_not_scanner_evidence": true
+          },
+          "source_privacy": {
+            "run_id": 48223357320,
+            "job_id": 148028831778,
+            "checkout_sha": "3f7dedabb14f3638f0b1520f3529250d7cdfa779",
+            "gitleaks": "8.30.1",
+            "checksum_verified": true,
+            "privacy_tests": 51,
+            "privacy_seconds": 4.391,
+            "secret_tests": 41,
+            "secret_seconds": 12.241,
+            "skips": 0,
+            "canary": {
+              "job_id": 148028832012,
+              "gitleaks_mode": "commit_range",
+              "gitleaks_detected": 0,
+              "gitleaks_reviewed": 0,
+              "presidio_scope": "changed",
+              "files_scanned": 3,
+              "files_selected": 3,
+              "skips": 0,
+              "blocking": 0,
+              "advisory": 0,
+              "selected_text_coverage_complete": true
+            }
+          },
+          "codeql": {
+            "actions": {
+              "job_id": 148028827231,
+              "checkout_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "conclusion": "success"
+            },
+            "python": {
+              "job_id": 148028827373,
+              "checkout_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "conclusion": "success"
+            },
+            "javascript_typescript": {
+              "job_id": 148028827061,
+              "checkout_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "conclusion": "success"
+            },
+            "rust": {
+              "job_id": 148028826703,
+              "checkout_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+              "conclusion": "success"
+            }
+          },
+          "reviews_observed": {
+            "submitted": 0,
+            "inline_comments": 0,
+            "unpublished_work_excluded": false
+          }
+        },
+        "receiving_checks": {
+          "observed_at_utc": "2026-12-09 03:55:56 UTC",
+          "direct_workflows": [
+            {
+              "id": 48223953702,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223953702",
+              "name": "Scorecard supply-chain security",
+              "event": "push",
+              "head_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:50:50Z",
+              "updated_at": "2026-12-09T03:51:55Z"
+            },
+            {
+              "id": 48223953706,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223953706",
+              "name": "Merge conflict reconciliation",
+              "event": "push",
+              "head_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:50:50Z",
+              "updated_at": "2026-12-09T03:51:13Z"
+            },
+            {
+              "id": 48223953771,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223953771",
+              "name": "Pull request integration plan",
+              "event": "push",
+              "head_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:50:50Z",
+              "updated_at": "2026-12-09T03:51:16Z"
+            },
+            {
+              "id": 48223953924,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223953924",
+              "name": "GitHub Actions security lint",
+              "event": "push",
+              "head_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:50:50Z",
+              "updated_at": "2026-12-09T03:51:19Z"
+            },
+            {
+              "id": 48223953774,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223953774",
+              "name": "Privacy and secrets",
+              "event": "push",
+              "head_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:50:50Z",
+              "updated_at": "2026-12-09T03:51:21Z"
+            },
+            {
+              "id": 48223953766,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223953766",
+              "name": "Privacy guard tests",
+              "event": "push",
+              "head_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:50:50Z",
+              "updated_at": "2026-12-09T03:51:36Z"
+            },
+            {
+              "id": 48223953378,
+              "url": "https://github.com/edithatogo/repository-standards/actions/runs/48223953378",
+              "name": "Push on main",
+              "event": "dynamic",
+              "head_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+              "attempt": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-09T03:50:49Z",
+              "updated_at": "2026-12-09T03:52:50Z"
+            }
+          ],
+          "actual_source_privacy": {
+            "run_id": 48223953766,
+            "behavioral_job_id": 148030875326,
+            "canary_job_id": 148030874851,
+            "checkout_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+            "privacy": {
+              "tests": 51,
+              "seconds": 4.206,
+              "result": "OK"
+            },
+            "secrets": {
+              "tests": 41,
+              "seconds": 12.286,
+              "result": "OK"
+            },
+            "scanner_skips": 0,
+            "gitleaks_version": "8.30.1",
+            "gitleaks_checksum_verified": true,
+            "canary": {
+              "mode": "commit_range",
+              "gitleaks_detected": 0,
+              "gitleaks_reviewed": 0,
+              "gitleaks_blocking": 0,
+              "presidio_scope": "changed",
+              "files_scanned": 3,
+              "files_selected": 3,
+              "advisory": 0,
+              "blocking": 0,
+              "skips": 0,
+              "selected_text_coverage_complete": true
+            }
+          },
+          "actual_codeql": {
+            "run_id": 48223953378,
+            "checkout_sha_each": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+            "jobs": {
+              "actions": 148030879617,
+              "python": 148030879790,
+              "javascript_typescript": 148030879727,
+              "rust": 148030879344
+            },
+            "all_terminal_success": true,
+            "successful_analysis_upload_observed_each": true
+          },
+          "other_workflow_run_observers": [
+            {
+              "id": 48224209867,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
+              "updated_at": "2026-12-09T03:53:04Z"
+            },
+            {
+              "id": 48224103430,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
+              "updated_at": "2026-12-09T03:52:29Z"
+            },
+            {
+              "id": 48224098313,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "cancelled",
+              "updated_at": "2026-12-09T03:52:02Z"
+            },
+            {
+              "id": 48224060630,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
+              "updated_at": "2026-12-09T03:52:10Z"
+            },
+            {
+              "id": 48224029518,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
+              "updated_at": "2026-12-09T03:51:51Z"
+            },
+            {
+              "id": 48224028321,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "cancelled",
+              "updated_at": "2026-12-09T03:51:27Z"
+            },
+            {
+              "id": 48224023100,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "cancelled",
+              "updated_at": "2026-12-09T03:51:26Z"
+            },
+            {
+              "id": 48224019248,
+              "name": "Inventory snapshot canary",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
+              "updated_at": "2026-12-09T03:51:57Z"
+            },
+            {
+              "id": 48224019316,
+              "name": "Maintenance CI recovery",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "skipped",
+              "updated_at": "2026-12-09T03:51:22Z"
+            },
+            {
+              "id": 48224019380,
+              "name": "Merge conflict reconciliation",
+              "event": "workflow_run",
+              "status": "completed",
+              "conclusion": "success",
+              "updated_at": "2026-12-09T03:51:31Z"
+            }
+          ],
+          "full_public_liquid_replay": {
+            "source_commit": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+            "source_tree": "a34c30910a12e54e4bc37ebf5173b042c684e563",
+            "target_commit": "4ec36bbf8cc1188c5b5e26875b8970d9132650e7",
+            "target_tree": "fd6c4a80f0aa217785eeb0d92f150e5b16c7e3a8",
+            "qualification_head": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+            "reachable_commits": 391,
+            "public_refs": 13,
+            "prior_4b_snapshot_preserved": true,
+            "target_delta_inspected": "PLAN-only two-line status reconciliation; experiments blob unchanged",
+            "start_utc": "2026-12-09T03:53:49.448065+00:00",
+            "end_utc": "2026-12-09T03:53:56.296752+00:00",
+            "seconds": 6.848691314000462,
+            "exit_code": 0,
+            "gitleaks": {
+              "detected": 16,
+              "exact_reviewed": 16,
+              "blocking": 0,
+              "new_identities": 0
+            },
+            "presidio": {
+              "scope": "tracked",
+              "blocking": 0,
+              "advisory": 98,
+              "reviewed_nonidentifier": 0,
+              "files_scanned": 263,
+              "files_selected": 264,
+              "binary_skips": 1,
+              "coverage_complete": false
+            },
+            "receipt_path": "pr398-receiving-full-wrapper.json",
+            "receipt_sha256": "0380db5d2a48754c6184645eda07c471d4baef40af2b5c2ad5b66e1687bdc702",
+            "public_inventory_receipt_sha256": "621e7883e478ad2354145788949e76c1ac93ce44b9babe2dc482d3d376d18dac",
+            "environment_postcheck_sha256": "6d406216167a1449adda39d559f7ff97b72d096d3722374eb120c2c3be8dab85",
+            "python": "3.15.2",
+            "unchanged_installed_packages": 55,
+            "new_installation": false,
+            "raw_findings_persisted": false
+          }
+        },
+        "separate_holds": {
+          "offline_image": {
+            "checkout_sha": "85d2d1ec340341ec7802852c16e94344b4d1827f",
+            "job_id": 148028832813,
+            "run_id": 48223357372,
+            "failed_step": "Select the immutable runtime policy",
+            "marker": "Runtime policy source verification failed",
+            "marker_time": "2026-12-09T03:46:18.0671022Z",
+            "exit_code": 2,
+            "native_image_qualification_executed": false,
+            "contract_source": "https://github.com/edithatogo/repository-standards/blob/85d2d1ec340341ec7802852c16e94344b4d1827f/security/offline-ai/provision/select_policy.py",
+            "policy_pin": "d8357cdf6c5d9e16db1e860f3297ec595dc3ce7c",
+            "pin_ancestor_of_both_base_and_candidate": true,
+            "base_and_candidate_have_same_nine_changed_paths_vs_pin": true,
+            "disallowed_path_count_each": 8,
+            "diagnosis": "Source inspection proves the selector's changed-path predicate rejects both exact base and candidate. The fixed hosted error does not expose which internal predicate fired.",
+            "online_privacy_action_depends_on_offline_image": false,
+            "image_admission": false
+          },
+          "merge_conflict_reconciliation": {
+            "run_id": 48223357252,
+            "conclusion": "startup_failure",
+            "executed_jobs": 0,
+            "cause": null
+          }
+        },
+        "limitations": [
+          "No main-push policy or offline-image run is expected from the immutable workflow triggers, and none is claimed.",
+          "PR offline-image source-selection failure and PR merge-conflict startup failure remain recorded in the PR receipt; no image qualification is granted.",
+          "The shared self-consumer privacy workflow still pins b30 and is not source registry evidence; direct source tests/canary and this received-source replay establish the reviewed behavior.",
+          "Presidio advisories are not centrally admitted; one binary is skipped and tracked-text coverage remains incomplete.",
+          "Public-history result is bounded to the explicit fetched ref inventory, not private, deleted or future histories.",
+          "Liquid consumer pin has not been changed by this review."
+        ],
+        "evidence": [
+          {
+            "file": "publication-20261209T0346Z.json",
+            "sha256": "d635b5003ffa9fdc648c0a6b416cd6d95753535ed7e01ad0c805991b80c5fa0c"
+          },
+          {
+            "file": "pr398-hosted-pr-review.json",
+            "sha256": "65e8e5001f08c06282544257240282bd86ced740b73c09c59927a38a24a16050"
+          },
+          {
+            "file": "pr398-receiving-review.json",
+            "sha256": "ed43add4cc5c8004cd496129e26667db62f065743b110e3f8da68437594fdb68"
+          }
+        ],
+        "retention": "Immutable public commit/tree/run URLs and compact result evidence retained here; original sanitized local receipts remain hash identified. No raw findings or credential/endpoint identifiers included.",
+        "counting": {
+          "foreign_CI_not_added_to_Liquid_attempts": true,
+          "Liquid_workflow_attempts_added": 0,
+          "Liquid_workflow_runs_added": 0,
+          "Liquid_executed_jobs_added": 0,
+          "Liquid_runner_seconds_added": 0,
+          "local_observations_added": 0,
+          "scientific_definitions_added_or_changed": 0
+        },
+        "consumer_adoption": {
+          "status_at_this_record": "PR9_merged_receiving_CPU_verified",
+          "pull_request": 9,
+          "reviewed_existing_head": "55c18fea97454f442b7f7c1730e05f18ec0373c0",
+          "allowed_path": ".github/workflows/fork-baseline-qualification.yml",
+          "prior_pin": "32e2544bd6097713662168dd97ba19c784e5bde0",
+          "verified_new_pin": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+          "new_head": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+          "new_hosted_checks_passed": true,
+          "merged": true,
+          "receiving_Liquid_CPU_verified": true,
+          "historical_PR9_failure_preserved": true,
+          "receiving_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+          "receiving_attempt": "48226110223:1",
+          "receiving_receipt_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03",
+          "previous_qualified_CPU_source": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+          "qualified_CPU_source": "6217b3cc75dafa44228b5cac2ce5daa296d08b24"
+        }
+      },
       "qualification_old_pin_replay": {
         "scope": "Local secrets-only check of the existing qualification privacy source against fresh public all-ref history; not a full wrapper or training observation.",
         "tooling_source_sha": "b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4",
@@ -1949,6 +2535,44 @@
       },
       "qualification_advisories_observed": 70,
       "latest_qualification_snapshot": {
+        "attempt_id": "48226110223:1",
+        "source_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+        "actual_checkout_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+        "receipt_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03",
+        "action_source": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+        "scope": "Actual receiving qualification source and reachable-history scan",
+        "gitleaks": {
+          "counts_by_rule": {},
+          "detected_finding_count": 16,
+          "finding_count": 0,
+          "findings": [],
+          "mode": "full_history",
+          "reviewed_nonsecret_count": 16,
+          "scanner": "gitleaks",
+          "status": "reviewed_nonsecret",
+          "summary_truncated": false
+        },
+        "presidio": {
+          "engine": "presidio",
+          "profile": "repository",
+          "scope": "tracked",
+          "advisory_findings": 70,
+          "blocking_findings": 0,
+          "reviewed_nonidentifier_count": 0,
+          "files_scanned": 284,
+          "files_selected": 285,
+          "skipped": [
+            {
+              "path": "banner.png",
+              "reason": "binary"
+            }
+          ],
+          "skipped_count": 1,
+          "coverage_complete": false,
+          "status": "incomplete"
+        }
+      },
+      "previous_qualification_snapshot_before_pr9_adoption": {
         "attempt_id": "48204449698:1",
         "source_sha": "55c18fea97454f442b7f7c1730e05f18ec0373c0",
         "actual_checkout_sha": "910c23a71869567a015a381d4dc2a514f843593a",
@@ -2139,21 +2763,43 @@
       }
     },
     "last_merged_pr": {
-      "number": 8,
-      "head_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
-      "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
-      "merge_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
-      "merge_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
-      "merged_at_utc": "2026-12-08T23:25:59Z",
-      "pr_checks": [
-        "48185932131:1",
-        "48185932160:1"
+      "number": 9,
+      "head_sha": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+      "base_sha": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+      "merge_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+      "merge_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+      "merged_at_utc": "2026-12-09T04:07:48Z",
+      "merge_observation_window_utc": [
+        "2026-12-09T04:07:00Z",
+        "2026-12-09T04:08:00Z"
       ],
-      "receiving_run": "48186630017:1",
+      "pr_checks": [
+        "48225491730:1",
+        "48225491900:1"
+      ],
+      "receiving_run": "48226110223:1",
       "receiving_status": "completed",
       "receiving_conclusion": "success",
       "receiving_precommit_executed": false,
-      "receiving_precommit_scope": "Push trigger is main-only; successful PR pre-commit checked the identical receiving tree."
+      "receiving_auth_executed": false,
+      "previous_summary": {
+        "number": 8,
+        "head_sha": "f84f6ade79a4a156899a1c1f9c1933375585f0b0",
+        "base_sha": "ab946758157da22f3fa752457befee3a755b7b8b",
+        "merge_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "merge_tree_sha": "5d17cf01babd248068a17c74682f0289cc3f440f",
+        "merged_at_utc": "2026-12-08T23:25:59Z",
+        "pr_checks": [
+          "48185932131:1",
+          "48185932160:1"
+        ],
+        "receiving_run": "48186630017:1",
+        "receiving_status": "completed",
+        "receiving_conclusion": "success",
+        "receiving_precommit_executed": false,
+        "receiving_precommit_scope": "Push trigger is main-only; successful PR pre-commit checked the identical receiving tree."
+      },
+      "receiving_receipt_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03"
     },
     "harness_receiving_verification": {
       "source_sha": "a1ddfa353dd07a5866c38d76ffb300cf4321c2ec",
@@ -3166,17 +3812,128 @@
       "overlapping_active_fork_normalization_branch_found": false,
       "retention": "Compact immutable heads, evidence identities, links and coverage retained here. Full API/source audit artifacts are ephemeral scratch receipts; this is not another results ledger."
     },
+    "upstream_convergence_20261209T0343": {
+      "record_mode": "completed_read_only_full_upstream_convergence",
+      "training": {
+        "receipt_sha256": "a85f8d72ae9c73194d25dbec408d2043b0a1186e75e659a643c1cc1cdfe887ad",
+        "started_at_utc": "2026-12-09T03:43:01Z",
+        "decision_recorded_at_utc": "2026-12-09T03:56:47Z",
+        "receipt_written_at_utc": "2026-12-09T03:57:06.215945+00:00",
+        "default_heads": {
+          "Liquid4All/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "edithatogo/liquid-finetune": "f773cb715c34320d587f6c456ec0c031330c87c4",
+          "huggingface/accelerate": "bcc1fe6c8a53945effd3987caf6ee2069148ae84",
+          "huggingface/transformers": "a1cb35ed6e4f49ff107f37a796857be3d49a94cc",
+          "huggingface/trl": "9336d81bf7da2977543340536184cbf52b29f7dc",
+          "huggingface/peft": "173dca9bd48a9252f56030a3e0e8763608b93b86",
+          "safetensors/safetensors": "5161af8342259dc61efc8d2f1d7c2161267b958a",
+          "ray-project/ray": "344ae1b4544d324dc4e19f9b287bb27f1e9495b0"
+        },
+        "coverage_counts": {
+          "repositories": 8,
+          "advertised_refs": 96542,
+          "branches": 4829,
+          "tag_entries_including_peeled": 1233,
+          "pull_refs": 90400,
+          "all_state_pr_rows": 671,
+          "recent_issue_or_pr_rows": 673,
+          "incremental_issue_or_pr_rows": 37,
+          "fresh_successful_source_snapshots": 46,
+          "unchanged_previously_audited_sources": 31,
+          "installed_dependency_source_files": 11,
+          "targeted_issue_searches": 11
+        },
+        "mandatory_watches": [
+          {
+            "repository": "Liquid4All/liquid-finetune",
+            "number": 55,
+            "state": "open",
+            "head_sha": "8d0f3fb44e46929c72f17c20005e593f3dd410ff",
+            "url": "https://api.github.com/repos/Liquid4All/liquid-finetune/pulls/55"
+          },
+          {
+            "repository": "Liquid4All/liquid-finetune",
+            "number": 62,
+            "state": "open",
+            "head_sha": "7af946c6b12cb30923d21f075094611da6b3010e",
+            "url": "https://api.github.com/repos/Liquid4All/liquid-finetune/pulls/62"
+          },
+          {
+            "repository": "Liquid4All/liquid-finetune",
+            "number": 63,
+            "state": "open",
+            "head_sha": "325c006e4ec09723d4506abf97595f982d6efb1b",
+            "url": "https://api.github.com/repos/Liquid4All/liquid-finetune/pulls/63"
+          },
+          {
+            "repository": "Liquid4All/liquid-finetune",
+            "number": 64,
+            "state": "open",
+            "head_sha": null,
+            "url": "https://api.github.com/repos/Liquid4All/liquid-finetune/issues/64"
+          },
+          {
+            "repository": "huggingface/peft",
+            "number": 4242,
+            "state": "open",
+            "head_sha": null,
+            "url": "https://api.github.com/repos/huggingface/peft/issues/4242"
+          },
+          {
+            "repository": "huggingface/peft",
+            "number": 4243,
+            "state": "open",
+            "head_sha": "1727d6c0397a86d305796d7f7cdc674a2ed5fd4d",
+            "url": "https://api.github.com/repos/huggingface/peft/pulls/4243"
+          },
+          {
+            "repository": "safetensors/safetensors",
+            "number": 988,
+            "state": "open",
+            "head_sha": null,
+            "url": "https://api.github.com/repos/safetensors/safetensors/issues/988"
+          }
+        ],
+        "coverage_limits": [
+          "All advertised Git refs were fetched, but unadvertised refs and every branch source tree were not exhaustively inspected. Default-head deltas, selected source surfaces, required watches and relevant recent proposals were inspected.",
+          "PR inventories are latest100 all-state rows per repository; recent issue inventories are latest100 all-state issue/PR rows. Liquid upstream62PRs/64issue-or-PRs and fork9PRs/9issue-or-PRs fit complete short pages. Other repositories remain bounded, so no exhaustive full-history absence claim is made.",
+          "Incremental all-state issue/PR updates since02:10:11UTC fit under100 rows for every repository at observation. Eleven targeted issue searches are bounded to30 results and do not substitute for PR inventories.",
+          "Release metadata covers latest10 entries per repository including prerelease and draft flags, paired with all advertised tag refs. Older release bodies and all historical release pages were not reread.",
+          "Discussion indexes were fetched for enabled TRL72, PEFT100 and Safetensors32. PEFT has a next page; thread/comment histories are not exhaustively covered. The other five repositories advertise discussions disabled.",
+          "An initial Ray main-ref lookup returned404; repo metadata and the successful master-ref lookup resolved the correct default branch. Three guessed upstream plan/runtime/test paths returned404 because those contracts are fork-only on this base; one guessed fork training_config.py path returned404 and actual config/parser.py was fetched. These attempts are retained, not reported as successful source checks.",
+          "This is source/API evidence, not a new model or hardware execution. No tests, package changes, remote writes, request changes, canonical edits or allocations were performed. Existing native11 success does not establish cross-process RNG, the Liquid launcher, real pretrained native training, BF16, distributed execution or throughput.",
+          "Fork harness advanced4b8415 to4ec36b during observation through a four-line PLAN-only summary reconciliation; root was notified. The advertised-ref snapshot and later direct-ref observations have separate timestamps. PR9 may subsequently change through root-owned approved pin adoption and must receive fresh exact-head/receiving checks."
+        ]
+      },
+      "native_and_optimization": {
+        "receipt_sha256": "9cf09c4a5917ff20b3594fd170ae8868f5f8059cd04ce51984efaa085f2c2088",
+        "observed_start_utc": "2026-12-09T03:43:05Z",
+        "decision_utc": "2026-12-09T03:46:25Z",
+        "scope": "Ten established native/optimization repositories plus libtpu and package metadata; full advertised refs, bounded activity/discussions/releases, manifests and relevant source/tests.",
+        "default_heads_manifests_and_releases_unchanged": true,
+        "finding": "No native discovery/RNG supersession. PyTorch208691 selective activation-checkpoint policy report and open208407 compiled side-stream tests are separate from the qualified plain eager Trainer checkpoint control."
+      },
+      "reuse_decision": [
+        "Retain upstream1ba9bb0 token-count correction already reused by PR9; no duplicate product implementation.",
+        "PEFT4316 changes examples/docs/scripts only;4243 remains the relevant unmerged adapter-load proposal. No dependency upgrade or new wrapper is justified.",
+        "Pinned Accelerate1.16 checkpoint helpers already support registered-device RNG. Transformers5.21 and current Trainer still use separate fixed-device RNG checkpoint methods; this is not resolved by merely using Accelerate.",
+        "The existing Liquid loader explicitly materializes BF16 base weights; bf16=False disables autocast, not parameter dtype.",
+        "After PR9 exact-head and receiving verification, the next native product gate is an actual unchanged Liquid entrypoint invocation in the existing isolated environment before minimal discovery/admission/runtime changes."
+      ],
+      "no_model_execution_source_changes_remote_writes_or_allocation_by_audit": true,
+      "PR9_receiving_gate_still_required": true
+    },
     "liquid_token_count_backport": {
       "track": "TPU-03",
-      "status": "blocked_shared_privacy",
+      "status": "merged_receiving_cpu_verified",
       "base_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
       "local_cpu_tested_sha": "c3a6d88ba4205038f8ea6ac28e59d4ae33642ab5",
       "local_tree_sha": "fce9f4dd89cb359d43fd18abe61f9e575df364da",
       "published_branch": "fork/causal-token-normalization",
-      "published_sha": "55c18fea97454f442b7f7c1730e05f18ec0373c0",
-      "published_parent_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
-      "published_tree_sha": "fce9f4dd89cb359d43fd18abe61f9e575df364da",
-      "tree_identity": "Verified public Git commit API: local tested and published commits have identical complete trees. Published commit metadata differs; execution occurred at the local checkout.",
+      "published_sha": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+      "published_parent_sha": "55c18fea97454f442b7f7c1730e05f18ec0373c0",
+      "published_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+      "tree_identity": "Original55c18fea publication had the complete CPU-tested c3a6d88 tree. Latestca94dbc2 preserves those product blobs and adds only the approved one-line shared privacy action pin; its complete tree is f43a94ca9870eb361067b4ff44a6257586056e8b. No claim that the workflow-modified full tree was the original CPU execution checkout.",
       "upstream": {
         "commit": "1ba9bb0b4f894c73fb94e2f1063bf6824dfd97cb",
         "parent": "f1efd513a913da41ac65041393f74989d534c964",
@@ -3282,19 +4039,19 @@
         "raw_observation_sha256": "b122aa2e59c16404e5e8bb720d4afd334b2dc0423baff15cfdac4ffc400a08b7",
         "definition_ref": "local_observations.local-lfm25-230m-liquid-cpu-resume-normalized-2026-12-09.definition"
       },
-      "publication_status": "PR #9 open; exact source tests and pre-commit passed, required CPU job failed shared privacy; not merged, no receiving check.",
+      "publication_status": "PR9 exact-head checks passed, normal guarded merge received 6217b3cc, and actual receiving CPU48226110223 passed on that exact commit/tree, including trusted tiny CPU training/resume, all regression gates and the reviewed shared privacy action. No receiving auth or native execution was triggered.",
       "retention": "Immutable public code/commit links and small validation receipts retained; full ephemeral audit/definition/driver receipts identified by hashes. Existing original real-model definition/source and observations remain unchanged.",
       "pull_request": {
         "number": 9,
         "url": "https://github.com/edithatogo/liquid-finetune/pull/9",
-        "state": "open",
-        "head_sha": "55c18fea97454f442b7f7c1730e05f18ec0373c0",
+        "state": "closed",
+        "head_sha": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
         "base_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
-        "tree_sha": "fce9f4dd89cb359d43fd18abe61f9e575df364da",
-        "commits": 1,
-        "files": 2,
-        "insertions": 50,
-        "deletions": 1,
+        "tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "commits": 2,
+        "files": 3,
+        "insertions": 51,
+        "deletions": 2,
         "body_sha256_at_publication": "9a4577adc08aa33dc84cf5d3952e8bf14a9e8da3ecb61bedc2e31e547db4cd02",
         "actual_hosted_outcomes": {
           "receipt_sha256": "00be646d91ed16f248947ab19a8a42bf287172458bfec9b2d09af190425aae48",
@@ -3476,7 +4233,15 @@
           "merged": false,
           "merge_sha": null,
           "receiving_attempt_id": null
-        }
+        },
+        "merge_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+        "latest_body": {
+          "new_body_sha256": "7c8fe8d20129d9a57db8bde71cd510f8e7198289b7731289524b990e93222b4a",
+          "original_body_sha256": "9a4577adc08aa33dc84cf5d3952e8bf14a9e8da3ecb61bedc2e31e547db4cd02",
+          "original_exact_prefix": true,
+          "new_body_bytes": 5971
+        },
+        "merged_at_utc": "2026-12-09T04:07:48Z"
       },
       "post_execution_local_commit_reconstruction": {
         "scope": "Reproduction metadata added after execution; scientific definition and executed driver remain unchanged.",
@@ -3489,6 +4254,193 @@
         "reconstruction": "Fetch the public parent019a550df657fc43c66172cd0b666a77eb9710d4 and public remote55c18fea97454f442b7f7c1730e05f18ec0373c0/treefce9f4dd89cb359d43fd18abe61f9e575df364da; write raw_utf8 as UTF-8 bytes without newline normalization, then git hash-object -t commit -w --stdin. The resulting object is the exact locally executed commit, not the connector publication commit.",
         "equivalent_public_commit": "55c18fea97454f442b7f7c1730e05f18ec0373c0",
         "equivalent_public_tree": "fce9f4dd89cb359d43fd18abe61f9e575df364da"
+      },
+      "consumer_adoption_scope": {
+        "published_at_utc": "2026-12-09T04:03:05Z",
+        "new_head": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+        "parent": "55c18fea97454f442b7f7c1730e05f18ec0373c0",
+        "tree": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "allowed_added_path": ".github/workflows/fork-baseline-qualification.yml",
+        "line_delta": {
+          "insertions": 1,
+          "deletions": 1
+        },
+        "old_pin": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "new_pin": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+        "latest_attempt_ids": [
+          "48225491730:1",
+          "48225491900:1"
+        ],
+        "prior_actual_hosted_outcomes_scope": "Unchanged earlier55c18fea attempts48204449698:1 and48204449710:1; not new-head pass evidence."
+      },
+      "latest_exact_head_receipt": {
+        "sha256": "06b3b9f9c32612dd116eddf639c4406b0719058952f59c87e96dc43f15959261",
+        "actual_synthetic_checkout": "08ae25c26892bf22b1664895a308908f977518e2",
+        "actual_synthetic_parents": [
+          "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+          "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970"
+        ],
+        "tree": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "regression_tests": {
+          "colab_ci": {
+            "passed": 49,
+            "seconds": 63.803
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.023
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.323
+          },
+          "product": {
+            "passed": 295,
+            "warnings": 16,
+            "seconds": 25.91
+          }
+        },
+        "native_control_install": {
+          "hash_pinned_install_success": true,
+          "cpu_dynamo_meta_loss_check_success": true,
+          "generic_trainer_rng_dispatch_characterization_success": true,
+          "trl_cli_validation_success": true,
+          "tiny_control_training_executed": false,
+          "trusted_push_training_step_conclusion": "skipped"
+        },
+        "shared_privacy": {
+          "action_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+          "actual_download_sha_verified": true,
+          "gitleaks_version": "8.30.1",
+          "gitleaks_checksum_verified": true,
+          "gitleaks": {
+            "counts_by_rule": {},
+            "detected_finding_count": 16,
+            "finding_count": 0,
+            "findings": [],
+            "mode": "full_history",
+            "reviewed_nonsecret_count": 16,
+            "scanner": "gitleaks",
+            "status": "reviewed_nonsecret",
+            "summary_truncated": false
+          },
+          "presidio": {
+            "engine": "presidio",
+            "profile": "repository",
+            "scope": "tracked",
+            "advisory_findings": 70,
+            "blocking_findings": 0,
+            "reviewed_nonidentifier_count": 0,
+            "files_scanned": 284,
+            "files_selected": 285,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "skipped_count": 1,
+            "coverage_complete": false,
+            "status": "incomplete"
+          }
+        },
+        "precommit": {
+          "passed_hooks": 7
+        },
+        "reviews_observed": {
+          "submitted": 0,
+          "inline_comments": 0,
+          "automated_review_completion_claimed": false
+        }
+      },
+      "consumer_pin_publication_receipt": {
+        "sha256": "de0d5ff4bf9e83a852dc339995f5552df3eaa1aa49cd5d2e72d375ae7b055a31",
+        "local_validation": [
+          {
+            "command": [
+              "timeout",
+              "--kill-after=10s",
+              "180s",
+              "uvx",
+              "--offline",
+              "--from",
+              "pre-commit==4.5.1",
+              "pre-commit",
+              "run",
+              "--all-files"
+            ],
+            "exit_code": 1,
+            "boundary": "Tool dependency resolution: pinned pre-commit missing from cache; no hooks executed."
+          },
+          {
+            "command": [
+              "timeout",
+              "--kill-after=10s",
+              "180s",
+              "uvx",
+              "--from",
+              "pre-commit==4.5.1",
+              "pre-commit",
+              "run",
+              "--all-files"
+            ],
+            "environment": {
+              "UV_NO_CONFIG": "1"
+            },
+            "exit_code": 0,
+            "hooks_passed": 7,
+            "elapsed_seconds": null,
+            "scope": "Existing isolated tool cache only; all product/native environments and locks unchanged."
+          }
+        ],
+        "independent_review_sha256": "57ddc150b118bf6aa5a5c01bedfb8611f59cf88c15eeca05baeae5ddeeba98b2",
+        "product_and_test_bytes_preserved": true
+      },
+      "receiving_verification": {
+        "merge_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+        "merge_tree": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "parents": [
+          "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+          "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970"
+        ],
+        "merged_at_utc": "2026-12-09T04:07:48Z",
+        "actual_attempt_id": "48226110223:1",
+        "status": "completed",
+        "conclusion": "success",
+        "receipt_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03",
+        "trusted_tiny_CPU_training_executed": true,
+        "exact_loss_and_parameter_deltas": 0,
+        "regression_tests": {
+          "colab_ci": {
+            "passed": 49,
+            "seconds": 53.959
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.032
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.362
+          },
+          "product": {
+            "passed": 295,
+            "warnings": 16,
+            "seconds": 22.75
+          }
+        },
+        "executed_jobs": 2,
+        "runner_wall_seconds": 201,
+        "numerical_validation_receipt": {
+          "path": "pr9-receiving-cpu-numerical-validation.json",
+          "sha256": "802371ec5389e7f634aa5fbd1a57e103bfcabab2839b859b64ea72a841068a43"
+        },
+        "auth_run_triggered": false,
+        "request_file_unchanged_auth": true,
+        "last_actual_auth_attempt": "48220124280:1",
+        "previous_qualified_CPU_source": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+        "qualified_CPU_source": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+        "native_qualification_expanded": false
       }
     },
     "upstream_watch_observation_20261209T0123": {
@@ -3773,7 +4725,20 @@
       "interpretation": "Platform reported paused/failed despite substantive public PLAN output; no failure-message result or requested user action. Same existing watcher re-enabled with unchanged prompt/schedule. Cause and sustained recurrence remain unknown; no private automation identifiers retained."
     },
     "latest_successful_native_attempt_id": "48218866595:1",
-    "latest_successful_native_attempt_release": "verified"
+    "latest_successful_native_attempt_release": "verified",
+    "cpu_receiving_qualification_20261209T0410": {
+      "source_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+      "tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+      "attempt_id": "48226110223:1",
+      "receipt_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03",
+      "previous_source_sha": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "previous_attempt_id": "48186630017:1",
+      "scope": "Existing receiving CPU regression/installation gates and actual trusted tiny training/resume; product token-count correction and approved privacy pin present.",
+      "same_native_control_source_sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+      "actual_previous_native_qualification_source_unchanged": "bca0f8df0382b95d0f588bc04888ca92bc720f09",
+      "auth_inventory_not_refreshed": true,
+      "no_new_allocation": true
+    }
   },
   "attempts": [
     {
@@ -27733,6 +28698,431 @@
         }
       },
       "notes": "Both jobs executed anew on the disarm push:90-second preflight and27-second protected auth. No copied job time. Fresh positive idle usage, empty assignments and both inventories empty at03:22:26–28UTC corroborate current inventory after native11 endpoint-specific release; historical failed-endpoint release results remain unchanged. Auth performed no new allocation, termination, source CPU qualification or native training."
+    },
+    {
+      "attempt_id": "48225491730:1",
+      "run_id": 48225491730,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+      "checkout_sha": "08ae25c26892bf22b1664895a308908f977518e2",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-09T04:03:08Z",
+      "attempt_started_at_utc": "2026-12-09T04:03:08Z",
+      "attempt_updated_at_utc": "2026-12-09T04:05:58Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR9 existing upstream token-count correction plus approved one-line shared provenance registry adoption",
+      "request_mode": "auth",
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "source_checks_and_shared_privacy_passed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "source_suite": {
+          "passed": 295,
+          "warnings": 16,
+          "seconds": 25.91
+        },
+        "orchestration_suites": {
+          "colab_ci": {
+            "passed": 49,
+            "seconds": 63.803
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.023
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.323
+          }
+        },
+        "native_control_install": {
+          "hash_pinned_install_success": true,
+          "cpu_dynamo_meta_loss_check_success": true,
+          "generic_trainer_rng_dispatch_characterization_success": true,
+          "trl_cli_validation_success": true,
+          "tiny_control_training_executed": false,
+          "trusted_push_training_step_conclusion": "skipped"
+        },
+        "privacy": {
+          "action_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+          "actual_download_sha_verified": true,
+          "gitleaks_version": "8.30.1",
+          "gitleaks_checksum_verified": true,
+          "gitleaks": {
+            "counts_by_rule": {},
+            "detected_finding_count": 16,
+            "finding_count": 0,
+            "findings": [],
+            "mode": "full_history",
+            "reviewed_nonsecret_count": 16,
+            "scanner": "gitleaks",
+            "status": "reviewed_nonsecret",
+            "summary_truncated": false
+          },
+          "presidio": {
+            "engine": "presidio",
+            "profile": "repository",
+            "scope": "tracked",
+            "advisory_findings": 70,
+            "blocking_findings": 0,
+            "reviewed_nonidentifier_count": 0,
+            "files_scanned": 284,
+            "files_selected": 285,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "skipped_count": 1,
+            "coverage_complete": false,
+            "status": "incomplete"
+          }
+        },
+        "offline_workflow_lint": {
+          "blocking_findings": 0,
+          "suppressed": 6
+        }
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 36,
+          "existing-regressions": 165
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48225491730",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+        "head_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "initial_metadata_observed_at_utc": "2026-12-09T04:04:30.601Z",
+        "observed_at_utc": "2026-12-09 04:07:48 UTC",
+        "primary_metadata_sha256": "06b3b9f9c32612dd116eddf639c4406b0719058952f59c87e96dc43f15959261",
+        "checkout_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "synthetic_parents": [
+          "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+          "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970"
+        ],
+        "reported_base_commit_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
+        "actual_receiving_ref": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48225491730/job/148036044330",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48225491730/job/148036044892"
+        ]
+      },
+      "notes": "Exact new-head job evidence verified. Product295 and standard-library49/11/8 checks passed; actual CCD scanner admitted16 exact reviewed history identities, with zero blocking findings and70 Presidio advisories/one binary skip. Tiny training was skipped under the existing trusted-push rule; no native or receiving-training claim."
+    },
+    {
+      "attempt_id": "48225491900:1",
+      "run_id": 48225491900,
+      "run_attempt": 1,
+      "workflow": "pre-commit",
+      "kind": "pre-commit",
+      "workflow_head_sha": "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+      "checkout_sha": "08ae25c26892bf22b1664895a308908f977518e2",
+      "event": "pull_request",
+      "run_created_at_utc": "2026-12-09T04:03:08Z",
+      "attempt_started_at_utc": "2026-12-09T04:03:08Z",
+      "attempt_updated_at_utc": "2026-12-09T04:03:35Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "PR9 existing upstream token-count correction plus approved one-line shared provenance registry adoption",
+      "request_mode": "auth",
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "precommit_passed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "passed_hooks": 7
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "pre-commit": 24
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48225491900",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/ca94dbc2c4e6f398965cb145f7a3ee7c1e495970",
+        "head_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "initial_metadata_observed_at_utc": "2026-12-09T04:04:30.702Z",
+        "observed_at_utc": "2026-12-09 04:07:48 UTC",
+        "primary_metadata_sha256": "06b3b9f9c32612dd116eddf639c4406b0719058952f59c87e96dc43f15959261",
+        "checkout_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "synthetic_parents": [
+          "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+          "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970"
+        ],
+        "reported_base_commit_sha": "019a550df657fc43c66172cd0b666a77eb9710d4",
+        "actual_receiving_ref": "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48225491900/job/148036044613"
+        ]
+      },
+      "notes": "All seven existing pre-commit hooks passed on actual synthetic08ae, whose tree equals reviewedca94. No training or allocation."
+    },
+    {
+      "attempt_id": "48226110223:1",
+      "run_id": 48226110223,
+      "run_attempt": 1,
+      "workflow": "Fork-only CPU qualification",
+      "kind": "CPU",
+      "workflow_head_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+      "checkout_sha": "6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+      "event": "push",
+      "run_created_at_utc": "2026-12-09T04:07:51Z",
+      "attempt_started_at_utc": "2026-12-09T04:07:51Z",
+      "attempt_updated_at_utc": "2026-12-09T04:10:21Z",
+      "status": "completed",
+      "conclusion": "success",
+      "purpose": "Actual receiving CPU qualification of merged PR9 upstream token-count correction and reviewed shared privacy action pin",
+      "request_mode": "auth",
+      "protocol": "cpu_regression_unspecified",
+      "outcome": "receiving_cpu_training_resume_and_regressions_passed",
+      "failure_stage": null,
+      "decision_rule_id": "H06",
+      "allocation": null,
+      "metrics": {
+        "source_suite": {
+          "passed": 295,
+          "warnings": 16,
+          "seconds": 22.75
+        },
+        "orchestration_suites": {
+          "colab_ci": {
+            "passed": 49,
+            "seconds": 53.959
+          },
+          "public_lifecycle": {
+            "passed": 11,
+            "seconds": 0.032
+          },
+          "cpu_qualification": {
+            "passed": 8,
+            "seconds": 0.362
+          }
+        },
+        "trusted_tiny_control": {
+          "training_executed": true,
+          "device": "cpu",
+          "dtype": "float32",
+          "source_sha256": "c3961cf0d07591a2de4890ba55a434f884b5767347cc5e9cf54b96400d4683ac",
+          "cpu_serialized_rng_marker_observed": true,
+          "marker_time_utc": "2026-12-09T04:08:37.1725595Z",
+          "lora_passed_marker_utc": "2026-12-09T04:08:42.2330978Z",
+          "full_passed_marker_utc": "2026-12-09T04:08:46.8572320Z",
+          "receipt_time_utc": "2026-12-09T04:08:46.8577577Z",
+          "comparisons": [
+            {
+              "adapter_restored": true,
+              "batch_parity": true,
+              "device": "cpu",
+              "device_rng_restored": true,
+              "losses": [
+                20.700910568237305,
+                23.95769691467285
+              ],
+              "max_loss_delta": 0,
+              "max_parameter_delta": 0,
+              "phase": "lora",
+              "protocol": "serialized_rng_v1",
+              "resumed_losses": [
+                20.700910568237305,
+                23.95769691467285
+              ]
+            },
+            {
+              "adapter_restored": null,
+              "batch_parity": true,
+              "device": "cpu",
+              "device_rng_restored": true,
+              "losses": [
+                20.503026962280273,
+                24.047056198120117
+              ],
+              "max_loss_delta": 0,
+              "max_parameter_delta": 0,
+              "phase": "full",
+              "protocol": "serialized_rng_v1",
+              "resumed_losses": [
+                20.503026962280273,
+                24.047056198120117
+              ]
+            }
+          ],
+          "receipt": {
+            "data_sha256": "db00326eab65285fe6885ebb90b615102431603feea437e6ad9e6bf898720aca",
+            "device": "cpu",
+            "dtype": "float32",
+            "full": {
+              "adapter_restored": null,
+              "batch_parity": true,
+              "checkpoint_reload": true,
+              "device_rng_restored": true,
+              "finite_gradients": true,
+              "losses": [
+                22.10414695739746,
+                19.811365127563477,
+                18.54109764099121,
+                20.503026962280273,
+                24.047056198120117
+              ],
+              "optimizer_restored": true,
+              "resume_max_abs_delta": 0,
+              "resume_start": 3,
+              "resume_weight_updates": true,
+              "resumed_losses": [
+                20.503026962280273,
+                24.047056198120117
+              ],
+              "resumed_steps": [
+                4,
+                5
+              ],
+              "scheduler_restored": true,
+              "steps": 5,
+              "weight_updates": true
+            },
+            "lora": {
+              "adapter_restored": true,
+              "batch_parity": true,
+              "checkpoint_reload": true,
+              "device_rng_restored": true,
+              "finite_gradients": true,
+              "losses": [
+                22.10414695739746,
+                19.755578994750977,
+                18.36970329284668,
+                20.700910568237305,
+                23.95769691467285
+              ],
+              "optimizer_restored": true,
+              "resume_max_abs_delta": 0,
+              "resume_start": 3,
+              "resume_weight_updates": true,
+              "resumed_losses": [
+                20.700910568237305,
+                23.95769691467285
+              ],
+              "resumed_steps": [
+                4,
+                5
+              ],
+              "scheduler_restored": true,
+              "steps": 5,
+              "weight_updates": true
+            },
+            "model_revision": "ee037c801258b00ba28d9af237839e33443137f9",
+            "protocol": "serialized_rng_v1"
+          },
+          "numeric_values_masked": false,
+          "normalization_performed": false,
+          "validation_receipt": {
+            "path": "pr9-receiving-cpu-numerical-validation.json",
+            "sha256": "802371ec5389e7f634aa5fbd1a57e103bfcabab2839b859b64ea72a841068a43"
+          },
+          "validation_method": "Existing validate_receipt(receipt,'cpu') plus exact comparison-to-receipt equality; no model rerun",
+          "initial_readonly_check_error_retained": "A preliminary call incorrectly used the TPU-only comparison parser for CPU data and was rejected as designed; it was not a CI or training failure."
+        },
+        "generic_rng_dispatch_characterization": {
+          "accelerate_generic_rng_get_calls": 1,
+          "accelerate_generic_rng_set_calls": 1,
+          "backend": "mock_privateuseone",
+          "native_hardware_tested": false,
+          "scope": "cpu_checkpoint_dispatch",
+          "status": "characterized",
+          "trainer_cpu_rng_restored": true,
+          "trainer_generic_rng_get_calls": 0,
+          "trainer_generic_rng_set_calls": 0,
+          "training_executed": false,
+          "versions": {
+            "accelerate": "1.16.0",
+            "torch": "2.11.0+cpu",
+            "transformers": "5.21.0"
+          }
+        },
+        "privacy": {
+          "action_sha": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+          "actual_download_sha_verified": true,
+          "gitleaks_version": "8.30.1",
+          "checksum_verified": true,
+          "gitleaks": {
+            "counts_by_rule": {},
+            "detected_finding_count": 16,
+            "finding_count": 0,
+            "findings": [],
+            "mode": "full_history",
+            "reviewed_nonsecret_count": 16,
+            "scanner": "gitleaks",
+            "status": "reviewed_nonsecret",
+            "summary_truncated": false
+          },
+          "presidio": {
+            "engine": "presidio",
+            "profile": "repository",
+            "scope": "tracked",
+            "advisory_findings": 70,
+            "blocking_findings": 0,
+            "reviewed_nonidentifier_count": 0,
+            "files_scanned": 284,
+            "files_selected": 285,
+            "skipped": [
+              {
+                "path": "banner.png",
+                "reason": "binary"
+              }
+            ],
+            "skipped_count": 1,
+            "coverage_complete": false,
+            "status": "incomplete"
+          }
+        },
+        "offline_workflow_lint": {
+          "blocking_findings": 0,
+          "suppressed": 6
+        }
+      },
+      "diagnostics": [],
+      "timing": {
+        "job_wall_seconds": {
+          "native-control-install": 55,
+          "existing-regressions": 146
+        },
+        "billable_minutes": null,
+        "compute_units": null
+      },
+      "evidence": {
+        "run_url": "https://github.com/edithatogo/liquid-finetune/actions/runs/48226110223",
+        "commit_url": "https://github.com/edithatogo/liquid-finetune/commit/6217b3cc75dafa44228b5cac2ce5daa296d08b24",
+        "head_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "metadata_observed_at_utc": "2026-12-09T04:09:45.305Z",
+        "primary_metadata_sha256": "f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03",
+        "observed_at_utc": "2026-12-09 04:12:34 UTC",
+        "checkout_tree_sha": "f43a94ca9870eb361067b4ff44a6257586056e8b",
+        "actual_parents": [
+          "e5efd5efdec1ced337ae5e9bccdda03cb4315adf",
+          "ca94dbc2c4e6f398965cb145f7a3ee7c1e495970"
+        ],
+        "numerical_validation_receipt": {
+          "path": "pr9-receiving-cpu-numerical-validation.json",
+          "sha256": "802371ec5389e7f634aa5fbd1a57e103bfcabab2839b859b64ea72a841068a43"
+        },
+        "job_urls": [
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48226110223/job/148038094084",
+          "https://github.com/edithatogo/liquid-finetune/actions/runs/48226110223/job/148038094465"
+        ]
+      },
+      "notes": "Actual receiving 621 checkout and reviewed f43 tree verified in both jobs. The trusted-push tiny CPU control executed five fresh and two resumed updates in each LoRA/full phase, with exact loss, parameter and consumed-batch parity and live restore assertions. These CPU results do not expand the earlier native qualification. No new auth, inventory, pre-commit push or allocation was emitted. A preliminary read-only use of the TPU-only comparison parser on CPU data was rejected as designed; the supported CPU receipt validator and exact comparison consistency passed, without another model invocation."
     }
   ],
   "local_observations": [

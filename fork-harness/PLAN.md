@@ -1668,3 +1668,153 @@ native Liquid execution remains unobserved. PR9's serial receiving gate and
 the exact central publication approval remain outstanding. A later product
 batch must refresh the complete training review and qualify the unchanged
 launcher before making the smallest demonstrated compatibility correction.
+
+## PR9 shared-registry adoption scope — 9 December 2026
+
+[Standards PR398](https://github.com/edithatogo/repository-standards/pull/398)
+published local candidate `d271d6d0` as `85d2d1ec`, preserving its complete
+reviewed tree `a34c3091` and parent `32e2544b`. Normal protected merge received
+`ccd7c9f6f047fef149dafc0636b41e2725298209`, with that identical tree.
+Required policy/CodeQL and the candidate-source real scanner tests/canary
+passed. All seven actual receiving workflows passed; the receiving source's
+full public Liquid replay at `4ec36bbf` found 16 detected, 16 exactly reviewed
+and zero blocking findings across 391 commits and 13 public branch refs.
+The receiving receipt is
+`ed43add4cc5c8004cd496129e26667db62f065743b110e3f8da68437594fdb68`.
+The PR's separate offline-image selector failure and zero-job reconciliation
+startup failure remain failures; no image qualification is claimed.
+
+Fresh full training review observed 03:43:01–03:56:47 UTC, receipt
+`a85f8d72ae9c73194d25dbec408d2043b0a1186e75e659a643c1cc1cdfe887ad`.
+The native/optimization review observed 03:43:05–03:46:25 UTC, receipt
+`9cf09c4a5917ff20b3594fd170ae8868f5f8059cd04ce51984efaa085f2c2088`.
+All mandatory watches, selected manifests and relevant pinned source/tests
+were reconciled with the recorded coverage limits. No supported upstream
+change supersedes the existing causal-token correction or frozen native
+control. PEFT #4316 affects examples/docs/scripts, not its adapter loader.
+PyTorch's newly reviewed selective activation-checkpoint report is a separate
+future gate and does not change the serialized native checkpoint result.
+
+The next code batch is only the existing PR9 consumer adoption. Target its
+actual published head `55c18fea97454f442b7f7c1730e05f18ec0373c0`, preserving
+the existing two-file upstream-attributed product correction. The sole new
+path is `.github/workflows/fork-baseline-qualification.yml`: replace its
+`32e2544b` shared privacy-action reference with the verified receiving `ccd7c9f6`.
+No permissions, scan modes, dependencies, profiles, locks, model or hardware
+settings change. Acceptance is the existing offline pre-commit/whitespace
+checks, new hosted checks at the actual new head, normal protected merge and
+verified receiving CPU evidence. Earlier failed PR checks remain recorded.
+Qualification stays disarmed at `e5efd5ef`; the next native product batch
+still waits for PR9's receiving verification and its own exact reviewed scope.
+
+### Central PR398 canonical receiving closeout — 9 December 2026
+
+The structured register now retains the approved local `d271d6d0` candidate,
+published `85d2d1ec`, normal receiving `ccd7c9f6` and identical `a34c3091`
+tree, together with the exact approved PR-body digest and external run URLs.
+Incoming policy completed 2,038 tests with 41 policy skips; the real scanner
+suites separately passed 51 privacy and 41 secret tests with zero skips.
+The receiving suites again passed 51 and 41 tests, and the actual received
+source replay found 16 detected/16 exactly reviewed/zero blocking findings.
+Presidio retained 98 advisories and one binary skip across 263/264 selected
+files; the evidence does not claim complete privacy coverage.
+
+The seven direct receiving workflows passed. Separate observer cancellations,
+the incoming offline-image selector failure and zero-job reconciliation startup
+failure remain recorded. No image qualification or main-push policy run is
+inferred. External standards CI adds zero Liquid attempts, runs, jobs or
+runner seconds and no local scientific observations: the canonical totals
+remain 226 attempts, 218 distinct runs, 401 executed jobs, 26,765 runner
+seconds and 29 local observations. PR9's old failure and the qualified CPU
+source remain unchanged pending its actual new head and receiving evidence.
+
+### PR9 consumer update published — checks pending
+
+The approved one-line pin update is published at `ca94dbc2c4e6f398965cb145f7a3ee7c1e495970`,
+parent `55c18fea`, tree `f43a94ca9870eb361067b4ff44a6257586056e8b`.
+The cumulative PR remains three files, +51/-2. Actual CPU run
+[`48225491730:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48225491730)
+was still running at 04:04:30 UTC; pre-commit
+[`48225491900:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48225491900)
+had API success, with detailed job evidence being collected independently.
+The interim register adds the two actual runs/attempts and attributes no
+unverified new job time: 228 attempts, 220 runs, 401 reconciled jobs and
+26,765 runner seconds. All 29 local observations remain unchanged.
+No PR9 merge, receiving CPU qualification or native allocation is inferred.
+
+### PR9 exact-head checks passed and merged — receiving CPU pending
+
+Actual new-head CPU `48225491730:1` and pre-commit `48225491900:1` passed.
+The three jobs executed for 36 + 165 + 24 = 225 runner seconds. Their actual
+checkout `08ae25c2` has parents `e5efd5ef` and `ca94dbc2` and tree `f43a94ca`;
+the PR API's old `019a550d` base was not used as the checkout identity.
+The source suite passed 295 tests with 16 warnings in 25.91 seconds;
+orchestration suites passed 49/11/8 in 63.803/0.023/0.323 seconds.
+Seven pre-commit hooks passed. The actual `ccd7c9f6` action reported
+16 detected/16 exactly reviewed/zero blocking secret findings and zero
+blocking Presidio findings, with 70 advisories and one binary skip over
+284/285 selected files. PR tiny-model training was explicitly skipped.
+Receipt: `06b3b9f9c32612dd116eddf639c4406b0719058952f59c87e96dc43f15959261`.
+
+Normal guarded merge received `6217b3cc75dafa44228b5cac2ce5daa296d08b24`
+with the reviewed `f43a94ca` tree. Actual receiving CPU
+[`48226110223:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48226110223)
+was running at 04:09:45 UTC. The request file remains unchanged `auth`;
+its path-filtered Colab workflow emits no new auth or inventory run. Last
+observed auth remains `48220124280:1` at `e5efd5ef`. The last qualified
+CPU source remains `bca0f8df` until the trusted receiving run is verified.
+Interim totals are 229 attempts, 221 distinct runs, 404 reconciled jobs,
+26,990 runner seconds and 29 unchanged local observations. Receiving job
+time is not yet attributed. The hardware campaign remains stopped.
+
+### PR9 receiving qualification completed — 9 December 2026
+
+PR9 merged at 04:07:48 UTC as `6217b3cc75dafa44228b5cac2ce5daa296d08b24`,
+with parents `e5efd5ef` and tested `ca94dbc2` and the identical reviewed
+`f43a94ca` tree. Actual receiving CPU
+[`48226110223:1`](https://github.com/edithatogo/liquid-finetune/actions/runs/48226110223)
+passed. Both jobs checked out that exact receiving commit: installation
+ran for 55 seconds and regressions for 146 seconds, totaling 201 runner
+seconds. The trusted-push tiny CPU training step executed. LoRA and full
+training each completed five fresh updates and resumed updates 4–5;
+both produced zero loss and final-parameter deltas, matching consumed
+batches and live optimizer/scheduler/RNG restoration, plus the LoRA adapter
+check. This extends CPU receiving evidence only; the earlier native11
+qualification retains its original source, device and scope.
+
+The receiving source suite passed 295 tests with 16 warnings in 22.75
+seconds. Orchestration suites passed 49/11/8 in 53.959/0.032/0.362 seconds.
+Actual `ccd7c9f6` privacy execution again reported 16 detected/16 exactly
+reviewed/zero blocking secret findings. Presidio recorded zero blocking
+findings, 70 advisories and one binary skip over 284/285 selected files.
+Receipt: `f00063fb618e660c00924d43d36266323b6ee62cb3a8469f33e21613cc30cf03`.
+The CPU numerical validation receipt is
+`802371ec5389e7f634aa5fbd1a57e103bfcabab2839b859b64ea72a841068a43`.
+A preliminary read-only call used the TPU-only comparison parser on CPU
+data and was rejected; the supported CPU receipt validator and exact
+comparison consistency passed. This metadata check did not rerun training.
+
+The latest CPU-qualified source is now `6217b3cc`; the original actual
+native control remains bound to `bca0f8df`. The request file is unchanged
+`auth`, so no receiving Colab/auth workflow, fresh inventory, allocation
+or pre-commit push was emitted. Last actual auth remains
+`48220124280:1` at `e5efd5ef`. Preserve the unsuccessful original PR9
+privacy check and all central offline-image/coverage holds.
+Final ledger totals are 229 attempts, 221 distinct runs, 406 executed jobs,
+27,191 aggregate runner seconds and 29 unchanged local observations.
+Foreign standards CI contributes none of these Liquid totals. The native
+provisioning campaign remains stopped; actual native product-launcher
+admission is the next separate gate after this closeout is published.
+
+Publication review corrected two new, unpublished evidence fields to
+`reported_base_commit_sha`, retaining the same public `019a550d` value,
+stale-metadata explanation, actual checkout parents and source receipts.
+The earlier transport-oriented field name caused two generic API-key
+false positives; the research contract requires the exact commit identity,
+not that field spelling. No historical row, finding value, scanner policy
+or reviewed registry changed. The incoming PR rows also retain their initial
+metadata observation separately from the final receipt observation at
+04:07:48 UTC. The unchanged directory scan retained ten matches across
+six known nonsecret values, with zero findings on added lines and zero new
+values. Its exit 1 is retained; this is not an exact-registry or clean-scan
+claim. Public-history verification follows the actual published commit.
