@@ -84,3 +84,61 @@ def test_expert_parallelism_requires_distributed_runtime():
             ),
             RUNTIME,
         )
+
+
+@pytest.mark.parametrize(
+    "training_type,family,dataset_type,rejected",
+    [
+        ("sft", "tpu", None, False),
+        ("grpo", "tpu", None, True),
+        ("sft", "cpu", None, True),
+        ("sft", "tpu", "vlm_sft", True),
+    ],
+)
+def test_local_tpu_revalidates_plan_before_tokenizer(
+    monkeypatch, tmp_path, training_type, family, dataset_type, rejected
+):
+    import importlib
+    from types import SimpleNamespace
+
+    module = importlib.import_module("liquid_finetune.distribution.local_trainer")
+    facts = {**RUNTIME, "accelerator_family": family}
+    if family == "cpu":
+        facts.update(accelerator_count=0, supported_dtypes=["float32"])
+    job = _job(
+        training_type,
+        dataset=([], []),
+        dataset_type=dataset_type,
+        training_config={"output_dir": str(tmp_path)},
+    )
+    cached_facts = (
+        {**RUNTIME, "accelerator_family": "tpu"} if family == "cpu" else RUNTIME
+    )
+    job["_execution_plan"] = resolve_execution(job, cached_facts).to_dict()
+    tokenizers, contexts = [], []
+    monkeypatch.setattr(module, "probe_runtime", lambda: facts)
+    monkeypatch.setattr(module, "normalize_visible_devices", lambda: None)
+    monkeypatch.setattr(module, "set_seed", lambda seed: None)
+    monkeypatch.setattr(
+        module,
+        "local_runtime",
+        lambda: SimpleNamespace(device=SimpleNamespace(type=family)),
+    )
+    monkeypatch.setattr(
+        module, "load_preprocessing_tokenizer", lambda *args: tokenizers.append(True)
+    )
+    monkeypatch.setattr(module, "worker_main", lambda context: contexts.append(context))
+    monkeypatch.setattr(
+        module, "hydrate_missing_ray_metrics", lambda result, path: result
+    )
+
+    if rejected:
+        with pytest.raises(ValueError):
+            module.local_trainer(job)
+        assert tokenizers == contexts == []
+    else:
+        module.local_trainer(job)
+        assert tokenizers == [True]
+        assert len(contexts) == 1
+        assert contexts[0].plan.device == contexts[0].runtime.device.type == "tpu"
+        assert contexts[0].plan.launcher == "local"

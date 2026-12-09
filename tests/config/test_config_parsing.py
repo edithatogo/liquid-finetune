@@ -27,6 +27,58 @@ from conftest import BASE_DPO_DATASET, BASE_SFT_DATASET, write_config
 pytestmark = pytest.mark.configs
 
 
+def test_native_tpu_run_dispatches_locally_without_cuda_guard(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    import torch
+
+    monkeypatch.setenv("LIQUID_LAUNCHER", "auto")
+    monkeypatch.setenv("OUTPUT_DIR", str(tmp_path))
+    for key in ("RAY_ADDRESS", "LIQUID_RAY_ADDRESS", "LIQUID_TARGET_PROFILE"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(
+        torch.accelerator,
+        "current_accelerator",
+        lambda **kwargs: SimpleNamespace(type="tpu"),
+    )
+    monkeypatch.setattr(torch.accelerator, "device_count", lambda: 1)
+    monkeypatch.setattr(
+        "liquid_finetune.cli.main._assert_local_cuda_available",
+        lambda: pytest.fail("A discovered TPU must not enter the CUDA fallback"),
+    )
+    for path in (
+        "liquid_finetune.cli.main.check_and_handle_slurm",
+        "liquid_finetune.distribution.backends.kuberay.check_and_handle_kuberay",
+        "liquid_finetune.distribution.backends.modal.check_and_handle_modal",
+    ):
+        monkeypatch.setattr(path, lambda *args, **kwargs: False)
+    monkeypatch.setattr(
+        "liquid_finetune.training.utils.logging.setup_training_environment",
+        lambda: None,
+    )
+    monkeypatch.setattr(
+        "liquid_finetune.data_loading.dataset_loader.DatasetLoader.quick_validate",
+        lambda self: None,
+    )
+    calls = []
+    monkeypatch.setattr(
+        "liquid_finetune.distribution.local_trainer.local_trainer", calls.append
+    )
+    run_config(
+        JobConfig(
+            project_name="native_dispatch",
+            model_name="LFM3-1.7B",
+            training_type="sft",
+            dataset=DatasetConfig(**BASE_SFT_DATASET),
+            training_config=TrainingConfig(num_train_epochs=1),
+        )
+    )
+    assert len(calls) == 1
+    assert calls[0]["_execution_plan"]["device"] == "tpu"
+    assert calls[0]["_execution_plan"]["launcher"] == "local"
+
+
 class TestResolveConfigPath:
     def test_absolute_path(self, sft_config_path):
         result = resolve_config_path(sft_config_path)

@@ -94,7 +94,10 @@ def resolve_worker_plan(
     plan = execution_plan or (
         ExecutionPlan.from_dict(serialized) if serialized else None
     )
-    if plan is not None and plan.world_size == world_size:
+    native_tpu = (plan is not None and plan.device == "tpu") or (
+        runtime_info is not None and runtime_info.get("accelerator_family") == "tpu"
+    )
+    if plan is not None and plan.world_size == world_size and not native_tpu:
         return plan
 
     config = {
@@ -116,6 +119,11 @@ def local_runtime() -> Runtime:
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     if device.type == "cuda":
         torch.cuda.set_device(device)
+    else:
+        accelerator = torch.accelerator.current_accelerator(check_available=True)
+        if accelerator is not None and accelerator.type == "tpu":
+            torch.accelerator.set_device_index(0)
+            device = torch.device("tpu:0")
     return Runtime(
         device=device,
         rank=0,

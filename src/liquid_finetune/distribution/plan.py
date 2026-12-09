@@ -151,6 +151,16 @@ def probe_runtime() -> dict[str, Any]:
     facts["torch"] = str(torch.__version__)
     if not torch.cuda.is_available():
         facts["feature_reasons"]["flash_attention_2"] = "no accelerator is available"
+        accelerator = torch.accelerator.current_accelerator(check_available=True)
+        if accelerator is not None and accelerator.type == "tpu":
+            facts["accelerator_family"] = "tpu"
+            facts["accelerator_count"] = torch.accelerator.device_count()
+            facts["accelerators"] = [
+                {"index": index, "name": f"tpu:{index}"}
+                for index in range(facts["accelerator_count"])
+            ]
+            facts["supported_dtypes"] = ["float32", "bfloat16"]
+            facts["feature_reasons"]["flash_attention_2"] = "native TPU uses SDPA"
         return facts
 
     is_rocm = bool(getattr(torch.version, "hip", None))
@@ -202,7 +212,11 @@ def resolve_execution(
         train_config = resolved_training.value
     objective = objective_name(training_type)
     dataset = _get(job_config, "dataset", None)
-    dataset_type = _get(dataset, "dataset_type", None) or _get(dataset, "type", None)
+    dataset_type = (
+        _get(dataset, "dataset_type", None)
+        or _get(dataset, "type", None)
+        or _get(job_config, "dataset_type", None)
+    )
     vision = is_vision_dataset(dataset_type) or training_type.startswith("vlm_")
     model_name = _get(job_config, "model_name", None)
 
@@ -275,6 +289,16 @@ def resolve_execution(
     launcher: Launcher = "ray" if world_size > 1 or auxiliary_services else "local"
     if os.getenv("LIQUID_LAUNCHER", "auto").lower() == "ray":
         launcher = "ray"
+
+    if family == "tpu" and (
+        int(facts.get("accelerator_count", 0)) != 1
+        or world_size != 1
+        or launcher != "local"
+        or objective != "sft"
+        or vision
+        or "grouped_mm" in kernels
+    ):
+        raise ValueError("Native TPU requires one local device with dense text SFT")
 
     unresolved = []
     if runtime_info is None:
