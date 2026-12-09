@@ -24069,6 +24069,824 @@
         "No isolated compilation timing, steady-state throughput or attributed billing result.",
         "No approved durable checkpoint/log archive has been selected; source is externally versioned, input remains pinned, safe manifests/results are retained here."
       ]
+    },
+    {
+      "observation_id": "local-pretrained-input-verification-2026-12-08",
+      "record_mode": "retrospective record of bounded public input verification and download",
+      "workflow_run_id": null,
+      "protocol": "pretrained_input_verification_v1",
+      "definition": {
+        "purpose": "Verify actual public pretrained model/tokenizer inputs before a separate execution gate",
+        "models": [
+          {
+            "model_id": "LiquidAI/LFM2.5-230M",
+            "model_revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+            "tokenizer_revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+            "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/tree/40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+            "files": [
+              {
+                "filename": "LICENSE",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/LICENSE",
+                "expected_bytes": 10574,
+                "expected_git_blob_sha1": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+                "expected_lfs_sha256": null,
+                "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b",
+                "status": "verified"
+              },
+              {
+                "filename": "README.md",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/README.md",
+                "expected_bytes": 14095,
+                "expected_git_blob_sha1": "4e9e621f8a3f80e6e4564619cc7161791b24b700",
+                "expected_lfs_sha256": null,
+                "sha256": "f614b46c1e8328d38af7ae88d020dc0b7871b27e6addfa528821bee823d47270",
+                "status": "verified"
+              },
+              {
+                "filename": "chat_template.jinja",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/chat_template.jinja",
+                "expected_bytes": 4762,
+                "expected_git_blob_sha1": "7f1fcf6bdf7270b515346a77df526191098b1bae",
+                "expected_lfs_sha256": null,
+                "sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+                "status": "verified"
+              },
+              {
+                "filename": "config.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/config.json",
+                "expected_bytes": 1568,
+                "expected_git_blob_sha1": "7889b3e0cc33c91ded72d818112705b075b73ae8",
+                "expected_lfs_sha256": null,
+                "sha256": "f7d0bcc454b7a30fa471b1e7b9e359e11fb25b56f5b4ffd59bb18248e3c2ea3d",
+                "status": "verified"
+              },
+              {
+                "filename": "generation_config.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/generation_config.json",
+                "expected_bytes": 303,
+                "expected_git_blob_sha1": "323dd874121de0ec6ada96a3282404cfd537b70e",
+                "expected_lfs_sha256": null,
+                "sha256": "4f88574c47c3215f7f952e1f520d1df7387422dde0345655228fb7b3fde6858c",
+                "status": "verified"
+              },
+              {
+                "filename": "model.safetensors",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/model.safetensors",
+                "expected_bytes": 459401112,
+                "expected_git_blob_sha1": "ad98ed0f847c71ac37bd77f7d9f4c052f20a1cb7",
+                "expected_lfs_sha256": "f630da86651136c9aee893b04b7542007e90fdd718355358e57e7ecc31517cfd",
+                "sha256": "f630da86651136c9aee893b04b7542007e90fdd718355358e57e7ecc31517cfd",
+                "status": "verified"
+              },
+              {
+                "filename": "tokenizer.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/tokenizer.json",
+                "expected_bytes": 4733389,
+                "expected_git_blob_sha1": "2e27bba0b0505b2b2124fa9225c9b5dda7531474",
+                "expected_lfs_sha256": null,
+                "sha256": "df1d8d5ec5d091b460562ffd545e4a5e91d17d4a0db7ebe733be34ed374377bd",
+                "status": "verified"
+              },
+              {
+                "filename": "tokenizer_config.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM2.5-230M/resolve/40cb2ad3b3044d5a41eee083a6103c8b523afa45/tokenizer_config.json",
+                "expected_bytes": 489,
+                "expected_git_blob_sha1": "a693291ba42b073cf2d964ef702355004707e92a",
+                "expected_lfs_sha256": null,
+                "sha256": "75c287923e252b08b0a0f1c367bbe557ab23a681d0b71c5a34e0932ddbe2f5ee",
+                "status": "verified"
+              }
+            ],
+            "license": {
+              "license": "other",
+              "license_name": "lfm1.0",
+              "license_link": "LICENSE"
+            }
+          },
+          {
+            "model_id": "LiquidAI/LFM3-1.7B",
+            "model_revision": "f382538cba9c99c6706a608e91c567c7b530b751",
+            "tokenizer_revision": "f382538cba9c99c6706a608e91c567c7b530b751",
+            "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/tree/f382538cba9c99c6706a608e91c567c7b530b751",
+            "files": [
+              {
+                "filename": "LICENSE",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/LICENSE",
+                "expected_bytes": 10574,
+                "expected_git_blob_sha1": "25e731c697c4fe4c52ee654cedf7106a827748d2",
+                "expected_lfs_sha256": null,
+                "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+                "status": "verified"
+              },
+              {
+                "filename": "README.md",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/README.md",
+                "expected_bytes": 55262,
+                "expected_git_blob_sha1": "81ec9a759b7a986e9a890fd3230d84ffb779fd0d",
+                "expected_lfs_sha256": null,
+                "sha256": "a8b81d3167d5bcdd7370e1c865e88c480b54175e4f039bfefda43cb10293c81f",
+                "status": "verified"
+              },
+              {
+                "filename": "chat_template.jinja",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/chat_template.jinja",
+                "expected_bytes": 12129,
+                "expected_git_blob_sha1": "d0747b8b5fc99eaecfe02a04eefcff75eb181334",
+                "expected_lfs_sha256": null,
+                "sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+                "status": "verified"
+              },
+              {
+                "filename": "config.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/config.json",
+                "expected_bytes": 1454,
+                "expected_git_blob_sha1": "99c878848ecd01f7b599148315c84634b5c5c656",
+                "expected_lfs_sha256": null,
+                "sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+                "status": "verified"
+              },
+              {
+                "filename": "configuration_lfm3.py",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/configuration_lfm3.py",
+                "expected_bytes": 6113,
+                "expected_git_blob_sha1": "a3cc0e726e8f4656f8468df5c8445f26e6dc8464",
+                "expected_lfs_sha256": null,
+                "sha256": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+                "status": "verified"
+              },
+              {
+                "filename": "generation_config.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/generation_config.json",
+                "expected_bytes": 328,
+                "expected_git_blob_sha1": "828e9a1ac7789d8b38af0dfe573ab6362598745b",
+                "expected_lfs_sha256": null,
+                "sha256": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+                "status": "verified"
+              },
+              {
+                "filename": "lfm3_conv.py",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/lfm3_conv.py",
+                "expected_bytes": 8532,
+                "expected_git_blob_sha1": "a1b67afdb605452f5a99751862863d5460a1fa69",
+                "expected_lfs_sha256": null,
+                "sha256": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+                "status": "verified"
+              },
+              {
+                "filename": "modeling_lfm3.py",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py",
+                "expected_bytes": 42359,
+                "expected_git_blob_sha1": "0ccffc7ed179c2e3aaa19ab93bba735abb1d124d",
+                "expected_lfs_sha256": null,
+                "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+                "status": "verified"
+              },
+              {
+                "filename": "special_tokens_map.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/special_tokens_map.json",
+                "expected_bytes": 92,
+                "expected_git_blob_sha1": "5d871daaacbf26aaa9cb47c2935f30e797ee35a7",
+                "expected_lfs_sha256": null,
+                "sha256": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+                "status": "verified"
+              },
+              {
+                "filename": "tokenizer_config.json",
+                "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/tokenizer_config.json",
+                "expected_bytes": 1545,
+                "expected_git_blob_sha1": "562b1ed0762f36c964646b8737081ced6af40754",
+                "expected_lfs_sha256": null,
+                "sha256": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+                "status": "verified"
+              }
+            ],
+            "license": {
+              "license": "other",
+              "license_name": "lfm1.0",
+              "license_link": "LICENSE"
+            }
+          }
+        ],
+        "download_bounds": {
+          "outer_wall_seconds": 250,
+          "internal_wall_seconds": 240,
+          "per_socket_timeout_seconds": 30,
+          "automatic_retries": 0,
+          "max_redirects_per_file": 5,
+          "max_parallel_files": 4
+        },
+        "verification": "Every selected actual file checked against immutable Git blob identity or LFS payload SHA256; public metadata pointer identities checked independently. No model execution in this input-transfer observation.",
+        "model_lfm3_weights_and_tokenizer_downloaded": false
+      },
+      "definition_id": "sha256:41b306a3f51c9e433a5508645b973715cceb0f15706809e18fc8309a4f1c1951",
+      "started_at_utc": "2026-12-08T23:57:37.207958+00:00",
+      "finished_at_utc": "2026-12-08T23:58:31.899538+00:00",
+      "review_finished_at_utc": "2026-12-09T00:02:02.477831+00:00",
+      "execution_status": "completed",
+      "scientific_acceptance": "selected_input_identities_verified; execution gates separate",
+      "results": {
+        "small_model_files_verified": 8,
+        "small_model_bytes": 464166292,
+        "large_model_source_documentation_files_verified": 10,
+        "large_model_source_documentation_bytes": 138388,
+        "total_downloaded_bytes": 464304680,
+        "all_selected_files_verified": true,
+        "failed_file_attempts": [],
+        "large_model_payloads": {
+          "weights_downloaded": false,
+          "tokenizer_payload_downloaded": false,
+          "weight_bytes_from_metadata": 3457635448,
+          "weight_sha256_from_metadata": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+          "tokenizer_bytes_from_metadata": 17908635,
+          "tokenizer_sha256_from_metadata": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701"
+        },
+        "small_model_header": {
+          "header_bytes": 14736,
+          "header_sha256": "ce155a2b1430983aded4c8e18275bbd47376c0116ef189e7d1e11eaffb779921",
+          "tensor_count": 132,
+          "parameter_counts_by_dtype": {
+            "BF16": 229693184
+          },
+          "file_bytes": 459401112,
+          "metadata": {
+            "format": "pt"
+          },
+          "interpretation": "Header parsed as JSON without importing a model or materializing tensors; checkpoint file dtype is not a verified runtime compute dtype."
+        },
+        "model_execution_performed_by_this_observation": false,
+        "native_tpu_executed": false
+      },
+      "resources": {
+        "metadata_requests": 2,
+        "metadata_automatic_retries": 0,
+        "download_attempts": 18,
+        "file_redirects": 18,
+        "file_automatic_retries": 0,
+        "download_wall_seconds": 54.692,
+        "download_bytes": 464304680,
+        "limits": {
+          "outer_wall_seconds": 250,
+          "internal_wall_seconds": 240,
+          "per_socket_timeout_seconds": 30,
+          "automatic_retries": 0,
+          "max_redirects_per_file": 5,
+          "max_parallel_files": 4
+        },
+        "disk_free_before": 14321135616,
+        "disk_free_after": 13856411648,
+        "failed_file_attempts": [],
+        "training_device_placement": null,
+        "native_compute_used": false,
+        "attributed_billing": null
+      },
+      "dependency_reuse": {
+        "frozen_transformers": "5.21.0",
+        "small_model_card_minimum_transformers": "5.0.0",
+        "small_model_builtin": "Lfm2ForCausalLM",
+        "small_model_remote_python": false,
+        "packing_for_initial_gate": false,
+        "optional_causal_conv1d_and_kernels_installed": false,
+        "lfm3_remote_python_matches_tiny_control": true,
+        "lfm3_custom_files": {
+          "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+          "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+          "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4"
+        }
+      },
+      "evidence_identities": {
+        "input-review.json": "d694468a39242d163f2feef04225bf5448d84b67351a5a83a2008ca52a4f7539",
+        "download-receipt.json": "59fd6e9543cd3390f3a1c49d719c28eab82e6db875cc5072c6c65af0feb9d99c",
+        "metadata-receipt.json": "8e6dcc472151f03c5543c672cca414871de1d30c7630e327e07bf667e1594636",
+        "lfm25-230m-selected-manifest.json": "3a62f135ce06a3a8e9f2589f484b87659c4a6fd1548343a34b80c8d1927727b6",
+        "safetensors-header-receipt.json": "b1b15a710594e428715cccb17df9af26bc51c24bd22943bce79ae0b94e2d2663"
+      },
+      "cleanup": {
+        "hardware_allocated": false,
+        "hardware_release": "not_applicable",
+        "local_snapshot_retained": true,
+        "local_snapshot_retention": "ephemeral; no weight upload/archive; immutable public Hub revision and hashes retained"
+      },
+      "limitations": [
+        "No TPU model loading, native numerical result, memory or throughput qualification.",
+        "No LFM3-1.7B weight/tokenizer payload download; its payload identities remain metadata-only.",
+        "Small model context limits differ between card and configuration; keep explicit short sequence bound for future execution.",
+        "Input-transfer elapsed time is not model loading, compilation or training time.",
+        "Installed fallback/source inspection is not proof of packed-sequence or native TPU compatibility."
+      ]
+    },
+    {
+      "observation_id": "local-lfm25-230m-cpu-preflight-2026-12-09",
+      "record_mode": "retrospective review of one actual completed parent execution; not a new invocation",
+      "workflow_run_id": null,
+      "protocol": "lfm25_230m_cpu_lora_backward_v1",
+      "definition": {
+        "question": "Can the exact small public pretrained LFM2.5 checkpoint load in the existing pinned environment and perform one finite BF16-base/FP32-LoRA forward/backward pass on CPU?",
+        "source": {
+          "kind": "untracked local driver written and executed by the parent controller",
+          "repository_source_commit_sha": null,
+          "filename": "pretrained-cpu-preflight.py",
+          "sha256": "b3f9edba90ec82b45d341a9e83fb6571c36acc7c3f641afadab2474c567f4866",
+          "bytes": 3108,
+          "content_utf8": "\"\"\"One offline CPU loading/LoRA-backward preflight; no optimizer or Trainer run.\"\"\"\n\nimport hashlib\nimport json\nfrom pathlib import Path\nimport resource\nimport time\n\nstarted = time.monotonic()\nroot = Path(__file__).resolve().parent\nsnapshot = root / \"model-lfm25-230m\"\nassert hashlib.sha256((snapshot / \"model.safetensors\").read_bytes()).hexdigest() == (\n    \"f630da86651136c9aee893b04b7542007e90fdd718355358e57e7ecc31517cfd\"\n)\n\nimport torch\nfrom peft import LoraConfig, TaskType, get_peft_model\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, set_seed\n\ntorch.set_num_threads(2)\nassert torch.version.cuda is None\nset_seed(42)\ntokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)\nbase = AutoModelForCausalLM.from_pretrained(\n    snapshot,\n    local_files_only=True,\n    trust_remote_code=False,\n    dtype=torch.bfloat16,\n    attn_implementation=\"sdpa\",\n)\nassert base.config.model_type == \"lfm2\"\nassert all(p.device.type == \"cpu\" for p in base.parameters())\nassert all(p.dtype == torch.bfloat16 for p in base.parameters())\nmodel = get_peft_model(\n    base,\n    LoraConfig(\n        task_type=TaskType.CAUSAL_LM,\n        r=8,\n        lora_alpha=16,\n        lora_dropout=0.0,\n        target_modules=\"all-linear\",\n    ),\n)\ntext = \"Synthetic key A equals blue.\"\nbatch = tokenizer(text, return_tensors=\"pt\", max_length=64, truncation=True)\nbatch[\"labels\"] = batch[\"input_ids\"].clone()\nmodel.train()\nout = model(**batch, use_cache=False)\nassert out.loss.isfinite().item() and out.logits.isfinite().all().item()\nout.loss.backward()\ntrainable = [p for p in model.parameters() if p.requires_grad]\ngrads = [p.grad for p in trainable if p.grad is not None]\nassert grads and all(g.device.type == \"cpu\" and g.isfinite().all().item() for g in grads)\nassert any(torch.count_nonzero(g).item() for g in grads)\nreceipt = {\n    \"model\": \"LiquidAI/LFM2.5-230M\",\n    \"model_revision\": \"40cb2ad3b3044d5a41eee083a6103c8b523afa45\",\n    \"tokenizer_revision\": \"40cb2ad3b3044d5a41eee083a6103c8b523afa45\",\n    \"device\": \"cpu\",\n    \"base_dtype\": \"bfloat16\",\n    \"trainable_dtypes\": sorted({str(p.dtype) for p in trainable}),\n    \"lora\": {\"rank\": 8, \"alpha\": 16, \"dropout\": 0.0, \"targets\": \"all-linear\"},\n    \"seed\": 42,\n    \"text\": text,\n    \"text_sha256\": hashlib.sha256(text.encode()).hexdigest(),\n    \"input_ids\": batch[\"input_ids\"].tolist(),\n    \"loss\": out.loss.detach().float().item(),\n    \"logits_shape\": list(out.logits.shape),\n    \"logits_dtype\": str(out.logits.dtype),\n    \"gradient_tensors\": len(grads),\n    \"gradients_finite\": True,\n    \"total_parameters\": sum(p.numel() for p in model.parameters()),\n    \"trainable_parameters\": sum(p.numel() for p in trainable),\n    \"optimizer_steps\": 0,\n    \"trainer_executed\": False,\n    \"checkpoint_tested\": False,\n    \"native_tpu_executed\": False,\n    \"elapsed_seconds\": time.monotonic() - started,\n    \"peak_rss_kib\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\n}\n(root / \"pretrained-cpu-preflight-result.json\").write_text(\n    json.dumps(receipt, indent=2, allow_nan=False) + \"\\n\"\n)\nprint(json.dumps(receipt, sort_keys=True, allow_nan=False))\n",
+          "provenance": "Parent supplied the literal execution command, exit result and no-edits-after-creation confirmation. Reviewer independently hashed the complete source after execution; no independent before/after source-hash pair was captured."
+        },
+        "command": {
+          "shell": "/bin/bash",
+          "login_shell": false,
+          "working_directory": "/workspace/scratch/c2fd669e3ce1",
+          "literal": "TORCH_DEVICE_BACKEND_AUTOLOAD=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 OMP_NUM_THREADS=2 timeout --kill-after=10s 180s native-control-env/bin/python liquid-native-evidence/pretrained-cpu-preflight.py > liquid-native-evidence/pretrained-cpu-preflight.log 2>&1",
+          "provenance": "Literal exec command confirmed by the parent controller, not reconstructed from the log."
+        },
+        "environment": {
+          "inventory_observed_at_utc": "2026-12-09T00:03:39.345809+00:00",
+          "inventory_phase": "Independent read-only review after execution, not a captured execution-time inventory.",
+          "python": "3.12.16",
+          "platform": "Linux x86_64",
+          "environment": "native-control-env",
+          "package_count": 65,
+          "packages": {
+            "absl-py": "2.5.1",
+            "accelerate": "1.16.0",
+            "annotated-doc": "0.0.7",
+            "annotated-types": "0.8.0",
+            "anyio": "4.16.0",
+            "certifi": "2026.11.20",
+            "click": "8.5.1",
+            "datasets": "5.2.0",
+            "dill": "0.4.1",
+            "filelock": "4.3.3",
+            "frozendict": "2.5.1",
+            "fsspec": "2026.9.0",
+            "grpcio": "1.86.0",
+            "h11": "0.16.0",
+            "hf-xet": "1.8.0",
+            "httpcore": "1.0.9",
+            "httpx": "0.29.0",
+            "huggingface-hub": "1.33.0",
+            "idna": "3.21",
+            "immutabledict": "4.3.1",
+            "jinja2": "3.1.6",
+            "libtpu": "0.0.54",
+            "markdown": "3.11.4",
+            "markdown-it-py": "4.3.0",
+            "markupsafe": "3.0.4",
+            "mdurl": "0.1.2",
+            "mpmath": "1.3.0",
+            "multiprocess": "0.70.19",
+            "networkx": "3.7",
+            "numpy": "2.4.6",
+            "packaging": "26.4",
+            "pandas": "3.1.2",
+            "peft": "0.22.0",
+            "pillow": "13.0.0",
+            "portpicker": "1.6.0",
+            "protobuf": "7.36.2",
+            "psutil": "7.2.2",
+            "pyarrow": "26.0.1",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pygments": "2.21.0",
+            "python-dateutil": "4.0.0",
+            "pyyaml": "6.0.4",
+            "pyzmq": "27.3.0",
+            "regex": "2026.12.2",
+            "rich": "15.0.0",
+            "safetensors": "0.8.0",
+            "setuptools": "81.0.0",
+            "shellingham": "1.5.4",
+            "sympy": "1.14.0",
+            "tensorboard": "2.22.0",
+            "tensorboard-data-server": "0.7.2",
+            "tokenizers": "0.23.3",
+            "torch": "2.11.0+cpu",
+            "torch-tpu": "0.2.0",
+            "torchvision": "0.26.0+cpu",
+            "tqdm": "4.70.1",
+            "transformers": "5.21.0",
+            "trl": "1.9.0",
+            "typer": "0.29.3",
+            "typing-extensions": "4.16.0",
+            "typing-inspection": "0.4.5",
+            "tzdata": "2026.6",
+            "werkzeug": "3.1.9",
+            "xxhash": "4.1.0"
+          },
+          "lock": {
+            "path": "fork-qualification/native-control-requirements.txt",
+            "sha256": "8578c31061caeb04663f0ac2ffd374189c5d82ff75d07244e5195827a396c9e3",
+            "bytes": 124899,
+            "versioned_source": "bca0f8df0382b95d0f588bc04888ca92bc720f09"
+          },
+          "all_installed_versions_match_lock": true,
+          "missing_packages": {},
+          "extra_packages": {},
+          "version_mismatches": {},
+          "installed_model_source_files": {
+            "transformers/models/lfm2/modeling_lfm2.py": {
+              "sha256": "06707fdaa98c25c16274dfdcd6885e5ec1e3e1d1f77939b722e0b6730a03647c",
+              "bytes": 25095
+            },
+            "transformers/models/lfm2/configuration_lfm2.py": {
+              "sha256": "2dfafbc958c1b86d757fbf9c8c568e568febaa018b15cfab63f92381d51103ec",
+              "bytes": 3442
+            }
+          },
+          "runtime_flags": {
+            "TORCH_DEVICE_BACKEND_AUTOLOAD": "0",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "OMP_NUM_THREADS": "2"
+          },
+          "torch_cpu_build_asserted_by_driver": true,
+          "torch_num_threads": 2
+        },
+        "model": {
+          "repository": "LiquidAI/LFM2.5-230M",
+          "revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+          "tokenizer_revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-230M/tree/40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+          "public": true,
+          "gated": false,
+          "architecture": "Lfm2ForCausalLM",
+          "model_type": "lfm2",
+          "implementation": "Built-in Transformers5.21.0 LFM2 implementation, with installed source-file SHA256s in the environment identity.",
+          "trust_remote_code": false,
+          "local_files_only": true,
+          "remote_python_files": [],
+          "attention_implementation": "sdpa",
+          "base_dtype": "bfloat16",
+          "base_parameter_count_from_verified_header": 229693184,
+          "snapshot_config": {
+            "architectures": [
+              "Lfm2ForCausalLM"
+            ],
+            "block__name_mlp": "parallel_mlp_merged",
+            "block_auto_adjust_ff_dim": false,
+            "block_dim": 1024,
+            "block_ff_dim": 2560,
+            "block_ffn_dim_multiplier": 1.0,
+            "block_ffn_te_autocast": false,
+            "block_ffn_use_quantized_params": false,
+            "block_mlp_init_scale": 1.0,
+            "block_multiple_of": 256,
+            "block_norm_eps": 1e-05,
+            "block_out_init_scale": 1.0,
+            "block_sequence_parallel_norm_across_tp": false,
+            "block_use_swiglu": true,
+            "block_use_xavier_init": true,
+            "bos_token_id": 1,
+            "conv_L_cache": 3,
+            "conv_bias": false,
+            "conv_dim": 1024,
+            "conv_use_xavier_init": true,
+            "dtype": "bfloat16",
+            "eos_token_id": 7,
+            "ffn_te_autocast": false,
+            "ffn_use_quantized_params": false,
+            "hidden_size": 1024,
+            "initializer_range": 0.02,
+            "intermediate_size": 2560,
+            "layer_types": [
+              "conv",
+              "conv",
+              "full_attention",
+              "conv",
+              "full_attention",
+              "conv",
+              "full_attention",
+              "conv",
+              "full_attention",
+              "conv",
+              "full_attention",
+              "conv",
+              "full_attention",
+              "conv"
+            ],
+            "max_position_embeddings": 128000,
+            "model_type": "lfm2",
+            "norm_eps": 1e-05,
+            "num_attention_heads": 16,
+            "num_heads": 16,
+            "num_hidden_layers": 14,
+            "num_key_value_heads": 8,
+            "pad_token_id": 0,
+            "rope_parameters": {
+              "rope_theta": 1000000.0,
+              "rope_type": "default"
+            },
+            "sequence_parallel_norm_across_tp": false,
+            "tie_embedding": true,
+            "tie_word_embeddings": true,
+            "transformers_version": "5.2.0",
+            "use_cache": true,
+            "use_pos_enc": true,
+            "vocab_size": 65536
+          },
+          "selected_file_manifest": {
+            "model_id": "LiquidAI/LFM2.5-230M",
+            "revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+            "files": [
+              {
+                "filename": "LICENSE",
+                "expected_bytes": 10574,
+                "expected_git_blob_sha1": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+                "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+              },
+              {
+                "filename": "README.md",
+                "expected_bytes": 14095,
+                "expected_git_blob_sha1": "4e9e621f8a3f80e6e4564619cc7161791b24b700",
+                "sha256": "f614b46c1e8328d38af7ae88d020dc0b7871b27e6addfa528821bee823d47270"
+              },
+              {
+                "filename": "chat_template.jinja",
+                "expected_bytes": 4762,
+                "expected_git_blob_sha1": "7f1fcf6bdf7270b515346a77df526191098b1bae",
+                "sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff"
+              },
+              {
+                "filename": "config.json",
+                "expected_bytes": 1568,
+                "expected_git_blob_sha1": "7889b3e0cc33c91ded72d818112705b075b73ae8",
+                "sha256": "f7d0bcc454b7a30fa471b1e7b9e359e11fb25b56f5b4ffd59bb18248e3c2ea3d"
+              },
+              {
+                "filename": "generation_config.json",
+                "expected_bytes": 303,
+                "expected_git_blob_sha1": "323dd874121de0ec6ada96a3282404cfd537b70e",
+                "sha256": "4f88574c47c3215f7f952e1f520d1df7387422dde0345655228fb7b3fde6858c"
+              },
+              {
+                "filename": "model.safetensors",
+                "expected_bytes": 459401112,
+                "expected_git_blob_sha1": "ad98ed0f847c71ac37bd77f7d9f4c052f20a1cb7",
+                "sha256": "f630da86651136c9aee893b04b7542007e90fdd718355358e57e7ecc31517cfd"
+              },
+              {
+                "filename": "tokenizer.json",
+                "expected_bytes": 4733389,
+                "expected_git_blob_sha1": "2e27bba0b0505b2b2124fa9225c9b5dda7531474",
+                "sha256": "df1d8d5ec5d091b460562ffd545e4a5e91d17d4a0db7ebe733be34ed374377bd"
+              },
+              {
+                "filename": "tokenizer_config.json",
+                "expected_bytes": 489,
+                "expected_git_blob_sha1": "a693291ba42b073cf2d964ef702355004707e92a",
+                "sha256": "75c287923e252b08b0a0f1c367bbe557ab23a681d0b71c5a34e0932ddbe2f5ee"
+              }
+            ]
+          },
+          "license": {
+            "name": "LFM Open License v1.0",
+            "metadata": {
+              "license": "other",
+              "license_name": "lfm1.0",
+              "license_link": "LICENSE"
+            },
+            "file_sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b",
+            "url": "https://huggingface.co/LiquidAI/LFM2.5-230M/blob/40cb2ad3b3044d5a41eee083a6103c8b523afa45/LICENSE"
+          }
+        },
+        "data": {
+          "kind": "one synthetic plain-text example, no clinical or private data",
+          "text": "Synthetic key A equals blue.",
+          "utf8_sha256": "1f46259b7a586f3f3b9e716c368b86924a8990b3f9cb0d80bbb9853de6caea12",
+          "tokenizer_call": {
+            "return_tensors": "pt",
+            "max_length": 64,
+            "truncation": true
+          },
+          "chat_template_applied": false,
+          "labels": "Exact clone of input_ids; normal causal-language-model loss.",
+          "packing": false,
+          "train_eval_split": null,
+          "held_out_evaluation": false
+        },
+        "configuration": {
+          "device": "cpu",
+          "seed": 42,
+          "model_train_mode": true,
+          "lora": {
+            "task_type": "CAUSAL_LM",
+            "rank": 8,
+            "alpha": 16,
+            "dropout": 0.0,
+            "target_modules": "all-linear"
+          },
+          "forward_calls": 1,
+          "backward_calls": 1,
+          "use_cache": false,
+          "optimizer": null,
+          "scheduler": null,
+          "trainer": null,
+          "checkpoint": null,
+          "liquid_launcher_or_trainer": false,
+          "wall_limit_seconds": 180,
+          "kill_after_seconds": 10,
+          "acceptance": "Driver asserts CPU BF16 base parameters; finite loss/logits; at least one CPU gradient; all collected gradients finite; at least one nonzero gradient. No numerical reference/parity tolerance was tested."
+        }
+      },
+      "definition_id": "sha256:6c004d4855696c7aca14c78f9eefd819a7258aee91af160bbe69f73f81be8a0b",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "controller_observation_window_utc": {
+        "from": "2026-12-09T00:01:05Z",
+        "to": "2026-12-09T00:01:23Z",
+        "meaning": "Clock observations bracket the launch and completed exit poll. Exact process start/end UTC were not captured and must not be derived from the driver duration."
+      },
+      "execution_status": "passed",
+      "exit_code": 0,
+      "exit_evidence": "Parent exec returned 0 by the final controller observation; structured receipt matches the one JSON receipt in stdout.",
+      "scientific_acceptance": "CPU load/LoRA-backward preflight passed for this exact input/source/configuration. Optimizer training, Liquid execution, checkpointing, native execution and LFM3 qualification remain untested.",
+      "results": {
+        "model": "LiquidAI/LFM2.5-230M",
+        "model_revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+        "tokenizer_revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+        "device": "cpu",
+        "base_dtype": "bfloat16",
+        "trainable_dtypes": [
+          "torch.float32"
+        ],
+        "lora": {
+          "rank": 8,
+          "alpha": 16,
+          "dropout": 0.0,
+          "targets": "all-linear"
+        },
+        "seed": 42,
+        "text": "Synthetic key A equals blue.",
+        "text_sha256": "1f46259b7a586f3f3b9e716c368b86924a8990b3f9cb0d80bbb9853de6caea12",
+        "input_ids": [
+          [
+            1,
+            560,
+            48745,
+            3369,
+            835,
+            30322,
+            7043,
+            523
+          ]
+        ],
+        "loss": 7.548781871795654,
+        "logits_shape": [
+          1,
+          8,
+          65536
+        ],
+        "logits_dtype": "torch.bfloat16",
+        "gradient_tensors": 164,
+        "gradients_finite": true,
+        "total_parameters": 231634688,
+        "trainable_parameters": 1941504,
+        "optimizer_steps": 0,
+        "trainer_executed": false,
+        "checkpoint_tested": false,
+        "native_tpu_executed": false,
+        "elapsed_seconds": 8.206471402000261,
+        "peak_rss_kib": 887236
+      },
+      "assertion_evidence": {
+        "base_parameters_cpu": true,
+        "base_parameters_bfloat16": true,
+        "finite_loss": true,
+        "finite_logits": true,
+        "observed_gradient_tensors_cpu_and_finite": 164,
+        "at_least_one_nonzero_gradient": true,
+        "every_trainable_tensor_received_gradient": null,
+        "evidence_basis": "Successful ordinary Python driver execution plus independent source review; not a retained gradient-value dump."
+      },
+      "resources": {
+        "driver_elapsed_seconds": 8.206471402000261,
+        "elapsed_scope": "From before weight-file hashing through imports, loading, LoRA setup, forward/backward and result construction, ending before JSON-file/stdout serialization. Not isolated training time or complete shell-process wall time.",
+        "complete_process_wall_seconds": null,
+        "peak_rss_kib": 887236,
+        "rss_scope": "Linux RUSAGE_SELF peak includes input-file hashing/loading/imports and computation; not steady-state model memory.",
+        "wall_limit_seconds": 180,
+        "kill_after_seconds": 10,
+        "timed_out": false,
+        "hardware_allocation": "none",
+        "accelerator_runtime_seconds": null,
+        "compile_only_seconds": null,
+        "steady_state_throughput": null,
+        "attributed_billing": null
+      },
+      "cleanup": {
+        "process_exited": true,
+        "remote_resources": "none allocated by this CPU preflight",
+        "local_artifacts": "Driver, result/log and copied model snapshot remain in transient local storage; no deletion or durable raw archive is claimed."
+      },
+      "supporting_input_verification": {
+        "separate_input_review": {
+          "sha256": "d694468a39242d163f2feef04225bf5448d84b67351a5a83a2008ca52a4f7539",
+          "bytes": 28617
+        },
+        "separate_download_receipt": {
+          "sha256": "59fd6e9543cd3390f3a1c49d719c28eab82e6db875cc5072c6c65af0feb9d99c",
+          "bytes": 19010
+        },
+        "selected_manifest": {
+          "sha256": "3a62f135ce06a3a8e9f2589f484b87659c4a6fd1548343a34b80c8d1927727b6",
+          "bytes": 2036
+        },
+        "relationship": "The snapshot download/verification is a separate observation. Its eight-file proof and the executed driver weight-hash assertion establish the input; no download timing or large-model research result is counted as this CPU run.",
+        "selected_files": 8,
+        "selected_payload_bytes": 464166292,
+        "independent_review_file_checks": [
+          {
+            "filename": "LICENSE",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": true
+          },
+          {
+            "filename": "README.md",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": true
+          },
+          {
+            "filename": "chat_template.jinja",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": true
+          },
+          {
+            "filename": "config.json",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": true
+          },
+          {
+            "filename": "generation_config.json",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": true
+          },
+          {
+            "filename": "model.safetensors",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": false
+          },
+          {
+            "filename": "tokenizer.json",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": true
+          },
+          {
+            "filename": "tokenizer_config.json",
+            "size_matches": true,
+            "payload_rehashed_in_this_review": true
+          }
+        ]
+      },
+      "evidence_identities": {
+        "pretrained-cpu-preflight.py": {
+          "sha256": "b3f9edba90ec82b45d341a9e83fb6571c36acc7c3f641afadab2474c567f4866",
+          "bytes": 3108
+        },
+        "pretrained-cpu-preflight-result.json": {
+          "sha256": "5c36e416f509e0c224d96a50a0f9241b45bce61eff0d10c46e22f3c1343ac72c",
+          "bytes": 1047
+        },
+        "pretrained-cpu-preflight.log": {
+          "sha256": "fc63c0632d7d42191a7dac030068869c879378c3eedc2e65a2307be2d811c857",
+          "bytes": 1253
+        },
+        "pretrained-cpu-environment-review.json": {
+          "sha256": "8a7f8cba36fdbd98e658cd0d71df8f83972d21083494738071fd6f5e37824cc6",
+          "bytes": 3306
+        }
+      },
+      "independent_review": {
+        "reviewed_at_utc": "2026-12-09T00:06:00.070515+00:00",
+        "result": "no blocking factual or source-review finding",
+        "source_hash_matches_parent": true,
+        "result_hash_matches_parent": true,
+        "single_stdout_result_matches_file": true,
+        "text_hash_matches": true,
+        "actual_token_count": 8,
+        "parameter_count_arithmetic_matches_verified_base": true,
+        "65_package_versions_match_lock": true,
+        "installed_lfm2_source_hashes_match_independent_input_review": true,
+        "model_or_tokenizer_rerun": false,
+        "canonical_files_edited": false
+      },
+      "retention": {
+        "driver_source": "Complete exact UTF-8 source is embedded in the definition for subsequent canonical retention.",
+        "safe_results_and_manifests": "Complete result, installed package versions and selected input/configuration hashes embedded here; this is a local append candidate, not a second authoritative register.",
+        "external_inputs": "Immutable public Hub snapshot; eight local copies remain transient.",
+        "raw_log_and_environment": "Transient; exact safe identities retained, no raw private path/log publication required.",
+        "preservation_hold": "No newly approved durable binary or output archive; no upload, repository or visibility change performed."
+      },
+      "limitations": [
+        "Exactly one plain-text example and one forward/backward pass. No optimizer update, scheduler, Trainer, Liquid launcher, checkpoint save/reload, resume or inference-generation test.",
+        "CPU only. No native TPU allocation, device placement, performance, memory, RNG restoration or TPU training conclusion.",
+        "LFM2.5-230M is not LFM3. LFM3-1.7B remains a separate model and BF16 LoRA qualification gate.",
+        "LoRA dropout is 0.0; this is not a stochastic checkpoint or RNG-parity experiment.",
+        "All 164 collected gradients were finite and at least one was nonzero; absence of gradients on any other trainable tensor was not explicitly asserted.",
+        "Maximum tokenizer length 64 produced 8 actual tokens, not 64-token padding or long-context qualification. No chat template or held-out dataset was exercised.",
+        "No repeatability/reference comparison or numerical accuracy tolerance was measured.",
+        "The installed pure-PyTorch convolution path does not establish packed-sequence compatibility. Keep packing disabled; optional causal_conv1d is absent from this frozen environment.",
+        "Package inventory and selected installed-file hashes were independently read after execution, not captured at an exact execution-time timestamp.",
+        "Resource numbers combine input hashing/loading/imports and computation. Compilation overhead and steady-state throughput were not separated."
+      ]
     }
   ]
 }
