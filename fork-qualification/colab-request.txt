@@ -1,1 +1,1 @@
-cpu-highmem-resources
+g4-resources
