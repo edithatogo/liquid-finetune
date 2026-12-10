@@ -1,1 +1,1 @@
-auth
+cpu-highmem-r-qualification
