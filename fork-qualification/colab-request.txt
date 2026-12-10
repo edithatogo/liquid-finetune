@@ -1,1 +1,1 @@
-g4-resources
+a100-highmem-resources
