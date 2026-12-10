@@ -1,1 +1,1 @@
-auth
+resource-discovery
