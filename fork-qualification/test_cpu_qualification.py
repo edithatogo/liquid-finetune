@@ -201,7 +201,7 @@ class WorkflowGateTests(unittest.TestCase):
         text = workflow.read_text()
         self.assertIn("check-cpu-qualification.py", text)
         self.assertIn(
-            "steps.request.outputs.mode != 'auth' && steps.request.outputs.mode != 'release-one'",
+            "steps.request.outputs.mode != 'auth' && steps.request.outputs.mode != 'resource-discovery' && steps.request.outputs.mode != 'release-one'",
             text,
         )
 

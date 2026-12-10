@@ -1,8 +1,10 @@
 """Fork-only public runtime lifecycle and opt-in device smoke; no training."""
 
 import json
+import os
 from pathlib import Path
 import re
+import runpy
 import sys
 import time
 import uuid
@@ -116,14 +118,22 @@ def error_reason(error):
 
 
 TARGETS = {
-    "cpu": ("VARIANT_CPU", "NONE"),
-    "t4": ("VARIANT_GPU", "T4"),
-    "a100": ("VARIANT_GPU", "A100"),
-    "g4": ("VARIANT_GPU", "G4"),
-    "l4": ("VARIANT_GPU", "L4"),
-    "v5e1": ("VARIANT_TPU", "V5E1"),
-    "v6e1": ("VARIANT_TPU", "V6E1"),
+    "cpu": ("VARIANT_CPU", "NONE", "SHAPE_STANDARD"),
+    "cpu-highmem": ("VARIANT_CPU", "NONE", "SHAPE_HIGHMEM"),
+    "t4": ("VARIANT_GPU", "T4", "SHAPE_STANDARD"),
+    "t4-highmem": ("VARIANT_GPU", "T4", "SHAPE_HIGHMEM"),
+    "a100": ("VARIANT_GPU", "A100", "SHAPE_STANDARD"),
+    "a100-highmem": ("VARIANT_GPU", "A100", "SHAPE_HIGHMEM"),
+    "g4": ("VARIANT_GPU", "G4", "SHAPE_STANDARD"),
+    "h100": ("VARIANT_GPU", "H100", "SHAPE_STANDARD"),
+    "l4": ("VARIANT_GPU", "L4", "SHAPE_STANDARD"),
+    "v5e1": ("VARIANT_TPU", "V5E1", "SHAPE_STANDARD"),
+    "v6e1": ("VARIANT_TPU", "V6E1", "SHAPE_STANDARD"),
 }
+RESOURCE_MODES = {target + "-resources": target for target in TARGETS}
+RESOURCE_SECONDS = 600
+CLEANUP_SECONDS = 120
+RESOURCE_CU_LIMIT = 5.0
 MODES = {
     "v5e1-public": ("v5e1", False),
     "cpu-public-smoke": ("cpu", True),
@@ -137,12 +147,12 @@ MODES = {
 
 
 def spec_matches(spec, target):
-    variant, accelerator = TARGETS[target]
+    variant, accelerator, shape = TARGETS[target]
     return (
         isinstance(spec, dict)
         and spec.get("variant") == variant
         and str(spec.get("accelerator", "")).upper() == accelerator
-        and spec.get("shape") == "SHAPE_STANDARD"
+        and spec.get("shape") == shape
     )
 
 
@@ -150,31 +160,37 @@ def metric(stage, start):
     print(f"PUBLIC_METRIC_SECONDS={stage}:{time.monotonic() - start:.2f}", flush=True)
 
 
+def connection_for(runtime):
+    """Return a validated connection only to the pinned kernel client."""
+    connection = runtime["connectionInfo"]
+    url, token = connection["url"], connection["token"]
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if (
+        parts.scheme != "https"
+        or parts.port not in (None, 443)
+        or parts.username
+        or parts.password
+        or parts.query
+        or parts.fragment
+        or not re.fullmatch(
+            r"(?:[a-z0-9-]+\.)+colab\.dev|[a-z0-9-]+-colab\.googleusercontent\.com|colab\.research\.google\.com",
+            host,
+        )
+        or not isinstance(token, str)
+        or not token
+        or len(token) > 16384
+    ):
+        raise ValueError("Unexpected runtime connection information")
+    return url, token
+
+
 def run_workload(runtime, target, sha, *, factory=None):
     """Use the pinned CLI's existing kernel client, never its allocating run command."""
     kernel = None
     start = time.monotonic()
     try:
-        connection = runtime["connectionInfo"]
-        url, token = connection["url"], connection["token"]
-        parts = urlsplit(url)
-        host = parts.hostname or ""
-        if (
-            parts.scheme != "https"
-            or parts.port not in (None, 443)
-            or parts.username
-            or parts.password
-            or parts.query
-            or parts.fragment
-            or not re.fullmatch(
-                r"(?:[a-z0-9-]+\.)+colab\.dev|[a-z0-9-]+-colab\.googleusercontent\.com|colab\.research\.google\.com",
-                host,
-            )
-            or not isinstance(token, str)
-            or not token
-            or len(token) > 16384
-        ):
-            raise ValueError("Unexpected runtime connection information")
+        url, token = connection_for(runtime)
         if TARGETS[target][0] == "VARIANT_TPU":
             if not re.fullmatch(r"[0-9a-f]{64}", sha):
                 raise ValueError("Missing exact lock digest")
@@ -242,6 +258,182 @@ def run_workload(runtime, target, sha, *, factory=None):
             except Exception:
                 pass  # exact VM release is verified separately
         metric("execution", start)
+
+
+def resource_helpers():
+    return runpy.run_path(str(Path(__file__).with_name("colab-resources.py")))
+
+
+def read_usage(session):
+    # The released CLI uses this same read-only, account-level endpoint.
+    response = session.get(
+        "https://colab.research.google.com/tun/m/ccu-info",
+        params={"authuser": "0"},
+        headers={"Accept": "application/json", "X-Colab-Client-Agent": "colab-cli"},
+        timeout=20,
+        allow_redirects=False,
+    )
+    if response.status_code != 200:
+        raise ValueError("Usage unavailable")
+    # Mirror CLI 0.8.1's documented tunnel response framing. Never log it.
+    raw = response.text
+    if not isinstance(raw, str) or len(raw) > 262144:
+        raise ValueError("Invalid usage response")
+    raw = raw.removeprefix(")]}'\n")
+    return resource_helpers()["parse_usage"](json.loads(raw))
+
+
+def resource_budget(usage, *, before):
+    """A monitored estimate, never a promise of a provider-enforced CU cap."""
+    if usage["current_balance"] < RESOURCE_CU_LIMIT:
+        raise ValueError("Insufficient balance for resource measurement")
+    rate, count = usage["consumption_rate_hourly"], usage["assignments_count"]
+    if before and (rate != 0 or count != 0):
+        raise ValueError("Account already active")
+    if not before and count not in (0, 1):
+        raise ValueError("Concurrent account activity")
+    # Include primary cleanup and its always-run retry in the conservative
+    # rate estimate. Observations may lag; the separate wall limit remains.
+    estimate = rate * (RESOURCE_SECONDS + 2 * CLEANUP_SECONDS) / 3600
+    if estimate > RESOURCE_CU_LIMIT:
+        raise ValueError("Observed rate exceeds resource measurement budget")
+    return {
+        "observed_account_cu_per_hour": rate if rate > 0 else None,
+        "estimated_cu_at_observed_rate": estimate if rate > 0 else None,
+        "rate_observation": "observed" if rate > 0 else "pending",
+    }
+
+
+def run_resources(runtime, target, report, *, factory=None):
+    """Measure hardware using only a fixed, credential-free stdlib payload."""
+    kernel = None
+    start = time.monotonic()
+    try:
+        url, token = connection_for(runtime)
+        if factory is None:
+            from colab_cli.runtime import ColabRuntime
+
+            factory = ColabRuntime
+        helper = resource_helpers()
+        kernel = factory(url, token)
+        outputs = kernel.execute_code(
+            helper["remote_code"](), allow_stdin=False, timeout=60
+        )
+        measured = helper["parse_resource_outputs"](outputs)
+        variant, accelerator, _ = TARGETS[target]
+        if variant == "VARIANT_GPU" and (
+            measured["gpu_probe"] != "available"
+            or len(measured["gpus"]) != 1
+            or measured["gpus"][0]["model"] != accelerator
+        ):
+            raise ValueError("Requested accelerator not measured")
+        if variant == "VARIANT_CPU" and measured["gpus"]:
+            raise ValueError("Unexpected GPU on CPU resource")
+        report["resources"] = measured
+        report["measurement_passed"] = True
+        mark("resource_measurement_passed")
+        return True
+    except Exception:
+        mark("resource_measurement_failed")
+        return False
+    finally:
+        if kernel is not None:
+            try:
+                kernel.stop(shutdown_kernel=True)
+            except Exception:
+                pass  # kernel closure is not VM release
+        metric("execution", start)
+
+
+def source_provenance(run_id, attempt, sha):
+    if (
+        not re.fullmatch(r"[1-9][0-9]{0,19}", run_id)
+        or not re.fullmatch(r"[1-9][0-9]{0,5}", attempt)
+        or not re.fullmatch(r"[0-9a-f]{40}", sha)
+    ):
+        raise ValueError("Invalid source provenance")
+    return {
+        "repository": "edithatogo/liquid-finetune",
+        "source_commit": sha,
+        "run_id": int(run_id),
+        "run_attempt": int(attempt),
+        "colab_cli_version": "0.8.1",
+    }
+
+
+def resource_report(target, source=None):
+    variant, accelerator, shape = TARGETS[target]
+    return {
+        "schema_version": 1,
+        "source": source,
+        "kind": "resource_measurement",
+        "profile": target,
+        "runtime_spec": {
+            "variant": variant,
+            "accelerator": accelerator,
+            "shape": shape,
+        },
+        "limits": {
+            "probe_seconds": RESOURCE_SECONDS,
+            "cleanup_seconds_per_attempt": CLEANUP_SECONDS,
+            "monitored_cu_limit": RESOURCE_CU_LIMIT,
+            "provider_enforced_cu_cap": False,
+            "parallel_runtimes": 1,
+        },
+        "measurement_passed": False,
+        "public_cleanup_verified": False,
+        "cleanup_verified": False,
+        "release_verified": False,
+        "resources": None,
+        "maximum_concurrency": None,
+        "scientific_execution_qualified": False,
+    }
+
+
+def resource_request(
+    session, journal, run_id, attempt, target, report_path, source=None
+):
+    report = resource_report(target, source)
+    save(report_path, report)
+
+    def budget_before_create():
+        resource_budget(read_usage(session), before=True)
+        mark("resource_budget_passed")
+
+    def workload(runtime, selected):
+        try:
+            report["budget_observation"] = resource_budget(
+                read_usage(session), before=False
+            )
+            save(report_path, report)
+        except Exception:
+            mark("resource_budget_refused")
+            return False
+        result = run_resources(runtime, selected, report)
+        save(report_path, report)
+        return result
+
+    return probe(
+        session,
+        journal,
+        run_id,
+        attempt,
+        target=target,
+        workload=workload,
+        before_create=budget_before_create,
+    )
+
+
+def record_resource_cleanup(journal, report_path, ok):
+    if report_path is not None and report_path.is_file():
+        report = json.loads(report_path.read_text())
+        if report.get("kind") == "resource_measurement":
+            # Cleanup can settle a pending operation into a verified owned
+            # runtime before deleting it. Read its final journal state.
+            owned = json.loads(journal.read_text()).get("phase") == "owned"
+            report["public_cleanup_verified"] = ok
+            report["owned_runtime_release_verified"] = ok and owned
+            save(report_path, report)
 
 
 def empty_inventory(session):
@@ -344,6 +536,7 @@ def probe(
     *,
     target="v5e1",
     workload=None,
+    before_create=None,
     polls=48,
     delay=5,
 ):
@@ -376,6 +569,8 @@ def probe(
             mark("precondition_refused")
             return False
         mark(target + "_eligible")
+        if before_create is not None:
+            before_create()
         state = {
             "runtime": name,
             "request_id": str(uuid.uuid4()),
@@ -489,24 +684,48 @@ if __name__ == "__main__":
             mark("precondition_refused")
             sys.exit(1)
         action, journal, run_id, attempt, *options = sys.argv[1:]
-        if action == "probe":
-            mode, sha = options
-            target, smoke = MODES[mode]
-            workload = (
-                (lambda runtime, selected: run_workload(runtime, selected, sha))
-                if smoke
-                else None
+        if action == "discover":
+            report = resource_helpers()["discover"](session)
+            report["kind"] = "resource_discovery"
+            report["source"] = source_provenance(
+                run_id, attempt, os.environ.get("GITHUB_SHA", "")
             )
-            ok = probe(
-                session,
-                Path(journal),
-                run_id,
-                attempt,
-                target=target,
-                workload=workload,
-            )
+            save(Path(options[2]), report)
+            mark("resource_discovery_passed")
+            ok = True
+        elif action == "probe":
+            mode, sha, *extra = options
+            if mode in RESOURCE_MODES:
+                ok = resource_request(
+                    session,
+                    Path(journal),
+                    run_id,
+                    attempt,
+                    RESOURCE_MODES[mode],
+                    Path(extra[0]),
+                    source_provenance(
+                        run_id, attempt, os.environ.get("GITHUB_SHA", "")
+                    ),
+                )
+            else:
+                target, smoke = MODES[mode]
+                workload = (
+                    (lambda runtime, selected: run_workload(runtime, selected, sha))
+                    if smoke
+                    else None
+                )
+                ok = probe(
+                    session,
+                    Path(journal),
+                    run_id,
+                    attempt,
+                    target=target,
+                    workload=workload,
+                )
         elif action == "cleanup":
             ok = cleanup(session, Path(journal), run_id, attempt)
+            report_path = Path(options[2]) if len(options) == 3 else None
+            record_resource_cleanup(Path(journal), report_path, ok)
         else:
             raise SystemExit(1)
         sys.exit(0 if ok else 1)

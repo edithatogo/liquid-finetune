@@ -525,6 +525,17 @@ class ProtectedCommandTests(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertEqual(calls, [])
 
+    def test_resource_profiles_preserve_cost_and_first_attempt_gates(self):
+        lifecycle = runpy.run_path(str(ROOT / "public-v5e1-lifecycle.py"))
+        for mode in lifecycle["RESOURCE_MODES"]:
+            with self.subTest(mode=mode):
+                rc, calls = self.run_case(mode)
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, [])
+                rc, calls = self.run_case(mode, allow="true", attempt="2")
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(calls, [])
+
     def test_bad_auth_cannot_be_hidden_by_empty_sessions(self):
         rc, calls = self.run_case("auth", case="bad-auth")
         self.assertNotEqual(rc, 0)
