@@ -122,6 +122,9 @@ class CpuQualificationTests(unittest.TestCase):
             "src/control.py",
             WORKFLOW,
             "fork-qualification/native-control-requirements.txt",
+            "fork-qualification/colab-r-environment.json",
+            "fork-qualification/colab-r-sources.json",
+            "fork-qualification/colab-r-qualification.py",
             "README.md",
         ):
             with self.subTest(path=path):

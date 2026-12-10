@@ -1,5 +1,65 @@
 # Native LFM3 control on Colab (fork only)
 
+## Fixed native R qualification (11 December 2026)
+
+`cpu-highmem-r-qualification` extends the received resource route with the
+owner-authorised synthetic R workload. It creates one exact eligible high-memory
+CPU runtime through the existing public lifecycle, measures that host, and runs
+only the fixed public consumer pinned in `colab-r-sources.json`. Existing Colab
+credentials, cost opt-in, first-attempt restriction, source qualification,
+ownership and combined public/legacy cleanup still apply.
+
+The daemon-free environment reuses the received 111-package micromamba/R lock.
+Every archive has its exact URL, size and SHA256 in `colab-r-environment.json`;
+offline installation follows byte verification. Source installs add only
+statmod 1.5.2, limma 3.66.0 and jsonlite 2.0.0. Native entry asserts R 4.5.2 and
+all three package versions. No current package solve, system R replacement or
+container daemon is required.
+
+The fixed tests reuse nine unchanged public files from
+`rare-venomics@d09702ba4de6bfa8e853c80622bd8f31a471a50e`:
+
+1. The existing 16-feature invented-input inference qualification.
+2. The existing 408,966-feature by 22-sample named-consumer test, including
+   complete primary and sensitivity families.
+3. Two concurrent independent copies of the same full-size synthetic test,
+   with one BLAS/OpenMP thread per R process and a fresh headroom check.
+4. Completed-stage checkpoint replay and an output-tampering rejection check.
+
+Only an actual successful pair qualifies two workers for this synthetic
+workload. Measured wall time, process high-water RSS and sampled concurrent
+memory remain distinct. Checkpoints bind the fixed stage identity, exact source,
+environment, thread settings and retained outputs. They do not resume partial moderation/BH families or establish
+durable restart across ephemeral Colab runtimes. An incomplete stage is retained
+as failed; a later explicitly authorised execution uses fresh output locations.
+
+The R request has a 900-second outer probe, a 780-second remote limit and a
+30-minute protected job envelope. Its five-CU monitored rate estimate covers
+the entire 1,800-second job, including inventory, usage and both cleanup tails.
+Existing resource modes retain their original limits. This remains an observed
+rate estimate, not a provider billing cap or a guarantee after runner loss.
+
+Before a request-only hardware commit, both existing trusted-push CPU jobs must
+pass for the exact source tree. The mandatory native R step is part of
+`native-control-install`; it runs the exact environment, small test, serial
+full-size family and checkpoint checks within standard hosted memory. This
+explicit `serial_cpu_preflight` qualifies one worker. A skipped, failed or
+unqualified environment cannot pass the existing two-job source gate. The
+remote Colab route always requires the two-worker test and rejects a serial
+preflight receipt. Only the strict sanitized JSON report is uploaded. Raw
+package/R logs and runtime connection details stay private.
+
+Package `WP-COLAB-R-01` is an engineering qualification within existing
+T00/T07 responsibilities. Root integrates controller/workflow/documentation;
+the environment and workload contributors own their separate helper, lock and
+test files. Independent review covers source, numerical-family, resource and
+cleanup boundaries. This producer must be received before the consumer pin and
+Conductor closure, because a hardware request needs trusted receiving-source
+evidence. Actual receiving and Colab results are recorded in the package PR and
+consumer evidence; this source description does not pre-accept an execution.
+No cohort data, new scientific admission, clinical claim, maximum-provider
+concurrency, persistent runner or recurring allocation is introduced.
+
 ## Resource discovery and measurement (11 December 2026)
 
 The owner requested implementation of the Google AI Ultra resource route for
@@ -15,15 +75,16 @@ The request file remains the explicit control. Source changes cannot allocate
 hardware. Merge reviewed source, receive both trusted-push CPU qualification jobs,
 then commit one of these values to `fork-qualification/colab-request.txt`:
 
-| Request                                                                            | Behaviour                                                                             |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `resource-discovery`                                                               | Read-only runtime-spec eligibility and subscription class; no create/delete           |
-| `cpu-highmem-resources`                                                            | Measure one exact eligible high-memory CPU runtime                                    |
-| `cpu-resources`                                                                    | Measure one exact eligible standard CPU runtime                                       |
-| `t4-highmem-resources`, `a100-highmem-resources`                                   | Measure the explicitly selected high-memory GPU shape                                 |
-| `t4-resources`, `a100-resources`, `g4-resources`, `h100-resources`, `l4-resources` | Measure the explicitly selected standard API shape                                    |
-| `v5e1-resources`, `v6e1-resources`                                                 | Measure the host resources of that exact TPU runtime; not TPU numerical qualification |
-| `auth`                                                                             | Existing read-only authentication and inventory checks                                |
+| Request                                                                            | Behaviour                                                                                           |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `resource-discovery`                                                               | Read-only runtime-spec eligibility and subscription class; no create/delete                         |
+| `cpu-highmem-resources`                                                            | Measure one exact eligible high-memory CPU runtime                                                  |
+| `cpu-highmem-r-qualification`                                                      | Qualify the fixed R environment, whole-family synthetic workload and two workers on high-memory CPU |
+| `cpu-resources`                                                                    | Measure one exact eligible standard CPU runtime                                                     |
+| `t4-highmem-resources`, `a100-highmem-resources`                                   | Measure the explicitly selected high-memory GPU shape                                               |
+| `t4-resources`, `a100-resources`, `g4-resources`, `h100-resources`, `l4-resources` | Measure the explicitly selected standard API shape                                                  |
+| `v5e1-resources`, `v6e1-resources`                                                 | Measure the host resources of that exact TPU runtime; not TPU numerical qualification               |
+| `auth`                                                                             | Existing read-only authentication and inventory checks                                              |
 
 There is no fallback, preference sweep, schedule or rerun allocation. A shape
 must be returned as eligible by the live API; the selection is checked again

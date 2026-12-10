@@ -134,6 +134,10 @@ RESOURCE_MODES = {target + "-resources": target for target in TARGETS}
 RESOURCE_SECONDS = 600
 CLEANUP_SECONDS = 120
 RESOURCE_CU_LIMIT = 5.0
+R_MODE = "cpu-highmem-r-qualification"
+R_PROBE_SECONDS = 900
+R_REMOTE_SECONDS = 780
+R_JOB_SECONDS = 1800
 MODES = {
     "v5e1-public": ("v5e1", False),
     "cpu-public-smoke": ("cpu", True),
@@ -283,7 +287,7 @@ def read_usage(session):
     return resource_helpers()["parse_usage"](json.loads(raw))
 
 
-def resource_budget(usage, *, before):
+def resource_budget(usage, *, before, native_r=False):
     """A monitored estimate, never a promise of a provider-enforced CU cap."""
     if usage["current_balance"] < RESOURCE_CU_LIMIT:
         raise ValueError("Insufficient balance for resource measurement")
@@ -294,7 +298,10 @@ def resource_budget(usage, *, before):
         raise ValueError("Concurrent account activity")
     # Include primary cleanup and its always-run retry in the conservative
     # rate estimate. Observations may lag; the separate wall limit remains.
-    estimate = rate * (RESOURCE_SECONDS + 2 * CLEANUP_SECONDS) / 3600
+    # R installation and whole-family tests use the complete bounded job
+    # envelope, including legacy inventory, usage and cleanup tails.
+    seconds = R_JOB_SECONDS if native_r else RESOURCE_SECONDS + 2 * CLEANUP_SECONDS
+    estimate = rate * seconds / 3600
     if estimate > RESOURCE_CU_LIMIT:
         raise ValueError("Observed rate exceeds resource measurement budget")
     return {
@@ -304,11 +311,13 @@ def resource_budget(usage, *, before):
     }
 
 
-def run_resources(runtime, target, report, *, factory=None):
-    """Measure hardware using only a fixed, credential-free stdlib payload."""
+def run_resources(runtime, target, report, *, factory=None, native_r=False):
+    """Measure hardware, then optionally run the fixed synthetic R consumer."""
     kernel = None
     start = time.monotonic()
     try:
+        if native_r and target != "cpu-highmem":
+            raise ValueError("R qualification requires the explicit CPU profile")
         url, token = connection_for(runtime)
         if factory is None:
             from colab_cli.runtime import ColabRuntime
@@ -332,9 +341,28 @@ def run_resources(runtime, target, report, *, factory=None):
         report["resources"] = measured
         report["measurement_passed"] = True
         mark("resource_measurement_passed")
+        if native_r:
+            r_helper = runpy.run_path(
+                str(Path(__file__).with_name("colab-r-qualification.py"))
+            )
+            mark("r_qualification_started")
+            outputs = kernel.execute_code(
+                r_helper["remote_code"](),
+                allow_stdin=False,
+                timeout=R_REMOTE_SECONDS,
+            )
+            result = r_helper["parse_outputs"](outputs)
+            report["r_qualification"] = result
+            report["r_qualification_passed"] = result["status"] == "passed"
+            mark(
+                "r_qualification_passed"
+                if report["r_qualification_passed"]
+                else "r_qualification_failed"
+            )
+            return report["r_qualification_passed"]
         return True
     except Exception:
-        mark("resource_measurement_failed")
+        mark("r_qualification_failed" if native_r else "resource_measurement_failed")
         return False
     finally:
         if kernel is not None:
@@ -391,25 +419,49 @@ def resource_report(target, source=None):
 
 
 def resource_request(
-    session, journal, run_id, attempt, target, report_path, source=None
+    session,
+    journal,
+    run_id,
+    attempt,
+    target,
+    report_path,
+    source=None,
+    *,
+    native_r=False,
 ):
+    if native_r and target != "cpu-highmem":
+        raise ValueError("R qualification requires the explicit CPU profile")
     report = resource_report(target, source)
+    if native_r:
+        report["kind"] = "r_qualification"
+        report["limits"].update(
+            probe_seconds=R_PROBE_SECONDS,
+            remote_seconds=R_REMOTE_SECONDS,
+            job_seconds=R_JOB_SECONDS,
+            monitored_rate_window_seconds=R_JOB_SECONDS,
+        )
+        report["r_qualification"] = None
+        report["r_qualification_passed"] = False
     save(report_path, report)
 
     def budget_before_create():
-        resource_budget(read_usage(session), before=True)
+        resource_budget(read_usage(session), before=True, native_r=native_r)
         mark("resource_budget_passed")
 
     def workload(runtime, selected):
         try:
             report["budget_observation"] = resource_budget(
-                read_usage(session), before=False
+                read_usage(session), before=False, native_r=native_r
             )
             save(report_path, report)
         except Exception:
             mark("resource_budget_refused")
             return False
-        result = run_resources(runtime, selected, report)
+        result = (
+            run_resources(runtime, selected, report, native_r=True)
+            if native_r
+            else run_resources(runtime, selected, report)
+        )
         save(report_path, report)
         return result
 
@@ -427,7 +479,7 @@ def resource_request(
 def record_resource_cleanup(journal, report_path, ok):
     if report_path is not None and report_path.is_file():
         report = json.loads(report_path.read_text())
-        if report.get("kind") == "resource_measurement":
+        if report.get("kind") in ("resource_measurement", "r_qualification"):
             # Cleanup can settle a pending operation into a verified owned
             # runtime before deleting it. Read its final journal state.
             owned = json.loads(journal.read_text()).get("phase") == "owned"
@@ -695,17 +747,18 @@ if __name__ == "__main__":
             ok = True
         elif action == "probe":
             mode, sha, *extra = options
-            if mode in RESOURCE_MODES:
+            if mode in RESOURCE_MODES or mode == R_MODE:
                 ok = resource_request(
                     session,
                     Path(journal),
                     run_id,
                     attempt,
-                    RESOURCE_MODES[mode],
+                    "cpu-highmem" if mode == R_MODE else RESOURCE_MODES[mode],
                     Path(extra[0]),
                     source_provenance(
                         run_id, attempt, os.environ.get("GITHUB_SHA", "")
                     ),
+                    native_r=mode == R_MODE,
                 )
             else:
                 target, smoke = MODES[mode]

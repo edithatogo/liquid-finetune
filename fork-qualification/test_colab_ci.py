@@ -527,7 +527,7 @@ class ProtectedCommandTests(unittest.TestCase):
 
     def test_resource_profiles_preserve_cost_and_first_attempt_gates(self):
         lifecycle = runpy.run_path(str(ROOT / "public-v5e1-lifecycle.py"))
-        for mode in lifecycle["RESOURCE_MODES"]:
+        for mode in (*lifecycle["RESOURCE_MODES"], lifecycle["R_MODE"]):
             with self.subTest(mode=mode):
                 rc, calls = self.run_case(mode)
                 self.assertNotEqual(rc, 0)
@@ -715,11 +715,12 @@ class ProtectedCommandTests(unittest.TestCase):
                 )
                 self.assertNotIn("PRIVATE-TEST-TOKEN", self.last_output)
 
-    def test_alternative_gpu_modes_keep_existing_protected_gates(self):
+    def test_explicit_profiles_keep_existing_protected_gates(self):
         workflow = (
             ROOT.parent / ".github/workflows/fork-colab-qualification.yml"
         ).read_text()
         for mode in (
+            "cpu-highmem-r-qualification",
             "a100-public-smoke",
             "g4-public-smoke",
             "l4-public-smoke",
