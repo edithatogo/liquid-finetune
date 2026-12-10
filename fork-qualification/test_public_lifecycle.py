@@ -700,6 +700,89 @@ class ResourceIntegrationTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 api["resource_budget"](dict(usage, **change), before=False)
 
+    def test_r_budget_covers_complete_job_and_refuses_excess_rate(self):
+        usage = {
+            "current_balance": 10.0,
+            "consumption_rate_hourly": 0.26,
+            "assignments_count": 1,
+        }
+        observed = api["resource_budget"](usage, before=False, native_r=True)
+        self.assertAlmostEqual(observed["estimated_cu_at_observed_rate"], 0.13)
+        with self.assertRaises(ValueError):
+            api["resource_budget"](
+                dict(usage, consumption_rate_hourly=10.01), before=False, native_r=True
+            )
+
+    def test_r_payload_reuses_measured_cpu_and_retains_failed_receipt(self):
+        original_run_path = api["runpy"].run_path
+
+        def helper(path):
+            if str(path).endswith("colab-r-qualification.py"):
+                return {
+                    "remote_code": lambda: "fixed_synthetic_r_payload()",
+                    "parse_outputs": lambda outputs: {"status": outcome},
+                }
+            return original_run_path(path)
+
+        class Kernel:
+            def __init__(self, url, token):
+                self.calls = []
+                created.append(self)
+
+            def execute_code(self, code, **kwargs):
+                self.calls.append((code, kwargs))
+                return [
+                    {
+                        "output_type": "stream",
+                        "name": "stdout",
+                        "text": "COLAB_RESOURCE_JSON=" + json.dumps(measured) + "\n",
+                    }
+                ]
+
+            def stop(self, shutdown_kernel=False):
+                self.closed = shutdown_kernel
+
+        for outcome in ("passed", "failed"):
+            with (
+                self.subTest(outcome=outcome),
+                contextlib.redirect_stdout(io.StringIO()) as out,
+                patch.object(api["runpy"], "run_path", side_effect=helper),
+            ):
+                measured, created = self.measured(), []
+                report = api["resource_report"]("cpu-highmem")
+                passed = api["run_resources"](
+                    self.runtime(), "cpu-highmem", report, factory=Kernel, native_r=True
+                )
+                self.assertEqual(passed, outcome == "passed")
+                self.assertTrue(report["measurement_passed"])
+                self.assertEqual(report["r_qualification"], {"status": outcome})
+                self.assertEqual(len(created), 1)
+                self.assertEqual(len(created[0].calls), 2)
+                self.assertEqual(
+                    created[0].calls[1],
+                    (
+                        "fixed_synthetic_r_payload()",
+                        {"allow_stdin": False, "timeout": 780},
+                    ),
+                )
+                self.assertTrue(created[0].closed)
+                self.assertFalse(report["scientific_execution_qualified"])
+                self.assertNotIn(PRIVATE, out.getvalue())
+
+    def test_r_request_refuses_other_profiles_before_allocation(self):
+        server = Server()
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(ValueError):
+            api["resource_request"](
+                server,
+                Path(tmp) / "journal",
+                "123",
+                "1",
+                "g4",
+                Path(tmp) / "report",
+                native_r=True,
+            )
+        self.assertEqual(server.calls, [])
+
     def test_usage_reads_cli_endpoint_headers_authuser_and_bounded_xssi_json(self):
         class UsageSession:
             def __init__(self, text):
@@ -931,9 +1014,11 @@ class ResourceIntegrationTests(unittest.TestCase):
                 self.assertNotIn(NAME, saved)
 
     def test_cleanup_receipt_uses_final_ownership_after_pending_allocation(self):
-        for case, expected_owned, deletes in (
-            ("ok", True, 1),
-            ("refused", False, 0),
+        for case, expected_owned, deletes, kind in (
+            ("ok", True, 1, "resource_measurement"),
+            ("refused", False, 0, "resource_measurement"),
+            ("ok", True, 1, "r_qualification"),
+            ("refused", False, 0, "r_qualification"),
         ):
             with (
                 self.subTest(case=case),
@@ -943,7 +1028,7 @@ class ResourceIntegrationTests(unittest.TestCase):
                 server = Server(case)
                 journal = Path(tmp) / "journal.json"
                 receipt = Path(tmp) / "receipt.json"
-                api["save"](receipt, api["resource_report"]("v5e1"))
+                api["save"](receipt, dict(api["resource_report"]("v5e1"), kind=kind))
                 # Exhaust the probe's polling window before the operation has
                 # resolved. Cleanup must discover the final owned state itself.
                 self.assertFalse(

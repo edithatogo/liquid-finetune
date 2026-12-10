@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+  "files": [
+    {"path": "scripts/native_named_consumer.R", "bytes": 17580, "sha256": "e8dc8ce1c2d224480b49ba486d22f86a3ce353b08986b6454f79968881915d77"},
+    {"path": "scripts/native_cohort_inference.R", "bytes": 17460, "sha256": "06ed03783021ab1e528395214f2acdb195c8d8d79c223d00d70834b8a60cd800"},
+    {"path": "scripts/cohort_inference.py", "bytes": 22377, "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd"},
+    {"path": "scripts/cohort_m_receive.py", "bytes": 14902, "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b"},
+    {"path": "scripts/cohort_native_qc.py", "bytes": 20274, "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815"},
+    {"path": "scripts/post_qc_design.py", "bytes": 11081, "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"},
+    {"path": "scripts/cohort_archive_preflight.py", "bytes": 7693, "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924"},
+    {"path": "scripts/tests/test_native_cohort_inference.R", "bytes": 16863, "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41"},
+    {"path": "scripts/tests/test_native_named_scale.R", "bytes": 7758, "sha256": "41b7ad5ea140cfb94a937b8562c7453f6278b3e0391117e957918526e926b863"}
+  ]
+}
