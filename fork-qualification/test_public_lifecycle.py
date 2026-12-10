@@ -2,10 +2,12 @@
 
 import contextlib
 import io
+import json
 from pathlib import Path
 import runpy
 import tempfile
 import unittest
+from unittest.mock import patch
 import uuid
 
 api = runpy.run_path(str(Path(__file__).with_name("public-v5e1-lifecycle.py")))
@@ -22,6 +24,10 @@ class Response:
 
     def json(self):
         return self.body
+
+    @property
+    def text(self):
+        return json.dumps(self.body)
 
 
 class Server:
@@ -599,6 +605,372 @@ class LifecycleTests(unittest.TestCase):
                 api["probe"](server, journal, "123", "1", polls=1, delay=0)
             )
             self.assertEqual(server.calls, [])
+
+
+class ResourceIntegrationTests(unittest.TestCase):
+    @staticmethod
+    def measured(gpu=None):
+        return {
+            "schema_version": 1,
+            "cpu_count": 16,
+            "cpu_affinity_count": 8,
+            "cpu_quota_cores": 4.0,
+            "cpu_effective_cores": 4.0,
+            "memory_total_bytes": 64 << 30,
+            "memory_cgroup_limit_bytes": 32 << 30,
+            "memory_effective_limit_bytes": 32 << 30,
+            "disk_total_bytes": 100 << 30,
+            "disk_free_bytes": 80 << 30,
+            "gpu_probe": "available" if gpu else "unavailable",
+            "gpus": [{"model": gpu, "memory_total_bytes": 80 << 30}] if gpu else [],
+        }
+
+    @staticmethod
+    def runtime():
+        return {
+            "name": NAME,
+            "connectionInfo": {"url": "https://vm-test.colab.dev/", "token": PRIVATE},
+        }
+
+    def test_explicit_high_memory_specs_never_match_standard_shape(self):
+        for target, accelerator, variant in (
+            ("cpu-highmem", "NONE", "VARIANT_CPU"),
+            ("t4-highmem", "T4", "VARIANT_GPU"),
+            ("a100-highmem", "A100", "VARIANT_GPU"),
+        ):
+            with self.subTest(target=target):
+                high = {
+                    "variant": variant,
+                    "accelerator": accelerator,
+                    "shape": "SHAPE_HIGHMEM",
+                }
+                self.assertTrue(api["spec_matches"](high, target))
+                self.assertFalse(
+                    api["spec_matches"](dict(high, shape="SHAPE_STANDARD"), target)
+                )
+                self.assertFalse(
+                    api["spec_matches"](high, target.removesuffix("-highmem"))
+                )
+                self.assertEqual(api["RESOURCE_MODES"][target + "-resources"], target)
+        self.assertTrue(
+            api["spec_matches"](
+                {
+                    "variant": "VARIANT_GPU",
+                    "accelerator": "H100",
+                    "shape": "SHAPE_STANDARD",
+                },
+                "h100",
+            )
+        )
+
+    def test_budget_requires_idle_account_and_five_units_before_creation(self):
+        good = {
+            "current_balance": 10.0,
+            "consumption_rate_hourly": 0.0,
+            "assignments_count": 0,
+        }
+        observed = api["resource_budget"](good, before=True)
+        self.assertIsNone(observed["observed_account_cu_per_hour"])
+        self.assertIsNone(observed["estimated_cu_at_observed_rate"])
+        self.assertEqual(observed["rate_observation"], "pending")
+        for change in (
+            {"current_balance": 4.99},
+            {"consumption_rate_hourly": 0.01},
+            {"assignments_count": 1},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api["resource_budget"](dict(good, **change), before=True)
+
+    def test_observed_rate_budget_includes_two_cleanup_windows(self):
+        usage = {
+            "current_balance": 10.0,
+            "consumption_rate_hourly": 20.0,
+            "assignments_count": 1,
+        }
+        observed = api["resource_budget"](usage, before=False)
+        self.assertAlmostEqual(
+            observed["estimated_cu_at_observed_rate"], 20 * 840 / 3600
+        )
+        self.assertEqual(observed["rate_observation"], "observed")
+        for change in (
+            {"consumption_rate_hourly": 22.0},
+            {"assignments_count": 2},
+            {"current_balance": 4.99},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api["resource_budget"](dict(usage, **change), before=False)
+
+    def test_usage_reads_cli_endpoint_headers_authuser_and_bounded_xssi_json(self):
+        class UsageSession:
+            def __init__(self, text):
+                self.text = text
+                self.calls = []
+
+            def get(self, url, **kwargs):
+                self.calls.append((url, kwargs))
+                return type(
+                    "UsageResponse", (), {"status_code": 200, "text": self.text}
+                )()
+
+        body = json.dumps(
+            {
+                "currentBalance": 1234.5,
+                "consumptionRateHourly": 0,
+                "assignmentsCount": 0,
+                "token": PRIVATE,
+            }
+        )
+        for prefix in ("", ")]}'\n"):
+            with (
+                self.subTest(prefix=prefix),
+                contextlib.redirect_stdout(io.StringIO()) as out,
+            ):
+                session = UsageSession(prefix + body)
+                observed = api["read_usage"](session)
+                self.assertEqual(
+                    observed,
+                    {
+                        "current_balance": 1234.5,
+                        "consumption_rate_hourly": 0.0,
+                        "assignments_count": 0,
+                    },
+                )
+                url, kwargs = session.calls[0]
+                self.assertEqual(
+                    url, "https://colab.research.google.com/tun/m/ccu-info"
+                )
+                self.assertEqual(kwargs["params"], {"authuser": "0"})
+                self.assertEqual(kwargs["headers"]["Accept"], "application/json")
+                self.assertEqual(kwargs["headers"]["X-Colab-Client-Agent"], "colab-cli")
+                self.assertFalse(kwargs["allow_redirects"])
+                self.assertLessEqual(kwargs["timeout"], 20)
+                self.assertNotIn(PRIVATE, out.getvalue())
+        oversized = json.dumps(
+            {
+                "currentBalance": 10,
+                "consumptionRateHourly": 0,
+                "assignmentsCount": 0,
+                "ignored": "x" * 262145,
+            }
+        )
+        for invalid in (
+            oversized,
+            "not-json",
+            json.dumps({"currentBalance": 10, "assignmentsCount": 0}),
+            json.dumps(
+                {
+                    "currentBalance": 10,
+                    "consumptionRateHourly": float("nan"),
+                    "assignmentsCount": 0,
+                }
+            ),
+        ):
+            with self.subTest(invalid=invalid[:50]), self.assertRaises(ValueError):
+                api["read_usage"](UsageSession(invalid))
+
+    def test_resource_measurement_requires_exact_gpu_and_one_minute_payload(self):
+        class Kernel:
+            def __init__(self, url, token):
+                self.url, self.token = url, token
+                created.append(self)
+
+            def execute_code(self, code, **kwargs):
+                self.code, self.kwargs = code, kwargs
+                return [
+                    {
+                        "output_type": "stream",
+                        "name": "stdout",
+                        "text": "COLAB_RESOURCE_JSON="
+                        + json.dumps(measured)
+                        + "\n"
+                        + PRIVATE,
+                    }
+                ]
+
+            def stop(self, shutdown_kernel=False):
+                self.closed = shutdown_kernel
+
+        cases = (
+            ("cpu-highmem", None, True),
+            ("cpu-highmem", "G4", False),
+            ("g4", "G4", True),
+            ("g4", "A100", False),
+            ("h100", "H100", True),
+            ("h100", "UNKNOWN", False),
+            ("t4-highmem", "T4", True),
+            ("a100-highmem", None, False),
+        )
+        for target, gpu, expected in cases:
+            with (
+                self.subTest(target=target, gpu=gpu),
+                contextlib.redirect_stdout(io.StringIO()) as out,
+            ):
+                measured, created = self.measured(gpu), []
+                report = api["resource_report"](target)
+                self.assertEqual(
+                    api["run_resources"](
+                        self.runtime(), target, report, factory=Kernel
+                    ),
+                    expected,
+                )
+                self.assertEqual(
+                    created[0].kwargs, {"allow_stdin": False, "timeout": 60}
+                )
+                self.assertTrue(created[0].closed)
+                self.assertNotIn("import torch", created[0].code)
+                self.assertNotIn(PRIVATE, created[0].code)
+                self.assertNotIn(PRIVATE, out.getvalue())
+                self.assertEqual(report["measurement_passed"], expected)
+                self.assertNotIn(PRIVATE, json.dumps(report))
+
+    def test_resource_budget_refusal_never_allocates_and_bad_metrics_still_release(
+        self,
+    ):
+        class ResourceServer(Server):
+            def __init__(self, before, after):
+                super().__init__(
+                    spec={
+                        "variant": "VARIANT_CPU",
+                        "accelerator": "NONE",
+                        "shape": "SHAPE_HIGHMEM",
+                    }
+                )
+                self.usage = iter((before, after))
+
+            def get(self, url, **kwargs):
+                assert url == "https://colab.research.google.com/tun/m/ccu-info"
+                return Response(200, next(self.usage))
+
+            def request(self, method, url, **kwargs):
+                response = super().request(method, url, **kwargs)
+                if (
+                    method == "GET"
+                    and url.endswith(NAME)
+                    and response.status_code == 200
+                ):
+                    response.body["connectionInfo"]["url"] = (
+                        "https://vm-test.colab.dev/"
+                    )
+                return response
+
+        class InvalidMetricsKernel:
+            def __init__(self, url, token):
+                pass
+
+            def execute_code(self, code, **kwargs):
+                return [
+                    {
+                        "output_type": "stream",
+                        "name": "stdout",
+                        "text": 'COLAB_RESOURCE_JSON={"token":"' + PRIVATE + '"}\n',
+                    }
+                ]
+
+            def stop(self, shutdown_kernel=False):
+                pass
+
+        before = {
+            "currentBalance": 1234.5,
+            "consumptionRateHourly": 0,
+            "assignmentsCount": 0,
+        }
+        after = {
+            "currentBalance": 1234.4,
+            "consumptionRateHourly": 1,
+            "assignmentsCount": 1,
+        }
+        original = api["run_resources"]
+
+        def invalid_metrics(runtime, target, report):
+            return original(runtime, target, report, factory=InvalidMetricsKernel)
+
+        cases = (
+            (dict(before, currentBalance=4.99), after, 0),
+            (dict(before, assignmentsCount=1), after, 0),
+            (dict(before, consumptionRateHourly=1), after, 0),
+            ({"currentBalance": 10, "assignmentsCount": 0}, after, 0),
+            (before, dict(after, consumptionRateHourly=22), 1),
+            (before, after, 1),
+        )
+        for first, last, creates in cases:
+            with (
+                self.subTest(first=first, last=last),
+                tempfile.TemporaryDirectory() as tmp,
+                contextlib.redirect_stdout(io.StringIO()) as out,
+                patch.object(api["time"], "sleep"),
+                patch.dict(
+                    api["resource_request"].__globals__,
+                    {"run_resources": invalid_metrics},
+                ),
+            ):
+                server = ResourceServer(first, last)
+                journal, receipt = (
+                    Path(tmp) / "journal.json",
+                    Path(tmp) / "receipt.json",
+                )
+                self.assertFalse(
+                    api["resource_request"](
+                        server, journal, "123", "1", "cpu-highmem", receipt
+                    )
+                )
+                if journal.exists():
+                    self.assertTrue(
+                        api["cleanup"](server, journal, "123", "1", polls=1, delay=0)
+                    )
+                self.assertEqual(
+                    sum(method == "POST" for method, _ in server.calls), creates
+                )
+                self.assertEqual(
+                    sum(method == "DELETE" for method, _ in server.calls), creates
+                )
+                saved = receipt.read_text()
+                self.assertFalse(json.loads(saved)["measurement_passed"])
+                self.assertNotIn("1234", saved)
+                self.assertNotIn(PRIVATE, saved)
+                self.assertNotIn(PRIVATE, out.getvalue())
+                self.assertNotIn(NAME, saved)
+
+    def test_cleanup_receipt_uses_final_ownership_after_pending_allocation(self):
+        for case, expected_owned, deletes in (
+            ("ok", True, 1),
+            ("refused", False, 0),
+        ):
+            with (
+                self.subTest(case=case),
+                tempfile.TemporaryDirectory() as tmp,
+                contextlib.redirect_stdout(io.StringIO()) as out,
+            ):
+                server = Server(case)
+                journal = Path(tmp) / "journal.json"
+                receipt = Path(tmp) / "receipt.json"
+                api["save"](receipt, api["resource_report"]("v5e1"))
+                # Exhaust the probe's polling window before the operation has
+                # resolved. Cleanup must discover the final owned state itself.
+                self.assertFalse(
+                    api["probe"](server, journal, "123", "1", polls=0, delay=0)
+                )
+                self.assertEqual(
+                    json.loads(journal.read_text())["phase"],
+                    "pending" if expected_owned else "refused",
+                )
+                released = api["cleanup"](server, journal, "123", "1", polls=1, delay=0)
+                self.assertTrue(released)
+                api["record_resource_cleanup"](journal, receipt, released)
+                saved = json.loads(receipt.read_text())
+                self.assertTrue(saved["public_cleanup_verified"])
+                self.assertEqual(
+                    saved["owned_runtime_release_verified"], expected_owned
+                )
+                # Only the shell's separate legacy-inventory verification may
+                # promote the overall release result.
+                self.assertFalse(saved["release_verified"])
+                self.assertEqual(sum(method == "POST" for method, _ in server.calls), 1)
+                self.assertEqual(
+                    sum(method == "DELETE" for method, _ in server.calls), deletes
+                )
+                self.assertNotIn(PRIVATE, receipt.read_text())
+                self.assertNotIn(NAME, receipt.read_text())
+                self.assertNotIn(PRIVATE, out.getvalue())
 
 
 if __name__ == "__main__":

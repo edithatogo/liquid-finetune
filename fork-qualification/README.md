@@ -1,5 +1,114 @@
 # Native LFM3 control on Colab (fork only)
 
+## Resource discovery and measurement (11 December 2026)
+
+The owner requested implementation of the Google AI Ultra resource route for
+GitHub Actions. This consolidated extension reuses the existing protected Colab
+environment and public lifecycle driver. It does not install a persistent Actions
+runner in Colab, create a billing account, or run an unbounded hardware search.
+Qualification of the compute host remains separate from acceptance of a
+scientific analysis or a training implementation.
+
+### Request modes
+
+The request file remains the explicit control. Source changes cannot allocate
+hardware. Merge reviewed source, receive both trusted-push CPU qualification jobs,
+then commit one of these values to `fork-qualification/colab-request.txt`:
+
+| Request                                                                            | Behaviour                                                                             |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `resource-discovery`                                                               | Read-only runtime-spec eligibility and subscription class; no create/delete           |
+| `cpu-highmem-resources`                                                            | Measure one exact eligible high-memory CPU runtime                                    |
+| `cpu-resources`                                                                    | Measure one exact eligible standard CPU runtime                                       |
+| `t4-highmem-resources`, `a100-highmem-resources`                                   | Measure the explicitly selected high-memory GPU shape                                 |
+| `t4-resources`, `a100-resources`, `g4-resources`, `h100-resources`, `l4-resources` | Measure the explicitly selected standard API shape                                    |
+| `v5e1-resources`, `v6e1-resources`                                                 | Measure the host resources of that exact TPU runtime; not TPU numerical qualification |
+| `auth`                                                                             | Existing read-only authentication and inventory checks                                |
+
+There is no fallback, preference sweep, schedule or rerun allocation. A shape
+must be returned as eligible by the live API; the selection is checked again
+immediately before create and against the returned runtime. Existing smoke and
+native training modes preserve their previous meaning. The historical variable
+`COLAB_ALLOW_TPU` continues to gate **all** allocating modes, including CPU/GPU.
+Only first attempts on the protected qualification branch can allocate.
+
+`resource-discovery` is read-only like `auth` and needs no prior CPU run; its
+credential-free tests still run before the protected job. It records only known
+variant/accelerator/shape enums and eligibility, plus the API's subscription
+class. Unknown future specs are counted and omitted; malformed or duplicate
+recognized specs fail closed. Eligibility is not capacity or a promise of RAM.
+The subscription API cannot distinguish Ultra 5x from Ultra 20x or report a
+monthly grant. The official Australian plan table currently lists 1,000 and
+2,000 CU/month respectively; use the actual Google One account to establish
+which applies, rather than infer it from a Colab subscription class.
+
+### Measurement, budget and cleanup
+
+Each resource request permits one runtime and one create POST. It requires
+empty public and legacy inventories, idle account usage and at least **5 CU**
+remaining, checked privately immediately before creation. The execution has a
+**600-second outer wall limit**, a 60-second remote measurement limit, and
+120-second cleanup attempts. Before the remote measurement, an observed account
+rate is checked against **5 CU** over the conservative 840-second allowance
+(execution plus primary and fallback cleanup). Excessive rate, insufficient
+balance, concurrent account activity or unavailable usage stops execution and
+enters cleanup. A delayed zero rate is recorded as pending, not free usage.
+
+This is a monitored budget estimate, **not a provider-enforced billing cap**.
+Allocation may accrue units before the rate is observed, and account readings
+can be delayed. The existing before/after net account debit remains explicitly
+different from attributable runtime cost. No purchase or billing change occurs.
+
+The fixed standard-library payload measures logical/affinity/quota CPUs, the
+effective visible CPU limit, physical and cgroup-constrained RAM, disk size/free
+space, and GPU model/VRAM when present. It inspects visible cgroup ancestors and
+uses the strictest measured limits. These are observed limits, not guaranteed
+throughput or free application memory. GPU profiles additionally require the
+actual requested model. TPU host resource readings do not measure TPU HBM or
+numerical support. No user data, models, package installs, credentials or arbitrary
+user-supplied code are sent to the runtime by resource modes.
+
+Only a fixed-schema numeric/enum receipt is published as
+`colab-resource-report-<run>-<attempt>`. Duplicate or malformed remote JSON,
+nonfinite/boolean numeric values, extra fields, unexpected GPUs or kernel errors
+fail the measurement. The artifact is written outside private credential and
+connection journals; those raw directories are never uploaded. The receipt
+records measurement success separately from public cleanup, combined public and
+legacy cleanup, and an owned runtime's verified release. A terminal refusal is
+retained without pretending that a runtime was measured or deleted.
+
+The original exact-ownership journal, no-redirect/no-retry request policy,
+terminal-operation checks, exact delete, and always-run cleanup remain in force.
+Unknown ownership is a hold requiring reconciliation, not permission to stop
+unrelated runtimes. The controller remains serialized at **one runtime**;
+`maximum_concurrency` is unknown because neither the specs API nor plan name
+establishes a simultaneous-allocation quota.
+
+### Consuming the resource in research workflows
+
+Use high-memory CPU as the first candidate for existing R/limma workloads.
+Run independent admitted cohorts or experiments as separate jobs and keep each
+complete empirical-Bayes/multiple-testing family intact. GPU or TPU qualification
+does not accelerate an unchanged CPU statistical implementation automatically.
+Before increasing parallelism or moving a scientific job, receive an actual
+resource result and qualify the job's existing pinned environment and output
+contract on that host. Checkpoint durable inputs/results through the approved
+publisher; the Colab VM is temporary. The rare-venomics consumer continues to
+reuse this source's credential-free contract tests and separate scientific gates.
+
+Official interfaces checked for this implementation:
+
+- [Runtime specs and eligibility](https://developers.google.com/colab/api/reference/rest/v1beta/runtimespecs/list)
+- [Runtime creation and request identity](https://developers.google.com/colab/api/reference/rest/v1beta/runtimes/create)
+- [Runtime deletion](https://developers.google.com/colab/api/reference/rest/v1beta/runtimes/delete)
+- [Subscription class](https://developers.google.com/colab/api/reference/rest/v1beta/TopLevel/getSubscription)
+- [Official CLI source](https://github.com/googlecolab/google-colab-cli) and released `google-colab-cli==0.8.1`
+- [Google AI plans in Australia](https://one.google.com/intl/en_au/about/google-ai-plans/) and [dynamic Colab limits](https://research.google.com/colaboratory/faq.html)
+
+The released CLI still creates/deletes through the legacy tunnel. This extension
+therefore uses the already reviewed explicit public lifecycle; a CLI public-API
+listing flag is not assumed to change allocation behaviour.
+
 **Status:** [Native V5E1 run 48060953293](https://github.com/edithatogo/liquid-finetune/actions/runs/48060953293) completed five fresh LoRA updates and checkpoint-three resumption through steps four/five, then failed parameter parity; endpoint-specific release passed. Matched FP32 CPU LoRA/full checkpoint restoration passed in [receiving run 48029766909](https://github.com/edithatogo/liquid-finetune/actions/runs/48029766909). Native RNG and stochastic checkpoint parity remain unqualified. Further bounded execution retains exact-source CPU proof, protected approval, fresh inventory/budget and verified release. No claim of Liquid TPU training support.
 
 ## Evidence

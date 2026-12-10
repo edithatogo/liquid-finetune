@@ -66,7 +66,7 @@ if phase == "after":
                   before[1:] == usage[1:] == (0, 0))
     debit = format(before[0] - usage[0], ".2f") if comparable else "unknown"
     print(f"Colab account net debit={debit}")
-elif mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public", "cpu-public-smoke", "t4-public-smoke", "a100-public-smoke", "g4-public-smoke", "l4-public-smoke", "v5e1-public-smoke", "v6e1-public-smoke"):
+elif mode.endswith("-resources") or mode in ("v5e1", "v6e1", "v5e1-train", "v5e1-public", "cpu-public-smoke", "t4-public-smoke", "a100-public-smoke", "g4-public-smoke", "l4-public-smoke", "v5e1-public-smoke", "v6e1-public-smoke"):
     if (balance, rate, assignments) != ("positive", "idle", "empty"):
         print("::error::Colab compute-unit budget gate not met; no allocation.")
         sys.exit(2)
@@ -218,9 +218,9 @@ public_lifecycle() {
   local action=$1 limit=120s rc=0
   if [[ "$action" == probe ]]; then limit=10m; fi
   timeout --kill-after=10s "$limit" python fork-qualification/public-v5e1-lifecycle.py \
-    "$action" "$work/public-lifecycle.json" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${MODE:-}" "${REQUIREMENTS_SHA:-}" \
+    "$action" "$work/public-lifecycle.json" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${MODE:-}" "${REQUIREMENTS_SHA:-}" "$RUNNER_TEMP/colab-resource-report.json" \
     > "$work/public-$action.log" 2>&1 || rc=$?
-  grep -Ex 'PUBLIC_LIFECYCLE=(precondition_refused|public_inventory_empty|cpu_eligible|t4_eligible|a100_eligible|g4_eligible|l4_eligible|v5e1_eligible|v6e1_eligible|execution_started|execution_failed|cpu_smoke_passed|t4_smoke_passed|a100_smoke_passed|g4_smoke_passed|l4_smoke_passed|v5e1_smoke_passed|v6e1_smoke_passed|create_requested|operation_pending|operation_succeeded|runtime_verified|probe_failed_closed|refusal_no_runtime_observed|delete_requested|public_release_verified|release_unverified)|PUBLIC_LIFECYCLE_(HTTP|DELETE_HTTP)=[1-5][0-9]{2}|PUBLIC_LIFECYCLE_RPC=([1-9]|1[0-6])|PUBLIC_LIFECYCLE_REASON=(NO_RUNTIMES|SERVICE_DISABLED|USER_PROJECT_DENIED|ACCESS_TOKEN_SCOPE_INSUFFICIENT|BILLING_DISABLED|CONSUMER_INVALID|QUOTA_EXCEEDED|RATE_LIMIT_EXCEEDED|RESOURCE_USAGE_RESTRICTION_VIOLATED|SERVICE_NOT_VISIBLE|unknown)|PUBLIC_LIFECYCLE_ERROR_DOMAIN=(googleapis|colab|other|unknown)|PUBLIC_LIFECYCLE_ERROR_INFO=(recognized|unrecognized|missing|malformed|ambiguous)|PUBLIC_LIFECYCLE_REASON_HINT=(capacity|quota|runtime_limit|ambiguous|unknown)|PUBLIC_METRIC_SECONDS=(provision|execution|release):[0-9]{1,5}\.[0-9]{2}' "$work/public-$action.log" || true
+  grep -Ex 'PUBLIC_LIFECYCLE=(resource_discovery_passed|resource_measurement_passed|resource_measurement_failed|resource_budget_passed|resource_budget_refused|cpu-highmem_eligible|t4-highmem_eligible|a100-highmem_eligible|h100_eligible|precondition_refused|public_inventory_empty|cpu_eligible|t4_eligible|a100_eligible|g4_eligible|l4_eligible|v5e1_eligible|v6e1_eligible|execution_started|execution_failed|cpu_smoke_passed|t4_smoke_passed|a100_smoke_passed|g4_smoke_passed|l4_smoke_passed|v5e1_smoke_passed|v6e1_smoke_passed|create_requested|operation_pending|operation_succeeded|runtime_verified|probe_failed_closed|refusal_no_runtime_observed|delete_requested|public_release_verified|release_unverified)|PUBLIC_LIFECYCLE_(HTTP|DELETE_HTTP)=[1-5][0-9]{2}|PUBLIC_LIFECYCLE_RPC=([1-9]|1[0-6])|PUBLIC_LIFECYCLE_REASON=(NO_RUNTIMES|SERVICE_DISABLED|USER_PROJECT_DENIED|ACCESS_TOKEN_SCOPE_INSUFFICIENT|BILLING_DISABLED|CONSUMER_INVALID|QUOTA_EXCEEDED|RATE_LIMIT_EXCEEDED|RESOURCE_USAGE_RESTRICTION_VIOLATED|SERVICE_NOT_VISIBLE|unknown)|PUBLIC_LIFECYCLE_ERROR_DOMAIN=(googleapis|colab|other|unknown)|PUBLIC_LIFECYCLE_ERROR_INFO=(recognized|unrecognized|missing|malformed|ambiguous)|PUBLIC_LIFECYCLE_REASON_HINT=(capacity|quota|runtime_limit|ambiguous|unknown)|PUBLIC_METRIC_SECONDS=(provision|execution|release):[0-9]{1,5}\.[0-9]{2}' "$work/public-$action.log" || true
   if [[ "$action" == cleanup && "$rc" == 0 ]]; then
     if ! inventory "$work/public-after-legacy.json" ||
        ! python -c 'import json,sys; assert json.load(open(sys.argv[1])) == []' "$work/public-after-legacy.json" >/dev/null 2>&1; then
@@ -228,6 +228,24 @@ public_lifecycle() {
       return 1
     fi
     echo "PUBLIC_LIFECYCLE=legacy_inventory_empty_after"
+    # Only the combined public and legacy verification receives a full receipt.
+    python - "$RUNNER_TEMP/colab-resource-report.json" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+if path.is_file():
+    report = json.loads(path.read_text())
+    if report.get("kind") == "resource_measurement":
+        report["cleanup_verified"] = report.get("public_cleanup_verified") is True
+        report["release_verified"] = (
+            report["cleanup_verified"] and report.get("owned_runtime_release_verified") is True
+        )
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(report))
+        temporary.replace(path)
+PY
     rm -f "$work/public-lifecycle.json"
   fi
   return "$rc"
@@ -255,14 +273,14 @@ if [[ ${1:-} == cleanup ]]; then
 fi
 
 case "$MODE" in
-  auth) ;;
+  auth|resource-discovery) ;;
   release-one)
     if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
       echo "::error::Single-runtime release cannot be rerun."
       exit 1
     fi ;;
 
-  v5e1|v6e1|v5e1-train|v5e1-public|cpu-public-smoke|t4-public-smoke|a100-public-smoke|g4-public-smoke|l4-public-smoke|v5e1-public-smoke|v6e1-public-smoke)
+  v5e1|v6e1|v5e1-train|v5e1-public|cpu-public-smoke|t4-public-smoke|a100-public-smoke|g4-public-smoke|l4-public-smoke|v5e1-public-smoke|v6e1-public-smoke|cpu-resources|cpu-highmem-resources|t4-resources|t4-highmem-resources|a100-resources|a100-highmem-resources|g4-resources|h100-resources|l4-resources|v5e1-resources|v6e1-resources)
     if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
       echo "::error::Hardware allocation requests cannot be rerun."
       exit 1
@@ -319,6 +337,10 @@ echo "Colab authentication passed (no allocation)."
 inventory "$work/before.json" || exit 1
 active=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$work/before.json")
 echo "Active Colab runtimes=$active"
+if [[ "$MODE" == resource-discovery ]]; then
+  public_lifecycle discover
+  exit 0
+fi
 if [[ "$MODE" == auth ]]; then
   # Existing CLI read-only dual-API GET probe; never expose its raw output.
   api_rc=0
@@ -449,7 +471,7 @@ if [[ "$active" != 0 ]]; then
   exit 1
 fi
 
-if [[ "$MODE" == v5e1-public || "$MODE" == *-public-smoke ]]; then
+if [[ "$MODE" == v5e1-public || "$MODE" == *-public-smoke || "$MODE" == *-resources ]]; then
   touch "$work/usage-pending"
   public_lifecycle probe
   exit 0

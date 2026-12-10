@@ -35,6 +35,7 @@ jobs:
             .github/workflows/fork-colab-qualification.yml
       - run: python fork-qualification/test_colab_ci.py -v
       - run: python fork-qualification/test_public_lifecycle.py -v
+      - run: python fork-qualification/test_colab_resources.py -v
       - run: python fork-qualification/test_cpu_qualification.py -v
       - run: python -m pip install uv==0.10.0
       - run: uv sync --locked --no-group cuda --no-group flash-attn
